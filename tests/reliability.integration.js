@@ -307,3 +307,16 @@ test('admin can add any count of attempts or creations+attempts; bad counts reje
  // a complete reset returns this device to the standard allowance and keeps history
  const reset=await adjust('resetDevice',undefined);assert.equal(reset.status,200);assert.equal(reset.body.device.attemptsRemaining,3);
 });
+
+test('Award Winner Minion is gone: saved settings drop it and a leftover queued job never reaches the paid API',async()=>{
+ const ev=T.cleanEvent({activeStyles:['Award Winner Minion','3D Cartoon']});
+ assert.deepEqual(ev.activeStyles,['3D Cartoon']);
+ assert.ok(!T.cleanEvent().activeStyles.includes('Award Winner Minion'));assert.equal(T.cleanEvent().activeStyles.length,7);
+ const j=await seed('removed-style');await redis('HSET',j.job,'style','Award Winner Minion');
+ const before=paid;await deliver('worker',{kind:'work',wakeId:crypto.randomUUID()});
+ assert.equal(paid,before,'no provider request for a removed character');
+ assert.equal(await redis('HGET',j.job,'status'),'failed');
+ // A guest cannot submit it either.
+ const init=await originalFetch(base+'/api/transform');const cookie=init.headers.get('set-cookie').split(';')[0];
+ const r=await guestPost(cookie,crypto.randomUUID(),'Award Winner Minion');assert.equal(r.status,400);
+});
