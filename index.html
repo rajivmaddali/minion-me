@@ -4,562 +4,1070 @@
 <meta charset="UTF-8">
 <meta name="viewport"
  content="width=device-width,initial-scale=1">
-<title>MINION ME! 4.0 | HollyAwards</title>
+<meta name="theme-color" content="#101012">
+<title>MINION ME! | Premium Cinematic 4.2</title>
+
 <style>
 :root {
-  --bg:#ffdf32;
-  --panel:#fff7d1;
+  --bg:#f7d936;
+  --panel:#fff9da;
   --ink:#173b80;
+  --muted:#586987;
   --accent:#173b80;
   --button:#173b80;
   --buttonText:#fff;
-  --border:#ffffff;
-  --muted:#52647f;
+  --border:#173b8028;
+  --field:#fff;
+  --fieldInk:#17294b;
 }
+
 body.hollywood {
   --bg:#101012;
-  --panel:#1c1b20;
-  --ink:#f9e8b9;
+  --panel:#1b1b20;
+  --ink:#f7edda;
+  --muted:#b4aa97;
   --accent:#e5c16d;
   --button:#e5c16d;
-  --buttonText:#17130c;
-  --border:#91723d;
-  --muted:#c6b68e;
+  --buttonText:#15120b;
+  --border:#e5c16d40;
+  --field:#26262b;
+  --fieldInk:#f7edda;
 }
-*{box-sizing:border-box}
-body{
+
+* { box-sizing:border-box; }
+
+body {
   margin:0;
-  background:var(--bg);
-  background-image:
-    radial-gradient(circle,#e5c16d50 2px,transparent 3px);
-  background-size:87px 103px;
   color:var(--ink);
-  font-family:Arial,sans-serif;
+  background:var(--bg);
+  font-family:-apple-system,BlinkMacSystemFont,
+    "Segoe UI",Arial,sans-serif;
+  -webkit-tap-highlight-color:transparent;
 }
-main{
-  max-width:560px;
+
+body.hollywood {
+  background-image:
+    radial-gradient(ellipse at top,
+      #3d301c66,transparent 600px);
+}
+
+main {
+  max-width:600px;
   margin:auto;
-  padding:22px 16px 40px;
-  text-align:center;
+  padding:24px 18px 40px;
 }
-h1{
+
+header {
+  text-align:center;
+  margin-bottom:26px;
+}
+
+h1 {
+  margin:10px 0;
   font-size:clamp(36px,9vw,62px);
   letter-spacing:-2px;
-  margin:12px 0;
   line-height:1.05;
 }
-h2{font-size:21px;margin:10px 0 15px}
-h3{margin:12px 0}
-p{line-height:1.5}
-.hollywood h1{
+
+.hollywood h1 {
   font-family:Georgia,serif;
+  font-weight:normal;
+  color:var(--accent);
   letter-spacing:1px;
+}
+
+h2 {
+  font-size:19px;
+  margin:0 0 15px;
+}
+
+h3 {
+  font-size:16px;
+  margin:0 0 12px;
+}
+
+p { line-height:1.5; }
+
+.kicker {
+  font-size:10px;
+  letter-spacing:2.5px;
+  font-weight:700;
   color:var(--accent);
 }
-.tag{
-  display:inline-block;
-  background:var(--button);
-  color:var(--buttonText);
-  font-size:11px;
-  letter-spacing:2px;
-  font-weight:bold;
-  border-radius:24px;
-  padding:9px 17px;
+
+.muted {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
 }
-.panel{
+
+#logo {
+  max-width:170px;
+  max-height:75px;
+  object-fit:contain;
+  margin:12px auto;
+  display:block;
+}
+
+#eventName {
+  font-size:14px;
+  font-weight:500;
+  color:var(--muted);
+  letter-spacing:1px;
+}
+
+.section {
+  margin:22px 0;
+}
+
+.step {
+  color:var(--accent);
+  font-size:11px;
+  letter-spacing:1.8px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+.panel {
   background:var(--panel);
   border:1px solid var(--border);
   border-radius:18px;
-  padding:16px;
+  padding:17px;
   margin:16px 0;
-  text-align:left;
 }
-label.field{
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  margin:12px 0 6px;
-}
-input:not([type=checkbox]),select{
-  width:100%;
-  padding:13px;
-  border:1px solid #aaa;
-  border-radius:10px;
-  background:#fff;
-  color:#222;
-  font:inherit;
-  font-size:16px;
-}
-button,.download{
+
+button,.download {
   display:block;
   width:100%;
-  background:var(--button);
-  color:var(--buttonText);
-  border:0;
-  border-radius:12px;
-  padding:15px 10px;
+  padding:15px 12px;
   margin:8px 0;
   font:inherit;
   font-size:14px;
-  font-weight:bold;
+  font-weight:650;
+  border:0;
+  border-radius:12px;
+  background:var(--button);
+  color:var(--buttonText);
+  cursor:pointer;
   text-align:center;
   text-decoration:none;
-  cursor:pointer;
 }
-button.secondary{
+
+button.secondary {
   background:transparent;
   color:var(--ink);
-  border:1px solid var(--accent);
+  border:1px solid var(--border);
 }
-button.danger{
-  background:#a52c42;
+
+button.textButton {
+  background:transparent;
+  color:var(--accent);
+  padding:10px;
+  margin:4px 0;
+}
+
+button.danger {
+  background:#a32c42;
   color:white;
 }
-button:disabled{
+
+button:disabled {
   opacity:.45;
   cursor:default;
 }
-.two{
+
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline:3px solid var(--accent);
+  outline-offset:3px;
+}
+
+label.field {
+  display:block;
+  font-size:12px;
+  font-weight:650;
+  margin:15px 0 7px;
+}
+
+input:not([type=checkbox]),select {
+  width:100%;
+  padding:13px;
+  background:var(--field);
+  color:var(--fieldInk);
+  border:1px solid var(--border);
+  border-radius:10px;
+  font:inherit;
+  font-size:16px;
+}
+
+select option {
+  background:var(--field);
+  color:var(--fieldInk);
+}
+
+.two {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
 }
-.stage{
-  position:relative;
-  min-height:245px;
+
+.tabs {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:5px;
   background:var(--panel);
-  border:3px solid var(--border);
-  border-radius:20px;
-  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:5px;
+}
+
+.tabs button {
+  margin:0;
+  padding:12px 4px;
+  font-size:12px;
+  background:transparent;
+  color:var(--muted);
+  border-radius:9px;
+}
+
+.tabs button.active {
+  background:var(--button);
+  color:var(--buttonText);
+}
+
+.styles {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:12px;
+}
+
+.styleCard {
+  margin:0;
+  padding:14px 4px 10px;
+  background:var(--panel);
+  color:var(--ink);
+  border:1px solid var(--border);
+  border-radius:13px;
+  min-height:91px;
+}
+
+.styleCard.selected {
+  border:2px solid var(--accent);
+  box-shadow:0 0 0 1px var(--accent);
+}
+
+.styleIcon {
+  display:block;
+  font-size:29px;
+  margin-bottom:8px;
+  line-height:1.2;
+}
+
+.styleName {
+  display:block;
+  font-size:11px;
+  line-height:1.3;
+}
+
+.stage {
+  position:relative;
+  min-height:235px;
   display:grid;
   place-items:center;
-  margin:18px 0;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  text-align:center;
 }
-.stage img,.stage video{
+
+.stage img,.stage video {
   display:block;
   width:100%;
-  max-height:580px;
+  max-height:550px;
   object-fit:contain;
 }
-#camera{transform:scaleX(-1)}
-#countdown{
+
+#camera { transform:scaleX(-1); }
+
+.cameraPlaceholder {
+  padding:28px 20px;
+}
+
+.cameraIcon {
+  color:var(--accent);
+  width:66px;
+  height:66px;
+  margin:0 auto 15px;
+}
+
+#countdown {
   position:absolute;
   inset:0;
   display:grid;
   place-items:center;
-  background:#0007;
-  color:#fff;
+  color:white;
+  background:#0006;
   font-size:110px;
   font-weight:bold;
 }
-.check{
+
+.check {
   display:flex;
   align-items:flex-start;
   gap:10px;
-  text-align:left;
-  font-size:13px;
+  font-size:12px;
   line-height:1.5;
   margin:15px 0;
 }
-.check input{
-  width:20px;
-  height:20px;
+
+.check input {
+  width:19px;
+  height:19px;
   flex-shrink:0;
   margin:0;
+  accent-color:var(--accent);
 }
-small{
-  display:block;
-  font-size:12px;
+
+details {
+  border:1px solid var(--border);
+  border-radius:13px;
+  margin:14px 0;
+  padding:14px;
+  background:var(--panel);
+}
+
+summary {
+  cursor:pointer;
+  color:var(--accent);
+  font-size:13px;
+  font-weight:650;
+}
+
+.enhancementNote {
+  text-align:center;
   color:var(--muted);
-  line-height:1.5;
-  margin:10px 0;
+  font-size:11px;
+  margin:12px 0;
 }
-#logo{
-  display:block;
-  max-width:170px;
-  max-height:90px;
-  object-fit:contain;
-  margin:12px auto;
-}
-#status,#adminStatus{
-  font-size:14px;
-  font-weight:bold;
+
+#status,#adminStatus {
+  font-size:13px;
   line-height:1.5;
   overflow-wrap:anywhere;
+  color:var(--accent);
+  text-align:center;
 }
-.spinner{
-  height:42px;width:42px;
-  border:4px solid var(--border);
-  border-top-color:var(--accent);
+
+footer {
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6;
+  padding-top:18px;
+}
+
+a { color:var(--accent); }
+
+[hidden] { display:none!important; }
+
+/* Full-screen generation experience */
+
+#loadingScreen {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#101012f7;
+  color:#f5e4bf;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+  text-align:center;
+}
+
+.orbit {
+  width:110px;
+  height:110px;
   border-radius:50%;
-  margin:18px auto;
-  animation:spin 1s linear infinite;
+  border:1px solid #e5c16d44;
+  display:grid;
+  place-items:center;
+  position:relative;
+  margin-bottom:30px;
 }
-@keyframes spin{to{transform:rotate(360deg)}}
-.gallery{
+
+.orbit:before {
+  content:"";
+  position:absolute;
+  inset:-4px;
+  border-radius:50%;
+  border:3px solid transparent;
+  border-top-color:#e5c16d;
+  border-bottom-color:#e5c16d55;
+  animation:spin 2s linear infinite;
+}
+
+.orbit span {
+  font-size:44px;
+  color:#e5c16d;
+  animation:glow 2s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform:rotate(360deg); }
+}
+
+@keyframes glow {
+  50% { opacity:.4;transform:scale(.88); }
+}
+
+#loadingScreen h2 {
+  font-family:Georgia,serif;
+  font-size:27px;
+  color:#e5c16d;
+}
+
+.loadingLine {
+  width:220px;
+  height:3px;
+  background:#ffffff15;
+  overflow:hidden;
+  border-radius:4px;
+  margin:20px 0;
+}
+
+.loadingLine:after {
+  content:"";
+  display:block;
+  width:40%;
+  height:100%;
+  background:#e5c16d;
+  animation:slide 1.8s infinite ease-in-out;
+}
+
+@keyframes slide {
+  from { transform:translateX(-100%); }
+  to { transform:translateX(350%); }
+}
+
+/* Results */
+
+.resultImage {
+  width:100%;
+  display:block;
+  max-height:680px;
+  object-fit:contain;
+  border:1px solid var(--border);
+  border-radius:15px;
+}
+
+.resultTabs {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:10px;
+  gap:6px;
+  margin:12px 0;
 }
-.gallery-item{
+
+.resultTabs button.active {
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:14px;
+}
+
+.galleryItem {
   border:1px solid var(--border);
   padding:7px;
   border-radius:10px;
   overflow:hidden;
 }
-.gallery-item img{
+
+.galleryItem img {
   width:100%;
   height:145px;
   object-fit:contain;
-  background:#eaeaea;
+  border-radius:7px;
 }
-.gallery-item button,.gallery-item a{
-  font-size:12px;
-  padding:10px 5px;
+
+.galleryItem button,
+.galleryItem a {
+  font-size:11px;
+  padding:9px 4px;
 }
-.metrics{
+
+.metrics {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:8px;
-  margin:16px 0;
+  text-align:center;
+  margin:15px 0;
 }
-.metric{
+
+.metric {
+  padding:15px 5px;
   border:1px solid var(--border);
   border-radius:12px;
-  padding:14px 5px;
-  font-size:12px;
+  font-size:11px;
 }
-.metric strong{
+
+.metric strong {
   display:block;
-  font-size:25px;
+  font-size:24px;
+  color:var(--accent);
   margin-bottom:5px;
 }
-a{color:var(--ink)}
-[hidden]{display:none!important}
-#printArea{display:none}
-@media print{
-  body{margin:0;background:white!important}
-  main{display:none!important}
-  #printArea{display:block!important}
-  #printImage{width:100%;height:auto;display:block}
-  @page{margin:0}
+
+#printArea { display:none; }
+
+@media(max-width:360px) {
+  .styles {
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation:none!important;
+  }
+}
+
+@media print {
+  body { margin:0;background:white!important; }
+  main,#loadingScreen { display:none!important; }
+  #printArea { display:block!important; }
+  #printImage { display:block;width:100%;height:auto; }
+  @page { margin:0; }
 }
 </style>
+
 <style id="printPageStyle"></style>
 </head>
 
 <body>
 <main>
 
-<!-- GUEST PHOTO BOOTH -->
+<!-- MAIN GUEST EXPERIENCE -->
 
 <section id="guest">
 
-<div class="tag" id="tag">AI PHOTO EXPERIENCE</div>
+<header>
+  <div class="kicker" id="tag">
+    PREMIUM AI PORTRAIT EXPERIENCE
+  </div>
+  <img id="logo" alt="Event logo" hidden>
+  <h1 id="brand">MINION ME!</h1>
+  <div id="eventName">AI PHOTO BOOTH</div>
+  <p id="tagline" class="muted">
+    Your selfie. Reimagined.
+  </p>
+</header>
 
-<img id="logo" alt="Event logo" hidden>
+<div id="captureScreen">
 
-<h1 id="brand">MINION ME!</h1>
-<h3 id="eventName">THE AI SELFIE BOOTH</h3>
-<p id="tagline">Choose it. Snap it. Transform it!</p>
+  <section class="section">
+    <div class="step">01 / CHOOSE YOUR LOOK</div>
 
-<div class="panel">
-  <h2>1. Choose your look</h2>
-
-  <label class="field" for="style">Character style</label>
-  <select id="style"></select>
-
-  <label class="field" for="background">Background</label>
-  <select id="background"></select>
-
-  <div class="two">
-    <div>
-      <label class="field" for="orientation">Orientation</label>
-      <select id="orientation">
-        <option value="portrait">Portrait</option>
-        <option value="square">Square</option>
-        <option value="landscape">Landscape</option>
-      </select>
+    <div id="collections" class="tabs">
+      <button data-collection="minions">Minions</button>
+      <button data-collection="hollywood">HollyAwards</button>
+      <button data-collection="creative">Creative</button>
     </div>
-    <div>
-      <label class="field" for="frame">Photo frame</label>
-      <select id="frame"></select>
+
+    <div id="styleCards" class="styles"></div>
+
+    <p id="selectedStyle"
+      class="muted" style="text-align:center"></p>
+  </section>
+
+  <section class="section">
+    <div class="step">02 / CAPTURE YOUR PORTRAIT</div>
+
+    <div class="stage">
+
+      <div id="welcome" class="cameraPlaceholder">
+
+        <svg class="cameraIcon"
+          viewBox="0 0 64 64"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          aria-hidden="true">
+
+          <rect x="6" y="18" width="52"
+            height="36" rx="7"/>
+
+          <path d="M20 18L25 10H39L44 18"/>
+
+          <circle cx="32" cy="35" r="11"/>
+
+          <path d="M48 26H51"/>
+
+          <path d="M12 8V15M8.5 11.5H15.5"/>
+
+        </svg>
+
+        <h3>Your moment in the spotlight</h3>
+
+        <p class="muted">
+          Good lighting. Face the camera.<br>
+          Let your personality shine.
+        </p>
+
+      </div>
+
+      <video id="camera" autoplay
+        muted playsinline hidden></video>
+
+      <img id="preview" alt="Your selected selfie" hidden>
+
+      <div id="countdown" hidden></div>
+
     </div>
+
+    <button id="start">Take a selfie</button>
+
+    <button id="capture" hidden>
+      Capture · 3 second timer
+    </button>
+
+    <button id="cancelCamera" class="secondary" hidden>
+      Cancel camera
+    </button>
+
+    <div class="two">
+
+      <button id="upload" class="secondary">
+        Upload photo
+      </button>
+
+      <button id="deviceCamera" class="secondary">
+        Phone camera
+      </button>
+
+    </div>
+
+    <input id="file" type="file" accept="image/*" hidden>
+
+    <input id="mobile" type="file"
+      accept="image/*" capture="user" hidden>
+
+  </section>
+
+  <details id="advanced">
+
+    <summary>Customize portrait · Optional</summary>
+
+    <label class="field" for="background">Background</label>
+    <select id="background"></select>
+
+    <label class="field" for="enhancement">
+      Portrait enhancement
+    </label>
+
+    <select id="enhancement">
+      <option value="Cinematic">Cinematic · Recommended</option>
+      <option value="Natural">Natural</option>
+      <option value="Studio">Professional Studio</option>
+      <option value="Glamour">Hollywood Glamour</option>
+    </select>
+
+    <label class="field" for="wardrobe">Wardrobe</label>
+
+    <select id="wardrobe">
+      <option value="Style appropriate">
+        Style-appropriate costume
+      </option>
+      <option value="Original clothing">
+        Keep original clothing
+      </option>
+      <option value="Modern formal">
+        Modern formal attire
+      </option>
+    </select>
+
+    <label class="field" for="quality">Render quality</label>
+
+    <select id="quality">
+      <option value="medium">Standard · Recommended</option>
+      <option value="high">Ultra · Higher cost and latency</option>
+    </select>
+
+    <p class="muted">
+      Ultra mode may take longer and cost more.
+      Availability depends on the current AI model.
+    </p>
+
+    <label class="check">
+      <input id="group" type="checkbox">
+      <span>
+        Group portrait — enhance everyone in the photo.
+      </span>
+    </label>
+
+  </details>
+
+  <section class="section">
+
+    <div class="step">03 / CREATE YOUR PORTRAIT</div>
+
+    <label class="field" for="access">Event access code</label>
+
+    <input id="access" type="password"
+      autocomplete="off"
+      placeholder="Enter your event code">
+
+    <label class="check">
+      <input id="consent" type="checkbox">
+      <span>
+        I have permission from everyone pictured,
+        including any required parent or guardian
+        consent, and agree to send this photo to an
+        AI service for transformation.
+      </span>
+    </label>
+
+    <button id="generate" disabled>
+      Create my portrait ✦
+    </button>
+
+    <p id="requirements" class="muted"
+      style="text-align:center"></p>
+
+    <div class="enhancementNote">
+      ✦ Premium facial enhancement enabled
+    </div>
+
+  </section>
+
+</div>
+
+<!-- CLEAN RESULTS EXPERIENCE -->
+
+<section id="resultScreen" hidden>
+
+  <div class="step">YOUR CINEMATIC PORTRAIT</div>
+
+  <h2 style="text-align:center">
+    Your star moment has arrived.
+  </h2>
+
+  <img id="resultImage" class="resultImage"
+    alt="Your finished AI portrait">
+
+  <div class="resultTabs">
+
+    <button id="showBefore" class="secondary">
+      Original
+    </button>
+
+    <button id="showAfter" class="secondary active">
+      Enhanced
+    </button>
+
   </div>
 
-  <label class="check">
-    <input type="checkbox" id="group">
-    <span>Group selfie — transform everyone in the photo.</span>
-  </label>
-</div>
-
-<div class="panel">
-  <h2>2. Personalize your souvenir</h2>
-
-  <label class="field" for="guestName">Guest name (optional)</label>
-  <input id="guestName" maxlength="60"
-    placeholder="Your name">
-
-  <label class="field" for="award">Award category</label>
-  <select id="award"></select>
-
-  <label class="field" for="layout">Souvenir template</label>
-  <select id="layout">
-    <option value="classic">Classic Photo</option>
-    <option value="award">Award Portrait</option>
-    <option value="magazine">Magazine Cover</option>
-    <option value="certificate">Award Certificate</option>
-  </select>
-
-  <small>
-    Names and awards are added locally to the finished
-    portrait. Change them without another AI generation.
-  </small>
-</div>
-
-<h2>3. Take your selfie</h2>
-
-<div class="stage">
-  <div id="welcome" style="padding:24px">
-    <svg id="mascot" width="180" height="210"
-      viewBox="0 0 180 210" aria-label="Minion mascot">
-      <rect x="35" y="25" width="110" height="163"
-        rx="54" fill="#f2c526"/>
-      <path d="M36 132H60V120H120V132H144V160
-        Q135 187 90 187Q45 187 36 160Z"
-        fill="#286bb0"/>
-      <ellipse cx="66" cy="190" rx="21" ry="10"
-        fill="#292b35"/>
-      <ellipse cx="114" cy="190" rx="21" ry="10"
-        fill="#292b35"/>
-      <rect x="30" y="71" width="120" height="13"
-        rx="4" fill="#292b35"/>
-      <circle cx="65" cy="77" r="28" fill="#969da5"/>
-      <circle cx="115" cy="77" r="28" fill="#969da5"/>
-      <circle cx="65" cy="77" r="20" fill="#fff"/>
-      <circle cx="115" cy="77" r="20" fill="#fff"/>
-      <circle cx="65" cy="77" r="10" fill="#79502d"/>
-      <circle cx="115" cy="77" r="10" fill="#79502d"/>
-      <circle cx="65" cy="77" r="5" fill="#222"/>
-      <circle cx="115" cy="77" r="5" fill="#222"/>
-      <path d="M70 110Q90 125 110 110Q90 153 70 110Z"
-        fill="#743b27"/>
-      <path d="M61 36L90 0L119 36Z" fill="#ed589b"/>
-    </svg>
-
-    <svg id="trophy" width="170" height="190"
-      viewBox="0 0 170 190" hidden
-      aria-label="Golden star trophy">
-      <defs>
-        <linearGradient id="metal">
-          <stop stop-color="#8d6825"/>
-          <stop offset=".5" stop-color="#ffe8a2"/>
-          <stop offset="1" stop-color="#ba8a32"/>
-        </linearGradient>
-      </defs>
-      <g fill="url(#metal)">
-        <path d="M85 5L105 46L150 52L118 85
-          L126 130L85 109L44 130L52 85
-          L20 52L65 46Z"/>
-        <rect x="75" y="108" width="20" height="42"/>
-        <rect x="52" y="145" width="66" height="12" rx="3"/>
-        <rect x="37" y="158" width="96" height="21" rx="4"/>
-      </g>
-    </svg>
-
-    <p id="welcomeText"><strong>Ready for your makeover?</strong></p>
-  </div>
-
-  <video id="camera" autoplay playsinline muted hidden></video>
-  <img id="preview" alt="Your selfie or AI portrait" hidden>
-  <div id="countdown" hidden></div>
-</div>
-
-<button id="start">📷 OPEN SELFIE CAMERA</button>
-<button id="capture" hidden>CAPTURE — 3 SECOND TIMER</button>
-<button id="cancelCamera" class="secondary" hidden>CANCEL CAMERA</button>
-
-<button id="upload" class="secondary">UPLOAD PHOTO</button>
-<button id="deviceCamera" class="secondary">USE PHONE CAMERA</button>
-
-<input id="file" type="file" accept="image/*" hidden>
-<input id="mobile" type="file" accept="image/*" capture="user" hidden>
-
-<div class="panel">
-  <h2>4. Create your portrait</h2>
-
-  <label class="field" for="access">Event access code</label>
-  <input id="access" type="password" autocomplete="off"
-    placeholder="Enter event access code">
-
-  <label class="check">
-    <input type="checkbox" id="consent">
-    <span>
-      I have permission from everyone in the photo,
-      including any required parent or guardian consent,
-      and agree to send it to an AI service for transformation.
-    </span>
-  </label>
-
-  <label class="check">
-    <input type="checkbox" id="saveGallery">
-    <span>Save my finished portrait to this device's local gallery.</span>
-  </label>
-
-  <button id="generate" disabled>✨ TRANSFORM ME!</button>
-  <small id="requirements"></small>
-</div>
-
-<div id="loading" class="spinner" hidden></div>
-<p id="status" role="status" aria-live="polite">Ready!</p>
-
-<section id="resultActions" hidden>
   <a id="download" class="download"
-    download="minion-me.jpg">⬇ DOWNLOAD MY PHOTO</a>
+    download="minion-me.jpg">
+    Download my portrait
+  </a>
 
-  <button id="share" class="secondary">SHARE MY PHOTO</button>
-
-  <button id="reframe" class="secondary">
-    APPLY NAME / AWARD / FRAME / TEMPLATE
+  <button id="share" class="secondary">
+    Share portrait
   </button>
 
-  <button id="saveResult" class="secondary">
-    SAVE TO DEVICE GALLERY
+  <details id="souvenirSettings">
+
+    <summary>Personalize your souvenir</summary>
+
+    <label class="field" for="guestName">Your name</label>
+
+    <input id="guestName" maxlength="60"
+      placeholder="Optional guest name">
+
+    <label class="field" for="award">Award category</label>
+
+    <select id="award"></select>
+
+    <label class="field" for="layout">Template</label>
+
+    <select id="layout">
+      <option value="clean">Clean portrait</option>
+      <option value="classic">Classic branded photo</option>
+      <option value="award">Award portrait</option>
+      <option value="magazine">VIP magazine cover</option>
+      <option value="certificate">Award certificate</option>
+    </select>
+
+    <div class="two">
+
+      <div>
+        <label class="field" for="orientation">Format</label>
+        <select id="orientation">
+          <option value="portrait">Portrait</option>
+          <option value="square">Square</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="field" for="frame">Frame</label>
+        <select id="frame"></select>
+      </div>
+
+    </div>
+
+    <button id="reframe">Apply changes</button>
+
+    <p class="muted">
+      These changes do not use another AI generation.
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>Print and save</summary>
+
+    <div class="two">
+      <button id="printDownload" class="secondary">
+        Save 4×6 JPEG
+      </button>
+      <button id="printButton" class="secondary">
+        Print 4×6
+      </button>
+    </div>
+
+    <button id="saveResult" class="secondary">
+      Save to device gallery
+    </button>
+
+  </details>
+
+  <button id="newStyle" class="secondary">
+    Try another style
   </button>
 
-  <div class="two">
-    <button id="printDownload" class="secondary">
-      SAVE 4×6 PRINT
-    </button>
-    <button id="printButton" class="secondary">
-      PRINT 4×6
-    </button>
-  </div>
+  <button id="reset" class="textButton">
+    Take a new selfie
+  </button>
 
-  <small>
-    Changing your name, award, frame, template or print
-    layout does not consume another AI generation.
-  </small>
 </section>
 
-<button id="reset" class="secondary">START OVER</button>
+<p id="status" role="status" aria-live="polite"></p>
 
-<div class="panel">
-  <h2>My device gallery</h2>
-  <small>
-    Photos are saved only on this browser when requested.
-    Anyone sharing this browser may see saved images.
-  </small>
+<details id="galleryDetails">
+  <summary>My device gallery</summary>
+
+  <p class="muted">
+    Saved portraits stay in this browser.
+    Other users of this device may see them.
+  </p>
+
   <div id="gallery" class="gallery"></div>
-  <button id="clearGallery" class="danger">CLEAR DEVICE GALLERY</button>
-</div>
 
-<div class="panel">
-  <h2>Invite your friends</h2>
-  <button id="qr" class="secondary">OPEN EVENT QR CODE</button>
-  <button id="copyLink" class="secondary">COPY EVENT LINK</button>
-</div>
+  <button id="clearGallery" class="danger">
+    Clear device gallery
+  </button>
+</details>
 
-<small>
-  Original selfies are sent to the AI provider when
-  you request a transformation. This website does not
-  intentionally store original photos on its server.
-  The AI provider's privacy and data policies also apply.
-  Awards are fictional event souvenirs.
-</small>
+<details>
+  <summary>Invite friends</summary>
+  <button id="qr" class="secondary">
+    Open event QR code
+  </button>
+  <button id="copyLink" class="secondary">
+    Copy event link
+  </button>
+</details>
 
-<a href="#admin">Event administrator</a>
+<footer>
+  <p>
+    Your original photo is sent to the AI provider
+    only when you request a transformation.
+    This website does not intentionally store
+    original selfies on its server.
+    Provider data policies also apply.
+  </p>
+
+  <p>
+    Awards and celebrity portraits are fictional
+    event souvenirs.
+  </p>
+
+  <a href="#admin">Event administrator</a>
+
+  <p>MINION ME! · Premium Cinematic 4.2</p>
+</footer>
 
 </section>
 
-<!-- ADMINISTRATOR DASHBOARD -->
+<!-- FULL-SCREEN GENERATION -->
+
+<div id="loadingScreen" role="status"
+  aria-live="polite" hidden>
+
+  <div class="orbit"><span>✦</span></div>
+
+  <h2>Creating your masterpiece</h2>
+
+  <p id="loadingMessage">
+    Preparing your cinematic portrait
+  </p>
+
+  <div class="loadingLine"></div>
+
+  <p style="font-size:12px;color:#b7a98e">
+    Enhancing facial detail, lighting and styling.<br>
+    Please keep this page open.
+  </p>
+
+</div>
+
+<!-- ADMIN DASHBOARD -->
 
 <section id="admin" hidden>
 
-<div class="tag">EVENT MANAGEMENT</div>
-<h1>MINION ME!</h1>
-<h2>Administrator Dashboard</h2>
+<header>
+  <div class="kicker">EVENT MANAGEMENT</div>
+  <h1>MINION ME!</h1>
+  <p class="muted">Administrator dashboard</p>
+</header>
 
 <div class="panel">
 
-  <label class="field" for="adminCode">Administrator password</label>
-  <input id="adminCode" type="password" autocomplete="off">
+  <label class="field" for="adminCode">
+    Administrator password
+  </label>
+
+  <input id="adminCode" type="password"
+    autocomplete="off">
 
   <label class="field" for="adminId">Event ID</label>
-  <input id="adminId" maxlength="50" placeholder="hollyawards">
 
-  <small>Use lowercase letters, numbers and hyphens.</small>
+  <input id="adminId" maxlength="50"
+    placeholder="hollyawards">
 
-  <button id="adminLoad">LOAD EVENT &amp; USAGE</button>
+  <p class="muted">
+    Lowercase letters, numbers and hyphens only.
+  </p>
+
+  <button id="adminLoad">Load event and usage</button>
 
 </div>
 
 <div id="adminDetails" hidden>
 
   <div class="metrics">
+
     <div class="metric">
-      <strong id="used">—</strong>Used
+      <strong id="used">—</strong>
+      Used
     </div>
+
     <div class="metric">
-      <strong id="limit">—</strong>Limit
+      <strong id="limit">—</strong>
+      Total limit
     </div>
+
     <div class="metric">
-      <strong id="remaining">—</strong>Remaining
+      <strong id="remaining">—</strong>
+      Remaining
     </div>
+
   </div>
 
-  <small id="modelInfo"></small>
+  <p id="modelInfo" class="muted"></p>
 
   <div class="panel">
 
     <h2>Event branding</h2>
 
     <label class="field" for="adminName">Event name</label>
+
     <input id="adminName" maxlength="80">
 
-    <label class="field" for="adminTheme">Website theme</label>
+    <label class="field" for="adminTheme">
+      Website theme
+    </label>
+
     <select id="adminTheme">
       <option value="classic">Classic Minion Yellow</option>
       <option value="hollywood">Hollywood Black &amp; Gold</option>
     </select>
 
-    <label class="field" for="adminStyle">Default character</label>
+    <label class="field" for="adminStyle">
+      Default character
+    </label>
+
     <select id="adminStyle"></select>
 
-    <label class="field" for="adminBackground">Default background</label>
+    <label class="field" for="adminBackground">
+      Default background
+    </label>
+
     <select id="adminBackground"></select>
 
-    <label class="field" for="adminFrame">Default frame</label>
+    <label class="field" for="adminFrame">
+      Default frame
+    </label>
+
     <select id="adminFrame"></select>
 
     <label class="field" for="adminLogo">Event logo</label>
+
     <input id="adminLogo" type="file"
       accept="image/png,image/jpeg,image/webp">
 
-    <img id="adminLogoPreview" alt="Event logo preview"
-      style="max-width:170px;max-height:100px;margin:10px 0" hidden>
+    <img id="adminLogoPreview"
+      alt="Event logo preview"
+      style="max-width:160px;max-height:100px;margin:10px 0"
+      hidden>
 
-    <button id="removeLogo" class="secondary">REMOVE LOGO</button>
-    <button id="adminSave">SAVE EVENT BRANDING</button>
+    <button id="removeLogo" class="secondary">
+      Remove logo
+    </button>
+
+    <button id="adminSave">Save event branding</button>
 
   </div>
 
   <div class="panel">
-    <h2>Event QR code</h2>
+
+    <h2>Event link and QR</h2>
+
     <input id="eventLink" readonly>
-    <button id="adminQR">GENERATE EVENT QR CODE</button>
-    <button id="adminCopy" class="secondary">COPY GUEST LINK</button>
-    <button id="openEvent" class="secondary">OPEN GUEST BOOTH</button>
+
+    <button id="adminQR">Generate QR code</button>
+
+    <button id="adminCopy" class="secondary">
+      Copy guest link
+    </button>
+
+    <button id="openEvent" class="secondary">
+      Open guest booth
+    </button>
+
   </div>
 
-  <small>
-    All events share the existing global generation quota
-    and guest access code. Spending limits are managed in Vercel.
-  </small>
+  <p class="muted">
+    All events share the existing access code
+    and cumulative Redis generation quota.
+    Manage spending limits in Vercel.
+  </p>
 
 </div>
 
 <p id="adminStatus" role="status"></p>
+
 <a href="#guest">Return to photo booth</a>
 
 </section>
@@ -567,7 +1075,7 @@ a{color:var(--ink)}
 </main>
 
 <div id="printArea">
-  <img id="printImage" alt="Printable souvenir">
+  <img id="printImage" alt="Printable portrait">
 </div>
 
 <script>
@@ -575,31 +1083,51 @@ a{color:var(--ink)}
 
 const $ = id => document.getElementById(id);
 
+// ==================================================
+// ALL 24 CHARACTER STYLES
+// ==================================================
+
 const collections = {
-  "Minion Collection": [
-    "Party Minion","VIP Minion","Superhero Minion",
-    "DJ Minion","Space Minion","Vacation Minion",
-    "Sports Minion","Royal Minion"
+  minions: [
+    ["Party Minion","🎉","Party"],
+    ["VIP Minion","🎩","VIP"],
+    ["Superhero Minion","🦸","Hero"],
+    ["DJ Minion","🎧","DJ"],
+    ["Space Minion","🚀","Space"],
+    ["Vacation Minion","🌴","Vacation"],
+    ["Sports Minion","🏀","Sports"],
+    ["Royal Minion","👑","Royal"]
   ],
-  "Creative Avatar Collection": [
-    "3D Cartoon","Brick Toy","Action Figure",
-    "Anime Avatar","Classic Cartoon","Caricature",
-    "Cyberpunk","Plush Toy"
+
+  hollywood: [
+    ["Award Winner Minion","🏆","Award Minion"],
+    ["Red Carpet Minion","✨","Red Carpet"],
+    ["Hollywood Movie Star","🎬","Movie Star"],
+    ["Animated Award Winner","🌟","Animated Star"],
+    ["Old Hollywood","🎞️","Vintage"],
+    ["Magazine Cover Star","📸","Cover Star"],
+    ["Golden Trophy Avatar","🥇","Gold Trophy"],
+    ["Best Ensemble Cast","👥","Ensemble"]
   ],
-  "HollyAwards Collection": [
-    "Award Winner Minion","Red Carpet Minion",
-    "Hollywood Movie Star","Animated Award Winner",
-    "Old Hollywood","Magazine Cover Star",
-    "Golden Trophy Avatar","Best Ensemble Cast"
+
+  creative: [
+    ["3D Cartoon","🎨","3D Cartoon"],
+    ["Brick Toy","🧱","Brick Toy"],
+    ["Action Figure","🤖","Action Figure"],
+    ["Anime Avatar","🌸","Anime"],
+    ["Classic Cartoon","✏️","Cartoon"],
+    ["Caricature","🖌️","Caricature"],
+    ["Cyberpunk","⚡","Cyberpunk"],
+    ["Plush Toy","🧸","Plush Toy"]
   ]
 };
 
 const backgrounds = [
   "Confetti","Red Carpet","Neon Disco","Beach",
   "Outer Space","Sports Arena","Royal Palace",
-  "Studio","Garden","City Skyline","Awards Stage",
-  "Black and Gold","Paparazzi","Golden Curtain",
-  "Movie Premiere","Vintage Cinema"
+  "Studio","Garden","City Skyline",
+  "Awards Stage","Black and Gold","Paparazzi",
+  "Golden Curtain","Movie Premiere","Vintage Cinema"
 ];
 
 const awards = [
@@ -620,30 +1148,42 @@ const frames = {
   Hollywood:"#101012"
 };
 
-function addOption(parent,value,label=value) {
-  const option = document.createElement("option");
-  option.value = value;
-  option.textContent = label;
-  parent.append(option);
-}
-
 function fillSelect(id,values) {
   $(id).replaceChildren();
-  values.forEach(value => addOption($(id),value));
-}
 
-function fillStyles(id) {
-  $(id).replaceChildren();
-
-  for (const [name,values] of Object.entries(collections)) {
-    const group = document.createElement("optgroup");
-    group.label = name;
-    values.forEach(value => addOption(group,value));
-    $(id).append(group);
+  for (const value of values) {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = value;
+    $(id).append(option);
   }
 }
 
-["style","adminStyle"].forEach(fillStyles);
+function fillAdminStyles() {
+  $("adminStyle").replaceChildren();
+
+  const names = {
+    minions:"Minion Collection",
+    hollywood:"HollyAwards Collection",
+    creative:"Creative Avatar Collection"
+  };
+
+  for (const [key,items] of Object.entries(collections)) {
+    const group = document.createElement("optgroup");
+    group.label = names[key];
+
+    for (const [style] of items) {
+      const option = document.createElement("option");
+      option.value = style;
+      option.textContent = style;
+      group.append(option);
+    }
+
+    $("adminStyle").append(group);
+  }
+}
+
+fillAdminStyles();
 
 ["background","adminBackground"].forEach(
   id => fillSelect(id,backgrounds)
@@ -655,9 +1195,13 @@ function fillStyles(id) {
 
 fillSelect("award",awards);
 
+// ==================================================
+// EVENT CONFIGURATION
+// ==================================================
+
 const requestedEvent = (
-  new URLSearchParams(location.search).get("event") ||
-  "default"
+  new URLSearchParams(location.search).get("event")
+    || "default"
 ).toLowerCase();
 
 const currentEvent =
@@ -665,74 +1209,195 @@ const currentEvent =
     ? requestedEvent : "default";
 
 function defaultConfig(id) {
-  const holly = id === "hollyawards";
+  const hollywood = id === "hollyawards";
 
   return {
     id,
-    name:holly
-      ? "HOLLYAWARDS LUNCHEON" : "MINION ME!",
-    style:holly
-      ? "Award Winner Minion" : "Party Minion",
-    background:holly ? "Awards Stage" : "Confetti",
-    frame:holly ? "Hollywood" : "Gold",
-    theme:holly ? "hollywood" : "classic",
+    name:hollywood
+      ? "HOLLYAWARDS LUNCHEON"
+      : "MINION ME!",
+    style:hollywood
+      ? "Award Winner Minion"
+      : "Party Minion",
+    background:hollywood
+      ? "Awards Stage"
+      : "Confetti",
+    frame:hollywood
+      ? "Hollywood"
+      : "Gold",
+    theme:hollywood
+      ? "hollywood"
+      : "classic",
     logo:""
   };
 }
 
 let eventConfig = defaultConfig(currentEvent);
-let stream = null;
+
+let activeCollection =
+  currentEvent === "hollyawards"
+    ? "hollywood"
+    : "minions";
+
+let selectedStyle = eventConfig.style;
+
 let photo = null;
 let rawResult = null;
 let finishedPhoto = null;
-let previewUrl = null;
+
+let photoUrl = null;
+let resultUrl = null;
 let printUrl = null;
+
+let stream = null;
+
 let busy = false;
-let cameraOpening = false;
 let counting = false;
-let countToken = 0;
-let cameraToken = 0;
+let cameraOpening = false;
 let boothEnabled = true;
+let cameraToken = 0;
+let countToken = 0;
 
-function say(text) {
-  $("status").textContent = text;
+let loadingTimer = null;
+
+function say(message) {
+  $("status").textContent = message;
 }
 
-function cleanName(text) {
-  return String(text || "")
+function cleanName(value) {
+  return String(value || "")
     .replace(/[\u0000-\u001f\u007f]/g,"")
-    .trim().slice(0,60);
+    .trim()
+    .slice(0,60);
 }
+
+function findCollection(style) {
+  for (const [key,items] of Object.entries(collections)) {
+    if (items.some(item => item[0] === style)) {
+      return key;
+    }
+  }
+
+  return "minions";
+}
+
+function renderStyles() {
+  $("styleCards").replaceChildren();
+
+  document.querySelectorAll(
+    "#collections button"
+  ).forEach(button => {
+    const active =
+      button.dataset.collection === activeCollection;
+
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-pressed",String(active));
+    button.disabled = busy;
+  });
+
+  for (const [style,icon,label] of collections[activeCollection]) {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "styleCard";
+
+    const selected = selectedStyle === style;
+
+    button.classList.toggle("selected",selected);
+    button.setAttribute("aria-pressed",String(selected));
+    button.setAttribute("aria-label",style);
+    button.disabled = busy;
+
+    const iconSpan = document.createElement("span");
+
+    iconSpan.className = "styleIcon";
+    iconSpan.textContent = icon;
+    iconSpan.setAttribute("aria-hidden","true");
+
+    const textSpan = document.createElement("span");
+
+    textSpan.className = "styleName";
+    textSpan.textContent = label;
+
+    button.append(iconSpan,textSpan);
+
+    button.onclick = () => {
+      if (busy) return;
+
+      selectedStyle = style;
+
+      if (style === "Best Ensemble Cast") {
+        $("group").checked = true;
+      }
+
+      if (style === "Magazine Cover Star") {
+        $("layout").value = "magazine";
+      }
+
+      if (style === "Golden Trophy Avatar") {
+        $("layout").value = "award";
+      }
+
+      renderStyles();
+      update();
+    };
+
+    $("styleCards").append(button);
+  }
+
+  $("selectedStyle").textContent =
+    "Selected: " + selectedStyle;
+}
+
+document.querySelectorAll(
+  "#collections button"
+).forEach(button => {
+  button.onclick = () => {
+    if (busy) return;
+
+    activeCollection = button.dataset.collection;
+
+    if (findCollection(selectedStyle) !== activeCollection) {
+      selectedStyle = collections[activeCollection][0][0];
+    }
+
+    renderStyles();
+    update();
+  };
+});
 
 function applyBranding() {
-  const hollywood = eventConfig.theme === "hollywood";
+  const hollywood =
+    eventConfig.theme === "hollywood";
 
-  document.body.classList.toggle("hollywood",hollywood);
+  document.body.classList.toggle(
+    "hollywood",hollywood
+  );
 
   $("brand").textContent =
     hollywood ? "HOLLYAWARDS" : "MINION ME!";
 
   $("tag").textContent =
-    hollywood ? "EXCLUSIVE VIP EXPERIENCE" : "AI PHOTO EXPERIENCE";
+    hollywood
+      ? "EXCLUSIVE VIP PORTRAIT EXPERIENCE"
+      : "PREMIUM AI PORTRAIT EXPERIENCE";
 
   $("tagline").textContent =
     hollywood
       ? "Your red carpet moment awaits."
-      : "Choose it. Snap it. Transform it!";
+      : "Your selfie. Reimagined.";
 
   $("eventName").textContent = eventConfig.name;
 
-  $("mascot").hidden = hollywood;
-  $("trophy").hidden = !hollywood;
-
-  $("welcomeText").textContent =
-    hollywood ? "Everyone is a star!" : "Ready for your makeover?";
-
-  $("style").value = eventConfig.style;
   $("background").value = eventConfig.background;
   $("frame").value = eventConfig.frame;
 
-  $("layout").value = hollywood ? "award" : "classic";
+  $("layout").value =
+    hollywood ? "award" : "classic";
+
+  selectedStyle = eventConfig.style;
+
+  activeCollection = findCollection(selectedStyle);
 
   $("logo").hidden = !eventConfig.logo;
 
@@ -741,48 +1406,59 @@ function applyBranding() {
   } else {
     $("logo").removeAttribute("src");
   }
+
+  renderStyles();
 }
 
 function update() {
   const missing = [];
 
-  if (!photo) missing.push("capture or upload a photo");
+  if (!photo) missing.push("take or upload a photo");
 
-  if (!$("access").value.trim())
-    missing.push("enter access code");
+  if (!$("access").value.trim()) {
+    missing.push("enter the event code");
+  }
 
-  if (!$("consent").checked)
-    missing.push("accept consent");
+  if (!$("consent").checked) {
+    missing.push("confirm photo consent");
+  }
 
   if (stream) missing.push("finish camera capture");
 
   const locked = busy || counting || cameraOpening;
 
   $("generate").disabled =
-    missing.length > 0 || locked || !boothEnabled;
+    locked ||
+    !boothEnabled ||
+    missing.length > 0;
 
   $("requirements").textContent =
     !boothEnabled
       ? "The booth is currently offline."
-      : busy
-        ? "Processing your photo..."
-        : missing.length
-          ? "To continue: " + missing.join(", ") + "."
-          : "Ready to transform!";
+      : missing.length
+        ? "To continue: " + missing.join(", ") + "."
+        : "Ready for your cinematic transformation.";
 
   [
     "start","capture","upload","deviceCamera",
-    "reset","access","consent","style","background",
-    "orientation","frame","group","saveGallery",
-    "guestName","award","layout","reframe",
-    "saveResult","printDownload","printButton","share"
-  ].forEach(id => $(id).disabled = locked);
+    "access","consent","background",
+    "enhancement","wardrobe","quality","group",
+    "guestName","award","layout","orientation",
+    "frame","reframe","share","saveResult",
+    "printDownload","printButton",
+    "newStyle","reset"
+  ].forEach(id => {
+    $(id).disabled = locked;
+  });
 
-  $("loading").hidden = !busy;
+  document.querySelectorAll(
+    "#styleCards button,#collections button"
+  ).forEach(button => {
+    button.disabled = locked;
+  });
 }
 
 async function loadEvent() {
-  // Prevent changes while initial branding loads.
   busy = true;
   update();
 
@@ -790,26 +1466,29 @@ async function loadEvent() {
     const response = await fetch(
       "/api/transform?event=" +
         encodeURIComponent(currentEvent),
-      {cache:"no-store"}
+      {
+        cache:"no-store",
+        signal:AbortSignal.timeout(15000)
+      }
     );
 
     if (!response.ok) throw new Error();
 
     const data = await response.json();
 
-    if (data.version !== "4.0" || !data.event) {
-      throw new Error();
-    }
+    if (!data.event) throw new Error();
 
     eventConfig = data.event;
     boothEnabled = data.enabled === true;
 
-    say(boothEnabled
-      ? "Ready for your transformation!"
-      : "The booth is currently offline.");
+    say(
+      boothEnabled
+        ? ""
+        : "The booth is currently offline."
+    );
 
   } catch {
-    say("Using default event branding. Verify the server if generation fails.");
+    say("Using default event branding. Check connectivity if generation fails.");
   } finally {
     applyBranding();
     busy = false;
@@ -817,11 +1496,13 @@ async function loadEvent() {
   }
 }
 
-// CAMERA AND PHOTO UPLOAD
+// ==================================================
+// CAMERA AND SELFIE PROCESSING
+// ==================================================
 
 function stopCamera() {
-  countToken++;
   cameraToken++;
+  countToken++;
   counting = false;
 
   if (stream) {
@@ -834,43 +1515,56 @@ function stopCamera() {
   $("capture").hidden = true;
   $("cancelCamera").hidden = true;
   $("countdown").hidden = true;
+
   update();
 }
 
-function showPreview(blob) {
-  if (previewUrl) URL.revokeObjectURL(previewUrl);
+function revokePhotoUrls() {
+  if (photoUrl) URL.revokeObjectURL(photoUrl);
+  if (resultUrl) URL.revokeObjectURL(resultUrl);
+  if (printUrl) URL.revokeObjectURL(printUrl);
 
-  previewUrl = URL.createObjectURL(blob);
-  $("preview").src = previewUrl;
-  $("preview").hidden = false;
-  $("welcome").hidden = true;
-  $("camera").hidden = true;
+  photoUrl = null;
+  resultUrl = null;
+  printUrl = null;
 }
 
 function setPhoto(blob) {
-  if (!blob) throw new Error("Photo could not be read.");
+  if (!blob) throw new Error("Unable to read photo.");
 
   stopCamera();
+  revokePhotoUrls();
+
   photo = blob;
   rawResult = null;
   finishedPhoto = null;
 
-  $("resultActions").hidden = true;
-  $("download").removeAttribute("href");
+  photoUrl = URL.createObjectURL(blob);
+
+  $("preview").src = photoUrl;
+  $("preview").hidden = false;
+
+  $("welcome").hidden = true;
+  $("resultScreen").hidden = true;
+  $("captureScreen").hidden = false;
+
   $("consent").checked = false;
 
-  showPreview(blob);
-  say("Photo ready! Confirm consent and transform.");
+  $("download").removeAttribute("href");
+
+  say("Photo ready.");
   update();
 }
 
 function decodeImage(source) {
   return new Promise((resolve,reject) => {
     const image = new Image();
+
     const owned = source instanceof Blob;
 
     const url = owned
-      ? URL.createObjectURL(source) : source;
+      ? URL.createObjectURL(source)
+      : source;
 
     image.onload = () => {
       if (owned) URL.revokeObjectURL(url);
@@ -879,7 +1573,7 @@ function decodeImage(source) {
 
     image.onerror = () => {
       if (owned) URL.revokeObjectURL(url);
-      reject(new Error("Unsupported image"));
+      reject(new Error("Unsupported image."));
     };
 
     image.src = url;
@@ -903,7 +1597,11 @@ async function resizePhoto(file) {
 
   if (!w || !h) throw new Error("Invalid photo.");
 
-  const scale = Math.min(1,1200/Math.max(w,h));
+  // Retain more facial detail than the older
+  // 1200-pixel upload limit.
+
+  const scale = Math.min(1,1600/Math.max(w,h));
+
   const canvas = document.createElement("canvas");
 
   canvas.width = Math.max(1,Math.round(w*scale));
@@ -911,12 +1609,29 @@ async function resizePhoto(file) {
 
   const ctx = canvas.getContext("2d");
 
-  ctx.fillStyle = "#fff";
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+
+  ctx.fillStyle = "#ffffff";
   ctx.fillRect(0,0,canvas.width,canvas.height);
 
-  ctx.drawImage(image,0,0,canvas.width,canvas.height);
+  ctx.drawImage(
+    image,0,0,canvas.width,canvas.height
+  );
 
-  return canvasBlob(canvas,"image/jpeg",.85);
+  let blob = await canvasBlob(canvas,"image/jpeg",.92);
+
+  // Keep within the existing API upload limit.
+
+  if (blob.size > 2000000) {
+    blob = await canvasBlob(canvas,"image/jpeg",.82);
+  }
+
+  if (blob.size > 2000000) {
+    throw new Error("Photo is too large. Choose a smaller photo.");
+  }
+
+  return blob;
 }
 
 $("start").onclick = async () => {
@@ -925,18 +1640,23 @@ $("start").onclick = async () => {
   stopCamera();
 
   const token = ++cameraToken;
+
   cameraOpening = true;
   update();
 
   try {
     const newStream =
       await navigator.mediaDevices.getUserMedia({
-        video:{facingMode:"user"},
+        video:{
+          facingMode:"user",
+          width:{ideal:1920},
+          height:{ideal:1080}
+        },
         audio:false
       });
 
     if (token !== cameraToken) {
-      newStream.getTracks().forEach(t => t.stop());
+      newStream.getTracks().forEach(track => track.stop());
       return;
     }
 
@@ -944,16 +1664,17 @@ $("start").onclick = async () => {
 
     $("camera").srcObject = stream;
     $("camera").hidden = false;
-    $("preview").hidden = true;
+
     $("welcome").hidden = true;
+    $("preview").hidden = true;
+
     $("capture").hidden = false;
     $("cancelCamera").hidden = false;
-    $("resultActions").hidden = true;
 
-    say("Get ready for your three-second countdown.");
+    say("Face the camera and smile.");
 
   } catch {
-    say("Camera unavailable. Use the phone camera or upload a photo.");
+    say("Camera unavailable. Try Phone camera or Upload photo.");
   } finally {
     cameraOpening = false;
     update();
@@ -974,25 +1695,30 @@ $("capture").onclick = async () => {
   }
 
   const token = ++countToken;
-  counting = true;
 
+  counting = true;
   $("countdown").hidden = false;
+
   update();
 
   try {
-
     for (let i=3;i>0;i--) {
       if (token !== countToken || !stream) return;
 
       $("countdown").textContent = i;
+
       await sleep(1000);
     }
 
     if (token !== countToken || !stream) return;
 
     const canvas = document.createElement("canvas");
+
     const scale = Math.min(
-      1,1200/Math.max(video.videoWidth,video.videoHeight)
+      1,1600/Math.max(
+        video.videoWidth,
+        video.videoHeight
+      )
     );
 
     canvas.width = Math.round(video.videoWidth*scale);
@@ -1000,16 +1726,31 @@ $("capture").onclick = async () => {
 
     const ctx = canvas.getContext("2d");
 
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+
+    // Match the mirrored selfie preview.
+
     ctx.translate(canvas.width,0);
     ctx.scale(-1,1);
+
     ctx.drawImage(video,0,0,canvas.width,canvas.height);
 
-    const blob = await canvasBlob(canvas,"image/jpeg",.85);
+    let blob =
+      await canvasBlob(canvas,"image/jpeg",.92);
+
+    if (blob.size > 2000000) {
+      blob = await canvasBlob(canvas,"image/jpeg",.82);
+    }
+
+    if (blob.size > 2000000) {
+      throw new Error("Captured photo is too large.");
+    }
 
     if (token === countToken) setPhoto(blob);
 
-  } catch {
-    say("Capture failed. Please try again.");
+  } catch(error) {
+    say(error.message || "Capture failed.");
   } finally {
     if (token === countToken) {
       counting = false;
@@ -1022,19 +1763,18 @@ $("capture").onclick = async () => {
 $("cancelCamera").onclick = () => {
   stopCamera();
 
-  if (finishedPhoto) {
-    showPreview(finishedPhoto);
-    $("download").href = previewUrl;
-    $("resultActions").hidden = false;
-  } else if (photo) {
-    showPreview(photo);
+  if (photoUrl) {
+    $("preview").src = photoUrl;
+    $("preview").hidden = false;
+    $("welcome").hidden = true;
   } else {
-    $("welcome").hidden = false;
     $("preview").hidden = true;
+    $("welcome").hidden = false;
   }
 };
 
 $("upload").onclick = () => $("file").click();
+
 $("deviceCamera").onclick = () => $("mobile").click();
 
 ["file","mobile"].forEach(id => {
@@ -1045,8 +1785,7 @@ $("deviceCamera").onclick = () => $("mobile").click();
 
     try {
       if (file.size > 20*1024*1024) {
-        say("Please select a photo under 20 MB.");
-        return;
+        throw new Error("Choose a photo under 20 MB.");
       }
 
       busy = true;
@@ -1054,8 +1793,8 @@ $("deviceCamera").onclick = () => $("mobile").click();
 
       setPhoto(await resizePhoto(file));
 
-    } catch {
-      say("Please select a supported JPEG or PNG photo.");
+    } catch(error) {
+      say(error.message || "Unable to open photo.");
     } finally {
       busy = false;
       event.target.value = "";
@@ -1068,29 +1807,9 @@ $("access").oninput = update;
 $("access").onchange = update;
 $("consent").onchange = update;
 
-$("style").onchange = () => {
-  const style = $("style").value;
-
-  if (style === "Best Ensemble Cast") {
-    $("group").checked = true;
-  }
-
-  if (style === "Magazine Cover Star") {
-    $("layout").value = "magazine";
-  }
-
-  if (style === "Golden Trophy Avatar") {
-    $("layout").value = "award";
-  }
-
-  if (rawResult) {
-    say("Generate again to change the character style.");
-  }
-
-  update();
-};
-
-// AI GENERATION
+// ==================================================
+// CINEMATIC GENERATION
+// ==================================================
 
 function asDataUrl(blob) {
   return new Promise((resolve,reject) => {
@@ -1103,6 +1822,39 @@ function asDataUrl(blob) {
   });
 }
 
+function startLoading() {
+  $("loadingScreen").hidden = false;
+
+  const messages = [
+    "Preparing your cinematic portrait",
+    "Enhancing expressive facial detail",
+    "Refining eyes, hair and textures",
+    "Applying your selected styling",
+    "Creating professional cinematic lighting",
+    "Waiting for your finished masterpiece"
+  ];
+
+  let index = 0;
+
+  $("loadingMessage").textContent = messages[0];
+
+  clearInterval(loadingTimer);
+
+  loadingTimer = setInterval(() => {
+    index = Math.min(index+1,messages.length-1);
+
+    $("loadingMessage").textContent =
+      messages[index];
+  },5000);
+}
+
+function stopLoading() {
+  clearInterval(loadingTimer);
+  loadingTimer = null;
+
+  $("loadingScreen").hidden = true;
+}
+
 $("generate").onclick = async () => {
   update();
 
@@ -1110,67 +1862,78 @@ $("generate").onclick = async () => {
 
   busy = true;
   update();
-
-  say("Creating your AI portrait...");
+  startLoading();
 
   try {
+
     const dataUrl = await asDataUrl(photo);
 
     const response = await fetch("/api/transform",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
+
       body:JSON.stringify({
         image:dataUrl.split(",")[1],
         code:$("access").value.trim(),
         consent:$("consent").checked,
         event:currentEvent,
-        style:$("style").value,
+
+        style:selectedStyle,
         background:$("background").value,
+        enhancement:$("enhancement").value,
+        wardrobe:$("wardrobe").value,
+        quality:$("quality").value,
         group:$("group").checked
       })
     });
 
     if (!response.ok) {
-      const data = await response.json().catch(()=>({}));
+      const data = await response.json()
+        .catch(() => ({}));
 
       throw new Error(
-        data.error || "AI transformation failed."
+        data.error || "AI generation failed."
       );
     }
 
     const blob = await response.blob();
 
     if (!/^image\/(png|jpeg)$/.test(blob.type)) {
-      throw new Error("Unexpected AI response.");
+      throw new Error("Unexpected image response.");
     }
 
     await decodeImage(blob);
 
     rawResult = blob;
 
+    // Preserve all existing souvenir options.
+
+    if (selectedStyle === "Magazine Cover Star") {
+      $("layout").value = "magazine";
+    }
+
     await refreshFinishedPhoto();
 
-    say("Your star portrait is ready!");
+    $("captureScreen").hidden = true;
+    $("resultScreen").hidden = false;
 
-    if ($("saveGallery").checked) {
-      try {
-        await saveToGallery(finishedPhoto);
-        say("Portrait ready and saved to your device gallery!");
-      } catch {
-        say("Portrait ready. Gallery storage is unavailable.");
-      }
-    }
+    say("Your cinematic portrait is ready.");
+
+    window.scrollTo({top:0,behavior:"smooth"});
 
   } catch(error) {
     say(error.message || "Transformation failed.");
   } finally {
     busy = false;
+
+    stopLoading();
     update();
   }
 };
 
-// SOUVENIR RENDERING
-// All templates use the existing AI result locally.
+// ==================================================
+// LOCAL PORTRAIT AND SOUVENIR RENDERING
+// ==================================================
 
 function containImage(ctx,image,x,y,w,h) {
   if (w <= 0 || h <= 0) return;
@@ -1201,8 +1964,12 @@ function writeText(
 
   ctx.font = weight+" "+size+"px "+family;
 
-  while (ctx.measureText(text).width > maxWidth && size>12) {
+  while (
+    ctx.measureText(text).width > maxWidth &&
+    size > 12
+  ) {
     size--;
+
     ctx.font = weight+" "+size+"px "+family;
   }
 
@@ -1216,6 +1983,7 @@ function writeText(
 function line(ctx,x1,y1,x2,y2,color,width=2) {
   ctx.strokeStyle = color;
   ctx.lineWidth = width;
+
   ctx.beginPath();
   ctx.moveTo(x1,y1);
   ctx.lineTo(x2,y2);
@@ -1226,10 +1994,12 @@ function star(ctx,x,y,r,color) {
   ctx.beginPath();
 
   for (let i=0;i<10;i++) {
-    const a = -Math.PI/2+i*Math.PI/5;
+    const angle = -Math.PI/2+i*Math.PI/5;
+
     const radius = i%2 ? r*.42 : r;
-    const px = x+Math.cos(a)*radius;
-    const py = y+Math.sin(a)*radius;
+
+    const px = x+Math.cos(angle)*radius;
+    const py = y+Math.sin(angle)*radius;
 
     if (i===0) ctx.moveTo(px,py);
     else ctx.lineTo(px,py);
@@ -1242,7 +2012,7 @@ function star(ctx,x,y,r,color) {
 
 async function renderPhoto(printMode=false) {
   if (!rawResult) {
-    throw new Error("Generate a character first.");
+    throw new Error("Generate a portrait first.");
   }
 
   const image = await decodeImage(rawResult);
@@ -1255,16 +2025,43 @@ async function renderPhoto(printMode=false) {
 
   const canvas = document.createElement("canvas");
 
+  // Keep the original AI image at its native
+  // dimensions in clean portrait mode.
+
+  if (layout==="clean" && !printMode) {
+
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.drawImage(image,0,0);
+
+    return canvasBlob(canvas,"image/jpeg",.96);
+  }
+
   if (printMode) {
-    canvas.width = orientation==="landscape" ? 1800 : 1200;
-    canvas.height = orientation==="landscape" ? 1200 : 1800;
+    canvas.width =
+      orientation==="landscape" ? 1800 : 1200;
+
+    canvas.height =
+      orientation==="landscape" ? 1200 : 1800;
+
   } else if (orientation==="landscape") {
+
     canvas.width = 1600;
     canvas.height = 1100;
+
   } else if (orientation==="square") {
+
     canvas.width = 1200;
     canvas.height = 1200;
+
   } else {
+
     canvas.width = 1200;
     canvas.height = 1600;
   }
@@ -1273,18 +2070,24 @@ async function renderPhoto(printMode=false) {
   const h = canvas.height;
   const ctx = canvas.getContext("2d");
 
-  const hollywood = frame==="Hollywood";
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+
+  const hollywood = frame === "Hollywood";
 
   const color = frames[frame] || frames.Gold;
 
-  const ink = ["White","Gold"].includes(frame)
-    ? "#173b80"
-    : hollywood ? "#e5c16d" : "#ffffff";
+  const ink =
+    ["White","Gold"].includes(frame)
+      ? "#173b80"
+      : hollywood
+        ? "#e5c16d"
+        : "#ffffff";
 
-  const accent = hollywood ? "#e5c16d" : ink;
-
-  const brand = eventConfig.theme==="hollywood"
-    ? "HOLLYAWARDS" : "MINION ME!";
+  const brand =
+    eventConfig.theme==="hollywood"
+      ? "HOLLYAWARDS"
+      : "MINION ME!";
 
   const eventName = eventConfig.name || brand;
 
@@ -1293,25 +2096,36 @@ async function renderPhoto(printMode=false) {
   ctx.fillStyle = color;
   ctx.fillRect(0,0,w,h);
 
-  if (hollywood) {
-    ctx.strokeStyle = "#c6a052";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(p/2,p/2,w-p,h-p);
-    ctx.strokeRect(p*.7,p*.7,w-p*1.4,h-p*1.4);
+  if (layout==="clean") {
 
-    star(ctx,p*1.5,p*1.5,p*.22,accent);
-    star(ctx,w-p*1.5,p*1.5,p*.22,accent);
-    star(ctx,p*1.5,h-p*1.5,p*.22,accent);
-    star(ctx,w-p*1.5,h-p*1.5,p*.22,accent);
+    containImage(ctx,image,p,p,w-2*p,h-2*p);
+
+    return canvasBlob(canvas,"image/jpeg",.96);
   }
 
-  // Shared header and optional logo.
+  if (hollywood) {
+
+    ctx.strokeStyle = "#c6a052";
+    ctx.lineWidth = 3;
+
+    ctx.strokeRect(p/2,p/2,w-p,h-p);
+
+    ctx.strokeRect(
+      p*.7,p*.7,w-p*1.4,h-p*1.4
+    );
+
+    star(ctx,p*1.5,p*1.5,p*.22,ink);
+    star(ctx,w-p*1.5,p*1.5,p*.22,ink);
+    star(ctx,p*1.5,h-p*1.5,p*.22,ink);
+    star(ctx,w-p*1.5,h-p*1.5,p*.22,ink);
+  }
 
   let titleX = w/2;
   let titleWidth = w-2*p;
 
   if (eventConfig.logo) {
     try {
+
       const logo = await decodeImage(eventConfig.logo);
 
       containImage(
@@ -1320,12 +2134,14 @@ async function renderPhoto(printMode=false) {
 
       titleX = w*.60;
       titleWidth = w*.69;
+
     } catch {}
   }
 
   writeText(
     ctx,brand,titleX,h*.065,titleWidth,
-    w*.06,ink,"bold",hollywood?"Georgia":"Arial"
+    w*.06,ink,"bold",
+    hollywood?"Georgia":"Arial"
   );
 
   writeText(
@@ -1333,18 +2149,18 @@ async function renderPhoto(printMode=false) {
     w*.029,ink
   );
 
-  line(ctx,p,h*.145,w-p,h*.145,accent,3);
+  line(ctx,p,h*.145,w-p,h*.145,ink,2);
 
-  // CERTIFICATE TEMPLATE
+  // Award certificate
 
   if (layout==="certificate") {
 
-    star(ctx,w/2,h*.19,Math.min(w,h)*.032,accent);
+    star(ctx,w/2,h*.19,Math.min(w,h)*.032,ink);
 
     writeText(
       ctx,"CERTIFICATE OF ACHIEVEMENT",
-      w/2,h*.25,w-2*p,w*.035,ink,
-      "bold","Georgia"
+      w/2,h*.25,w-2*p,w*.035,
+      ink,"bold","Georgia"
     );
 
     writeText(
@@ -1354,11 +2170,11 @@ async function renderPhoto(printMode=false) {
 
     writeText(
       ctx,name||"OUR HONORED GUEST",
-      w/2,h*.375,w-2*p,w*.055,ink,
-      "bold","Georgia"
+      w/2,h*.375,w-2*p,w*.055,
+      ink,"bold","Georgia"
     );
 
-    line(ctx,w*.2,h*.415,w*.8,h*.415,accent);
+    line(ctx,w*.2,h*.415,w*.8,h*.415,ink);
 
     writeText(
       ctx,"IN CELEBRATION OF",
@@ -1384,14 +2200,14 @@ async function renderPhoto(printMode=false) {
       w/2,h*.945,w-2*p,w*.02,ink
     );
 
-  // MAGAZINE COVER TEMPLATE
+  // Magazine cover
 
   } else if (layout==="magazine") {
 
     writeText(
       ctx,"VIP MAGAZINE",
-      w/2,h*.19,w-2*p,w*.058,ink,
-      "bold","Georgia"
+      w/2,h*.19,w-2*p,w*.058,
+      ink,"bold","Georgia"
     );
 
     writeText(
@@ -1403,7 +2219,7 @@ async function renderPhoto(printMode=false) {
       ctx,image,p,h*.27,w-2*p,h*.48
     );
 
-    line(ctx,p,h*.775,w-p,h*.775,accent,2);
+    line(ctx,p,h*.775,w-p,h*.775,ink,2);
 
     writeText(
       ctx,(name||"THE STAR").toUpperCase(),
@@ -1420,7 +2236,7 @@ async function renderPhoto(printMode=false) {
       w/2,h*.93,w-2*p,w*.023,ink
     );
 
-  // AWARD PORTRAIT TEMPLATE
+  // Award portrait
 
   } else if (layout==="award") {
 
@@ -1428,7 +2244,7 @@ async function renderPhoto(printMode=false) {
       ctx,image,p,h*.175,w-2*p,h*.56
     );
 
-    line(ctx,p,h*.765,w-p,h*.765,accent,3);
+    line(ctx,p,h*.765,w-p,h*.765,ink,2);
 
     writeText(
       ctx,"AND THE AWARD GOES TO...",
@@ -1437,8 +2253,8 @@ async function renderPhoto(printMode=false) {
 
     writeText(
       ctx,name||"OUR STAR",
-      w/2,h*.85,w-2*p,w*.052,ink,
-      "bold","Georgia"
+      w/2,h*.85,w-2*p,w*.052,
+      ink,"bold","Georgia"
     );
 
     writeText(
@@ -1451,13 +2267,15 @@ async function renderPhoto(printMode=false) {
       w/2,h*.95,w-2*p,w*.021,ink
     );
 
-  // ORIGINAL CLASSIC PHOTO TEMPLATE
+  // Classic branded photo
 
   } else {
 
-    ctx.fillStyle = "#fff";
+    ctx.fillStyle = "#ffffff";
 
-    ctx.fillRect(p,h*.17,w-2*p,h*.67);
+    ctx.fillRect(
+      p,h*.17,w-2*p,h*.67
+    );
 
     containImage(
       ctx,image,p+8,h*.17+8,
@@ -1470,22 +2288,60 @@ async function renderPhoto(printMode=false) {
     );
 
     writeText(
-      ctx,"MINION ME! PHOTO EXPERIENCE",
+      ctx,"PREMIUM AI PORTRAIT EXPERIENCE",
       w/2,h*.945,w-2*p,w*.021,ink
     );
   }
 
-  return canvasBlob(canvas,"image/jpeg",.94);
+  return canvasBlob(canvas,"image/jpeg",.96);
 }
 
 async function refreshFinishedPhoto() {
-  finishedPhoto = await renderPhoto(false);
 
-  showPreview(finishedPhoto);
+  const nextPhoto = await renderPhoto(false);
 
-  $("download").href = previewUrl;
-  $("resultActions").hidden = false;
+  if (resultUrl) URL.revokeObjectURL(resultUrl);
+
+  finishedPhoto = nextPhoto;
+
+  resultUrl = URL.createObjectURL(finishedPhoto);
+
+  $("download").href = resultUrl;
+
+  showAfter();
 }
+
+// ==================================================
+// BEFORE AND AFTER COMPARISON
+// ==================================================
+
+function showAfter() {
+  if (!resultUrl) return;
+
+  $("resultImage").src = resultUrl;
+
+  $("showAfter").classList.add("active");
+  $("showBefore").classList.remove("active");
+
+  $("showAfter").setAttribute("aria-pressed","true");
+  $("showBefore").setAttribute("aria-pressed","false");
+}
+
+function showBefore() {
+  if (!photoUrl) return;
+
+  $("resultImage").src = photoUrl;
+
+  $("showBefore").classList.add("active");
+  $("showAfter").classList.remove("active");
+
+  $("showBefore").setAttribute("aria-pressed","true");
+  $("showAfter").setAttribute("aria-pressed","false");
+}
+
+$("showBefore").onclick = showBefore;
+
+$("showAfter").onclick = showAfter;
 
 $("reframe").onclick = async () => {
   if (!rawResult || busy) return;
@@ -1495,50 +2351,65 @@ $("reframe").onclick = async () => {
 
   try {
     await refreshFinishedPhoto();
-    say("Souvenir updated. No AI credits used.");
-  } catch {
-    say("Could not update the souvenir.");
+
+    say("Portrait updated. No AI generation used.");
+
+  } catch(error) {
+    say(error.message || "Could not update portrait.");
   } finally {
     busy = false;
     update();
   }
 };
 
-// DOWNLOAD AND SHARING
+// ==================================================
+// DOWNLOAD, SHARE AND PRINT
+// ==================================================
 
 function downloadBlob(blob,filename) {
   const url = URL.createObjectURL(blob);
 
-  const a = document.createElement("a");
+  const link = document.createElement("a");
 
-  a.href = url;
-  a.download = filename;
+  link.href = url;
+  link.download = filename;
 
-  document.body.append(a);
-  a.click();
-  a.remove();
+  document.body.append(link);
+  link.click();
+  link.remove();
 
-  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  setTimeout(
+    () => URL.revokeObjectURL(url),
+    30000
+  );
 }
 
 $("share").onclick = async () => {
   if (!finishedPhoto) return;
 
   const file = new File(
-    [finishedPhoto],"minion-me.jpg",
+    [finishedPhoto],
+    "minion-me.jpg",
     {type:"image/jpeg"}
   );
 
   try {
     if (navigator.canShare?.({files:[file]})) {
       await navigator.share({
-        title:"My AI event portrait",
+        title:"My cinematic AI portrait",
         files:[file]
       });
+
     } else {
-      say("Download your photo to share it.");
+      downloadBlob(finishedPhoto,"minion-me.jpg");
+
+      say("Download your portrait to share it.");
     }
-  } catch {}
+  } catch(error) {
+    if (error.name !== "AbortError") {
+      say("Sharing is unavailable. Download the photo instead.");
+    }
+  }
 };
 
 $("printDownload").onclick = async () => {
@@ -1550,11 +2421,10 @@ $("printDownload").onclick = async () => {
   try {
     const blob = await renderPhoto(true);
 
-    downloadBlob(
-      blob,"minion-me-4x6.jpg"
-    );
+    downloadBlob(blob,"minion-me-4x6.jpg");
 
-    say("Your 4×6 print file is ready.");
+    say("Your 4×6 print is ready.");
+
   } catch(error) {
     say(error.message);
   } finally {
@@ -1588,47 +2458,67 @@ $("printButton").onclick = async () => {
     window.print();
 
   } catch {
-    say("Print unavailable. Save the 4×6 image instead.");
+    say("Print unavailable. Save the 4×6 JPEG instead.");
   } finally {
     busy = false;
     update();
   }
 };
 
+$("newStyle").onclick = () => {
+  if (busy) return;
+
+  $("resultScreen").hidden = true;
+  $("captureScreen").hidden = false;
+
+  say("Choose another style. A new AI generation will be used.");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  update();
+};
+
 $("reset").onclick = () => {
   if (busy) return;
 
   stopCamera();
+  revokePhotoUrls();
 
   photo = null;
   rawResult = null;
   finishedPhoto = null;
 
-  if (previewUrl) URL.revokeObjectURL(previewUrl);
-  if (printUrl) URL.revokeObjectURL(printUrl);
-
-  previewUrl = null;
-  printUrl = null;
-
   $("preview").removeAttribute("src");
+  $("resultImage").removeAttribute("src");
   $("printImage").removeAttribute("src");
+  $("download").removeAttribute("href");
 
   $("preview").hidden = true;
   $("welcome").hidden = false;
-  $("resultActions").hidden = true;
-
-  $("download").removeAttribute("href");
+  $("resultScreen").hidden = true;
+  $("captureScreen").hidden = false;
 
   $("guestName").value = "";
   $("consent").checked = false;
-  $("saveGallery").checked = false;
+  $("group").checked = false;
+  $("quality").value = "medium";
+  $("wardrobe").value = "Style appropriate";
+  $("enhancement").value = "Cinematic";
 
-  say("Ready for your next star!");
+  $("advanced").open = false;
+  $("souvenirSettings").open = false;
+
+  say("Ready for your next portrait.");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
   update();
 };
 
+// ==================================================
 // DEVICE-LOCAL GALLERY
-// Keeps compatibility with the Version 3.0 IndexedDB store.
+// Compatible with previous versions.
+// ==================================================
 
 let dbPromise = null;
 let galleryUrls = [];
@@ -1636,20 +2526,28 @@ let galleryUrls = [];
 function openGallery() {
   if (!dbPromise) {
     dbPromise = new Promise((resolve,reject) => {
-      const request = indexedDB.open(
-        "minion-me-gallery",1
-      );
+
+      const request =
+        indexedDB.open("minion-me-gallery",1);
 
       request.onupgradeneeded = () => {
-        if (!request.result.objectStoreNames.contains("photos")) {
+
+        if (
+          !request.result.objectStoreNames
+            .contains("photos")
+        ) {
           request.result.createObjectStore(
-            "photos",{keyPath:"id"}
+            "photos",
+            {keyPath:"id"}
           );
         }
       };
 
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
+      request.onsuccess =
+        () => resolve(request.result);
+
+      request.onerror =
+        () => reject(request.error);
     });
   }
 
@@ -1657,10 +2555,13 @@ function openGallery() {
 }
 
 async function galleryRequest(mode,operation) {
+
   const db = await openGallery();
 
   return new Promise((resolve,reject) => {
+
     const tx = db.transaction("photos",mode);
+
     const store = tx.objectStore("photos");
 
     let result;
@@ -1672,7 +2573,9 @@ async function galleryRequest(mode,operation) {
     };
 
     tx.oncomplete = () => resolve(result);
+
     tx.onerror = () => reject(tx.error);
+
     tx.onabort = () => reject(tx.error);
   });
 }
@@ -1681,22 +2584,26 @@ async function saveToGallery(blob) {
   if (!blob) return;
 
   const existing = await galleryRequest(
-    "readonly",store=>store.getAll()
+    "readonly",store => store.getAll()
   );
 
-  existing.sort((a,b)=>a.created-b.created);
+  existing.sort((a,b) => a.created-b.created);
 
-  while (existing.length>=20) {
+  // Keep the gallery compact.
+
+  while (existing.length >= 20) {
     const oldest = existing.shift();
 
     await galleryRequest(
-      "readwrite",store=>store.delete(oldest.id)
+      "readwrite",
+      store => store.delete(oldest.id)
     );
   }
 
   await galleryRequest(
     "readwrite",
-    store=>store.put({
+
+    store => store.put({
       id:crypto.randomUUID(),
       created:Date.now(),
       event:currentEvent,
@@ -1709,66 +2616,86 @@ async function saveToGallery(blob) {
 }
 
 async function renderGallery() {
-  galleryUrls.forEach(url=>URL.revokeObjectURL(url));
+
+  galleryUrls.forEach(
+    url => URL.revokeObjectURL(url)
+  );
+
   galleryUrls = [];
 
   const container = $("gallery");
+
   container.replaceChildren();
 
   try {
+
     const records = await galleryRequest(
-      "readonly",store=>store.getAll()
+      "readonly",
+      store => store.getAll()
     );
 
-    records.sort((a,b)=>b.created-a.created);
+    records.sort((a,b) => b.created-a.created);
 
     if (!records.length) {
-      container.textContent = "No saved portraits yet.";
+      container.textContent = "No saved portraits.";
       return;
     }
 
     for (const record of records) {
+
       const item = document.createElement("div");
-      item.className = "gallery-item";
+
+      item.className = "galleryItem";
 
       const url = URL.createObjectURL(record.blob);
+
       galleryUrls.push(url);
 
       const img = document.createElement("img");
+
       img.src = url;
       img.alt = "Saved AI portrait";
 
-      const caption = document.createElement("small");
-      caption.textContent = record.name;
+      const label = document.createElement("p");
+
+      label.className = "muted";
+      label.textContent = record.name;
 
       const download = document.createElement("a");
-      download.className = "download";
+
       download.href = url;
       download.download = "minion-me.jpg";
-      download.textContent = "DOWNLOAD";
+      download.className = "download";
+      download.textContent = "Download";
 
       const remove = document.createElement("button");
+
       remove.className = "secondary";
-      remove.textContent = "DELETE";
+      remove.textContent = "Delete";
 
       remove.onclick = async () => {
         try {
+
           await galleryRequest(
-            "readwrite",store=>store.delete(record.id)
+            "readwrite",
+            store => store.delete(record.id)
           );
 
           await renderGallery();
+
         } catch {
-          say("Could not delete saved photo.");
+          say("Unable to delete saved photo.");
         }
       };
 
-      item.append(img,caption,download,remove);
+      item.append(img,label,download,remove);
+
       container.append(item);
     }
 
   } catch {
-    container.textContent = "Gallery unavailable in this browser.";
+    container.textContent =
+      "Gallery unavailable in this browser.";
   }
 }
 
@@ -1779,8 +2706,11 @@ $("saveResult").onclick = async () => {
   update();
 
   try {
+
     await saveToGallery(finishedPhoto);
-    say("Saved to your local gallery.");
+
+    say("Saved to your device gallery.");
+
   } catch {
     say("Gallery storage unavailable.");
   } finally {
@@ -1792,25 +2722,32 @@ $("saveResult").onclick = async () => {
 $("clearGallery").onclick = async () => {
   if (busy) return;
 
-  if (!confirm("Delete all saved portraits from this device?")) return;
+  if (!confirm("Delete every saved portrait on this device?")) {
+    return;
+  }
 
   try {
+
     await galleryRequest(
-      "readwrite",store=>store.clear()
+      "readwrite",
+      store => store.clear()
     );
 
     await renderGallery();
+
   } catch {
-    say("Unable to clear the gallery.");
+    say("Unable to clear gallery.");
   }
 };
 
+// ==================================================
 // EVENT LINKS AND QR CODES
+// ==================================================
 
 function guestLink(id) {
   const url = new URL("/",location.origin);
 
-  if (id && id!=="default") {
+  if (id && id !== "default") {
     url.searchParams.set("event",id);
   }
 
@@ -1826,28 +2763,39 @@ function openQR(url) {
   window.open(qr,"_blank","noopener,noreferrer");
 }
 
-async function copyText(text,messageElement) {
+async function copyText(text,target) {
   try {
     await navigator.clipboard.writeText(text);
-    messageElement.textContent = "Link copied!";
+
+    target.textContent = "Link copied.";
+
   } catch {
-    messageElement.textContent = text;
+    target.textContent = text;
   }
 }
 
-$("qr").onclick = () => openQR(guestLink(currentEvent));
+$("qr").onclick = () =>
+  openQR(guestLink(currentEvent));
 
 $("copyLink").onclick = () =>
   copyText(guestLink(currentEvent),$("status"));
 
+// ==================================================
 // ADMINISTRATOR DASHBOARD
+// ==================================================
 
 let adminLogoData = "";
 let adminLoaded = false;
 let adminBusy = false;
 
+function adminMessage(text) {
+  $("adminStatus").textContent = text;
+}
+
 function readAdminId() {
-  const id = $("adminId").value.toLowerCase().trim();
+
+  const id =
+    $("adminId").value.trim().toLowerCase();
 
   if (!/^[a-z0-9-]{1,50}$/.test(id)) {
     throw new Error("Enter a valid event ID.");
@@ -1856,14 +2804,14 @@ function readAdminId() {
   return id;
 }
 
-function adminMessage(text) {
-  $("adminStatus").textContent = text;
-}
-
 async function adminRequest(operation,config) {
+
   const response = await fetch("/api/transform",{
+
     method:"POST",
+
     headers:{"Content-Type":"application/json"},
+
     body:JSON.stringify({
       action:"admin",
       operation,
@@ -1873,16 +2821,20 @@ async function adminRequest(operation,config) {
     })
   });
 
-  const data = await response.json().catch(()=>({}));
+  const data = await response.json()
+    .catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(data.error||"Admin request failed.");
+    throw new Error(
+      data.error || "Admin request failed."
+    );
   }
 
   return data;
 }
 
 function displayAdmin(data) {
+
   $("adminDetails").hidden = false;
 
   $("used").textContent = data.used;
@@ -1890,36 +2842,44 @@ function displayAdmin(data) {
   $("remaining").textContent = data.remaining;
 
   $("modelInfo").textContent =
-    "Model: "+data.model+" | Booth: "+
+    "Model: "+data.model+
+    " | Booth: "+
     (data.enabled?"ONLINE":"OFFLINE");
 
   $("adminName").value = data.event.name;
+  $("adminTheme").value = data.event.theme;
   $("adminStyle").value = data.event.style;
   $("adminBackground").value = data.event.background;
   $("adminFrame").value = data.event.frame;
-  $("adminTheme").value = data.event.theme;
 
-  adminLogoData = data.event.logo||"";
+  adminLogoData = data.event.logo || "";
 
   $("adminLogoPreview").hidden = !adminLogoData;
 
   if (adminLogoData) {
     $("adminLogoPreview").src = adminLogoData;
+  } else {
+    $("adminLogoPreview").removeAttribute("src");
   }
 
-  $("eventLink").value = guestLink(data.event.id);
+  $("eventLink").value =
+    guestLink(data.event.id);
 
   adminLoaded = true;
 }
 
 function setAdminBusy(value) {
+
   adminBusy = value;
 
   [
-    "adminLoad","adminSave","adminId","adminCode",
-    "adminName","adminStyle","adminBackground",
-    "adminFrame","adminTheme","adminLogo","removeLogo"
-  ].forEach(id=>$(id).disabled=value);
+    "adminLoad","adminSave","adminId",
+    "adminCode","adminName","adminTheme",
+    "adminStyle","adminBackground",
+    "adminFrame","adminLogo","removeLogo"
+  ].forEach(id => {
+    $(id).disabled = value;
+  });
 }
 
 function invalidateAdmin() {
@@ -1927,27 +2887,35 @@ function invalidateAdmin() {
   $("adminDetails").hidden = true;
 }
 
-$("adminCode").oninput = invalidateAdmin;
 $("adminId").oninput = invalidateAdmin;
+
+$("adminCode").oninput = invalidateAdmin;
 
 $("adminLoad").onclick = async () => {
   if (adminBusy) return;
 
   setAdminBusy(true);
+
   adminMessage("Loading event...");
 
   try {
+
     displayAdmin(await adminRequest("status"));
+
     adminMessage("Event loaded.");
+
   } catch(error) {
+
     invalidateAdmin();
     adminMessage(error.message);
+
   } finally {
     setAdminBusy(false);
   }
 };
 
 $("adminLogo").onchange = async event => {
+
   const file = event.target.files?.[0];
 
   if (!file || adminBusy) return;
@@ -1955,14 +2923,18 @@ $("adminLogo").onchange = async event => {
   setAdminBusy(true);
 
   try {
-    if (file.size>10*1024*1024) {
+
+    if (file.size > 10*1024*1024) {
       throw new Error("Choose a logo under 10 MB.");
     }
 
     const image = await decodeImage(file);
 
     const scale = Math.min(
-      1,400/Math.max(image.naturalWidth,image.naturalHeight)
+      1,400/Math.max(
+        image.naturalWidth,
+        image.naturalHeight
+      )
     );
 
     const canvas = document.createElement("canvas");
@@ -1983,15 +2955,21 @@ $("adminLogo").onchange = async event => {
 
     let data = canvas.toDataURL("image/png");
 
-    if (data.length>180000) {
-      ctx.globalCompositeOperation = "destination-over";
-      ctx.fillStyle = "#fff";
-      ctx.fillRect(0,0,canvas.width,canvas.height);
+    if (data.length > 180000) {
+
+      ctx.globalCompositeOperation =
+        "destination-over";
+
+      ctx.fillStyle = "#ffffff";
+
+      ctx.fillRect(
+        0,0,canvas.width,canvas.height
+      );
 
       data = canvas.toDataURL("image/jpeg",.8);
     }
 
-    if (data.length>180000) {
+    if (data.length > 180000) {
       throw new Error("Logo is too large.");
     }
 
@@ -2019,21 +2997,23 @@ $("adminSave").onclick = async () => {
   if (!adminLoaded || adminBusy) return;
 
   setAdminBusy(true);
-  adminMessage("Saving event...");
+
+  adminMessage("Saving branding...");
 
   try {
+
     const data = await adminRequest("save",{
       name:$("adminName").value,
+      theme:$("adminTheme").value,
       style:$("adminStyle").value,
       background:$("adminBackground").value,
       frame:$("adminFrame").value,
-      theme:$("adminTheme").value,
       logo:adminLogoData
     });
 
     displayAdmin(data);
 
-    adminMessage("Event branding saved successfully.");
+    adminMessage("Event branding saved.");
 
   } catch(error) {
     adminMessage(error.message);
@@ -2053,25 +3033,27 @@ $("openEvent").onclick = () => {
 };
 
 function routePage() {
-  const admin = location.hash==="#admin";
+
+  const admin = location.hash === "#admin";
 
   if (admin) {
+
     stopCamera();
 
     $("adminId").value = currentEvent;
     $("adminCode").value = "";
+
     invalidateAdmin();
+
   } else {
+
     $("adminCode").value = "";
 
-    if (finishedPhoto) {
-      showPreview(finishedPhoto);
-      $("download").href = previewUrl;
-      $("resultActions").hidden = false;
-    } else if (photo) {
-      showPreview(photo);
-    } else {
-      $("welcome").hidden = false;
+    if (photoUrl) {
+
+      $("preview").src = photoUrl;
+      $("preview").hidden = false;
+      $("welcome").hidden = true;
     }
   }
 
@@ -2079,17 +3061,21 @@ function routePage() {
   $("guest").hidden = admin;
 }
 
-window.addEventListener("hashchange",routePage);
+window.addEventListener(
+  "hashchange",routePage
+);
 
-window.addEventListener("pagehide",()=>{
+window.addEventListener("pagehide",() => {
   stopCamera();
 });
 
-window.addEventListener("pageshow",event=>{
+window.addEventListener("pageshow",event => {
   if (event.persisted) update();
 });
 
-// INITIALIZE
+// ==================================================
+// INITIALIZE PREMIUM EXPERIENCE
+// ==================================================
 
 applyBranding();
 routePage();
