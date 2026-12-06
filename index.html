@@ -2,21 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="viewport"
+  content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d14">
 <meta name="referrer" content="no-referrer">
-<title>STAR STUDIO 6.1 | Character Studio</title>
+
+<title>STAR STUDIO | IT Operations</title>
 
 <style>
 :root{
   color-scheme:dark;
-  --bg:#0b0b0d;
-  --panel:#161619;
-  --field:#222225;
+  --bg:#090d14;
+  --panel:#111822;
+  --panel2:#161f2c;
+  --field:#0c121c;
   --gold:#d9b879;
-  --ink:#f8f5ef;
-  --muted:#aaa7ad;
-  --border:#353539;
+  --gold2:#f2d9a6;
+  --ink:#f7f7f8;
+  --muted:#9ca9ba;
+  --border:#2c3747;
+  --blue:#739bc4;
   --green:#80c79d;
   --red:#ef858a;
 }
@@ -25,48 +30,93 @@
 
 body{
   margin:0;
-  background:var(--bg);
   color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,
     "Segoe UI",Arial,sans-serif;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #1b2b4245,transparent 550px
+    ),
+    var(--bg);
+  min-height:100vh;
 }
 
 main{
   max-width:760px;
   margin:auto;
-  padding:22px 16px 40px;
+  padding:18px 16px 40px;
 }
 
 main.adminMode{max-width:1100px}
 
-header{
-  text-align:center;
-  padding:18px 0 24px;
-}
-
 h1{
   font-family:Georgia,serif;
+  font-size:clamp(30px,7vw,54px);
+  color:var(--gold2);
   font-weight:400;
-  color:var(--gold);
-  font-size:clamp(32px,7vw,56px);
-  letter-spacing:4px;
+  letter-spacing:5px;
   margin:12px 0;
 }
 
-h2{font-size:21px;margin:0 0 14px}
+h2{
+  font-size:21px;
+  font-weight:600;
+  margin:0 0 14px;
+}
+
 h3{font-size:16px;margin:10px 0}
+
 p{line-height:1.6}
+
+a{color:var(--gold)}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.5px;
+  font-weight:700;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.topbar .brand{color:var(--gold)}
+
+.heroHeader{
+  text-align:center;
+  padding:25px 8px 20px;
+  position:relative;
+  overflow:hidden;
+}
+
+.circuitMark{
+  display:block;
+  width:min(100%,440px);
+  height:105px;
+  margin:auto;
+}
 
 .eyebrow{
   color:var(--gold);
   font-size:10px;
   font-weight:700;
-  letter-spacing:2.5px;
+  letter-spacing:2px;
 }
 
-.hero{
-  font:26px Georgia,serif;
-  margin:20px 0 8px;
+.eventTitle{
+  font-size:18px;
+  font-weight:600;
+  letter-spacing:1px;
+}
+
+.teamLabel{
+  color:var(--blue);
+  font-size:11px;
+  letter-spacing:2px;
+  margin-top:12px;
 }
 
 .muted{
@@ -76,54 +126,58 @@ p{line-height:1.6}
 }
 
 .panel,details{
-  background:var(--panel);
+  background:linear-gradient(
+    145deg,var(--panel2),var(--panel)
+  );
   border:1px solid var(--border);
-  border-radius:14px;
+  border-radius:16px;
   padding:16px;
   margin:16px 0;
 }
 
 summary{
-  cursor:pointer;
-  color:var(--gold);
+  color:var(--gold2);
+  font-weight:600;
   font-size:14px;
-  font-weight:700;
+  cursor:pointer;
 }
 
-details[open] summary{
-  margin-bottom:16px;
-}
+details[open] summary{margin-bottom:16px}
 
 button,.download{
   display:block;
   width:100%;
   padding:14px 12px;
   margin:8px 0;
-  border:0;
+  border:1px solid transparent;
   border-radius:10px;
-  background:var(--gold);
-  color:#16120c;
+  background:linear-gradient(
+    135deg,#f2d9a6,#c7a365
+  );
+  color:#17140e;
   font:inherit;
   font-weight:700;
   text-align:center;
   text-decoration:none;
   cursor:pointer;
+  transition:border-color .15s,opacity .15s;
 }
 
 button.secondary{
-  background:transparent;
   color:var(--ink);
-  border:1px solid var(--border);
+  background:#111822;
+  border-color:var(--border);
 }
 
 button.textButton{
-  background:transparent;
   color:var(--gold);
+  background:transparent;
 }
 
 button.danger{
-  background:#762e38;
   color:#fff;
+  background:#702d3c;
+  border-color:#995060;
 }
 
 button:disabled{
@@ -131,49 +185,114 @@ button:disabled{
   cursor:default;
 }
 
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+}
+
 label.field{
   display:block;
   font-size:12px;
-  font-weight:700;
+  font-weight:600;
   margin:14px 0 7px;
 }
 
 input:not([type=checkbox]),select{
   width:100%;
-  padding:13px;
-  border-radius:10px;
   border:1px solid var(--border);
+  border-radius:10px;
   background:var(--field);
   color:var(--ink);
   font:inherit;
   font-size:16px;
+  padding:12px;
 }
 
-input[type=file]{
-  font-size:12px;
-}
+input[type=file]{font-size:12px}
 
 .check{
   display:flex;
-  gap:10px;
   align-items:flex-start;
-  margin:12px 0;
+  gap:10px;
   color:var(--muted);
   font-size:13px;
+  margin:12px 0;
 }
 
 .check input{
   width:18px;
   height:18px;
-  flex-shrink:0;
   margin:0;
+  flex-shrink:0;
   accent-color:var(--gold);
 }
 
 .two{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
+}
+
+.section{margin:26px 0}
+
+.sectionHead{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.sectionHead h2{margin:0}
+
+.step{
+  color:var(--gold);
+  border:1px solid #776448;
+  padding:6px 8px;
+  font-size:11px;
+  border-radius:7px;
+}
+
+.passPanel{
+  background:linear-gradient(
+    135deg,#25251f,#151e2b 70%
+  );
+  border:1px solid #746344;
+  border-radius:16px;
+  padding:18px;
+  margin:12px 0 24px;
+}
+
+.passTop{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.passNumber{
+  color:var(--gold2);
+  font-size:38px;
+  font-family:Georgia,serif;
+}
+
+.passBars{
+  display:flex;
+  gap:5px;
+  margin:12px 0;
+}
+
+.passBars span{
+  flex:1;
+  height:5px;
+  border-radius:3px;
+  background:#384352;
+}
+
+.passBars span.available{
+  background:var(--gold);
 }
 
 .tabs{
@@ -182,37 +301,39 @@ input[type=file]{
   gap:5px;
   padding:5px;
   border:1px solid var(--border);
-  border-radius:11px;
-  background:var(--panel);
+  border-radius:12px;
+  background:#0d1520;
 }
 
 .tabs button{
-  margin:0;
-  padding:12px 5px;
-  font-size:12px;
   background:transparent;
   color:var(--muted);
+  padding:12px 5px;
+  font-size:12px;
+  margin:0;
 }
 
 .tabs button.active{
-  background:var(--gold);
-  color:#17130d;
+  background:#d9b879;
+  color:#17140e;
 }
 
 .styleGrid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
+  gap:12px;
   margin-top:12px;
 }
 
 .styleCard{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:12px;
-  overflow:hidden;
-  margin:0;
+  position:relative;
+  display:block;
   padding:0;
+  margin:0;
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  background:#111822;
   color:var(--ink);
 }
 
@@ -223,13 +344,9 @@ input[type=file]{
 
 .cardMedia{
   display:block;
-  aspect-ratio:4/3;
+  aspect-ratio:1/1;
   overflow:hidden;
-  background:radial-gradient(
-    ellipse at center,
-    #69542e80,
-    #151519 75%
-  );
+  background:#182130;
 }
 
 .cardMedia img{
@@ -239,80 +356,51 @@ input[type=file]{
   display:block;
 }
 
-.placeholder{
-  height:100%;
-  display:grid;
-  place-items:center;
-  color:var(--gold);
-  font-family:Georgia,serif;
-  font-size:30px;
-}
-
 .cardLabel{
   display:block;
   padding:12px 6px;
   font-size:12px;
 }
 
-.passPanel{
-  border:1px solid #635236;
-  border-radius:14px;
-  background:linear-gradient(
-    140deg,#201c16,#141416
-  );
-  padding:17px;
-  margin:12px 0 24px;
-}
-
-.passNumber{
-  color:var(--gold);
-  font-size:36px;
-  font-family:Georgia,serif;
-}
-
-.passBars{
-  display:flex;
-  gap:5px;
-  margin-top:10px;
-}
-
-.passBars span{
-  height:5px;
-  flex:1;
-  border-radius:4px;
-  background:#45413a;
-}
-
-.passBars span.available{
+.selectedMark{
+  position:absolute;
+  top:8px;
+  right:8px;
+  border-radius:50%;
   background:var(--gold);
+  color:#111;
+  padding:5px 8px;
+  font-size:12px;
 }
-
-.section{margin:25px 0}
 
 .cameraStage{
+  position:relative;
+  overflow:hidden;
   min-height:240px;
   display:grid;
   place-items:center;
-  position:relative;
-  overflow:hidden;
-  background:var(--panel);
+  background:
+    linear-gradient(#111a28dd,#111a28dd),
+    repeating-linear-gradient(
+      90deg,transparent 0 29px,#536780 30px
+    );
   border:1px solid var(--border);
-  border-radius:16px;
+  border-radius:18px;
 }
 
 .cameraStage video,
 .cameraStage img{
+  display:block;
   width:100%;
   max-height:560px;
   object-fit:contain;
-  display:block;
 }
 
 #camera{transform:scaleX(-1)}
 
 .cameraPlaceholder{
-  padding:30px 16px;
   text-align:center;
+  padding:30px 16px;
 }
 
 #countdown{
@@ -320,20 +408,20 @@ input[type=file]{
   inset:0;
   display:grid;
   place-items:center;
-  background:#0009;
-  color:#fff;
+  color:white;
   font-size:100px;
   font-weight:800;
+  background:#0009;
 }
 
 .resultImage{
-  width:100%;
   display:block;
+  width:100%;
   max-height:760px;
   object-fit:contain;
-  border:1px solid var(--border);
-  border-radius:14px;
   background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
 }
 
 .metrics{
@@ -344,18 +432,19 @@ input[type=file]{
 }
 
 .metric{
-  padding:14px 5px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  background:var(--panel);
   text-align:center;
+  background:var(--field);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px 6px;
   font-size:11px;
+  color:var(--muted);
 }
 
 .metric strong{
   display:block;
-  color:var(--gold);
-  font-size:23px;
+  color:var(--gold2);
+  font-size:24px;
   margin-bottom:5px;
   overflow-wrap:anywhere;
 }
@@ -367,7 +456,7 @@ input[type=file]{
 }
 
 .galleryItem,.testCard,.ticket{
-  background:var(--panel);
+  background:var(--field);
   border:1px solid var(--border);
   border-radius:12px;
   padding:12px;
@@ -403,13 +492,13 @@ input[type=file]{
   width:100%;
   aspect-ratio:1/1;
   object-fit:contain;
-  background:#090909;
+  background:#090d14;
   border-radius:8px;
 }
 
 .securityRow{
-  padding:12px 0;
   border-bottom:1px solid var(--border);
+  padding:12px 0;
   font-size:13px;
   overflow-wrap:anywhere;
 }
@@ -417,10 +506,10 @@ input[type=file]{
 .ticket img{
   width:100%;
   max-width:240px;
-  display:block;
   margin:auto;
-  background:#fff;
   padding:8px;
+  display:block;
+  background:white;
 }
 
 .ticket a{
@@ -438,9 +527,9 @@ pre{
   font-size:11px;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
-  background:#101012;
-  padding:10px;
-  border-radius:8px;
+  background:#090d14;
+  padding:12px;
+  border-radius:9px;
 }
 
 #status,#adminStatus,#qaStatus,#securityStatus{
@@ -452,27 +541,27 @@ pre{
 
 progress{
   width:100%;
-  height:10px;
+  height:9px;
   accent-color:var(--gold);
 }
 
 #logo{
-  display:block;
   max-width:170px;
   max-height:85px;
   object-fit:contain;
+  display:block;
   margin:10px auto;
 }
 
 #loadingScreen{
   position:fixed;
-  inset:0;
   z-index:100;
+  inset:0;
   display:flex;
   align-items:center;
   justify-content:center;
   flex-direction:column;
-  background:#0b0b0df5;
+  background:#090d14f8;
   text-align:center;
   padding:25px;
 }
@@ -482,6 +571,7 @@ progress{
   height:90px;
   border:2px solid #d9b87930;
   border-top-color:var(--gold);
+  border-right-color:var(--blue);
   border-radius:50%;
   animation:spin 1.4s linear infinite;
   margin-bottom:25px;
@@ -493,24 +583,29 @@ progress{
 
 footer{
   text-align:center;
+  margin-top:30px;
   font-size:11px;
   color:var(--muted);
   line-height:1.6;
-  margin-top:25px;
+  border-top:1px solid var(--border);
+  padding-top:20px;
 }
 
-a{color:var(--gold)}
+.footerBrand{
+  color:var(--gold);
+  letter-spacing:2px;
+  font-size:10px;
+}
+
+.resetPanel{
+  border-color:#75414e;
+}
 
 [hidden]{display:none!important}
-
 #printArea{display:none}
 
 @media(min-width:640px){
-  .styleGrid{
-    grid-template-columns:repeat(3,minmax(0,1fr))
-  }
-
-  .qaChoices{
+  .styleGrid,.qaChoices{
     grid-template-columns:repeat(3,minmax(0,1fr))
   }
 }
@@ -521,25 +616,16 @@ a{color:var(--gold)}
   }
 }
 
+@media(prefers-reduced-motion:reduce){
+  .orbit{animation:none}
+  *{scroll-behavior:auto!important}
+}
+
 @media print{
-  body{
-    background:#fff!important;
-    margin:0
-  }
-
-  main,#loadingScreen{
-    display:none!important
-  }
-
-  #printArea{
-    display:block!important
-  }
-
-  #printImage{
-    width:100%;
-    display:block
-  }
-
+  body{background:#fff!important;margin:0}
+  main,#loadingScreen{display:none!important}
+  #printArea{display:block!important}
+  #printImage{width:100%;display:block}
   @page{margin:0}
 }
 </style>
@@ -551,71 +637,120 @@ a{color:var(--gold)}
 
 <main id="main">
 
-<!-- =================================
-     GUEST STUDIO
-================================== -->
+<div class="topbar">
+  <span class="brand">◈ IT OPERATIONS</span>
+  <span>STAR STUDIO / 6.2</span>
+</div>
+
+<!-- =====================================
+     GUEST EXPERIENCE
+===================================== -->
 
 <section id="guest">
 
-<header>
+<header class="heroHeader">
+
+  <svg class="circuitMark" viewBox="0 0 440 110"
+    xmlns="http://www.w3.org/2000/svg">
+
+    <g fill="none" stroke="#7896b6" opacity=".6">
+      <path d="M5 85H50V32H135L176 55"/>
+      <path d="M15 105H80V68H145L176 55"/>
+      <path d="M35 15H110V45H172"/>
+      <path d="M435 85H390V32H305L264 55"/>
+      <path d="M425 105H360V68H295L264 55"/>
+      <path d="M405 15H330V45H268"/>
+      <circle cx="5" cy="85" r="3"/>
+      <circle cx="35" cy="15" r="3"/>
+      <circle cx="435" cy="85" r="3"/>
+      <circle cx="405" cy="15" r="3"/>
+    </g>
+
+    <circle cx="220" cy="55" r="49"
+      fill="#111822" stroke="#d9b879"
+      stroke-dasharray="3 6"/>
+
+    <circle cx="220" cy="55" r="40"
+      fill="#182130" stroke="#55657a"/>
+
+    <path
+      d="M220 18L231 43L259 46L238 65
+      L244 93L220 79L196 93L202 65
+      L181 46L209 43Z"
+      fill="#d9b879" stroke="#f2d9a6"/>
+
+  </svg>
+
   <img id="logo" alt="Event logo" hidden>
+
   <div class="eyebrow">
     PREMIUM CHARACTER EXPERIENCE
   </div>
+
   <h1>STAR STUDIO</h1>
-  <div id="eventName" class="muted">
-    STAR STUDIO
+
+  <div id="eventName" class="eventTitle">
+    HOLLYAWARDS LUNCHEON
   </div>
-  <p class="hero">
-    Become your favorite character.
-  </p>
+
+  <div class="teamLabel">
+    IT OPERATIONS · CELEBRATING OUR TEAM
+  </div>
+
   <p class="muted">
     One selfie. Extraordinary transformations.
   </p>
+
 </header>
 
 <section class="passPanel">
-  <div class="eyebrow">
-    YOUR CHARACTER PASS
-  </div>
 
-  <div id="creditCount" class="passNumber">
-    —
-  </div>
+  <div class="passTop">
 
-  <div id="passInfo" class="muted">
-    Checking your guest pass...
+    <div>
+      <div class="eyebrow">YOUR GUEST PASS</div>
+      <p id="passInfo" class="muted">
+        Checking your pass...
+      </p>
+    </div>
+
+    <div id="creditCount" class="passNumber">—</div>
+
   </div>
 
   <div id="creditBars" class="passBars"></div>
 
   <div id="redeemPanel">
+
     <label class="field" for="passInput">
-      Enter your unique guest pass
+      Unique guest pass
     </label>
 
-    <input
-      id="passInput"
-      type="text"
-      maxlength="32"
-      autocomplete="off"
-      placeholder="Guest pass code">
+    <input id="passInput" type="text"
+      maxlength="32" autocomplete="off"
+      placeholder="Enter your guest pass code">
 
     <button id="redeemButton">
       Activate guest pass
     </button>
 
     <p class="muted">
-      Scan your individual event QR pass,
-      or enter the code provided by the organizer.
+      Scan your individual QR pass or enter
+      the code provided by the organizer.
     </p>
+
   </div>
+
 </section>
 
 <div id="captureScreen">
 
 <section class="section">
-  <h2>Choose your character</h2>
+
+  <div class="sectionHead">
+    <span class="step">01</span>
+    <h2>Choose your character</h2>
+  </div>
 
   <div class="tabs" id="collections">
     <button data-category="minions">
@@ -630,68 +765,69 @@ a{color:var(--gold)}
   <div id="styleCards" class="styleGrid"></div>
 
   <p id="selectedStyle" class="muted"></p>
+
+  <p class="muted">
+    Character images are illustrative examples.
+    Your result will be personalized.
+  </p>
+
 </section>
 
 <section class="section">
-  <h2>Capture your selfie</h2>
+
+  <div class="sectionHead">
+    <span class="step">02</span>
+    <h2>Capture your selfie</h2>
+  </div>
 
   <div class="cameraStage">
 
     <div id="welcome" class="cameraPlaceholder">
-      <svg width="60" height="60"
-        viewBox="0 0 64 64"
-        fill="none"
-        stroke="#d9b879"
-        stroke-width="2">
 
-        <rect
-          x="6" y="18"
-          width="52" height="36"
-          rx="7"/>
+      <svg width="66" height="66" viewBox="0 0 64 64"
+        fill="none" stroke="#d9b879" stroke-width="2">
 
-        <path d="M20 18L25 10H39L44 18"/>
+        <path d="M5 22V5H22M42 5H59V22
+          M59 42V59H42M22 59H5V42"/>
 
-        <circle cx="32" cy="35" r="11"/>
+        <rect x="12" y="20" width="40"
+          height="28" rx="5"/>
+
+        <path d="M22 20L26 14H38L42 20"/>
+
+        <circle cx="32" cy="34" r="9"/>
+
       </svg>
 
       <h3>Ready for your transformation</h3>
 
       <p class="muted">
-        Use a clear, well-lit selfie.
+        Use a clear, well-lit photograph.
       </p>
+
     </div>
 
-    <video
-      id="camera"
-      autoplay
-      playsinline
-      muted
-      hidden></video>
+    <video id="camera"
+      autoplay playsinline muted hidden></video>
 
-    <img
-      id="preview"
-      alt="Selected selfie"
-      hidden>
+    <img id="preview" alt="Selected selfie" hidden>
 
     <div id="countdown" hidden></div>
+
   </div>
 
-  <button id="start">
-    Take a photo
-  </button>
+  <button id="start">Take a photo</button>
 
   <button id="capture" hidden>
     Capture · 3-second countdown
   </button>
 
-  <button
-    id="cancelCamera"
-    class="secondary"
-    hidden>
+  <button id="cancelCamera" class="secondary" hidden>
     Cancel camera
   </button>
 
   <div class="two">
+
     <button id="upload" class="secondary">
       Upload selfie
     </button>
@@ -699,61 +835,69 @@ a{color:var(--gold)}
     <button id="deviceCamera" class="secondary">
       Phone camera
     </button>
+
   </div>
 
-  <input
-    id="file"
-    type="file"
-    accept="image/*"
-    hidden>
+  <input id="file" type="file"
+    accept="image/*" hidden>
 
-  <input
-    id="mobile"
-    type="file"
-    accept="image/*"
-    capture="user"
-    hidden>
+  <input id="mobile" type="file"
+    accept="image/*" capture="user" hidden>
+
 </section>
 
-<label class="check">
-  <input id="group" type="checkbox">
-  <span>
-    Group photograph — transform everyone pictured.
-  </span>
-</label>
+<section class="section">
 
-<label class="check">
-  <input id="consent" type="checkbox">
-  <span>
-    I have permission from everyone pictured
-    and agree to send this photo to an AI
-    service for transformation.
-  </span>
-</label>
+  <div class="sectionHead">
+    <span class="step">03</span>
+    <h2>Create your character</h2>
+  </div>
 
-<button id="generate" disabled>
-  Create my character · 1 credit
-</button>
+  <label class="check">
 
-<p id="requirements" class="muted"></p>
+    <input id="group" type="checkbox">
+
+    <span>
+      Group photograph — transform everyone pictured.
+    </span>
+
+  </label>
+
+  <label class="check">
+
+    <input id="consent" type="checkbox">
+
+    <span>
+      I have permission from everyone pictured
+      and agree to send this photo to an AI
+      service for transformation.
+    </span>
+
+  </label>
+
+  <button id="generate" disabled>
+    Create my character · 1 credit
+  </button>
+
+  <p id="requirements" class="muted"></p>
+
+</section>
 
 </div>
 
-<!-- =================================
-     GENERATED RESULT
-================================== -->
+<!-- GENERATED RESULT -->
 
 <section id="resultScreen" hidden>
 
   <div class="eyebrow">YOUR CHARACTER</div>
+
   <h2 id="resultTitle">Your new character</h2>
 
-  <img
-    id="resultImage"
-    class="resultImage"
-    alt="Generated portrait">
+  <img id="resultImage" class="resultImage"
+    alt="Generated character">
 
   <div class="two">
+
     <button id="showBefore" class="secondary">
       Original
     </button>
@@ -761,6 +905,7 @@ a{color:var(--gold)}
     <button id="showAfter" class="secondary">
       Character
     </button>
+
   </div>
 
   <a id="download" class="download">
@@ -772,44 +917,39 @@ a{color:var(--gold)}
   </button>
 
   <details>
+
     <summary>Souvenir templates</summary>
 
     <label class="field" for="souvenirName">
       Name on souvenir
     </label>
 
-    <input
-      id="souvenirName"
-      maxlength="60"
+    <input id="souvenirName" maxlength="60"
       placeholder="Optional guest name">
 
     <label class="field" for="awardText">
       Award or caption
     </label>
 
-    <input
-      id="awardText"
-      maxlength="60"
+    <input id="awardText" maxlength="60"
       placeholder="Star of the Day">
 
-    <label class="field" for="layout">
-      Template
-    </label>
+    <label class="field" for="layout">Template</label>
 
     <select id="layout">
+
       <option value="clean">Clean portrait</option>
       <option value="classic">Branded portrait</option>
       <option value="award">Award card</option>
       <option value="magazine">Magazine cover</option>
       <option value="certificate">Certificate</option>
+
     </select>
 
     <div class="two">
 
       <div>
-        <label class="field" for="orientation">
-          Format
-        </label>
+        <label class="field" for="orientation">Format</label>
 
         <select id="orientation">
           <option value="native">Original size</option>
@@ -820,18 +960,13 @@ a{color:var(--gold)}
       </div>
 
       <div>
-        <label class="field" for="frame">
-          Frame
-        </label>
-
+        <label class="field" for="frame">Frame</label>
         <select id="frame"></select>
       </div>
 
     </div>
 
-    <button id="reframe">
-      Apply souvenir layout
-    </button>
+    <button id="reframe">Apply souvenir layout</button>
 
     <p class="muted">
       Souvenir layouts do not use AI credits.
@@ -840,25 +975,25 @@ a{color:var(--gold)}
   </details>
 
   <details>
+
     <summary>Print and device gallery</summary>
 
     <div class="two">
-      <button
-        id="printDownload"
-        class="secondary">
+
+      <button id="printDownload" class="secondary">
         Save 4×6 JPEG
       </button>
 
-      <button
-        id="printButton"
-        class="secondary">
+      <button id="printButton" class="secondary">
         Print 4×6
       </button>
+
     </div>
 
     <button id="saveResult" class="secondary">
       Save to device gallery
     </button>
+
   </details>
 
   <button id="newStyle" class="secondary">
@@ -874,11 +1009,11 @@ a{color:var(--gold)}
 <p id="status" role="status" aria-live="polite"></p>
 
 <details>
+
   <summary>My device gallery</summary>
 
   <p class="muted">
     Saved portraits stay in this browser.
-    Downloads do not consume generation credits.
   </p>
 
   <div id="gallery" class="gallery"></div>
@@ -886,9 +1021,11 @@ a{color:var(--gold)}
   <button id="clearGallery" class="danger">
     Clear device gallery
   </button>
+
 </details>
 
 <details>
+
   <summary>Event information</summary>
 
   <button id="copyLink" class="secondary">
@@ -903,9 +1040,11 @@ a{color:var(--gold)}
     The public event QR opens the studio.
     It does not grant generation credits.
   </p>
+
 </details>
 
 <footer>
+
   <p>
     Your selfie is submitted to an AI service
     when you request a character generation.
@@ -913,33 +1052,40 @@ a{color:var(--gold)}
 
   <p>
     A new AI generation consumes one credit.
-    Downloads and souvenir layouts are free
-    of additional AI-generation charges.
+    Downloads, sharing and souvenir layouts
+    do not use additional AI credits.
   </p>
+
+  <div class="footerBrand">
+    POWERED BY IT OPERATIONS
+  </div>
+
+  <p>STAR STUDIO 6.2 · Protected Edition</p>
 
   <a href="#admin">Event administration</a>
 
-  <p>STAR STUDIO 6.1 · Protected Edition</p>
 </footer>
 
 </section>
 
-<!-- =================================
-     ADMINISTRATION
-================================== -->
+<!-- =====================================
+     ADMINISTRATOR DASHBOARD
+===================================== -->
 
 <section id="admin" hidden>
 
-<header>
+<header class="heroHeader">
+
   <div class="eyebrow">
-    PRIVATE ADMINISTRATION
+    IT OPERATIONS / CONTROL CENTER
   </div>
 
   <h1>STAR STUDIO</h1>
 
   <p class="muted">
-    Cost protection · Guest passes · Quality assurance
+    Event management · Cost protection · Quality assurance
   </p>
+
 </header>
 
 <div class="panel">
@@ -948,18 +1094,12 @@ a{color:var(--gold)}
     Administrator password
   </label>
 
-  <input
-    id="adminCode"
-    type="password"
+  <input id="adminCode" type="password"
     autocomplete="off">
 
-  <label class="field" for="adminId">
-    Event ID
-  </label>
+  <label class="field" for="adminId">Event ID</label>
 
-  <input
-    id="adminId"
-    maxlength="50"
+  <input id="adminId" maxlength="50"
     placeholder="hollyawards">
 
   <button id="adminLoad">
@@ -970,25 +1110,24 @@ a{color:var(--gold)}
 
 <div id="adminDetails" hidden>
 
-<!-- USAGE -->
+<!-- USAGE DASHBOARD -->
 
 <section class="panel">
 
-  <div class="eyebrow">
-    LIVE USAGE CONTROL
-  </div>
+  <div class="eyebrow">RESOURCE MANAGEMENT</div>
 
-  <h2>Generation allowance</h2>
+  <h2>Generation usage</h2>
 
   <div class="metrics">
+
     <div class="metric">
       <strong id="used">—</strong>
-      Total used
+      Lifetime used
     </div>
 
     <div class="metric">
       <strong id="limit">—</strong>
-      Global limit
+      Lifetime limit
     </div>
 
     <div class="metric">
@@ -998,7 +1137,7 @@ a{color:var(--gold)}
 
     <div class="metric">
       <strong id="today">—</strong>
-      Today · UTC
+      Global today · UTC
     </div>
 
     <div class="metric">
@@ -1025,10 +1164,10 @@ a{color:var(--gold)}
       <strong id="dailyRemaining">—</strong>
       Daily remaining
     </div>
+
   </div>
 
-  <progress id="usageProgress" value="0" max="1">
-  </progress>
+  <progress id="usageProgress" value="0" max="1"></progress>
 
   <p id="modelInfo" class="muted"></p>
 
@@ -1046,10 +1185,67 @@ a{color:var(--gold)}
 
   <p class="muted">
     Emergency stop blocks new reservations.
-    Requests already running may still incur charges.
+    Requests already reserved may still complete
+    and incur charges.
   </p>
 
 </section>
+
+<!-- RESET CENTER -->
+
+<details class="resetPanel">
+
+  <summary>Event reset center</summary>
+
+  <h3>Prepare a fresh event allowance</h3>
+
+  <p class="muted">
+    Reset event usage, event daily usage,
+    recognized-device limits and guest credits.
+    All old guest QR passes will become invalid.
+  </p>
+
+  <p class="muted">
+    Lifetime usage, global daily usage, historical
+    event records, branding and thumbnails are preserved.
+  </p>
+
+  <button id="pauseEvent" class="secondary">
+    Pause this event
+  </button>
+
+  <label class="check">
+
+    <input id="restoreDefaults"
+      type="checkbox" checked>
+
+    <span>
+      Restore 400-generation defaults,
+      Balanced quality, one credit per pass
+      and two passes per device.
+    </span>
+
+  </label>
+
+  <label class="field" for="resetConfirm">
+    Type RESET followed by the event ID
+  </label>
+
+  <input id="resetConfirm"
+    placeholder="RESET hollyawards"
+    autocomplete="off">
+
+  <button id="resetEvent" class="danger">
+    Reset event and invalidate old passes
+  </button>
+
+  <p id="resetInfo" class="muted"></p>
+
+  <button id="resumeEvent" class="secondary">
+    Reopen this event
+  </button>
+
+</details>
 
 <!-- COST SETTINGS -->
 
@@ -1058,106 +1254,92 @@ a{color:var(--gold)}
   <summary>Cost protection settings</summary>
 
   <label class="field" for="renderMode">
-    Production rendering mode
+    Rendering mode
   </label>
 
   <select id="renderMode">
     <option value="economy">
       Economy — all Medium
     </option>
-
     <option value="balanced">
       Balanced — mixed quality
     </option>
-
     <option value="premium">
       Premium — all Ultra
     </option>
   </select>
 
   <p class="muted">
-    Balanced mode uses Ultra for 3D Cartoon and
-    Cyberpunk. Other characters use Medium.
+    Balanced mode uses Ultra for 3D Cartoon
+    and Cyberpunk; other styles use Medium.
   </p>
 
   <div class="two">
 
     <div>
+
       <label class="field" for="creditsPerPass">
         Credits per guest pass
       </label>
 
-      <input
-        id="creditsPerPass"
-        type="number"
-        min="1"
-        max="10"
-        value="1">
+      <input id="creditsPerPass"
+        type="number" min="1" max="10" value="1">
+
     </div>
 
     <div>
+
       <label class="field" for="devicePasses">
         Passes per device
       </label>
 
-      <input
-        id="devicePasses"
-        type="number"
-        min="1"
-        max="10"
-        value="2">
+      <input id="devicePasses"
+        type="number" min="1" max="10" value="2">
+
     </div>
 
     <div>
+
       <label class="field" for="eventCap">
         Event generation cap
       </label>
 
-      <input
-        id="eventCap"
-        type="number"
-        min="1"
-        max="100000"
-        value="100">
+      <input id="eventCap"
+        type="number" min="1" max="100000" value="400">
+
     </div>
 
     <div>
+
       <label class="field" for="eventDailyCap">
         Event daily cap
       </label>
 
-      <input
-        id="eventDailyCap"
-        type="number"
-        min="1"
-        max="100000"
-        value="100">
+      <input id="eventDailyCap"
+        type="number" min="1" max="100000" value="400">
+
     </div>
 
     <div>
+
       <label class="field" for="budget">
         Estimated event budget ($)
       </label>
 
-      <input
-        id="budget"
-        type="number"
-        min=".01"
-        step=".01"
-        value="30">
+      <input id="budget" type="number"
+        min=".01" step=".01" value="60">
+
     </div>
 
     <div>
+
       <label class="field" for="costPerImage">
-        Estimated cost/image ($)
+        Estimated cost per image ($)
       </label>
 
-      <input
-        id="costPerImage"
-        type="number"
-        min=".01"
-        step=".01"
-        value=".15">
+      <input id="costPerImage" type="number"
+        min=".01" step=".01" value=".15">
+
     </div>
 
   </div>
@@ -1165,14 +1347,16 @@ a{color:var(--gold)}
   <p id="budgetEstimate" class="muted"></p>
 
   <label class="check">
+
     <input id="eventPaused" type="checkbox">
+
     <span>Pause this event</span>
+
   </label>
 
   <p class="muted">
-    Dollar values are estimates. Use a conservative
-    per-image cost based on actual API spending.
-    The generation cap is the enforced limit.
+    Estimated costs are not actual billing data.
+    Use conservative cost estimates.
   </p>
 
   <button id="saveCost">
@@ -1183,12 +1367,8 @@ a{color:var(--gold)}
     Global daily generation cap
   </label>
 
-  <input
-    id="globalDailyCap"
-    type="number"
-    min="1"
-    max="100000"
-    value="100">
+  <input id="globalDailyCap"
+    type="number" min="1" max="100000" value="400">
 
   <button id="saveGlobalDaily" class="secondary">
     Save global daily cap
@@ -1202,11 +1382,6 @@ a{color:var(--gold)}
 
   <summary>Character availability</summary>
 
-  <p class="muted">
-    Enable or disable characters for this event.
-    Guest requests are checked by the backend.
-  </p>
-
   <div id="activeStyles" class="qaChoices"></div>
 
   <button id="saveCharacters">
@@ -1215,28 +1390,23 @@ a{color:var(--gold)}
 
 </details>
 
-<!-- QR PASSES -->
+<!-- PRIVATE QR PASSES -->
 
 <details open>
 
   <summary>Issue unique guest QR passes</summary>
 
   <p class="muted">
-    Each pass can be redeemed on one recognized
-    browser. Passes expire after seven days.
-    Issuing passes does not generate AI images.
+    One pass can be redeemed by one recognized browser.
+    Passes expire after seven days.
   </p>
 
   <label class="field" for="passCount">
     Number of unique passes
   </label>
 
-  <input
-    id="passCount"
-    type="number"
-    min="1"
-    max="100"
-    value="1">
+  <input id="passCount" type="number"
+    min="1" max="100" value="1">
 
   <button id="issuePasses">
     Create guest passes
@@ -1244,16 +1414,16 @@ a{color:var(--gold)}
 
   <p id="passAdminStatus" class="muted"></p>
 
-  <button id="exportPasses" class="secondary" disabled>
-    Download guest passes CSV
+  <button id="exportPasses"
+    class="secondary" disabled>
+    Download private guest passes CSV
   </button>
 
   <div id="issuedPasses" class="passGrid"></div>
 
   <p class="muted">
-    Guest pass links are private credentials.
-    Do not publish them on a public website
-    or share them with a public QR service.
+    Guest pass URLs are private credentials.
+    Do not publish them publicly.
   </p>
 
 </details>
@@ -1269,9 +1439,9 @@ a{color:var(--gold)}
   <h2>Automated security QA</h2>
 
   <p class="muted">
-    Tests the production Redis quota and pass
-    scripts using isolated temporary data.
-    No OpenAI image requests are made.
+    Tests actual Redis protection scripts
+    using isolated test data.
+    No OpenAI image-generation calls are made.
   </p>
 
   <button id="securityRun">
@@ -1279,6 +1449,7 @@ a{color:var(--gold)}
   </button>
 
   <div class="metrics">
+
     <div class="metric">
       <strong id="securityTotal">0</strong>
       Tests
@@ -1293,20 +1464,15 @@ a{color:var(--gold)}
       <strong id="securityFailed">0</strong>
       Failed
     </div>
+
   </div>
 
-  <p
-    id="securityStatus"
-    role="status"
-    aria-live="polite">
-  </p>
+  <p id="securityStatus" role="status"></p>
 
   <div id="securityResults"></div>
 
-  <button
-    id="securityExport"
-    class="secondary"
-    disabled>
+  <button id="securityExport"
+    class="secondary" disabled>
     Download security QA report
   </button>
 
@@ -1316,43 +1482,41 @@ a{color:var(--gold)}
 
 <section class="panel">
 
-  <div class="eyebrow">
-    ADMINISTRATOR IMAGE TESTING
-  </div>
+  <div class="eyebrow">IMAGE QUALITY LABORATORY</div>
 
-  <h2>Character QA laboratory</h2>
+  <h2>Character QA</h2>
 
   <p class="muted">
-    These tests call the image API and count
-    toward the global, daily and event quotas.
+    Each test calls the image API and counts
+    toward applicable usage limits.
   </p>
 
   <label class="field" for="qaFile">
     Reference selfie
   </label>
 
-  <input
-    id="qaFile"
-    type="file"
-    accept="image/*">
+  <input id="qaFile" type="file" accept="image/*">
 
-  <img
-    id="qaReference"
-    class="adminImage"
-    alt="QA reference"
-    hidden>
+  <img id="qaReference" class="adminImage"
+    alt="QA reference" hidden>
 
   <label class="check">
+
     <input id="qaConsent" type="checkbox">
+
     <span>
       I have permission to use this image
       for repeated AI testing.
     </span>
+
   </label>
 
   <label class="check">
+
     <input id="qaGroup" type="checkbox">
+
     <span>Group photograph</span>
+
   </label>
 
   <label class="field" for="qaMode">
@@ -1360,28 +1524,23 @@ a{color:var(--gold)}
   </label>
 
   <select id="qaMode">
+
     <option value="configured">
       Current event settings
     </option>
 
-    <option value="economy">
-      Economy — Medium
-    </option>
-
-    <option value="balanced">
-      Balanced
-    </option>
-
-    <option value="premium">
-      Premium — Ultra
-    </option>
+    <option value="economy">Economy — Medium</option>
+    <option value="balanced">Balanced</option>
+    <option value="premium">Premium — Ultra</option>
 
     <option value="comparison">
       Compare Medium and Ultra
     </option>
+
   </select>
 
   <div class="two">
+
     <button id="qaSelectAll" class="secondary">
       Select all
     </button>
@@ -1389,29 +1548,25 @@ a{color:var(--gold)}
     <button id="qaSelectNone" class="secondary">
       Select none
     </button>
+
   </div>
 
   <div id="qaStyles" class="qaChoices"></div>
 
   <p id="qaPlan" class="muted"></p>
 
-  <button id="qaStart">
-    Run selected image tests
-  </button>
+  <button id="qaStart">Run selected image tests</button>
 
-  <button
-    id="qaStop"
-    class="danger"
-    disabled>
+  <button id="qaStop" class="danger" disabled>
     Stop after current request
   </button>
 
-  <progress id="qaProgress" value="0" max="1">
-  </progress>
+  <progress id="qaProgress" value="0" max="1"></progress>
 
   <p id="qaStatus" role="status"></p>
 
   <div class="metrics">
+
     <div class="metric">
       <strong id="qaPassed">0</strong>
       Approved
@@ -1426,6 +1581,7 @@ a{color:var(--gold)}
       <strong id="qaFailed">0</strong>
       Failed
     </div>
+
   </div>
 
   <button id="qaExport" class="secondary">
@@ -1446,9 +1602,7 @@ a{color:var(--gold)}
 
   <summary>Event branding</summary>
 
-  <label class="field" for="adminName">
-    Event name
-  </label>
+  <label class="field" for="adminName">Event name</label>
 
   <input id="adminName" maxlength="80">
 
@@ -1464,28 +1618,18 @@ a{color:var(--gold)}
 
   <select id="adminFrame"></select>
 
-  <label class="field" for="adminLogo">
-    Event logo
-  </label>
+  <label class="field" for="adminLogo">Event logo</label>
 
-  <input
-    id="adminLogo"
-    type="file"
-    accept="image/*">
+  <input id="adminLogo" type="file" accept="image/*">
 
-  <img
-    id="adminLogoPreview"
-    class="adminImage"
-    alt="Event logo"
-    hidden>
+  <img id="adminLogoPreview" class="adminImage"
+    alt="Event logo" hidden>
 
   <button id="removeLogo" class="secondary">
     Remove logo
   </button>
 
-  <button id="adminSave">
-    Save event branding
-  </button>
+  <button id="adminSave">Save event branding</button>
 
 </details>
 
@@ -1493,11 +1637,12 @@ a{color:var(--gold)}
 
 <details>
 
-  <summary>Public character thumbnails</summary>
+  <summary>Character reference illustrations</summary>
 
   <p class="muted">
-    Approved example images are publicly
-    visible and shared across events.
+    Every character has a built-in illustration.
+    Publish an approved QA image to replace it.
+    Published thumbnails are visible to guests.
   </p>
 
   <label class="field" for="previewStyle">
@@ -1506,30 +1651,22 @@ a{color:var(--gold)}
 
   <select id="previewStyle"></select>
 
-  <img
-    id="adminStylePreview"
-    class="adminImage"
-    alt="Character example"
-    hidden>
+  <img id="adminStylePreview" class="adminImage"
+    alt="Character example">
 
-  <input
-    id="previewUpload"
-    type="file"
-    accept="image/*">
+  <input id="previewUpload" type="file" accept="image/*">
 
-  <button id="savePreview">
-    Publish thumbnail
-  </button>
+  <button id="savePreview">Publish thumbnail</button>
 
   <button id="removePreview" class="secondary">
-    Remove thumbnail
+    Remove published thumbnail
   </button>
 
   <p id="previewCount" class="muted"></p>
 
 </details>
 
-<!-- EVENT LINK -->
+<!-- EVENT LINKS -->
 
 <details>
 
@@ -1537,9 +1674,7 @@ a{color:var(--gold)}
 
   <input id="eventLink" readonly>
 
-  <button id="adminQR">
-    Public event QR code
-  </button>
+  <button id="adminQR">Public event QR code</button>
 
   <button id="adminCopy" class="secondary">
     Copy event link
@@ -1563,43 +1698,42 @@ a{color:var(--gold)}
 
 </main>
 
-<div
-  id="loadingScreen"
-  role="status"
-  aria-live="polite"
-  hidden>
+<div id="loadingScreen" role="status"
+  aria-live="polite" hidden>
 
   <div class="orbit"></div>
+
+  <div class="eyebrow">STAR STUDIO</div>
 
   <h2>Creating your character</h2>
 
   <p class="muted">
-    Keep this page open.
-    The request will not automatically retry.
+    Your request is in progress.
+    Please keep this page open.
   </p>
 
 </div>
 
 <div id="printArea">
+
   <img id="printImage" alt="Printable souvenir">
+
 </div>
 
-<!-- Local QR encoder. Guest pass secrets
-     are not sent to a QR image service. -->
+<!-- QR encoder renders locally in the browser.
+     For production hardening, vendor a reviewed
+     copy in your own repository. -->
 
-<script
-  src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"
-  referrerpolicy="no-referrer">
-</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"
+  referrerpolicy="no-referrer"></script>
 
 <script>
 "use strict";
 
-const VERSION = "6.1";
+const VERSION="6.2";
+const $=id=>document.getElementById(id);
 
-const $ = id => document.getElementById(id);
-
-const STYLES = [
+const STYLES=[
   "Space Minion",
   "Award Winner Minion",
   "Vacation Minion",
@@ -1612,12 +1746,11 @@ const STYLES = [
   "Battle Anime Hero"
 ];
 
-const HIGH_STYLES = new Set([
-  "3D Cartoon",
-  "Cyberpunk"
+const HIGH_STYLES=new Set([
+  "3D Cartoon","Cyberpunk"
 ]);
 
-const FRAMES = {
+const FRAMES={
   Gold:"#d9b879",
   Blue:"#173b80",
   Pink:"#d95791",
@@ -1626,45 +1759,37 @@ const FRAMES = {
   Hollywood:"#101012"
 };
 
-const params = new URLSearchParams(location.search);
+const params=new URLSearchParams(location.search);
 
-const requestedEvent =
-  (params.get("event") || "default")
-    .toLowerCase();
+const requestedEvent=
+  (params.get("event")||"default").toLowerCase();
 
-const currentEvent =
+const currentEvent=
   /^[a-z0-9-]{1,50}$/.test(requestedEvent)
-    ? requestedEvent
-    : "default";
+    ?requestedEvent:"default";
 
-// Unique guest QR uses a URL fragment
-// so the secret is not part of the
-// initial website HTTP request.
-
-let pendingPass =
-  new URLSearchParams(
-    location.hash.slice(1)
-  ).get("pass") ||
-  params.get("pass") ||
-  "";
+let pendingPass=
+  new URLSearchParams(location.hash.slice(1))
+    .get("pass")||
+  params.get("pass")||"";
 
 if(pendingPass){
-  const clean = new URL(location.href);
-  clean.searchParams.delete("pass");
-  clean.hash = "";
-  history.replaceState(null,"",clean);
+  const url=new URL(location.href);
+  url.searchParams.delete("pass");
+  url.hash="";
+  history.replaceState(null,"",url);
 }
 
-let config = {
+let config={
   id:currentEvent,
-  name:"STAR STUDIO",
+  name:"HOLLYAWARDS LUNCHEON",
   style:"Award Winner Minion",
   activeStyles:[...STYLES],
   frame:"Hollywood",
   logo:""
 };
 
-let pass = {
+let pass={
   credits:0,
   passesUsed:0,
   maxPasses:2,
@@ -1672,72 +1797,575 @@ let pass = {
   deviceCap:2
 };
 
-let previews = {};
-let styleBackgrounds = {};
-let boothEnabled = false;
-let selectedStyle = config.style;
-let category = "minions";
+let previews={};
+let styleBackgrounds={};
+let boothEnabled=false;
+let selectedStyle=config.style;
+let category="minions";
 
-let busy = false;
-let openingCamera = false;
-let counting = false;
-let stream = null;
-let cameraToken = 0;
-let countToken = 0;
+let busy=false;
+let openingCamera=false;
+let counting=false;
+let stream=null;
+let cameraToken=0;
+let countToken=0;
 
-let photo = null;
-let rawResult = null;
-let finishedPhoto = null;
+let photo=null;
+let rawResult=null;
+let finishedPhoto=null;
 
-let photoUrl = null;
-let resultUrl = null;
-let printUrl = null;
+let photoUrl=null;
+let resultUrl=null;
+let printUrl=null;
 
-let adminLoaded = false;
-let adminBusy = false;
-let adminData = null;
-let adminLogoData = "";
-let pendingPreview = "";
+let adminLoaded=false;
+let adminBusy=false;
+let adminData=null;
+let adminLogoData="";
+let pendingPreview="";
 
-let issuedPasses = [];
-let securityReport = null;
+let issuedPasses=[];
+let securityReport=null;
 
-let qaRunning = false;
-let qaStopRequested = false;
-let qaReferenceBlob = null;
-let qaReferenceUrl = null;
-let qaRecords = [];
-let qaPlanned = 0;
+let qaRunning=false;
+let qaStopRequested=false;
+let qaReferenceBlob=null;
+let qaReferenceUrl=null;
+let qaRecords=[];
+let qaPlanned=0;
 
-const sleep = ms =>
+const sleep=ms=>
   new Promise(resolve=>setTimeout(resolve,ms));
 
-// ===================================
+// =====================================
+// BUILT-IN ORIGINAL REFERENCE ART
+//
+// All illustrations are display-only.
+// They are NOT sent to OpenAI.
+// =====================================
+
+function svgImage(content,top="#202d44",bottom="#090d14"){
+  const svg=`
+    <svg xmlns="http://www.w3.org/2000/svg"
+      width="360" height="360" viewBox="0 0 360 360">
+
+      <defs>
+
+        <linearGradient id="bg" x2="0" y2="1">
+          <stop stop-color="${top}"/>
+          <stop offset="1" stop-color="${bottom}"/>
+        </linearGradient>
+
+        <linearGradient id="yellow" x2=".8" y2="1">
+          <stop stop-color="#fff4a0"/>
+          <stop offset=".5" stop-color="#f8d54c"/>
+          <stop offset="1" stop-color="#bb8423"/>
+        </linearGradient>
+
+        <linearGradient id="skin" x2=".8" y2="1">
+          <stop stop-color="#f8d9bc"/>
+          <stop offset="1" stop-color="#ba8064"/>
+        </linearGradient>
+
+        <linearGradient id="metal" x2="0" y2="1">
+          <stop stop-color="#fff"/>
+          <stop offset=".4" stop-color="#a4b2bd"/>
+          <stop offset="1" stop-color="#4b5565"/>
+        </linearGradient>
+
+        <linearGradient id="suit" x2="0" y2="1">
+          <stop stop-color="#647a98"/>
+          <stop offset="1" stop-color="#283c5b"/>
+        </linearGradient>
+
+        <radialGradient id="light">
+          <stop stop-color="#fff" stop-opacity=".24"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+
+      </defs>
+
+      <rect width="360" height="360" fill="url(#bg)"/>
+
+      <circle cx="180" cy="140" r="175"
+        fill="url(#light)"/>
+
+      ${content}
+
+    </svg>
+  `;
+
+  return "data:image/svg+xml;charset=utf-8,"+
+    encodeURIComponent(svg);
+}
+
+function minionBody(outfit="#3c6597"){
+  return `
+    <ellipse cx="180" cy="326" rx="100" ry="16"
+      fill="#000" opacity=".25"/>
+
+    <rect x="107" y="55" width="146" height="236"
+      rx="73" fill="url(#yellow)"/>
+
+    <path d="M115 190Q77 194 77 245
+      M245 190Q283 194 283 245"
+      fill="none" stroke="#e2b23b"
+      stroke-width="26" stroke-linecap="round"/>
+
+    <circle cx="77" cy="250" r="18" fill="#29303b"/>
+    <circle cx="283" cy="250" r="18" fill="#29303b"/>
+
+    <rect x="112" y="218" width="136" height="82"
+      rx="30" fill="${outfit}"/>
+
+    <path d="M115 190L151 238
+      M245 190L209 238"
+      stroke="${outfit}" stroke-width="18"/>
+
+    <rect x="120" y="286" width="47" height="34"
+      rx="10" fill="${outfit}"/>
+
+    <rect x="193" y="286" width="47" height="34"
+      rx="10" fill="${outfit}"/>
+
+    <ellipse cx="142" cy="319" rx="31" ry="13"
+      fill="#20232c"/>
+
+    <ellipse cx="218" cy="319" rx="31" ry="13"
+      fill="#20232c"/>
+
+    <rect x="103" y="117" width="154" height="24"
+      rx="10" fill="#313541"/>
+
+    <circle cx="146" cy="128" r="41"
+      fill="url(#metal)" stroke="#626b79" stroke-width="4"/>
+
+    <circle cx="214" cy="128" r="41"
+      fill="url(#metal)" stroke="#626b79" stroke-width="4"/>
+
+    <circle cx="146" cy="128" r="29" fill="#fff"/>
+
+    <circle cx="214" cy="128" r="29" fill="#fff"/>
+
+    <circle cx="149" cy="131" r="13" fill="#94613a"/>
+    <circle cx="211" cy="131" r="13" fill="#94613a"/>
+
+    <circle cx="150" cy="131" r="6" fill="#252329"/>
+    <circle cx="210" cy="131" r="6" fill="#252329"/>
+
+    <circle cx="146" cy="125" r="3.5" fill="#fff"/>
+    <circle cx="206" cy="125" r="3.5" fill="#fff"/>
+
+    <path d="M150 181Q180 211 210 181"
+      fill="#57362b" stroke="#57362b"
+      stroke-width="3" stroke-linejoin="round"/>
+
+    <path d="M158 184Q180 192 202 184"
+      stroke="#fff" stroke-width="7"
+      stroke-linecap="round"/>
+
+    <path d="M158 62Q154 40 164 31
+      M180 57V30
+      M202 62Q208 40 198 32"
+      fill="none" stroke="#4e3d25"
+      stroke-width="4" stroke-linecap="round"/>
+
+    <rect x="155" y="249" width="50" height="32"
+      rx="7" fill="#ffffff" opacity=".12"/>
+  `;
+}
+
+function starShape(x,y,r,color){
+  const points=[];
+
+  for(let i=0;i<10;i++){
+    const a=-Math.PI/2+i*Math.PI/5;
+    const radius=i%2?r*.44:r;
+
+    points.push(
+      (x+Math.cos(a)*radius).toFixed(1)+","+
+      (y+Math.sin(a)*radius).toFixed(1)
+    );
+  }
+
+  return `<polygon points="${points.join(" ")}"
+    fill="${color}"/>`;
+}
+
+function humanArt(kind){
+  const anime=[
+    "Anime Avatar","Battle Anime Hero"
+  ].includes(kind);
+
+  const classic=kind==="Classic Cartoon";
+  const toy=kind==="Action Figure";
+  const plush=kind==="Plush Toy";
+  const cyber=kind==="Cyberpunk";
+
+  const outline=classic||anime?"#272436":"#805b4d";
+  const width=classic?5:anime?3:1.2;
+
+  const skin=plush
+    ?"#d4a282"
+    :classic?"#f1bd88":"url(#skin)";
+
+  const shirt=cyber?"#1d2439":
+    toy?"#536b8f":
+    plush?"#7795a8":
+    anime?"#3b657d":"url(#suit)";
+
+  const eyes=anime?21:classic?17:15;
+
+  return `
+    <ellipse cx="180" cy="330" rx="110" ry="14"
+      fill="#000" opacity=".23"/>
+
+    <path d="M75 330V267
+      Q82 227 140 218H220
+      Q278 227 285 267V330Z"
+      fill="${shirt}" stroke="${outline}"
+      stroke-width="${width}"/>
+
+    <rect x="153" y="192" width="54" height="48"
+      rx="17" fill="${skin}"/>
+
+    <ellipse cx="99" cy="153" rx="16" ry="25"
+      fill="${skin}" stroke="${outline}"
+      stroke-width="${width}"/>
+
+    <ellipse cx="261" cy="153" rx="16" ry="25"
+      fill="${skin}" stroke="${outline}"
+      stroke-width="${width}"/>
+
+    <path d="M105 110
+      Q105 55 180 53
+      Q255 55 255 110V167
+      Q246 221 180 229
+      Q114 221 105 167Z"
+      fill="${skin}" stroke="${outline}"
+      stroke-width="${width}"/>
+
+    ${anime?`
+      <path d="M96 131L85 88L102 90
+      L91 48L130 63L147 27L165 55
+      L201 22L215 55L255 39L246 72
+      L279 72L258 137L238 90
+      L209 104L175 75L140 110
+      L118 101Z"
+      fill="#393243" stroke="#242132"
+      stroke-width="4"/>
+    `:`
+      <path d="M103 139Q80 61 135 40
+      Q195 13 247 59
+      Q277 86 255 139
+      L238 99Q199 112 142 77
+      Q126 121 103 139Z"
+      fill="#44362e" stroke="${outline}"
+      stroke-width="${width}"/>
+    `}
+
+    <path d="M125 127Q145 116 165 128
+      M195 128Q215 116 235 127"
+      fill="none" stroke="#49362f"
+      stroke-width="6" stroke-linecap="round"/>
+
+    <ellipse cx="146" cy="150"
+      rx="${eyes}" ry="${anime?25:17}"
+      fill="${plush?"#4d3932":"#fff"}"
+      stroke="${outline}"
+      stroke-width="${width}"/>
+
+    <ellipse cx="214" cy="150"
+      rx="${eyes}" ry="${anime?25:17}"
+      fill="${plush?"#4d3932":"#fff"}"
+      stroke="${outline}"
+      stroke-width="${width}"/>
+
+    ${plush?`
+      <circle cx="142" cy="145" r="3" fill="#fff"/>
+      <circle cx="210" cy="145" r="3" fill="#fff"/>
+    `:`
+      <ellipse cx="147" cy="152"
+        rx="${anime?11:9}" ry="${anime?17:10}"
+        fill="${cyber?"#64dfeb":"#765347"}"/>
+
+      <ellipse cx="213" cy="152"
+        rx="${anime?11:9}" ry="${anime?17:10}"
+        fill="${cyber?"#64dfeb":"#765347"}"/>
+
+      <circle cx="147" cy="152" r="5" fill="#29232b"/>
+      <circle cx="213" cy="152" r="5" fill="#29232b"/>
+
+      <circle cx="143" cy="146" r="4" fill="#fff"/>
+      <circle cx="209" cy="146" r="4" fill="#fff"/>
+    `}
+
+    <path d="M178 154L171 178Q180 185 188 178"
+      fill="none" stroke="#a56e55"
+      stroke-width="3" stroke-linecap="round"/>
+
+    <path d="M154 192Q180 212 206 192"
+      fill="none" stroke="#713e39"
+      stroke-width="${plush?3:5}"
+      stroke-linecap="round"/>
+
+    ${plush?`
+      <path d="M110 108V174
+        Q120 224 180 230
+        Q240 224 250 174V108"
+        fill="none" stroke="#a3725c"
+        stroke-width="2" stroke-dasharray="4 5"/>
+
+      <path d="M180 245V330"
+        stroke="#d4c5b5" stroke-width="2"
+        stroke-dasharray="4 6"/>
+    `:""}
+
+    ${toy?`
+      <circle cx="101" cy="269" r="19"
+        fill="#35445c" stroke="#9caaba"
+        stroke-width="3"/>
+
+      <circle cx="259" cy="269" r="19"
+        fill="#35445c" stroke="#9caaba"
+        stroke-width="3"/>
+
+      <path d="M121 302H239"
+        stroke="#293a52" stroke-width="4"/>
+    `:""}
+
+    ${cyber?`
+      <path d="M124 148H169
+        M191 148H236
+        M169 148L191 148"
+        stroke="#6de4f5"
+        stroke-width="4" opacity=".8"/>
+
+      <path d="M80 310L132 245
+        M280 310L228 245"
+        fill="none" stroke="#ed6bb9"
+        stroke-width="4"/>
+    `:""}
+  `;
+}
+
+function builtinPreview(style){
+
+  if(style==="Space Minion"){
+    return svgImage(`
+      <circle cx="291" cy="57" r="47"
+        fill="#8d91c8" opacity=".7"/>
+      <ellipse cx="291" cy="57" rx="76" ry="15"
+        transform="rotate(-27 291 57)"
+        fill="none" stroke="#b5b6d8"
+        stroke-width="6"/>
+
+      ${[[30,45],[70,100],[309,133],[47,280],
+        [325,281],[26,178],[200,22]].map(([x,y])=>
+          starShape(x,y,5,"#e3e8ff")
+        ).join("")}
+
+      ${minionBody("#d7dce6")}
+
+      <circle cx="180" cy="123" r="93"
+        fill="#a6dfff" fill-opacity=".08"
+        stroke="#dbe9f2" stroke-width="6"/>
+
+      <path d="M111 84Q132 44 180 39"
+        fill="none" stroke="#fff"
+        stroke-width="6" opacity=".5"
+        stroke-linecap="round"/>
+    `,"#27325e","#080d22");
+  }
+
+  if(style==="Award Winner Minion"){
+    return svgImage(`
+      <path d="M0 0H85L155 300H40Z"
+        fill="#e5bf73" opacity=".12"/>
+      <path d="M360 0H275L205 300H320Z"
+        fill="#e5bf73" opacity=".12"/>
+
+      ${starShape(50,55,22,"#d9b879")}
+      ${starShape(310,73,18,"#d9b879")}
+
+      <path d="M0 320H360V360H0Z"
+        fill="#33291d"/>
+
+      ${minionBody("#30343e")}
+
+      <rect x="269" y="245" width="13" height="55"
+        rx="4" fill="#d9b879"/>
+
+      <rect x="250" y="294" width="51" height="13"
+        rx="3" fill="#a78346"/>
+
+      ${starShape(275,220,43,"#f1cf7d")}
+      ${starShape(275,220,29,"#d5a44c")}
+    `,"#47351e","#110e14");
+  }
+
+  if(style==="Vacation Minion"){
+    return svgImage(`
+      <circle cx="281" cy="67" r="42" fill="#f7da8e"/>
+
+      <path d="M0 190Q90 160 180 190
+        T360 190V280H0Z"
+        fill="#60b4bb"/>
+
+      <path d="M0 243Q90 222 180 243
+        T360 243V360H0Z"
+        fill="#e8ce9c"/>
+
+      <path d="M44 242Q80 144 64 60"
+        fill="none" stroke="#8b6241"
+        stroke-width="13"/>
+
+      <path d="M64 60Q15 14 0 70
+        Q35 51 64 60
+        Q35 4 18 11
+        Q59 6 64 60
+        Q108 14 151 47
+        Q104 45 64 60
+        Q117 65 130 106
+        Q90 83 64 60"
+        fill="#387d70"/>
+
+      ${minionBody("#6597ab")}
+    `,"#8dcbd8","#d7c28f");
+  }
+
+  if(style==="Action Figure"){
+    return svgImage(`
+      <rect x="32" y="18" width="296" height="326"
+        rx="24" fill="#61738e"
+        stroke="#c5cfde" stroke-width="4"/>
+
+      <rect x="47" y="42" width="266" height="286"
+        rx="32" fill="#1c2b43"/>
+
+      <g transform="translate(20 14) scale(.89)">
+        ${humanArt(style)}
+      </g>
+
+      <path d="M55 61H90V302H55Z"
+        fill="#fff" opacity=".09"/>
+    `,"#2f4664","#151f30");
+  }
+
+  if(style==="Cyberpunk"){
+    return svgImage(`
+      ${[0,1,2,3,4,5].map(i=>`
+        <rect x="${i*64}" y="${100+(i%3)*28}"
+          width="48" height="225"
+          fill="#16243d" stroke="#6572b0"/>
+
+        <path d="M${i*64+12} 140V300"
+          stroke="${i%2?"#ed6bb9":"#6de4f5"}"
+          stroke-width="4" opacity=".5"/>
+      `).join("")}
+
+      ${humanArt(style)}
+    `,"#44275f","#10192e");
+  }
+
+  if(style==="Battle Anime Hero"){
+    return svgImage(`
+      ${Array.from({length:16},(_,i)=>`
+        <path d="M180 180L165 -45L195 -45Z"
+          transform="rotate(${i*22.5} 180 180)"
+          fill="#f2dc8e" opacity=".12"/>
+      `).join("")}
+
+      <circle cx="180" cy="165" r="134"
+        fill="none" stroke="#efd07b"
+        stroke-width="10" opacity=".45"/>
+
+      ${humanArt(style)}
+
+      <path d="M35 310L77 250L48 205
+        M325 310L283 250L312 205"
+        fill="none" stroke="#f3e5ae"
+        stroke-width="5"/>
+    `,"#4c497e","#223048");
+  }
+
+  if(style==="Plush Toy"){
+    return svgImage(`
+      <circle cx="180" cy="165" r="137"
+        fill="#e5c9a9" opacity=".2"/>
+
+      ${[[43,70],[310,65],[310,280],[45,280]].map(
+        ([x,y])=>starShape(x,y,14,"#d9b879")
+      ).join("")}
+
+      ${humanArt(style)}
+    `,"#655646","#2c3643");
+  }
+
+  if(style==="Classic Cartoon"){
+    return svgImage(`
+      <circle cx="180" cy="177" r="145"
+        fill="#e5bd75"/>
+
+      <circle cx="180" cy="177" r="119"
+        fill="#8cbdc4"/>
+
+      ${humanArt(style)}
+    `,"#52788b","#26384d");
+  }
+
+  if(style==="Anime Avatar"){
+    return svgImage(`
+      ${[0,1,2,3,4].map(i=>`
+        <rect x="${i*76}" y="${125+(i%2)*25}"
+          width="60" height="235"
+          fill="#7b779e" opacity=".35"/>
+      `).join("")}
+
+      <circle cx="280" cy="64" r="35"
+        fill="#edd1bd" opacity=".85"/>
+
+      ${humanArt(style)}
+    `,"#786b9b","#2f4167");
+  }
+
+  return svgImage(`
+    <ellipse cx="180" cy="145" rx="140" ry="130"
+      fill="url(#light)"/>
+
+    ${humanArt("3D Cartoon")}
+  `,"#61788f","#24374f");
+}
+
+const BUILTIN=Object.fromEntries(
+  STYLES.map(style=>[style,builtinPreview(style)])
+);
+
+// =====================================
 // GENERAL HELPERS
-// ===================================
+// =====================================
 
 function say(message){
-  $("status").textContent = message;
+  $("status").textContent=message;
 }
 
 function adminSay(message){
-  $("adminStatus").textContent = message;
+  $("adminStatus").textContent=message;
 }
 
 function qaSay(message){
-  $("qaStatus").textContent = message;
+  $("qaStatus").textContent=message;
 }
 
 function fill(id,values){
-  const el = $(id);
+  const el=$(id);
   el.replaceChildren();
 
   values.forEach(value=>{
-    const option = document.createElement("option");
+    const option=document.createElement("option");
 
-    option.value = value;
-    option.textContent = value;
-
+    option.value=value;
+    option.textContent=value;
     el.append(option);
   });
 }
@@ -1753,84 +2381,72 @@ function slug(value){
     .replace(/^-|-$/g,"");
 }
 
-function staticPreview(style){
-  return "/previews/" + slug(style) + ".jpg";
-}
-
 function mkButton(label,callback,secondary=true){
-  const b = document.createElement("button");
+  const b=document.createElement("button");
 
-  b.type = "button";
-  b.textContent = label;
+  b.type="button";
+  b.textContent=label;
 
-  if(secondary) b.className = "secondary";
+  if(secondary)b.className="secondary";
 
-  b.onclick = callback;
-
+  b.onclick=callback;
   return b;
 }
 
 function addText(parent,tag,value,className){
-  const el = document.createElement(tag);
+  const el=document.createElement(tag);
+  el.textContent=value;
 
-  el.textContent = value;
-
-  if(className) el.className = className;
+  if(className)el.className=className;
 
   parent.append(el);
-
   return el;
 }
 
 function readNumber(id,min,max){
-  const n = Number($(id).value);
+  const n=Number($(id).value);
 
-  if(!Number.isInteger(n) || n<min || n>max){
-    throw new Error(
-      "Invalid setting: " + id
-    );
+  if(!Number.isInteger(n)||n<min||n>max){
+    throw new Error("Invalid setting: "+id);
   }
 
   return n;
 }
 
 function dollars(cents){
-  return "$" + (Number(cents)/100).toFixed(2);
+  return "$"+(Number(cents)/100).toFixed(2);
+}
+
+function extension(blob){
+  return blob.type==="image/png"?"png":"jpg";
 }
 
 function csvCell(value){
-  let s = String(value ?? "");
+  let s=String(value??"");
 
-  if(/^\s*[=+\-@]/.test(s)){
-    s = "'" + s;
-  }
+  if(/^\s*[=+\-@]/.test(s))s="'"+s;
 
-  return '"' + s.replace(/"/g,'""') + '"';
+  return '"'+s.replace(/"/g,'""')+'"';
 }
 
 function downloadBlob(blob,filename){
-  const url = URL.createObjectURL(blob);
+  const url=URL.createObjectURL(blob);
 
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = filename;
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=filename;
 
   document.body.append(a);
-
   a.click();
   a.remove();
 
-  setTimeout(
-    ()=>URL.revokeObjectURL(url),
-    30000
-  );
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 
 function exportCSV(rows,filename){
-  const csv = rows
-    .map(row=>row.map(csvCell).join(","))
-    .join("\r\n");
+  const csv=rows.map(
+    row=>row.map(csvCell).join(",")
+  ).join("\r\n");
 
   downloadBlob(
     new Blob(
@@ -1841,42 +2457,30 @@ function exportCSV(rows,filename){
   );
 }
 
-function extension(blob){
-  return blob.type === "image/png"
-    ? "png" : "jpg";
+// =====================================
+// API COMMUNICATION
+// =====================================
+
+async function post(payload){
+  return fetch("/api/transform",{
+    method:"POST",
+    credentials:"same-origin",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(payload)
+  });
 }
 
-// ===================================
-// API COMMUNICATION
-// ===================================
-
 async function requestJSON(payload){
-  const response = await fetch(
-    "/api/transform",
-    {
-      method:"POST",
-
-      credentials:"same-origin",
-
-      headers:{
-        "Content-Type":"application/json"
-      },
-
-      body:JSON.stringify(payload)
-    }
-  );
-
-  const data = await response.json()
-    .catch(()=>({}));
+  const response=await post(payload);
+  const data=await response.json().catch(()=>({}));
 
   if(!response.ok){
-    const error = new Error(
-      data.error || "Request failed."
+    const error=new Error(
+      data.error||"Request failed."
     );
 
-    error.status = response.status;
-    error.data = data;
-
+    error.status=response.status;
+    error.data=data;
     throw error;
   }
 
@@ -1884,52 +2488,35 @@ async function requestJSON(payload){
 }
 
 async function generateRequest(payload){
-  const response = await fetch(
-    "/api/transform",
-    {
-      method:"POST",
-
-      credentials:"same-origin",
-
-      headers:{
-        "Content-Type":"application/json"
-      },
-
-      body:JSON.stringify(payload)
-    }
-  );
+  const response=await post(payload);
 
   if(!response.ok){
-    const data = await response.json()
-      .catch(()=>({}));
+    const data=await response.json().catch(()=>({}));
 
-    const error = new Error(
-      data.error || "Generation failed."
+    const error=new Error(
+      data.error||"Generation failed."
     );
 
-    error.status = response.status;
-    error.diagnostics = data.diagnostics || {};
-    error.data = data;
+    error.status=response.status;
+    error.diagnostics=data.diagnostics||{};
+    error.data=data;
 
     throw error;
   }
 
-  const blob = await response.blob();
+  const blob=await response.blob();
 
   if(!/^image\/(jpeg|png)$/.test(blob.type)){
     throw new Error("Invalid image response.");
   }
 
-  return {
-    blob,
-    headers:response.headers
-  };
+  return {blob,headers:response.headers};
 }
 
 async function loadPublic(){
-  const response = await fetch(
-    "/api/transform?event=" +
-      encodeURIComponent(currentEvent),
+  const response=await fetch(
+    "/api/transform?event="+
+    encodeURIComponent(currentEvent),
     {
       credentials:"same-origin",
       cache:"no-store"
@@ -1937,138 +2524,118 @@ async function loadPublic(){
   );
 
   if(!response.ok){
+    throw new Error("Could not load the studio.");
+  }
+
+  const data=await response.json();
+
+  if(data.version!==VERSION){
     throw new Error(
-      "Could not load the studio."
+      "Frontend/backend version mismatch. Expected "+
+      VERSION+", received "+data.version
     );
   }
 
-  const data = await response.json();
-
-  if(data.version !== VERSION){
-    throw new Error(
-      "Frontend/backend version mismatch. " +
-      "Expected " + VERSION +
-      ", received " + data.version
-    );
-  }
-
-  config = data.event;
-  previews = data.previews || {};
-  styleBackgrounds = data.styleBackgrounds || {};
-  pass = data.pass || pass;
-  boothEnabled = data.enabled === true;
+  config=data.event;
+  previews=data.previews||{};
+  styleBackgrounds=data.styleBackgrounds||{};
+  pass=data.pass||pass;
+  boothEnabled=data.enabled===true;
 
   applyBranding();
   renderPass();
   updateGuest();
 }
 
-// ===================================
+// =====================================
 // GUEST PASS
-// ===================================
+// =====================================
 
 function renderPass(){
-  const remaining = Math.max(
-    0,Number(pass.credits)||0
-  );
+  const remaining=Math.max(0,Number(pass.credits)||0);
 
-  $("creditCount").textContent =
-    remaining + " credit" +
-    (remaining===1?"":"s");
+  $("creditCount").textContent=
+    String(remaining).padStart(2,"0");
 
-  $("passInfo").textContent =
-    pass.passesUsed + " of " +
-    pass.maxPasses +
-    " device passes redeemed · " +
-    pass.deviceUsed + " of " +
-    pass.deviceCap +
-    " generation attempts used";
+  $("passInfo").textContent=
+    remaining+" credit"+(remaining===1?"":"s")+
+    " available · "+pass.passesUsed+" of "+
+    pass.maxPasses+" device passes redeemed";
 
   $("creditBars").replaceChildren();
 
-  const bars = Math.min(
-    20,
-    Math.max(
-      1,
-      Number(pass.deviceCap)||1
-    )
+  const bars=Math.min(
+    20,Math.max(1,Number(pass.deviceCap)||1)
   );
 
   for(let i=0;i<bars;i++){
-    const bar = document.createElement("span");
+    const bar=document.createElement("span");
 
-    if(i<remaining){
-      bar.classList.add("available");
-    }
+    if(i<remaining)bar.classList.add("available");
 
     $("creditBars").append(bar);
   }
 
-  $("redeemPanel").hidden = remaining>0;
+  $("redeemPanel").hidden=remaining>0;
 }
 
 async function redeemGuest(code){
   if(!/^[A-Za-z0-9_-]{32}$/.test(code)){
-    throw new Error(
-      "Enter a valid guest pass code."
-    );
+    throw new Error("Enter a valid guest pass code.");
   }
 
-  const data = await requestJSON({
+  const data=await requestJSON({
     action:"redeem",
     event:currentEvent,
     pass:code
   });
 
-  pass = data.pass;
+  pass=data.pass;
 
-  $("passInput").value = "";
-  pendingPass = "";
+  $("passInput").value="";
+  pendingPass="";
 
   renderPass();
   say("Guest pass activated.");
 }
 
-$("redeemButton").onclick = async()=>{
-  if(busy) return;
+$("redeemButton").onclick=async()=>{
+  if(busy)return;
 
-  busy = true;
+  busy=true;
   updateGuest();
 
   try{
-    await redeemGuest(
-      $("passInput").value.trim()
-    );
+    await redeemGuest($("passInput").value.trim());
   }catch(error){
     say(error.message);
   }finally{
-    busy = false;
+    busy=false;
     updateGuest();
   }
 };
 
-// ===================================
+// =====================================
 // CHARACTER CARDS
-// ===================================
+// =====================================
 
 function styleCategory(style){
   return style.includes("Minion")
-    ? "minions" : "other";
+    ?"minions":"other";
 }
 
 function renderStyles(){
-  const allowed = config.activeStyles || STYLES;
+  const allowed=config.activeStyles||STYLES;
 
   if(!allowed.includes(selectedStyle)){
-    selectedStyle = allowed.includes(config.style)
-      ? config.style
-      : allowed[0] || "";
+    selectedStyle=allowed.includes(config.style)
+      ?config.style:allowed[0]||"";
   }
 
   if(!allowed.some(
     s=>styleCategory(s)===category
   )){
-    category = styleCategory(selectedStyle);
+    category=styleCategory(selectedStyle);
   }
 
   $("styleCards").replaceChildren();
@@ -2076,91 +2643,73 @@ function renderStyles(){
   document.querySelectorAll(
     "#collections button"
   ).forEach(button=>{
-    const name = button.dataset.category;
 
-    button.classList.toggle(
-      "active",
-      category===name
-    );
+    const name=button.dataset.category;
 
-    button.hidden = !allowed.some(
+    button.classList.toggle("active",category===name);
+
+    button.hidden=!allowed.some(
       s=>styleCategory(s)===name
     );
   });
 
   STYLES.filter(
-    s=>allowed.includes(s) &&
-      styleCategory(s)===category
+    style=>allowed.includes(style)&&
+      styleCategory(style)===category
   ).forEach(style=>{
 
-    const button = document.createElement("button");
+    const button=document.createElement("button");
 
-    button.type = "button";
-    button.className = "styleCard";
+    button.type="button";
+    button.className="styleCard";
 
     button.classList.toggle(
-      "selected",
-      style===selectedStyle
+      "selected",style===selectedStyle
     );
 
     button.setAttribute(
-      "aria-pressed",
-      String(style===selectedStyle)
+      "aria-pressed",String(style===selectedStyle)
     );
 
-    const media = document.createElement("span");
+    const media=document.createElement("span");
+    media.className="cardMedia";
 
-    media.className = "cardMedia";
+    const image=document.createElement("img");
 
-    const image = document.createElement("img");
+    image.alt=style+" illustrative example";
+    image.loading="lazy";
 
-    image.alt = style + " example";
-    image.loading = "lazy";
-
-    image.onerror = ()=>{
-      image.remove();
-
-      const fallback =
-        document.createElement("span");
-
-      fallback.className = "placeholder";
-
-      fallback.textContent = style
-        .split(" ")
-        .map(s=>s[0])
-        .join("");
-
-      media.append(fallback);
+    image.onerror=()=>{
+      image.onerror=null;
+      image.src=BUILTIN[style];
     };
 
-    image.src =
-      previews[style] ||
-      staticPreview(style);
+    image.src=previews[style]||BUILTIN[style];
 
     media.append(image);
+    button.append(media);
 
-    const label = document.createElement("span");
+    addText(button,"span",style,"cardLabel");
 
-    label.className = "cardLabel";
-    label.textContent = style;
+    if(style===selectedStyle){
+      addText(button,"span","✓","selectedMark");
+    }
 
-    button.append(media,label);
-
-    button.onclick = ()=>{
+    button.onclick=()=>{
       if(busy||counting||openingCamera)return;
 
-      selectedStyle = style;
+      selectedStyle=style;
       renderStyles();
     };
 
     $("styleCards").append(button);
   });
 
-  $("selectedStyle").textContent =
-    selectedStyle + " · " +
+  $("selectedStyle").textContent=
+    "Selected: "+selectedStyle+" · "+
     (
-      styleBackgrounds[selectedStyle] ||
-      "Automatic environment"
+      styleBackgrounds[selectedStyle]||
+      "Automatic background"
     );
 
   updateGuest();
@@ -2169,17 +2718,18 @@ function renderStyles(){
 document.querySelectorAll(
   "#collections button"
 ).forEach(button=>{
-  button.onclick = ()=>{
+
+  button.onclick=()=>{
     if(busy||counting||openingCamera)return;
 
-    category = button.dataset.category;
+    category=button.dataset.category;
 
-    const allowed = config.activeStyles || STYLES;
+    const allowed=config.activeStyles||STYLES;
 
     if(styleCategory(selectedStyle)!==category){
-      selectedStyle = allowed.find(
+      selectedStyle=allowed.find(
         s=>styleCategory(s)===category
-      ) || selectedStyle;
+      )||selectedStyle;
     }
 
     renderStyles();
@@ -2187,43 +2737,34 @@ document.querySelectorAll(
 });
 
 function applyBranding(){
-  $("eventName").textContent =
-    config.name;
+  $("eventName").textContent=config.name;
 
-  $("logo").hidden = !config.logo;
+  $("logo").hidden=!config.logo;
 
   if(config.logo){
-    $("logo").src = config.logo;
+    $("logo").src=config.logo;
   }else{
     $("logo").removeAttribute("src");
   }
 
-  if(
-    !(config.activeStyles||[])
-      .includes(selectedStyle)
-  ){
-    selectedStyle = config.style;
+  if(!(config.activeStyles||[]).includes(selectedStyle)){
+    selectedStyle=config.style;
   }
 
-  category = styleCategory(selectedStyle);
+  category=styleCategory(selectedStyle);
 
-  $("frame").value =
-    FRAMES[config.frame]
-      ? config.frame
-      : "Hollywood";
+  $("frame").value=FRAMES[config.frame]
+    ?config.frame:"Hollywood";
 
   renderStyles();
 }
 
 function updateGuest(){
-  const locked =
-    busy || counting || openingCamera;
+  const locked=busy||counting||openingCamera;
 
-  const missing = [];
+  const missing=[];
 
-  if(!photo){
-    missing.push("capture or upload a selfie");
-  }
+  if(!photo)missing.push("capture or upload a selfie");
 
   if(!$("consent").checked){
     missing.push("confirm consent");
@@ -2233,88 +2774,80 @@ function updateGuest(){
     missing.push("activate a guest pass");
   }
 
-  if(stream){
-    missing.push("finish camera capture");
-  }
+  if(stream)missing.push("finish camera capture");
 
-  $("generate").disabled =
-    locked ||
-    !boothEnabled ||
-    !selectedStyle ||
-    missing.length>0;
+  $("generate").disabled=
+    locked||!boothEnabled||
+    !selectedStyle||missing.length>0;
 
-  $("requirements").textContent =
+  $("requirements").textContent=
     !boothEnabled
-      ? "The studio is currently offline."
-      : missing.length
-        ? "To continue: "+missing.join(", ")+"."
-        : "Ready. This uses one generation credit.";
+      ?"The studio is currently offline."
+      :missing.length
+        ?"To continue: "+missing.join(", ")+"."
+        :"Ready. This uses one generation credit.";
 
   [
-    "start","capture","upload",
-    "deviceCamera","group","consent",
-    "redeemButton","passInput","share",
-    "reframe","printDownload","printButton",
-    "saveResult","newStyle","reset",
-    "clearGallery"
-  ].forEach(id=>{
-    $(id).disabled = locked;
-  });
+    "start","capture","upload","deviceCamera",
+    "group","consent","redeemButton","passInput",
+    "share","reframe","printDownload",
+    "printButton","saveResult","newStyle",
+    "reset","clearGallery"
+  ].forEach(id=>$(id).disabled=locked);
 
   document.querySelectorAll(
     "#styleCards button,#collections button"
-  ).forEach(button=>{
-    button.disabled = locked;
-  });
+  ).forEach(b=>b.disabled=locked);
 }
 
-// ===================================
+// =====================================
 // IMAGE PROCESSING
-// ===================================
+// =====================================
 
 function decodeImage(source){
   return new Promise((resolve,reject)=>{
-    const img = new Image();
 
-    const owned = source instanceof Blob;
+    const img=new Image();
 
-    const url = owned
-      ? URL.createObjectURL(source)
-      : source;
+    const owned=source instanceof Blob;
 
-    img.onload = ()=>{
+    const url=owned
+      ?URL.createObjectURL(source):source;
+
+    img.onload=()=>{
       if(owned)URL.revokeObjectURL(url);
       resolve(img);
     };
 
-    img.onerror = ()=>{
+    img.onerror=()=>{
       if(owned)URL.revokeObjectURL(url);
       reject(new Error("Image decode failed."));
     };
 
-    img.src = url;
+    img.src=url;
   });
 }
 
 function canvasBlob(canvas,quality=.95){
   return new Promise((resolve,reject)=>{
+
     canvas.toBlob(
       blob=>blob
-        ? resolve(blob)
-        : reject(new Error("Image encoding failed.")),
-      "image/jpeg",
-      quality
+        ?resolve(blob)
+        :reject(new Error("Image encoding failed.")),
+      "image/jpeg",quality
     );
   });
 }
 
 function asDataUrl(blob){
   return new Promise((resolve,reject)=>{
-    const reader = new FileReader();
 
-    reader.onload = ()=>resolve(reader.result);
+    const reader=new FileReader();
 
-    reader.onerror = ()=>reject(
+    reader.onload=()=>resolve(reader.result);
+
+    reader.onerror=()=>reject(
       new Error("Could not read image.")
     );
 
@@ -2323,10 +2856,10 @@ function asDataUrl(blob){
 }
 
 async function compressPhoto(canvas){
-  let blob = await canvasBlob(canvas,.92);
+  let blob=await canvasBlob(canvas,.92);
 
   if(blob.size>2000000){
-    blob = await canvasBlob(canvas,.82);
+    blob=await canvasBlob(canvas,.82);
   }
 
   if(blob.size>2000000){
@@ -2338,34 +2871,26 @@ async function compressPhoto(canvas){
 
 async function resizePhoto(file){
   if(file.size>20*1024*1024){
-    throw new Error(
-      "Choose a photograph under 20 MB."
-    );
+    throw new Error("Choose a photo under 20 MB.");
   }
 
-  const img = await decodeImage(file);
+  const img=await decodeImage(file);
 
-  const scale = Math.min(
-    1,
-    1600 / Math.max(
-      img.naturalWidth,
-      img.naturalHeight
-    )
+  const scale=Math.min(
+    1,1600/Math.max(img.naturalWidth,img.naturalHeight)
   );
 
-  const canvas = document.createElement("canvas");
+  const canvas=document.createElement("canvas");
 
-  canvas.width = Math.max(
-    1,
-    Math.round(img.naturalWidth*scale)
+  canvas.width=Math.max(
+    1,Math.round(img.naturalWidth*scale)
   );
 
-  canvas.height = Math.max(
-    1,
-    Math.round(img.naturalHeight*scale)
+  canvas.height=Math.max(
+    1,Math.round(img.naturalHeight*scale)
   );
 
-  const ctx = canvas.getContext("2d");
+  const ctx=canvas.getContext("2d");
 
   ctx.fillStyle="#fff";
   ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -2377,21 +2902,16 @@ async function resizePhoto(file){
   return compressPhoto(canvas);
 }
 
-async function smallImage(
-  source,maxSize,maxLength,alpha=false
-){
+async function smallImage(source,maxSize,maxLength,alpha=false){
   if(source instanceof Blob &&
      source.size>20*1024*1024){
     throw new Error("Image too large.");
   }
 
-  const img = await decodeImage(source);
+  const img=await decodeImage(source);
 
-  const scale = Math.min(
-    1,maxSize/Math.max(
-      img.naturalWidth,
-      img.naturalHeight
-    )
+  const scale=Math.min(
+    1,maxSize/Math.max(img.naturalWidth,img.naturalHeight)
   );
 
   const canvas=document.createElement("canvas");
@@ -2408,19 +2928,14 @@ async function smallImage(
 
   if(!alpha){
     ctx.fillStyle="#151519";
-
-    ctx.fillRect(
-      0,0,canvas.width,canvas.height
-    );
+    ctx.fillRect(0,0,canvas.width,canvas.height);
   }
 
-  ctx.drawImage(
-    img,0,0,canvas.width,canvas.height
-  );
+  ctx.drawImage(img,0,0,canvas.width,canvas.height);
 
-  let data = alpha
-    ? canvas.toDataURL("image/png")
-    : canvas.toDataURL("image/jpeg",.82);
+  let data=alpha
+    ?canvas.toDataURL("image/png")
+    :canvas.toDataURL("image/jpeg",.82);
 
   if(data.length>maxLength){
     data=canvas.toDataURL("image/jpeg",.55);
@@ -2433,9 +2948,9 @@ async function smallImage(
   return data;
 }
 
-// ===================================
+// =====================================
 // CAMERA
-// ===================================
+// =====================================
 
 function stopCamera(){
   cameraToken++;
@@ -2443,9 +2958,7 @@ function stopCamera(){
   counting=false;
 
   if(stream){
-    stream.getTracks().forEach(
-      track=>track.stop()
-    );
+    stream.getTracks().forEach(t=>t.stop());
     stream=null;
   }
 
@@ -2459,11 +2972,9 @@ function stopCamera(){
 }
 
 function clearObjectUrls(){
-  [photoUrl,resultUrl,printUrl].forEach(
-    url=>{
-      if(url)URL.revokeObjectURL(url);
-    }
-  );
+  [photoUrl,resultUrl,printUrl].forEach(url=>{
+    if(url)URL.revokeObjectURL(url);
+  });
 
   photoUrl=resultUrl=printUrl=null;
 }
@@ -2473,15 +2984,13 @@ function setPhoto(blob){
   clearObjectUrls();
 
   photo=blob;
-  rawResult=null;
-  finishedPhoto=null;
+  rawResult=finishedPhoto=null;
 
   photoUrl=URL.createObjectURL(blob);
 
   $("preview").src=photoUrl;
   $("preview").hidden=false;
   $("welcome").hidden=true;
-
   $("consent").checked=false;
 
   $("captureScreen").hidden=false;
@@ -2502,15 +3011,14 @@ $("start").onclick=async()=>{
   updateGuest();
 
   try{
-    const next=await navigator.mediaDevices
-      .getUserMedia({
-        video:{
-          facingMode:"user",
-          width:{ideal:1920},
-          height:{ideal:1080}
-        },
-        audio:false
-      });
+    const next=await navigator.mediaDevices.getUserMedia({
+      video:{
+        facingMode:"user",
+        width:{ideal:1920},
+        height:{ideal:1080}
+      },
+      audio:false
+    });
 
     if(token!==cameraToken){
       next.getTracks().forEach(t=>t.stop());
@@ -2521,7 +3029,6 @@ $("start").onclick=async()=>{
 
     $("camera").srcObject=stream;
     $("camera").hidden=false;
-
     $("preview").hidden=true;
     $("welcome").hidden=true;
     $("capture").hidden=false;
@@ -2530,9 +3037,7 @@ $("start").onclick=async()=>{
     say("Camera ready.");
 
   }catch{
-    say(
-      "Camera unavailable. Try uploading a selfie."
-    );
+    say("Camera unavailable. Try uploading a selfie.");
   }finally{
     openingCamera=false;
     updateGuest();
@@ -2553,6 +3058,7 @@ $("capture").onclick=async()=>{
 
   counting=true;
   $("countdown").hidden=false;
+
   updateGuest();
 
   try{
@@ -2560,28 +3066,19 @@ $("capture").onclick=async()=>{
       if(token!==countToken||!stream)return;
 
       $("countdown").textContent=i;
-
       await sleep(1000);
     }
 
     if(token!==countToken||!stream)return;
 
     const scale=Math.min(
-      1,1600/Math.max(
-        video.videoWidth,
-        video.videoHeight
-      )
+      1,1600/Math.max(video.videoWidth,video.videoHeight)
     );
 
     const canvas=document.createElement("canvas");
 
-    canvas.width=Math.round(
-      video.videoWidth*scale
-    );
-
-    canvas.height=Math.round(
-      video.videoHeight*scale
-    );
+    canvas.width=Math.round(video.videoWidth*scale);
+    canvas.height=Math.round(video.videoHeight*scale);
 
     canvas.getContext("2d").drawImage(
       video,0,0,canvas.width,canvas.height
@@ -2589,9 +3086,7 @@ $("capture").onclick=async()=>{
 
     const blob=await compressPhoto(canvas);
 
-    if(token===countToken){
-      setPhoto(blob);
-    }
+    if(token===countToken)setPhoto(blob);
 
   }catch(error){
     say(error.message);
@@ -2618,7 +3113,9 @@ $("upload").onclick=()=>$("file").click();
 $("deviceCamera").onclick=()=>$("mobile").click();
 
 ["file","mobile"].forEach(id=>{
+
   $(id).onchange=async e=>{
+
     const file=e.target.files?.[0];
 
     if(!file||busy)return;
@@ -2640,9 +3137,9 @@ $("deviceCamera").onclick=()=>$("mobile").click();
 
 $("consent").onchange=updateGuest;
 
-// ===================================
-// GUEST IMAGE GENERATION
-// ===================================
+// =====================================
+// GUEST GENERATION
+// =====================================
 
 $("generate").onclick=async()=>{
   updateGuest();
@@ -2650,7 +3147,7 @@ $("generate").onclick=async()=>{
   if($("generate").disabled)return;
 
   if(!confirm(
-    "Generate " + selectedStyle +
+    "Generate "+selectedStyle+
     " using one character credit?"
   ))return;
 
@@ -2672,13 +3169,10 @@ $("generate").onclick=async()=>{
       group:$("group").checked
     });
 
-    const creditHeader =
-      result.headers.get("X-Studio-Credits");
+    const credits=result.headers.get("X-Studio-Credits");
 
-    if(creditHeader!==null){
-      pass.credits=Math.max(
-        0,Number(creditHeader)
-      );
+    if(credits!==null){
+      pass.credits=Math.max(0,Number(credits));
     }
 
     await decodeImage(result.blob);
@@ -2686,6 +3180,7 @@ $("generate").onclick=async()=>{
     rawResult=result.blob;
 
     $("resultTitle").textContent=selectedStyle;
+
     $("layout").value="clean";
     $("orientation").value="native";
 
@@ -2696,22 +3191,11 @@ $("generate").onclick=async()=>{
 
     say("Your character is ready.");
 
-    window.scrollTo({
-      top:0,
-      behavior:"smooth"
-    });
+    window.scrollTo({top:0,behavior:"smooth"});
 
   }catch(error){
-    say(
-      error.message +
-      " No automatic retry was made."
-    );
-
-    // If generation failed after reservation,
-    // the credit remains consumed.
+    say(error.message+" No automatic retry was made.");
   }finally{
-
-    // Always reconcile with server-side credits.
 
     try{
       await loadPublic();
@@ -2720,8 +3204,8 @@ $("generate").onclick=async()=>{
       pass.credits=0;
 
       say(
-        "Unable to verify remaining credits. " +
-        "Refresh the page before generating again."
+        "Unable to verify remaining credits. "+
+        "Refresh before generating again."
       );
     }
 
@@ -2734,30 +3218,25 @@ $("generate").onclick=async()=>{
   }
 };
 
-// ===================================
-// SOUVENIR RENDERING
-// ===================================
+// =====================================
+// ORIGINAL SOUVENIR TEMPLATES
+// =====================================
 
 function contain(ctx,img,x,y,w,h){
   const iw=img.naturalWidth||img.width;
   const ih=img.naturalHeight||img.height;
 
   const scale=Math.min(w/iw,h/ih);
-
   const dw=iw*scale;
   const dh=ih*scale;
 
   ctx.drawImage(
-    img,
-    x+(w-dw)/2,
-    y+(h-dh)/2,
-    dw,dh
+    img,x+(w-dw)/2,y+(h-dh)/2,dw,dh
   );
 }
 
 function drawText(
-  ctx,value,x,y,max,size,color,
-  family="Arial"
+  ctx,value,x,y,max,size,color,family="Arial"
 ){
   let s=Math.max(12,Math.round(size));
 
@@ -2790,7 +3269,6 @@ function star(ctx,x,y,r,color){
 
   for(let i=0;i<10;i++){
     const angle=-Math.PI/2+i*Math.PI/5;
-
     const radius=i%2?r*.42:r;
 
     const px=x+Math.cos(angle)*radius;
@@ -2811,16 +3289,10 @@ async function renderPhoto(printMode=false){
   }
 
   const layout=$("layout").value;
-
   const orientation=$("orientation").value;
-
   const frame=$("frame").value;
 
-  if(
-    !printMode &&
-    layout==="clean" &&
-    orientation==="native"
-  ){
+  if(!printMode&&layout==="clean"&&orientation==="native"){
     return rawResult;
   }
 
@@ -2829,36 +3301,35 @@ async function renderPhoto(printMode=false){
   const canvas=document.createElement("canvas");
 
   if(printMode){
-    canvas.width=orientation==="landscape"
-      ?1800:1200;
 
-    canvas.height=orientation==="landscape"
-      ?1200:1800;
+    canvas.width=orientation==="landscape"?1800:1200;
+    canvas.height=orientation==="landscape"?1200:1800;
 
   }else if(orientation==="landscape"){
+
     canvas.width=1600;
     canvas.height=1100;
 
   }else if(orientation==="square"){
+
     canvas.width=1200;
     canvas.height=1200;
 
   }else{
+
     canvas.width=1200;
     canvas.height=1600;
   }
 
   const w=canvas.width;
   const h=canvas.height;
-
   const ctx=canvas.getContext("2d");
 
   const background=FRAMES[frame]||FRAMES.Hollywood;
 
   const ink=["Gold","White"].includes(frame)
     ?"#171717"
-    :frame==="Hollywood"
-      ?"#d9b879":"#ffffff";
+    :frame==="Hollywood"?"#d9b879":"#ffffff";
 
   const p=Math.round(w*.045);
 
@@ -2873,17 +3344,13 @@ async function renderPhoto(printMode=false){
   ctx.strokeStyle=ink;
   ctx.lineWidth=3;
 
-  ctx.strokeRect(
-    p/2,p/2,w-p,h-p
-  );
+  ctx.strokeRect(p/2,p/2,w-p,h-p);
 
   const guestName=
-    $("souvenirName").value.trim()||
-    "STAR GUEST";
+    $("souvenirName").value.trim()||"STAR GUEST";
 
   const award=
-    $("awardText").value.trim()||
-    "STAR OF THE DAY";
+    $("awardText").value.trim()||"STAR OF THE DAY";
 
   let tx=w/2;
   let tw=w-2*p;
@@ -2892,11 +3359,7 @@ async function renderPhoto(printMode=false){
     try{
       const logo=await decodeImage(config.logo);
 
-      contain(
-        ctx,logo,
-        p,h*.035,
-        w*.18,h*.10
-      );
+      contain(ctx,logo,p,h*.035,w*.18,h*.10);
 
       tx=w*.60;
       tw=w*.69;
@@ -2904,108 +3367,63 @@ async function renderPhoto(printMode=false){
   }
 
   drawText(
-    ctx,"STAR STUDIO",
-    tx,h*.065,tw,w*.058,
-    ink,"Georgia"
+    ctx,"STAR STUDIO",tx,h*.065,
+    tw,w*.058,ink,"Georgia"
   );
 
   drawText(
-    ctx,config.name,
-    tx,h*.115,tw,w*.026,ink
+    ctx,config.name,tx,h*.115,tw,w*.026,ink
   );
 
   line(ctx,p,h*.145,w-p,h*.145,ink);
 
   const T=(value,y,size,f="Arial")=>
-    drawText(
-      ctx,value,w/2,h*y,w-2*p,
-      w*size,ink,f
-    );
+    drawText(ctx,value,w/2,h*y,w-2*p,w*size,ink,f);
 
   if(layout==="certificate"){
 
-    star(
-      ctx,w/2,h*.19,
-      Math.min(w,h)*.03,ink
-    );
+    star(ctx,w/2,h*.19,Math.min(w,h)*.03,ink);
 
-    T(
-      "CERTIFICATE OF RECOGNITION",
-      .25,.035,"Georgia"
-    );
-
+    T("CERTIFICATE OF RECOGNITION",.25,.035,"Georgia");
     T("PRESENTED TO",.31,.024);
-
     T(guestName,.375,.055,"Georgia");
 
-    line(
-      ctx,w*.2,h*.415,
-      w*.8,h*.415,ink
-    );
+    line(ctx,w*.2,h*.415,w*.8,h*.415,ink);
 
     T(award,.47,.032);
 
-    contain(
-      ctx,img,
-      w*.20,h*.54,
-      w*.60,h*.31
-    );
+    contain(ctx,img,w*.20,h*.54,w*.60,h*.31);
 
-    T(
-      "COMMEMORATIVE EVENT SOUVENIR",
-      .92,.022
-    );
+    T("COMMEMORATIVE EVENT SOUVENIR",.92,.022);
 
   }else if(layout==="magazine"){
 
     T("STAR MAGAZINE",.19,.058,"Georgia");
-
     T("SPECIAL EDITION",.235,.022);
 
-    contain(
-      ctx,img,p,h*.27,
-      w-2*p,h*.48
-    );
+    contain(ctx,img,p,h*.27,w-2*p,h*.48);
 
-    line(
-      ctx,p,h*.775,w-p,h*.775,ink
-    );
+    line(ctx,p,h*.775,w-p,h*.775,ink);
 
     T(guestName,.83,.046);
-
     T(award,.89,.026);
 
   }else if(layout==="award"){
 
-    contain(
-      ctx,img,p,h*.175,
-      w-2*p,h*.55
-    );
+    contain(ctx,img,p,h*.175,w-2*p,h*.55);
 
-    line(
-      ctx,p,h*.765,w-p,h*.765,ink
-    );
+    line(ctx,p,h*.765,w-p,h*.765,ink);
 
-    T(
-      "AND THE AWARD GOES TO...",
-      .81,.025
-    );
-
+    T("AND THE AWARD GOES TO...",.81,.025);
     T(guestName,.86,.050,"Georgia");
-
     T(award,.925,.032);
 
   }else{
 
-    contain(
-      ctx,img,p,h*.17,
-      w-2*p,h*.65
-    );
+    contain(ctx,img,p,h*.17,w-2*p,h*.65);
 
     T(guestName,.87,.045,"Georgia");
-
     T(award,.935,.025);
-
   }
 
   return canvasBlob(canvas);
@@ -3014,12 +3432,9 @@ async function renderPhoto(printMode=false){
 async function refreshFinishedPhoto(){
   const next=await renderPhoto(false);
 
-  if(resultUrl){
-    URL.revokeObjectURL(resultUrl);
-  }
+  if(resultUrl)URL.revokeObjectURL(resultUrl);
 
   finishedPhoto=next;
-
   resultUrl=URL.createObjectURL(next);
 
   $("resultImage").src=resultUrl;
@@ -3056,7 +3471,6 @@ async function guestTask(task){
 
 $("reframe").onclick=()=>guestTask(async()=>{
   await refreshFinishedPhoto();
-
   say("Souvenir updated. No AI credit used.");
 });
 
@@ -3079,11 +3493,8 @@ $("share").onclick=async()=>{
 
     }else{
 
-      downloadBlob(
-        finishedPhoto,file.name
-      );
+      downloadBlob(finishedPhoto,file.name);
     }
-
   }catch(error){
     if(error.name!=="AbortError"){
       say("Sharing unavailable. Download instead.");
@@ -3091,36 +3502,32 @@ $("share").onclick=async()=>{
   }
 };
 
-$("printDownload").onclick=()=>
-  guestTask(async()=>{
-    downloadBlob(
-      await renderPhoto(true),
-      "star-studio-4x6.jpg"
-    );
-  });
+$("printDownload").onclick=()=>guestTask(async()=>{
+  downloadBlob(
+    await renderPhoto(true),
+    "star-studio-4x6.jpg"
+  );
+});
 
-$("printButton").onclick=()=>
-  guestTask(async()=>{
+$("printButton").onclick=()=>guestTask(async()=>{
 
-    const blob=await renderPhoto(true);
+  const blob=await renderPhoto(true);
 
-    if(printUrl){
-      URL.revokeObjectURL(printUrl);
-    }
+  if(printUrl)URL.revokeObjectURL(printUrl);
 
-    printUrl=URL.createObjectURL(blob);
+  printUrl=URL.createObjectURL(blob);
 
-    $("printPageStyle").textContent=
-      $("orientation").value==="landscape"
-        ?"@page{size:6in 4in;margin:0}"
-        :"@page{size:4in 6in;margin:0}";
+  $("printPageStyle").textContent=
+    $("orientation").value==="landscape"
+      ?"@page{size:6in 4in;margin:0}"
+      :"@page{size:4in 6in;margin:0}";
 
-    $("printImage").src=printUrl;
+  $("printImage").src=printUrl;
 
-    await $("printImage").decode();
+  await $("printImage").decode();
 
-    window.print();
-  });
+  window.print();
+});
 
 $("newStyle").onclick=()=>{
   if(busy)return;
@@ -3128,10 +3535,9 @@ $("newStyle").onclick=()=>{
   $("captureScreen").hidden=false;
   $("resultScreen").hidden=true;
 
-  say(
-    pass.credits>0
-      ?"Your selfie can be reused."
-      :"No credits remain. Activate another eligible guest pass."
+  say(pass.credits>0
+    ?"Your selfie can be reused."
+    :"No credits remain. Activate another eligible guest pass."
   );
 };
 
@@ -3143,9 +3549,9 @@ $("reset").onclick=()=>{
 
   photo=rawResult=finishedPhoto=null;
 
-  [
-    "preview","resultImage","printImage"
-  ].forEach(id=>$(id).removeAttribute("src"));
+  ["preview","resultImage","printImage"].forEach(
+    id=>$(id).removeAttribute("src")
+  );
 
   $("preview").hidden=true;
   $("welcome").hidden=false;
@@ -3166,15 +3572,16 @@ $("reset").onclick=()=>{
   updateGuest();
 };
 
-// ===================================
-// DEVICE GALLERY
-// ===================================
+// =====================================
+// EXISTING DEVICE GALLERY
+// =====================================
 
 let dbPromise=null;
 let galleryUrls=[];
 
 function openGallery(){
   if(!dbPromise){
+
     dbPromise=new Promise((resolve,reject)=>{
 
       const request=indexedDB.open(
@@ -3192,11 +3599,8 @@ function openGallery(){
         }
       };
 
-      request.onsuccess=()=>
-        resolve(request.result);
-
-      request.onerror=()=>
-        reject(request.error);
+      request.onsuccess=()=>resolve(request.result);
+      request.onerror=()=>reject(request.error);
     });
   }
 
@@ -3210,39 +3614,30 @@ async function galleryRequest(mode,operation){
 
     const tx=db.transaction("photos",mode);
 
-    const request=operation(
-      tx.objectStore("photos")
-    );
+    const request=operation(tx.objectStore("photos"));
 
     let result;
 
-    request.onsuccess=()=>{
-      result=request.result;
-    };
+    request.onsuccess=()=>result=request.result;
 
     tx.oncomplete=()=>resolve(result);
-
     tx.onerror=()=>reject(tx.error);
-
     tx.onabort=()=>reject(tx.error);
   });
 }
 
 async function renderGallery(){
-  galleryUrls.forEach(
-    url=>URL.revokeObjectURL(url)
-  );
 
+  galleryUrls.forEach(url=>URL.revokeObjectURL(url));
   galleryUrls=[];
 
   const container=$("gallery");
-
   container.replaceChildren();
 
   try{
+
     const records=await galleryRequest(
-      "readonly",
-      store=>store.getAll()
+      "readonly",store=>store.getAll()
     );
 
     records.sort((a,b)=>b.created-a.created);
@@ -3254,24 +3649,22 @@ async function renderGallery(){
 
     records.forEach(record=>{
 
-      const item=document.createElement("div");
+      if(!(record.blob instanceof Blob))return;
 
+      const item=document.createElement("div");
       item.className="galleryItem";
 
       const url=URL.createObjectURL(record.blob);
-
       galleryUrls.push(url);
 
       const img=document.createElement("img");
-
       img.src=url;
       img.alt="Saved portrait";
 
       item.append(img);
 
       addText(
-        item,"p",record.name||"STAR STUDIO",
-        "muted"
+        item,"p",record.name||"STAR STUDIO","muted"
       );
 
       const download=document.createElement("a");
@@ -3285,89 +3678,79 @@ async function renderGallery(){
 
       item.append(download);
 
-      item.append(
-        mkButton("Delete",async()=>{
-          if(!confirm("Delete this portrait?"))return;
+      item.append(mkButton("Delete",async()=>{
 
-          try{
-            await galleryRequest(
-              "readwrite",
-              store=>store.delete(record.id)
-            );
+        if(!confirm("Delete this portrait?"))return;
 
-            await renderGallery();
-          }catch{
-            say("Unable to delete portrait.");
-          }
-        })
-      );
+        try{
+          await galleryRequest(
+            "readwrite",store=>store.delete(record.id)
+          );
+
+          await renderGallery();
+        }catch{
+          say("Unable to delete portrait.");
+        }
+      }));
 
       container.append(item);
     });
 
   }catch{
-    container.textContent=
-      "Device gallery is unavailable.";
+    container.textContent="Device gallery unavailable.";
   }
 }
 
-$("saveResult").onclick=()=>
-  guestTask(async()=>{
+$("saveResult").onclick=()=>guestTask(async()=>{
 
-    if(!finishedPhoto)return;
+  if(!finishedPhoto)return;
 
-    const records=await galleryRequest(
-      "readonly",
-      store=>store.getAll()
-    );
+  const records=await galleryRequest(
+    "readonly",store=>store.getAll()
+  );
 
-    records.sort((a,b)=>a.created-b.created);
+  records.sort((a,b)=>a.created-b.created);
 
-    while(records.length>=20){
-
-      const oldest=records.shift();
-
-      await galleryRequest(
-        "readwrite",
-        store=>store.delete(oldest.id)
-      );
-    }
+  while(records.length>=20){
+    const oldest=records.shift();
 
     await galleryRequest(
-      "readwrite",
-
-      store=>store.put({
-        id:crypto.randomUUID(),
-        created:Date.now(),
-        event:currentEvent,
-        name:config.name,
-        blob:finishedPhoto
-      })
+      "readwrite",store=>store.delete(oldest.id)
     );
+  }
 
-    await renderGallery();
+  await galleryRequest(
+    "readwrite",
+    store=>store.put({
+      id:crypto.randomUUID(),
+      created:Date.now(),
+      event:currentEvent,
+      name:config.name,
+      blob:finishedPhoto
+    })
+  );
 
-    say("Portrait saved on this device.");
-  });
+  await renderGallery();
 
-$("clearGallery").onclick=()=>
-  guestTask(async()=>{
+  say("Portrait saved on this device.");
+});
 
-    if(!confirm(
-      "Delete all portraits saved in this browser?"
-    ))return;
+$("clearGallery").onclick=()=>guestTask(async()=>{
 
-    await galleryRequest(
-      "readwrite",
-      store=>store.clear()
-    );
+  if(!confirm(
+    "Delete all portraits saved in this browser?"
+  ))return;
 
-    await renderGallery();
-  });
+  await galleryRequest(
+    "readwrite",store=>store.clear()
+  );
 
-// ===================================
-// QR AND EVENT LINKS
-// ===================================
+  await renderGallery();
+});
+
+// =====================================
+// QR LINKS
+// =====================================
 
 function guestLink(id){
   const url=new URL("/",location.origin);
@@ -3398,7 +3781,7 @@ function makeQR(url){
   const img=document.createElement("img");
 
   img.src=qr.createDataURL(6,24);
-  img.alt="Scan guest QR pass";
+  img.alt="Scan QR code";
 
   return img;
 }
@@ -3409,9 +3792,7 @@ function openPublicQR(url){
 
     const tab=window.open("","_blank");
 
-    if(!tab){
-      throw new Error("Pop-up blocked.");
-    }
+    if(!tab)throw new Error("Pop-up blocked.");
 
     tab.opener=null;
 
@@ -3425,14 +3806,14 @@ function openPublicQR(url){
     tab.document.body.append(img);
 
   }catch(error){
-    say(error.message);
+    if(location.hash==="#admin")adminSay(error.message);
+    else say(error.message);
   }
 }
 
 async function copyText(value,target){
   try{
     await navigator.clipboard.writeText(value);
-
     target.textContent="Copied.";
   }catch{
     target.textContent=value;
@@ -3440,23 +3821,17 @@ async function copyText(value,target){
 }
 
 $("copyLink").onclick=()=>
-  copyText(
-    guestLink(currentEvent),
-    $("status")
-  );
+  copyText(guestLink(currentEvent),$("status"));
 
 $("qr").onclick=()=>
-  openPublicQR(
-    guestLink(currentEvent)
-  );
+  openPublicQR(guestLink(currentEvent));
 
-// ===================================
+// =====================================
 // ADMINISTRATOR FUNCTIONS
-// ===================================
+// =====================================
 
 function readAdminId(){
-  const id=$("adminId").value
-    .trim().toLowerCase();
+  const id=$("adminId").value.trim().toLowerCase();
 
   if(!/^[a-z0-9-]{1,50}$/.test(id)){
     throw new Error("Enter a valid event ID.");
@@ -3475,12 +3850,23 @@ async function adminRequest(operation,extra={}){
   });
 
   if(data.version!==VERSION){
-    throw new Error(
-      "Administrator/backend version mismatch."
-    );
+    throw new Error("Administrator/backend version mismatch.");
   }
 
   return data;
+}
+
+function availableQA(data){
+  if(!data)return 0;
+
+  return Math.max(
+    0,Math.min(
+      data.remaining,
+      data.eventRemaining,
+      data.globalDailyRemaining,
+      data.eventDailyRemaining
+    )
+  );
 }
 
 function updateUsage(data){
@@ -3489,43 +3875,40 @@ function updateUsage(data){
   $("used").textContent=data.used;
   $("limit").textContent=data.limit;
   $("remaining").textContent=data.remaining;
-
   $("today").textContent=data.today;
 
   $("eventUsed").textContent=data.eventUsed;
-
-  $("eventRemaining").textContent=
-    data.eventRemaining;
-
-  $("effectiveCap").textContent=
-    data.effectiveCap;
+  $("eventRemaining").textContent=data.eventRemaining;
+  $("effectiveCap").textContent=data.effectiveCap;
 
   $("estimatedCost").textContent=
     dollars(data.estimatedCostCents);
 
-  $("dailyRemaining").textContent=Math.min(
-    data.globalDailyRemaining,
-    data.eventDailyRemaining
-  );
-
-  $("usageProgress").max=
-    Math.max(1,data.effectiveCap);
-
-  $("usageProgress").value=
+  $("dailyRemaining").textContent=
     Math.min(
-      data.eventUsed,
-      Math.max(1,data.effectiveCap)
+      data.globalDailyRemaining,
+      data.eventDailyRemaining
     );
+
+  $("usageProgress").max=Math.max(1,data.effectiveCap);
+
+  $("usageProgress").value=Math.min(
+    data.eventUsed,Math.max(1,data.effectiveCap)
+  );
 
   $("modelInfo").textContent=
     "Model: "+data.model+
-    " · "+(data.enabled?"ONLINE":"OFFLINE")+
+    " · "+(data.enabled?"ONLINE":"PAUSED")+
     " · "+data.event.mode.toUpperCase()+
     (
       data.environmentEnabled
         ?""
         :" · BOOTH_ENABLED is false"
     );
+
+  $("resetInfo").textContent=data.event.resetAt
+    ?"Last event reset: "+data.event.resetAt
+    :"No 6.2 event reset recorded.";
 
   $("qaPlan").textContent=qaPlanText();
 }
@@ -3545,7 +3928,6 @@ function buildChecks(id,selected=[]){
 
     input.type="checkbox";
     input.value=style;
-
     input.checked=selected.includes(style);
 
     input.onchange=()=>{
@@ -3553,11 +3935,9 @@ function buildChecks(id,selected=[]){
     };
 
     const span=document.createElement("span");
-
     span.textContent=style;
 
     label.append(input,span);
-
     container.append(label);
   });
 }
@@ -3570,21 +3950,25 @@ function checkedStyles(id){
 
 function updateBudgetEstimate(){
   const budget=Number($("budget").value);
-
   const price=Number($("costPerImage").value);
-
   const cap=Number($("eventCap").value);
 
-  const perDevice=
+  const deviceCap=
     Number($("devicePasses").value)*
     Number($("creditsPerPass").value);
 
   $("budgetEstimate").textContent=
     budget>0&&price>0
       ?"Effective event cap: "+
-        Math.min(cap,Math.floor(budget/price))+
+        Math.min(
+          cap,
+          Math.floor(
+            Math.round(budget*100)/
+            Math.round(price*100)
+          )
+        )+
         " generation attempts · "+
-        perDevice+
+        deviceCap+
         " maximum attempts per recognized device."
       :"Enter valid budget settings.";
 }
@@ -3592,42 +3976,31 @@ function updateBudgetEstimate(){
 [
   "budget","costPerImage","eventCap",
   "devicePasses","creditsPerPass"
-].forEach(id=>{
-  $(id).oninput=updateBudgetEstimate;
-});
+].forEach(id=>$(id).oninput=updateBudgetEstimate);
 
 function showAdminPreview(){
   const style=$("previewStyle").value;
 
   pendingPreview="";
 
-  const image=$("adminStylePreview");
-
-  image.hidden=false;
-
-  image.onerror=()=>{
-    image.hidden=true;
-  };
-
-  image.src=
-    previews[style]||
-    staticPreview(style);
+  $("adminStylePreview").src=
+    previews[style]||BUILTIN[style];
 
   $("previewCount").textContent=
     Object.keys(previews).length+
-    " published character thumbnails.";
+    " published thumbnails · "+
+    (10-Object.keys(previews).length)+
+    " built-in reference illustrations.";
 }
 
 function refreshPreviews(data){
   previews=data.previews||{};
-
   renderStyles();
   showAdminPreview();
 }
 
 function displayAdmin(data){
   adminLoaded=true;
-
   $("adminDetails").hidden=false;
 
   updateUsage(data);
@@ -3635,19 +4008,13 @@ function displayAdmin(data){
   const event=data.event;
 
   $("renderMode").value=event.mode;
-
   $("creditsPerPass").value=event.credits;
-
   $("devicePasses").value=event.devicePasses;
-
   $("eventCap").value=event.eventCap;
-
   $("eventDailyCap").value=event.dailyCap;
-
   $("globalDailyCap").value=data.guard.dailyCap;
 
-  $("budget").value=
-    (event.budgetCents/100).toFixed(2);
+  $("budget").value=(event.budgetCents/100).toFixed(2);
 
   $("costPerImage").value=
     (event.estimatedImageCents/100).toFixed(2);
@@ -3655,9 +4022,7 @@ function displayAdmin(data){
   $("eventPaused").checked=event.paused;
 
   $("adminName").value=event.name;
-
   $("adminStyle").value=event.style;
-
   $("adminFrame").value=event.frame;
 
   $("eventLink").value=guestLink(event.id);
@@ -3670,24 +4035,15 @@ function displayAdmin(data){
     $("adminLogoPreview").src=adminLogoData;
   }
 
-  buildChecks(
-    "activeStyles",event.activeStyles
-  );
+  buildChecks("activeStyles",event.activeStyles);
 
   if(event.id===currentEvent){
-
-    config={
-      ...config,
-      ...event
-    };
-
+    config={...config,...event};
     boothEnabled=data.enabled===true;
-
     applyBranding();
   }
 
   refreshPreviews(data);
-
   updateBudgetEstimate();
 }
 
@@ -3696,16 +4052,12 @@ function updateAdminLocks(){
 
   $("admin").querySelectorAll(
     "button,input,select"
-  ).forEach(el=>{
-    el.disabled=locked;
-  });
+  ).forEach(el=>el.disabled=locked);
 
-  // Permit emergency shutdown during image QA.
   $("emergencyStop").disabled=
     !adminLoaded||adminBusy;
 
-  $("qaStop").disabled=
-    !qaRunning||qaStopRequested;
+  $("qaStop").disabled=!qaRunning||qaStopRequested;
 
   if(!locked){
     $("qaStart").disabled=!adminLoaded;
@@ -3713,11 +4065,10 @@ function updateAdminLocks(){
     $("exportPasses").disabled=
       issuedPasses.length===0;
 
-    $("securityExport").disabled=
-      !securityReport;
+    $("securityExport").disabled=!securityReport;
 
-    $("emergencyStop").disabled=
-      !adminLoaded;
+    $("resetEvent").disabled=
+      !adminData?.event?.paused;
   }
 
   $("qaPlan").textContent=qaPlanText();
@@ -3741,9 +4092,7 @@ async function adminTask(task){
 
 function clearQA(){
   qaRecords.forEach(record=>{
-    if(record.url){
-      URL.revokeObjectURL(record.url);
-    }
+    if(record.url)URL.revokeObjectURL(record.url);
   });
 
   qaRecords=[];
@@ -3753,9 +4102,7 @@ function clearQA(){
 }
 
 function clearQAReference(){
-  if(qaReferenceUrl){
-    URL.revokeObjectURL(qaReferenceUrl);
-  }
+  if(qaReferenceUrl)URL.revokeObjectURL(qaReferenceUrl);
 
   qaReferenceBlob=null;
   qaReferenceUrl=null;
@@ -3784,6 +4131,7 @@ function invalidateAdmin(){
 
   $("securityStatus").textContent="";
   $("passAdminStatus").textContent="";
+  $("resetConfirm").value="";
 
   clearQA();
   clearQAReference();
@@ -3792,15 +4140,11 @@ function invalidateAdmin(){
 }
 
 $("adminId").oninput=invalidateAdmin;
-
 $("adminCode").oninput=invalidateAdmin;
 
 $("adminLoad").onclick=()=>adminTask(async()=>{
   try{
-    displayAdmin(
-      await adminRequest("status")
-    );
-
+    displayAdmin(await adminRequest("status"));
     adminSay("Administrator dashboard loaded.");
   }catch(error){
     invalidateAdmin();
@@ -3809,58 +4153,123 @@ $("adminLoad").onclick=()=>adminTask(async()=>{
 });
 
 $("refreshUsage").onclick=()=>adminTask(async()=>{
-
-  updateUsage(
-    await adminRequest("status")
-  );
-
+  displayAdmin(await adminRequest("status"));
   adminSay("Usage refreshed.");
 });
 
-// ===================================
-// COST PROTECTION SETTINGS
-// ===================================
+// =====================================
+// EVENT RESET CONTROLS
+// =====================================
+
+$("pauseEvent").onclick=()=>adminTask(async()=>{
+
+  const data=await adminRequest("save",{
+    config:{paused:true}
+  });
+
+  displayAdmin(data);
+
+  adminSay(
+    "Event paused. Allow active requests to finish "+
+    "before performing the reset."
+  );
+});
+
+$("resumeEvent").onclick=()=>adminTask(async()=>{
+
+  if(!confirm("Reopen this event for new generations?")){
+    return;
+  }
+
+  displayAdmin(await adminRequest("save",{
+    config:{paused:false}
+  }));
+
+  adminSay("Event pause removed.");
+});
+
+$("resetEvent").onclick=()=>adminTask(async()=>{
+
+  if(!adminData?.event?.paused){
+    throw new Error("Pause this event before resetting.");
+  }
+
+  const confirmation=$("resetConfirm").value.trim();
+
+  if(confirmation!=="RESET "+readAdminId()){
+    throw new Error("Type the exact reset confirmation.");
+  }
+
+  if(!confirm(
+    "Reset event usage and invalidate every previously issued guest pass? "+
+    "Lifetime usage and global daily usage will remain unchanged."
+  ))return;
+
+  const data=await adminRequest("resetEvent",{
+    confirmation,
+    restoreDefaults:$("restoreDefaults").checked
+  });
+
+  issuedPasses=[];
+  renderIssuedPasses();
+
+  clearQA();
+  clearQAReference();
+
+  $("resetConfirm").value="";
+
+  if(data.event.id===currentEvent){
+    pass.credits=0;
+    pass.passesUsed=0;
+    pass.deviceUsed=0;
+    pass.maxPasses=data.event.devicePasses;
+    pass.deviceCap=
+      data.event.devicePasses*data.event.credits;
+
+    renderPass();
+  }
+
+  displayAdmin(data);
+
+  adminSay(
+    "Event reset completed. Previous passes are invalid. "+
+    "The event remains paused. Review limits and issue fresh passes."
+  );
+});
+
+// =====================================
+// COST CONTROL
+// =====================================
 
 $("saveCost").onclick=()=>adminTask(async()=>{
 
-  const budget=Math.round(
-    Number($("budget").value)*100
-  );
+  const budget=Math.round(Number($("budget").value)*100);
 
   const price=Math.round(
     Number($("costPerImage").value)*100
   );
 
-  if(
-    !Number.isSafeInteger(budget)||
-    !Number.isSafeInteger(price)||
-    budget<1||price<1||
-    budget>10000000||
-    price>100000
-  ){
-    throw new Error(
-      "Enter valid budget and image cost amounts."
-    );
+  if(!Number.isSafeInteger(budget)||
+     !Number.isSafeInteger(price)||
+     budget<1||price<1||
+     budget>10000000||price>100000){
+
+    throw new Error("Enter valid budget and image cost amounts.");
   }
 
   const data=await adminRequest("save",{
     config:{
       mode:$("renderMode").value,
 
-      credits:
-        readNumber("creditsPerPass",1,10),
+      credits:readNumber("creditsPerPass",1,10),
 
-      devicePasses:
-        readNumber("devicePasses",1,10),
+      devicePasses:readNumber("devicePasses",1,10),
 
-      eventCap:
-        readNumber("eventCap",1,100000),
+      eventCap:readNumber("eventCap",1,100000),
 
-      dailyCap:
-        readNumber("eventDailyCap",1,100000),
+      dailyCap:readNumber("eventDailyCap",1,100000),
 
       budgetCents:budget,
-
       estimatedImageCents:price,
 
       paused:$("eventPaused").checked
@@ -3868,37 +4277,31 @@ $("saveCost").onclick=()=>adminTask(async()=>{
   });
 
   displayAdmin(data);
-
   adminSay("Cost protection settings saved.");
 });
 
-$("saveGlobalDaily").onclick=()=>
-  adminTask(async()=>{
+$("saveGlobalDaily").onclick=()=>adminTask(async()=>{
 
-    const data=await adminRequest(
-      "saveGuard",{
-        config:{
-          dailyCap:readNumber(
-            "globalDailyCap",1,100000
-          )
-        }
-      }
-    );
-
-    displayAdmin(data);
-
-    adminSay("Global daily cap saved.");
+  const data=await adminRequest("saveGuard",{
+    config:{
+      dailyCap:readNumber("globalDailyCap",1,100000)
+    }
   });
 
-$("emergencyStop").onclick=async()=>{
-  if(!adminLoaded)return;
+  displayAdmin(data);
 
-  if(!confirm(
-    "Pause all new AI generations across every event?"
-  ))return;
+  adminSay("Global daily cap saved.");
+});
+
+$("emergencyStop").onclick=async()=>{
+
+  if(!adminLoaded||adminBusy)return;
+
+  if(!confirm("Pause all new AI generations across every event?")){
+    return;
+  }
 
   $("emergencyStop").disabled=true;
-
   qaStopRequested=true;
 
   try{
@@ -3907,12 +4310,9 @@ $("emergencyStop").onclick=async()=>{
     );
 
     updateUsage(data);
-
     boothEnabled=false;
 
-    adminSay(
-      "Emergency stop active. New generations blocked."
-    );
+    adminSay("Global emergency pause active.");
 
   }catch(error){
     adminSay(error.message);
@@ -3921,153 +4321,122 @@ $("emergencyStop").onclick=async()=>{
   }
 };
 
-$("emergencyResume").onclick=()=>
-  adminTask(async()=>{
+$("emergencyResume").onclick=()=>adminTask(async()=>{
 
-    if(!confirm(
-      "Resume new generations across all eligible events?"
-    ))return;
+  if(!confirm("Remove the global emergency pause?")){
+    return;
+  }
 
-    const data=await adminRequest(
-      "emergency",{paused:false}
-    );
+  displayAdmin(await adminRequest(
+    "emergency",{paused:false}
+  ));
 
-    displayAdmin(data);
+  adminSay("Global emergency pause removed.");
+});
 
-    adminSay("Global emergency pause removed.");
-  });
+$("saveCharacters").onclick=()=>adminTask(async()=>{
 
-$("saveCharacters").onclick=()=>
-  adminTask(async()=>{
+  const activeStyles=checkedStyles("activeStyles");
 
-    const activeStyles=checkedStyles(
-      "activeStyles"
-    );
+  if(!activeStyles.length){
+    throw new Error("Enable at least one character.");
+  }
 
-    if(!activeStyles.length){
-      throw new Error(
-        "Enable at least one character."
-      );
-    }
+  displayAdmin(await adminRequest("save",{
+    config:{activeStyles}
+  }));
 
-    const data=await adminRequest("save",{
-      config:{activeStyles}
-    });
+  adminSay("Character availability saved.");
+});
 
-    displayAdmin(data);
-
-    adminSay("Character availability saved.");
-  });
-
-// ===================================
-// ADMINISTRATOR QR PASSES
-// ===================================
+// =====================================
+// PRIVATE QR ISSUANCE
+// =====================================
 
 function renderIssuedPasses(){
   const container=$("issuedPasses");
 
   container.replaceChildren();
 
-  issuedPasses.forEach((pass,index)=>{
+  issuedPasses.forEach((ticketData,index)=>{
 
     const ticket=document.createElement("div");
 
     ticket.className="ticket";
 
-    addText(
-      ticket,"h3",
-      "Guest pass "+(index+1)
-    );
+    addText(ticket,"h3","Guest pass "+(index+1));
 
     try{
-      ticket.append(makeQR(pass.url));
+      ticket.append(makeQR(ticketData.url));
     }catch{
       addText(
         ticket,"p",
-        "QR unavailable. Copy the pass link.",
+        "QR unavailable. Copy the private pass link.",
         "muted"
       );
     }
 
     const a=document.createElement("a");
 
-    a.href=pass.url;
+    a.href=ticketData.url;
     a.target="_blank";
     a.rel="noopener noreferrer";
-
-    a.textContent=pass.url;
+    a.textContent=ticketData.url;
 
     ticket.append(a);
 
-    addText(
-      ticket,"p",pass.code,"muted"
-    );
+    addText(ticket,"p",ticketData.code,"muted");
 
-    ticket.append(
-      mkButton("Copy private pass link",()=>
-        copyText(
-          pass.url,
-          $("passAdminStatus")
-        )
-      )
-    );
+    ticket.append(mkButton(
+      "Copy private pass link",
+      ()=>copyText(ticketData.url,$("passAdminStatus"))
+    ));
 
-    ticket.append(
-      mkButton("Download QR image",()=>{
-        try{
-          const img=makeQR(pass.url);
+    ticket.append(mkButton("Download QR image",()=>{
+      try{
+        const img=makeQR(ticketData.url);
 
-          const a=document.createElement("a");
+        const link=document.createElement("a");
 
-          a.href=img.src;
+        link.href=img.src;
 
-          a.download=
-            "star-guest-pass-"+(index+1)+".gif";
+        link.download=
+          "star-guest-pass-"+(index+1)+".gif";
 
-          a.click();
-        }catch(error){
-          adminSay(error.message);
-        }
-      })
-    );
+        link.click();
+
+      }catch(error){
+        adminSay(error.message);
+      }
+    }));
 
     container.append(ticket);
   });
 
-  $("exportPasses").disabled=
-    !issuedPasses.length;
+  $("exportPasses").disabled=!issuedPasses.length;
 }
 
-$("issuePasses").onclick=()=>
-  adminTask(async()=>{
+$("issuePasses").onclick=()=>adminTask(async()=>{
 
-    const count=readNumber(
-      "passCount",1,100
-    );
+  const count=readNumber("passCount",1,100);
 
-    if(issuedPasses.length){
-      if(!confirm(
-        "Create another batch? Save the existing private pass CSV first."
-      ))return;
-    }
+  if(issuedPasses.length&&!confirm(
+    "Create another batch? Export the existing private pass CSV first."
+  ))return;
 
-    const data=await adminRequest(
-      "issuePasses",{count}
-    );
+  const data=await adminRequest("issuePasses",{count});
 
-    issuedPasses=(data.passes||[])
-      .map(code=>({
-        code,
-        url:passLink(data.event.id,code)
-      }));
+  issuedPasses=(data.passes||[]).map(code=>({
+    code,url:passLink(data.event.id,code)
+  }));
 
-    updateUsage(data);
-    renderIssuedPasses();
+  updateUsage(data);
+  renderIssuedPasses();
 
-    $("passAdminStatus").textContent=
-      issuedPasses.length+
-      " private guest passes created. Export them now.";
-  });
+  $("passAdminStatus").textContent=
+    issuedPasses.length+
+    " private guest passes created. Export them now.";
+});
 
 $("exportPasses").onclick=()=>{
 
@@ -4077,30 +4446,23 @@ $("exportPasses").onclick=()=>{
     [
       ["Guest pass","Private code","Private URL"],
 
-      ...issuedPasses.map(
-        (pass,index)=>[
-          index+1,
-          pass.code,
-          pass.url
-        ]
-      )
+      ...issuedPasses.map((p,i)=>[
+        i+1,p.code,p.url
+      ])
     ],
-
     "star-studio-private-guest-passes.csv"
   );
 };
 
-// ===================================
-// SECURITY DRY QA
-// ===================================
+// =====================================
+// SECURITY QA
+// =====================================
 
 function renderSecurityQA(report){
   securityReport=report;
 
   $("securityTotal").textContent=report.total;
-
   $("securityPassed").textContent=report.passed;
-
   $("securityFailed").textContent=report.failed;
 
   $("securityResults").replaceChildren();
@@ -4113,10 +4475,7 @@ function renderSecurityQA(report){
 
     addText(
       row,"strong",
-      (
-        result.passed?"PASS — ":"FAIL — "
-      )+result.name,
-
+      (result.passed?"PASS — ":"FAIL — ")+result.name,
       result.passed?"good":"bad"
     );
 
@@ -4129,11 +4488,7 @@ function renderSecurityQA(report){
     );
 
     if(result.countersCorrect===false){
-      addText(
-        row,"p",
-        "Unexpected test counter change.",
-        "bad"
-      );
+      addText(row,"p","Unexpected counter change.","bad");
     }
 
     $("securityResults").append(row);
@@ -4147,34 +4502,29 @@ function renderSecurityQA(report){
   $("securityExport").disabled=false;
 }
 
-$("securityRun").onclick=()=>
-  adminTask(async()=>{
+$("securityRun").onclick=()=>adminTask(async()=>{
 
-    $("securityStatus").textContent=
-      "Running isolated Redis security tests...";
+  $("securityStatus").textContent=
+    "Running isolated Redis security tests...";
 
-    try{
-      const data=await adminRequest(
-        "securityQA"
-      );
+  try{
 
-      updateUsage(data);
+    const data=await adminRequest("securityQA");
 
-      renderSecurityQA(data.securityQA);
+    updateUsage(data);
+    renderSecurityQA(data.securityQA);
 
-      adminSay(
-        data.securityQA.failed===0
-          ?"Security script tests passed."
-          :"Security tests failed. Review before opening the booth."
-      );
-    }catch(error){
+    adminSay(data.securityQA.failed===0
+      ?"Security script tests passed."
+      :"Security tests failed. Review before opening the booth."
+    );
 
-      $("securityStatus").textContent=
-        error.message;
+  }catch(error){
 
-      throw error;
-    }
-  });
+    $("securityStatus").textContent=error.message;
+    throw error;
+  }
+});
 
 $("securityExport").onclick=()=>{
 
@@ -4182,41 +4532,33 @@ $("securityExport").onclick=()=>{
 
   exportCSV(
     [
-      [
-        "Test","Expected","Actual",
-        "Passed","Counters correct","Duration ms"
-      ],
+      ["Test","Expected","Actual","Passed",
+       "Counters correct","Duration ms"],
 
       ...securityReport.results.map(r=>[
-        r.name,
-        r.expected,
-        r.actual,
-        r.passed,
-        r.countersCorrect,
-        r.ms
+        r.name,r.expected,r.actual,
+        r.passed,r.countersCorrect,r.ms
       ])
     ],
 
-    "star-studio-security-qa.csv"
+    "star-studio-6-2-security-qa.csv"
   );
 };
 
-// ===================================
-// CHARACTER QUALITY ASSURANCE
-// ===================================
+// =====================================
+// CHARACTER QA
+// =====================================
 
 buildChecks("qaStyles");
 
 function qaJobs(){
-  const styles=checkedStyles("qaStyles");
-
+  const jobs=[];
   const mode=$("qaMode").value;
 
-  const jobs=[];
-
-  styles.forEach(style=>{
+  checkedStyles("qaStyles").forEach(style=>{
 
     if(mode==="comparison"){
+
       jobs.push(
         {style,quality:"medium"},
         {style,quality:"high"}
@@ -4247,24 +4589,8 @@ function qaJobs(){
   return jobs;
 }
 
-function availableQA(data){
-  if(!data)return 0;
-
-  return Math.max(
-    0,
-    Math.min(
-      data.remaining,
-      data.eventRemaining,
-      data.globalDailyRemaining,
-      data.eventDailyRemaining
-    )
-  );
-}
-
 function qaPlanText(){
-  const count=qaJobs().length;
-
-  return count+
+  return qaJobs().length+
     " planned generation attempts · "+
     availableQA(adminData)+
     " currently available under all limits.";
@@ -4290,33 +4616,31 @@ $("qaSelectNone").onclick=()=>{
   $("qaPlan").textContent=qaPlanText();
 };
 
-$("qaFile").onchange=e=>
-  adminTask(async()=>{
+$("qaFile").onchange=e=>adminTask(async()=>{
 
-    const file=e.target.files?.[0];
+  const file=e.target.files?.[0];
 
-    if(!file)return;
+  if(!file)return;
 
-    const next=await resizePhoto(file);
+  const next=await resizePhoto(file);
 
-    clearQA();
-    clearQAReference();
+  clearQA();
+  clearQAReference();
 
-    qaReferenceBlob=next;
+  qaReferenceBlob=next;
 
-    qaReferenceUrl=URL.createObjectURL(next);
+  qaReferenceUrl=URL.createObjectURL(next);
 
-    $("qaReference").src=qaReferenceUrl;
+  $("qaReference").src=qaReferenceUrl;
+  $("qaReference").hidden=false;
 
-    $("qaReference").hidden=false;
+  qaSay("QA reference ready.");
 
-    qaSay("QA reference ready.");
+  e.target.value="";
+});
 
-    e.target.value="";
-  });
-
-// Approximate visual similarity.
-// Not face recognition or identity verification.
+// Visual similarity heuristic.
+// This is not facial identity verification.
 
 function sampleImage(image,width,height){
   const canvas=document.createElement("canvas");
@@ -4329,16 +4653,11 @@ function sampleImage(image,width,height){
   );
 
   ctx.fillStyle="#fff";
-
   ctx.fillRect(0,0,width,height);
 
-  ctx.drawImage(
-    image,0,0,width,height
-  );
+  ctx.drawImage(image,0,0,width,height);
 
-  return ctx.getImageData(
-    0,0,width,height
-  ).data;
+  return ctx.getImageData(0,0,width,height).data;
 }
 
 function luminance(data,index){
@@ -4349,18 +4668,16 @@ function luminance(data,index){
 
 function differenceHash(image){
   const data=sampleImage(image,9,8);
-
   const result=[];
 
   for(let y=0;y<8;y++){
     for(let x=0;x<8;x++){
 
       const left=(y*9+x)*4;
-      const right=left+4;
 
       result.push(
         luminance(data,left)>
-        luminance(data,right)?1:0
+        luminance(data,left+4)?1:0
       );
     }
   }
@@ -4370,8 +4687,7 @@ function differenceHash(image){
 
 async function compareImages(reference,output){
   const [a,b]=await Promise.all([
-    decodeImage(reference),
-    decodeImage(output)
+    decodeImage(reference),decodeImage(output)
   ]);
 
   const ha=differenceHash(a);
@@ -4386,34 +4702,24 @@ async function compareImages(reference,output){
   const structure=100*(1-different/64);
 
   const pa=sampleImage(a,32,32);
-
   const pb=sampleImage(b,32,32);
 
   let total=0;
 
   for(let i=0;i<pa.length;i+=4){
-
     total+=
       Math.abs(pa[i]-pb[i])+
       Math.abs(pa[i+1]-pb[i+1])+
       Math.abs(pa[i+2]-pb[i+2]);
   }
 
-  const color=
-    100*(1-total/(32*32*3*255));
+  const color=100*(1-total/(32*32*3*255));
 
   return {
-    similarity:
-      Math.round(.65*structure+.35*color),
-
-    structure:
-      Math.round(structure),
-
-    color:
-      Math.round(color),
-
-    nearOriginal:
-      structure>=90&&color>=86
+    similarity:Math.round(.65*structure+.35*color),
+    structure:Math.round(structure),
+    color:Math.round(color),
+    nearOriginal:structure>=90&&color>=86
   };
 }
 
@@ -4439,8 +4745,7 @@ function renderQAResults(){
       record.quality==="high"
         ?"Ultra"
         :record.quality==="medium"
-          ?"Medium"
-          :"Configured quality",
+          ?"Medium":"Configured quality",
       "muted"
     );
 
@@ -4468,7 +4773,6 @@ function renderQAResults(){
     }else{
 
       review++;
-
       status=record.nearOriginal
         ?"POSSIBLE ORIGINAL-LIKE RESULT"
         :"AWAITING VISUAL REVIEW";
@@ -4481,8 +4785,7 @@ function renderQAResults(){
     addText(
       card,"p",
       "End-to-end: "+
-      (record.elapsedMs/1000).toFixed(1)+
-      " seconds",
+      (record.elapsedMs/1000).toFixed(1)+" seconds",
       "muted"
     );
 
@@ -4490,31 +4793,24 @@ function renderQAResults(){
       addText(
         card,"p",
         "AI time: "+
-        (record.aiMs/1000).toFixed(1)+
-        " seconds",
+        (record.aiMs/1000).toFixed(1)+" seconds",
         "muted"
       );
     }
 
     if(record.error){
 
-      addText(
-        card,"pre",
-
-        JSON.stringify({
-          error:record.error,
-          httpStatus:record.httpStatus,
-          ...record.diagnostics
-        },null,2)
-      );
+      addText(card,"pre",JSON.stringify({
+        error:record.error,
+        httpStatus:record.httpStatus,
+        ...record.diagnostics
+      },null,2));
 
       container.append(card);
-
       return;
     }
 
     const pair=document.createElement("div");
-
     pair.className="qaPair";
 
     [
@@ -4523,14 +4819,12 @@ function renderQAResults(){
     ].forEach(([label,url])=>{
 
       const col=document.createElement("div");
-
       const img=document.createElement("img");
 
       img.src=url;
       img.alt=label;
 
       col.append(img);
-
       addText(col,"small",label,"muted");
 
       pair.append(col);
@@ -4546,35 +4840,27 @@ function renderQAResults(){
 
     addText(
       card,"p",
-
       "Approximate visual similarity: "+
       (
         record.similarity===null
-          ?"Unavailable"
-          :record.similarity+"/100"
+          ?"Unavailable":record.similarity+"/100"
       ),
-
       "muted"
     );
 
     const actions=document.createElement("div");
-
     actions.className="two";
 
     actions.append(
 
       mkButton("Approve",()=>{
-
         record.verdict="approved";
-
         renderQAResults();
         updateAdminLocks();
       }),
 
       mkButton("Reject",()=>{
-
         record.verdict="rejected";
-
         renderQAResults();
         updateAdminLocks();
       })
@@ -4582,64 +4868,47 @@ function renderQAResults(){
 
     card.append(actions);
 
-    card.append(
+    card.append(mkButton("Download result",()=>{
 
-      mkButton("Download result",()=>{
-
-        downloadBlob(
-          record.blob,
-          slug(record.style)+"-"+
-          record.quality+"."+
-          extension(record.blob)
-        );
-      })
-    );
+      downloadBlob(
+        record.blob,
+        slug(record.style)+"-"+
+        record.quality+"."+extension(record.blob)
+      );
+    }));
 
     if(record.verdict==="approved"){
 
-      card.append(
+      card.append(mkButton(
+        "Publish as thumbnail",
+        ()=>adminTask(async()=>{
 
-        mkButton(
-          "Publish as thumbnail",
-          ()=>adminTask(async()=>{
+          if(!confirm(
+            "Confirm permission to publish this example publicly."
+          ))return;
 
-            if(!confirm(
-              "Confirm permission to publish this example publicly."
-            ))return;
+          const preview=await smallImage(
+            record.blob,480,100000
+          );
 
-            const preview=await smallImage(
-              record.blob,480,100000
-            );
+          const data=await adminRequest("savePreview",{
+            style:record.style,preview
+          });
 
-            const data=await adminRequest(
-              "savePreview",{
-                style:record.style,
-                preview
-              }
-            );
+          record.published=true;
 
-            record.published=true;
+          updateUsage(data);
+          refreshPreviews(data);
+          renderQAResults();
 
-            updateUsage(data);
-            refreshPreviews(data);
-            renderQAResults();
+          qaSay("Thumbnail published.");
 
-            qaSay("Thumbnail published.");
-
-          }),
-
-          false
-        )
-      );
+        }),false
+      ));
     }
 
     if(record.published){
-
-      addText(
-        card,"p",
-        "Public thumbnail published.",
-        "good"
-      );
+      addText(card,"p","Public thumbnail published.","good");
     }
 
     container.append(card);
@@ -4650,7 +4919,6 @@ function renderQAResults(){
   $("qaFailed").textContent=failed;
 
   $("qaProgress").max=Math.max(1,qaPlanned);
-
   $("qaProgress").value=qaRecords.length;
 }
 
@@ -4687,7 +4955,7 @@ $("qaStart").onclick=async()=>{
 
   if(!confirm(
     "Run "+jobs.length+
-    " paid generation attempts? All attempts use the existing quota."
+    " paid generation attempts? These consume quota."
   ))return;
 
   qaRunning=true;
@@ -4696,12 +4964,13 @@ $("qaStart").onclick=async()=>{
   updateAdminLocks();
 
   try{
+
     const current=await adminRequest("status");
 
     updateUsage(current);
 
     if(!current.enabled){
-      throw new Error("The studio is offline.");
+      throw new Error("The studio is paused.");
     }
 
     if(availableQA(current)<jobs.length){
@@ -4710,16 +4979,12 @@ $("qaStart").onclick=async()=>{
       );
     }
 
-    const dataUrl=await asDataUrl(
-      qaReferenceBlob
-    );
+    const dataUrl=await asDataUrl(qaReferenceBlob);
 
     const image=dataUrl.split(",")[1];
 
     const password=$("adminCode").value;
-
     const event=readAdminId();
-
     const group=$("qaGroup").checked;
 
     clearQA();
@@ -4733,8 +4998,7 @@ $("qaStart").onclick=async()=>{
       const job=jobs[i];
 
       qaSay(
-        "Test "+(i+1)+" of "+jobs.length+
-        " · "+job.style
+        "Test "+(i+1)+" of "+jobs.length+" · "+job.style
       );
 
       const start=performance.now();
@@ -4744,18 +5008,15 @@ $("qaStart").onclick=async()=>{
         quality:job.quality||"configured",
         model:current.model,
 
-        background:
-          styleBackgrounds[job.style]||"Auto",
+        background:styleBackgrounds[job.style]||"Auto",
 
         elapsedMs:0,
         aiMs:null,
         serverMs:null,
-
         similarity:null,
         structure:null,
         color:null,
         nearOriginal:false,
-
         verdict:"pending",
         error:"",
         diagnostics:{},
@@ -4765,22 +5026,18 @@ $("qaStart").onclick=async()=>{
       let mustStop=false;
 
       try{
-        const result=await generateRequest({
 
+        const result=await generateRequest({
           action:"qa",
           adminCode:password,
-
           event,
           requestId:crypto.randomUUID(),
-
           image,
           consent:true,
           style:job.style,
           group,
 
-          ...(job.quality
-            ?{quality:job.quality}
-            :{})
+          ...(job.quality?{quality:job.quality}:{})
         });
 
         record.elapsedMs=Math.round(
@@ -4790,25 +5047,19 @@ $("qaStart").onclick=async()=>{
         await decodeImage(result.blob);
 
         record.blob=result.blob;
-
-        record.url=URL.createObjectURL(
-          result.blob
-        );
+        record.url=URL.createObjectURL(result.blob);
 
         record.quality=
-          result.headers.get(
-            "X-Studio-Quality"
-          )||record.quality;
+          result.headers.get("X-Studio-Quality")||
+          record.quality;
 
         record.model=
-          result.headers.get(
-            "X-Studio-Model"
-          )||record.model;
+          result.headers.get("X-Studio-Model")||
+          record.model;
 
         record.background=
-          result.headers.get(
-            "X-Studio-Background"
-          )||record.background;
+          result.headers.get("X-Studio-Background")||
+          record.background;
 
         record.aiMs=numericHeader(
           result.headers,"X-Studio-AI-MS"
@@ -4829,10 +5080,8 @@ $("qaStart").onclick=async()=>{
         try{
           Object.assign(
             record,
-
             await compareImages(
-              qaReferenceBlob,
-              result.blob
+              qaReferenceBlob,result.blob
             )
           );
         }catch{}
@@ -4848,21 +5097,15 @@ $("qaStart").onclick=async()=>{
         );
 
         record.error=error.message;
-
         record.httpStatus=error.status||null;
+        record.diagnostics=error.diagnostics||{};
 
-        record.diagnostics=
-          error.diagnostics||{};
-
-        record.aiMs=
-          record.diagnostics.aiMs??null;
+        record.aiMs=record.diagnostics.aiMs??null;
 
         record.serverMs=
           record.diagnostics.serverMs??null;
 
-        // Stop paid QA on any failure.
-        // Avoid spending on a broken configuration.
-
+        // Stop immediately on any failed paid test.
         mustStop=true;
       }
 
@@ -4876,35 +5119,24 @@ $("qaStart").onclick=async()=>{
         break;
       }
 
-      if(i<jobs.length-1){
-        await sleep(400);
-      }
+      if(i<jobs.length-1)await sleep(400);
     }
 
     qaSay(
-      (
-        qaStopRequested
-          ?"Stopped. "
-          :"Batch completed. "
-      )+
+      (qaStopRequested?"Stopped. ":"Batch completed. ")+
       qaRecords.length+" of "+
       jobs.length+" tests processed."
     );
 
   }catch(error){
-
     qaSay(error.message);
 
   }finally{
 
     try{
-      updateUsage(
-        await adminRequest("status")
-      );
+      updateUsage(await adminRequest("status"));
     }catch{
-      adminSay(
-        "Unable to reconcile quota. Refresh usage."
-      );
+      adminSay("Unable to reconcile quota. Refresh usage.");
     }
 
     qaRunning=false;
@@ -4916,11 +5148,9 @@ $("qaStart").onclick=async()=>{
 };
 
 $("qaStop").onclick=()=>{
-
   if(!qaRunning)return;
 
   qaStopRequested=true;
-
   $("qaStop").disabled=true;
 
   qaSay("Stopping after the current request.");
@@ -4946,45 +5176,23 @@ $("qaExport").onclick=()=>{
   }
 
   exportCSV(
-
     [
       [
-        "Style",
-        "Quality",
-        "Model",
-        "Background",
-        "Technical status",
-        "Visual verdict",
-        "Elapsed ms",
-        "AI ms",
-        "Server ms",
-        "Visual similarity",
-        "Structure",
-        "Color",
-        "Near-original warning",
-        "HTTP status",
-        "OpenAI status",
-        "Error code",
-        "Error parameter",
-        "Error message",
-        "Published"
+        "Style","Quality","Model","Background",
+        "Technical status","Visual verdict",
+        "Elapsed ms","AI ms","Server ms",
+        "Visual similarity","Structure","Color",
+        "Near-original warning","HTTP status",
+        "OpenAI status","Error code",
+        "Error parameter","Error message","Published"
       ],
 
       ...qaRecords.map(r=>[
-        r.style,
-        r.quality,
-        r.model,
-        r.background,
-        r.error?"Failed":"Success",
-        r.verdict,
-        r.elapsedMs,
-        r.aiMs,
-        r.serverMs,
-        r.similarity,
-        r.structure,
-        r.color,
-        r.nearOriginal,
-        r.httpStatus,
+        r.style,r.quality,r.model,r.background,
+        r.error?"Failed":"Success",r.verdict,
+        r.elapsedMs,r.aiMs,r.serverMs,
+        r.similarity,r.structure,r.color,
+        r.nearOriginal,r.httpStatus,
         r.diagnostics.upstreamStatus,
         r.diagnostics.errorCode,
         r.diagnostics.errorParameter,
@@ -4993,151 +5201,124 @@ $("qaExport").onclick=()=>{
       ])
     ],
 
-    "star-studio-image-qa.csv"
+    "star-studio-6-2-image-qa.csv"
   );
 };
 
-// ===================================
-// EVENT BRANDING
-// ===================================
+// =====================================
+// BRANDING AND THUMBNAIL MANAGEMENT
+// =====================================
 
-$("adminLogo").onchange=e=>
-  adminTask(async()=>{
+$("adminLogo").onchange=e=>adminTask(async()=>{
 
-    const file=e.target.files?.[0];
+  const file=e.target.files?.[0];
 
-    if(!file)return;
+  if(!file)return;
 
-    adminLogoData=await smallImage(
-      file,400,180000,true
-    );
+  adminLogoData=await smallImage(
+    file,400,180000,true
+  );
 
-    $("adminLogoPreview").src=adminLogoData;
+  $("adminLogoPreview").src=adminLogoData;
+  $("adminLogoPreview").hidden=false;
 
-    $("adminLogoPreview").hidden=false;
+  e.target.value="";
 
-    e.target.value="";
-
-    adminSay("Logo ready. Save event branding.");
-  });
+  adminSay("Logo ready. Save event branding.");
+});
 
 $("removeLogo").onclick=()=>{
 
   adminLogoData="";
-
   $("adminLogoPreview").hidden=true;
 };
 
-$("adminSave").onclick=()=>
-  adminTask(async()=>{
+$("adminSave").onclick=()=>adminTask(async()=>{
 
-    const data=await adminRequest("save",{
-
-      config:{
-
-        name:$("adminName").value,
-
-        style:$("adminStyle").value,
-
-        frame:$("adminFrame").value,
-
-        logo:adminLogoData
-      }
-    });
-
-    displayAdmin(data);
-
-    adminSay("Event branding saved.");
+  const data=await adminRequest("save",{
+    config:{
+      name:$("adminName").value,
+      style:$("adminStyle").value,
+      frame:$("adminFrame").value,
+      logo:adminLogoData
+    }
   });
 
-// ===================================
-// THUMBNAIL PUBLISHING
-// ===================================
+  displayAdmin(data);
+  adminSay("Event branding saved.");
+});
 
 $("previewStyle").onchange=showAdminPreview;
 
-$("previewUpload").onchange=e=>
-  adminTask(async()=>{
+$("previewUpload").onchange=e=>adminTask(async()=>{
 
-    const file=e.target.files?.[0];
+  const file=e.target.files?.[0];
 
-    if(!file)return;
+  if(!file)return;
 
-    pendingPreview=await smallImage(
-      file,480,100000
-    );
+  pendingPreview=await smallImage(
+    file,480,100000
+  );
 
-    $("adminStylePreview").src=pendingPreview;
+  $("adminStylePreview").src=pendingPreview;
 
-    $("adminStylePreview").hidden=false;
+  e.target.value="";
 
-    e.target.value="";
+  adminSay("Thumbnail ready to publish.");
+});
 
-    adminSay("Thumbnail ready to publish.");
+$("savePreview").onclick=()=>adminTask(async()=>{
+
+  if(!pendingPreview){
+    throw new Error("Upload a thumbnail first.");
+  }
+
+  if(!confirm(
+    "Confirm permission to publish this image publicly."
+  ))return;
+
+  const data=await adminRequest("savePreview",{
+    style:$("previewStyle").value,
+    preview:pendingPreview
   });
 
-$("savePreview").onclick=()=>
-  adminTask(async()=>{
+  updateUsage(data);
+  refreshPreviews(data);
 
-    if(!pendingPreview){
-      throw new Error("Upload a thumbnail first.");
-    }
+  adminSay("Public thumbnail published.");
+});
 
-    if(!confirm(
-      "Confirm permission to publish this image publicly."
-    ))return;
+$("removePreview").onclick=()=>adminTask(async()=>{
 
-    const data=await adminRequest("savePreview",{
+  if(!confirm(
+    "Remove the published thumbnail and restore built-in art?"
+  ))return;
 
-      style:$("previewStyle").value,
-
-      preview:pendingPreview
-    });
-
-    updateUsage(data);
-
-    refreshPreviews(data);
-
-    adminSay("Public thumbnail published.");
+  const data=await adminRequest("removePreview",{
+    style:$("previewStyle").value
   });
 
-$("removePreview").onclick=()=>
-  adminTask(async()=>{
+  updateUsage(data);
+  refreshPreviews(data);
 
-    if(!confirm("Remove this public thumbnail?"))return;
-
-    const data=await adminRequest("removePreview",{
-
-      style:$("previewStyle").value
-    });
-
-    updateUsage(data);
-
-    refreshPreviews(data);
-
-    adminSay("Public thumbnail removed.");
-  });
+  adminSay("Built-in reference illustration restored.");
+});
 
 $("adminQR").onclick=()=>
   openPublicQR($("eventLink").value);
 
 $("adminCopy").onclick=()=>
-  copyText(
-    $("eventLink").value,
-    $("adminStatus")
-  );
+  copyText($("eventLink").value,$("adminStatus"));
 
 $("openEvent").onclick=()=>{
-
   if(!qaRunning&&!adminBusy){
-
     location.href=$("eventLink").value;
   }
 };
 
-// ===================================
+// =====================================
 // PAGE ROUTING
-// ===================================
+// =====================================
 
 function routePage(){
   const admin=location.hash==="#admin";
@@ -5165,81 +5346,62 @@ function routePage(){
     if(!$("admin").hidden){
 
       $("adminCode").value="";
-
       invalidateAdmin();
+
+      loadPublic().catch(()=>{
+        boothEnabled=false;
+        updateGuest();
+      });
     }
 
     if(photoUrl){
-
       $("preview").src=photoUrl;
-
       $("preview").hidden=false;
-
       $("welcome").hidden=true;
     }
   }
 
-  $("main").classList.toggle(
-    "adminMode",admin
-  );
+  $("main").classList.toggle("adminMode",admin);
 
   $("guest").hidden=admin;
-
   $("admin").hidden=!admin;
 
   updateGuest();
 }
 
 $("returnGuest").onclick=e=>{
-
-  if(qaRunning||adminBusy){
-    e.preventDefault();
-  }
+  if(qaRunning||adminBusy)e.preventDefault();
 };
 
-window.addEventListener(
-  "hashchange",routePage
-);
+window.addEventListener("hashchange",routePage);
 
-window.addEventListener(
-  "beforeunload",e=>{
-
-    if(qaRunning||busy||adminBusy){
-
-      e.preventDefault();
-
-      e.returnValue="";
-    }
+window.addEventListener("beforeunload",e=>{
+  if(qaRunning||busy||adminBusy){
+    e.preventDefault();
+    e.returnValue="";
   }
-);
+});
 
-window.addEventListener(
-  "pagehide",()=>{
+window.addEventListener("pagehide",()=>{
+  stopCamera();
+  qaStopRequested=true;
+});
 
-    stopCamera();
-
-    qaStopRequested=true;
-  }
-);
-
-// ===================================
+// =====================================
 // STARTUP
-// ===================================
+// =====================================
 
 async function initialize(){
   applyBranding();
-
   routePage();
-
   renderGallery();
-
   updateAdminLocks();
 
   busy=true;
-
   updateGuest();
 
   try{
+
     await loadPublic();
 
     if(pendingPass){
@@ -5256,15 +5418,12 @@ async function initialize(){
   }catch(error){
 
     boothEnabled=false;
-
     say(error.message);
 
   }finally{
 
     busy=false;
-
     renderPass();
-
     updateGuest();
   }
 }
@@ -5272,6 +5431,5 @@ async function initialize(){
 initialize();
 
 </script>
-
 </body>
 </html>
