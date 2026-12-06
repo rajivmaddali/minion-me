@@ -1,2801 +1,1008 @@
-const {
-  randomBytes, randomUUID, createHash,
-  createHmac, timingSafeEqual
-} = require("node:crypto");
+const { createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } = require("node:crypto");
 
-const { inflateSync } = require("node:zlib");
-
-const VERSION = "6.4";
-const ROOT = "minion-me:";
-const GLOBAL = ROOT + "total-generations";
-const GUARD = ROOT + "guard:global";
+const VERSION = "6.5";
+const ROOT = "starstudio65:";
 const COOKIE = "__Host-star-device";
+const INPUT_TTL = 60 * 60 * 2;   // 2 hours queued selfie storage
+const OUTPUT_TTL = 60 * 60;      // 60 minute recovery
+const JOB_TTL = 60 * 60 * 6;     // 6 hours metadata
+const CHUNK = 350000;
+const LEASE_SECONDS = 150;
+const MAX_SLOTS = 20;
+const MAX_QUEUE = 200;
 
-const RECOVERY_SECONDS = 3600;
-const JOB_SECONDS = 604800;
-const DEADLINE_SECONDS = 150;
-const CHUNK_SIZE = 400000;
-const MAX_OUTPUT = 4400000;
-
-const PUBLIC_EVENT =
-  /^[a-z0-9-]{1,50}$/.test(
-    process.env.PUBLIC_EVENT_ID || ""
-  )
-    ? process.env.PUBLIC_EVENT_ID
-    : "hollyawards";
-
-// ========================================
-// ORIGINAL CHARACTER PROMPTS
-// ========================================
+const PUBLIC_EVENT_ID = /^[a-z0-9-]{1,50}$/.test(process.env.PUBLIC_EVENT_ID || "")
+  ? process.env.PUBLIC_EVENT_ID
+  : "hollyawards";
 
 const STYLES = {
-  "Space Minion": {
-    background: "Outer Space",
-    prompt: "Reconstruct the person as a yellow Minion astronaut with expressive goggles, recognizable individual features, playful character anatomy, a simple spacesuit and spectacular cosmic lighting."
-  },
-  "Award Winner Minion": {
-    background: "Awards Stage",
-    prompt: "Reconstruct the person as a recognizable yellow Minion accepting an original golden star trophy on a luxury black and gold awards stage. Expressive eyes and beautiful cinematic 3D materials."
-  },
-  "Vacation Minion": {
-    background: "Tropical Beach",
-    prompt: "Reconstruct the person as a cheerful yellow Minion enjoying a tropical beach vacation. Recognizable individual features, expressive goggles, playful proportions and warm cinematic sunlight."
-  },
-  "3D Cartoon": {
-    background: "Animated Studio",
-    prompt: "Completely transform the person into a premium feature-film-quality 3D animated character with recognizable facial geometry, expressive eyes, detailed hair, dimensional shading and sophisticated cinematic rendering."
-  },
-  "Action Figure": {
-    background: "Collectible Studio",
-    prompt: "Completely reconstruct the person as a realistic collectible miniature action figure with recognizable sculpted facial features, molded hair, articulated joints and authentic toy materials. Show the complete toy."
-  },
-  "Anime Avatar": {
-    background: "Anime City",
-    prompt: "Create a completely illustrated cinematic anime avatar with recognizable individual facial features, expressive illustrated eyes, detailed hair, refined linework and layered artistic shading."
-  },
-  "Classic Cartoon": {
-    background: "Cartoon World",
-    prompt: "Create a completely new hand-drawn 2D cartoon character with expressive facial features, bold clean outlines, playful proportions, rich colors and recognizable personal identity."
-  },
-  "Cyberpunk": {
-    background: "Neon City",
-    prompt: "Create a completely new futuristic cyberpunk character with recognizable facial identity, intricate visual detail, sophisticated neon reflections, dramatic cinematic lighting and a futuristic city environment."
-  },
-  "Plush Toy": {
-    background: "Soft Toy Studio",
-    prompt: "Completely reconstruct the person as a handcrafted plush doll. Translate recognizable facial features into embroidery, stitched fabric, soft materials and expressive toy anatomy. No photographic human skin."
-  },
-  "Battle Anime Hero": {
-    background: "Energy Arena",
-    prompt: "Create a powerful original battle anime hero with recognizable individual facial features, expressive illustrated eyes, dynamic composition, dramatic energy effects and vivid cinematic colors."
-  }
+  "Award Winner Minion": "Create a cheerful Minion character holding a golden star trophy on an awards stage. Retain recognizable facial features. Use simple clothing and a family-friendly character style.",
+  "3D Cartoon": "Transform this person into a charming 3D animated cartoon character. Retain recognizable facial features. Use simple clothing and a family-friendly look.",
+  "Action Figure": "Transform this person into a collectible action figure. Retain recognizable facial features. Use simple clothing and a family-friendly toy style.",
+  "Anime Avatar": "Create a colorful anime avatar inspired by this photograph. Retain recognizable facial features. Use simple clothing and a family-friendly look.",
+  "Classic Cartoon": "Transform this photo into a playful hand-drawn cartoon. Retain recognizable facial features. Use simple clothing and a family-friendly look.",
+  "Cyberpunk": "Create a futuristic cyberpunk character in a colorful neon city. Retain recognizable facial features. Use simple clothing and a family-friendly look.",
+  "Plush Toy": "Transform this person into an adorable soft plush doll. Retain recognizable facial features. Use simple clothing and a family-friendly toy look.",
+  "Battle Anime Hero": "Create a colorful battle anime hero with dramatic energy effects. Retain recognizable facial features. Use simple clothing and a family-friendly look."
 };
 
-const NAMES = Object.keys(STYLES);
+const STYLE_NAMES = Object.keys(STYLES);
 
-const HIGH_STYLES = new Set([
-  "3D Cartoon", "Cyberpunk"
-]);
-
-const FRAMES = [
-  "Gold", "Blue", "Pink",
-  "White", "Black", "Hollywood"
-];
-
-function createPrompt(style,group) {
-  return `
-Create a completely new personalized character.
-
-${STYLES[style].prompt}
-
-Use the uploaded image as an identity reference,
-not a composition to reproduce.
-
-Preserve recognizable facial features,
-hairstyle, apparent age and natural expression.
-
-Completely reconstruct the subject in the
-selected artistic medium.
-
-Use simple generic character-appropriate
-clothing and only essential character features.
-
-Use a new pose, environment and lighting.
-
-${group
-  ? "Transform everyone pictured. Preserve the number of people and individual identities."
-  : "Create a solo portrait of the main subject."}
-
-Family-friendly. Rich artistic detail.
-No generated text, branding or watermarks.
-  `.trim();
+function now(){ return Math.floor(Date.now()/1000); }
+function day(){ return new Date().toISOString().slice(0,10); }
+function own(o,k){ return Object.prototype.hasOwnProperty.call(o,k); }
+function hash(v){ return createHash("sha256").update(v).digest("hex"); }
+function clean(v,max=120){
+  return String(v || "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0,max);
 }
-
-// ========================================
-// HELPERS
-// ========================================
-
-const own = (obj,key) =>
-  typeof key === "string" &&
-  Object.prototype.hasOwnProperty.call(obj,key);
-
-const hash = value =>
-  createHash("sha256").update(value).digest("hex");
-
-const now = () => Math.floor(Date.now()/1000);
-
-const day = () =>
-  new Date().toISOString().slice(0,10);
-
-function int(value,fallback,min,max) {
-  const n = Number(value);
-  return Number.isSafeInteger(n) &&
-    n >= min && n <= max ? n : fallback;
+function int(v, fallback, min, max){
+  const n = Number(v);
+  return Number.isSafeInteger(n) && n >= min && n <= max ? n : fallback;
 }
-
-function count(value) {
-  const n = Number(value ?? 0);
-
-  if (!Number.isSafeInteger(n) || n < 0) {
-    throw new Error("Invalid usage counter");
-  }
-
-  return n;
+function count(v){
+  const n = Number(v || 0);
+  return Number.isSafeInteger(n) && n >= 0 ? n : 0;
 }
-
-function cleanText(value,max=80) {
-  return String(value || "")
-    .replace(/[\u0000-\u001f\u007f]/g,"")
-    .trim().slice(0,max);
+function eventId(v){
+  const id = String(v || PUBLIC_EVENT_ID).toLowerCase().trim();
+  return /^[a-z0-9-]{1,50}$/.test(id) ? id : PUBLIC_EVENT_ID;
 }
+function validId(v){ return typeof v === "string" && /^[a-f0-9-]{36}$/i.test(v); }
+function enabled(){ return String(process.env.BOOTH_ENABLED || "").trim().toLowerCase() === "true"; }
 
-function eventId(value) {
-  const id = String(value || PUBLIC_EVENT)
-    .toLowerCase().trim();
-
-  return /^[a-z0-9-]{1,50}$/.test(id)
-    ? id : PUBLIC_EVENT;
+function jsonParse(v, fallback={}){
+  try{ return v ? JSON.parse(v) : fallback; }catch{ return fallback; }
 }
-
-function validId(value) {
-  return typeof value === "string" &&
-    /^[a-f0-9-]{36}$/i.test(value);
+function pairs(raw){
+  if(!raw) return {};
+  if(!Array.isArray(raw)) return raw;
+  const o = {};
+  for(let i=0;i<raw.length;i+=2) o[raw[i]] = raw[i+1];
+  return o;
 }
-
-function enabled() {
-  return String(process.env.BOOTH_ENABLED || "")
-    .trim().toLowerCase() === "true";
-}
-
-function globalLimit() {
-  const n = Number(process.env.MAX_GENERATIONS);
-
-  if (!Number.isSafeInteger(n) || n < 1) {
-    throw new Error("Invalid MAX_GENERATIONS");
-  }
-
-  return n;
-}
-
-function equal(a,b) {
-  if (typeof a !== "string" ||
-      typeof b !== "string" ||
-      !b || a.length > 1024) return false;
-
+function safeEqual(a,b){
+  if(typeof a !== "string" || typeof b !== "string") return false;
   const x = Buffer.from(a);
   const y = Buffer.from(b);
-
-  return x.length === y.length &&
-    timingSafeEqual(x,y);
+  return x.length === y.length && timingSafeEqual(x,y);
+}
+function redact(s){
+  return clean(String(s || "").replace(/sk-[A-Za-z0-9_-]+/g,"[REDACTED]"), 500);
 }
 
-function redact(value) {
-  let s = String(value || "");
+// ---------- REDIS ----------
 
-  for (const secret of [
-    process.env.OPENAI_API_KEY,
-    process.env.ADMIN_ACCESS_CODE,
-    process.env.BOOTH_ACCESS_CODE,
-    process.env.DEVICE_SIGNING_SECRET,
-    process.env.UPSTASH_REDIS_REST_TOKEN
-  ]) {
-    if (secret && secret.length >= 4) {
-      s = s.split(secret).join("[REDACTED]");
-    }
-  }
-
-  return s
-    .replace(/sk-[A-Za-z0-9_-]+/g,"[REDACTED]")
-    .replace(/[A-Za-z0-9+/=]{80,}/g,"[REDACTED]")
-    .slice(0,500);
-}
-
-function parseObject(raw) {
-  if (!raw) return {};
-
-  const obj = typeof raw === "string"
-    ? JSON.parse(raw) : raw;
-
-  if (!obj || typeof obj !== "object" ||
-      Array.isArray(obj)) {
-    throw new Error("Invalid Redis configuration");
-  }
-
-  return obj;
-}
-
-function pairs(raw) {
-  if (!raw) return {};
-
-  if (!Array.isArray(raw)) return raw;
-
-  const result = {};
-
-  for (let i=0;i<raw.length;i+=2) {
-    result[raw[i]] = raw[i+1];
-  }
-
-  return result;
-}
-
-// ========================================
-// REDIS
-// ========================================
-
-async function redis(command) {
+async function redis(command){
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if(!url || !token) throw new Error("Redis is not configured.");
 
-  if (!url || !token) {
-    throw new Error("Redis is not configured");
-  }
-
-  const response = await fetch(url,{
+  const res = await fetch(url, {
     method:"POST",
     headers:{
-      Authorization:"Bearer "+token,
+      Authorization:"Bearer " + token,
       "Content-Type":"application/json"
     },
     body:JSON.stringify(command),
-    signal:AbortSignal.timeout(6000)
+    signal:AbortSignal.timeout(8000)
   });
-
-  if (!response.ok) {
-    throw new Error("Redis service unavailable");
-  }
-
-  const data = await response.json();
-
-  if (data.error) {
-    throw new Error("Redis command failed");
-  }
-
+  if(!res.ok) throw new Error("Redis unavailable.");
+  const data = await res.json();
+  if(data.error) throw new Error("Redis command failed.");
   return data.result;
 }
 
-function eventKey(id) {
-  return ROOT+"event:"+id;
-}
-
-function scope(event) {
-  return event.epoch
-    ? event.id+":epoch:"+event.epoch
-    : event.id;
-}
-
-function eventUsedKey(event) {
-  return ROOT+"guard:event:"+scope(event)+":used";
-}
-
-function globalDailyKey(date=day()) {
-  return ROOT+"guard:day:"+date;
-}
-
-function eventDailyKey(event,date=day()) {
-  return ROOT+"guard:event:"+scope(event)+":day:"+date;
-}
-
-function deviceKey(event,actor) {
-  return ROOT+"guard:device:"+scope(event)+":"+actor;
-}
-
-function metricsKey(event) {
-  return ROOT+"reliable:metrics:"+scope(event);
-}
-
-function lockKey(actor) {
-  return ROOT+"guard:lock:"+actor;
-}
-
-function jobKey(event,actor,id) {
-  return ROOT+"reliable:job:"+scope(event)+":"+actor+":"+id;
-}
-
-function pendingKey(event) {
-  return ROOT+"reliable:pending:"+scope(event);
-}
-
-function recentKey(event,actor) {
-  return ROOT+"reliable:recent:"+scope(event)+":"+actor;
-}
-
-function previewKey(style) {
-  return ROOT+"preview:"+style;
-}
-
-// ========================================
-// IMAGE VALIDATION
-// ========================================
-
-function imageType(buffer) {
-  if (buffer.length >= 4 &&
-      buffer[0] === 255 && buffer[1] === 216) {
-    return "image/jpeg";
-  }
-
-  if (buffer.length >= 8 &&
-      buffer.subarray(0,8).equals(
-        Buffer.from([137,80,78,71,13,10,26,10])
-      )) {
-    return "image/png";
-  }
-
-  return "";
-}
-
-const CRC_TABLE = Array.from({length:256},(_,i)=>{
-  let c=i;
-
-  for (let j=0;j<8;j++) {
-    c=c&1 ? 0xedb88320^(c>>>1) : c>>>1;
-  }
-
-  return c>>>0;
-});
-
-function crc32(buffer) {
-  let crc=0xffffffff;
-
-  for (const byte of buffer) {
-    crc=CRC_TABLE[(crc^byte)&255]^(crc>>>8);
-  }
-
-  return (crc^0xffffffff)>>>0;
-}
-
-// Validates PNG chunk integrity, dimensions,
-// compression stream and scanline structure.
-// No external image library is required.
-
-function validPNG(buffer) {
-  let offset=8;
-  let width=0, height=0;
-  let depth=0, color=0;
-  let interlace=0;
-  let header=false, ended=false;
-  const chunks=[];
-
-  while (offset+12<=buffer.length) {
-    const length=buffer.readUInt32BE(offset);
-    const end=offset+12+length;
-
-    if (end>buffer.length) return false;
-
-    const type=buffer.toString(
-      "ascii",offset+4,offset+8
-    );
-
-    const data=buffer.subarray(
-      offset+8,offset+8+length
-    );
-
-    const expected=buffer.readUInt32BE(
-      offset+8+length
-    );
-
-    if (
-      crc32(buffer.subarray(
-        offset+4,offset+8+length
-      ))!==expected
-    ) return false;
-
-    if (!header && type!=="IHDR") return false;
-
-    if (type==="IHDR") {
-      if (header || length!==13) return false;
-
-      width=data.readUInt32BE(0);
-      height=data.readUInt32BE(4);
-      depth=data[8];
-      color=data[9];
-      interlace=data[12];
-
-      if (
-        width<1 || height<1 ||
-        width>4096 || height>4096 ||
-        data[10]!==0 || data[11]!==0 ||
-        interlace!==0
-      ) return false;
-
-      header=true;
-
-    } else if (type==="IDAT") {
-      chunks.push(data);
-
-    } else if (type==="IEND") {
-      if (length!==0 || end!==buffer.length) {
-        return false;
-      }
-
-      ended=true;
-      break;
-    }
-
-    offset=end;
-  }
-
-  if (!header || !ended || !chunks.length) {
-    return false;
-  }
-
-  const channels={
-    0:1,2:3,3:1,4:2,6:4
-  }[color];
-
-  const allowedDepths={
-    0:[1,2,4,8,16],
-    2:[8,16],
-    3:[1,2,4,8],
-    4:[8,16],
-    6:[8,16]
-  }[color];
-
-  if (!channels ||
-      !allowedDepths?.includes(depth)) {
-    return false;
-  }
-
-  const stride=Math.ceil(
-    width*channels*depth/8
-  )+1;
-
-  const expected=stride*height;
-
-  if (expected>100000000) return false;
-
-  try {
-    const raw=inflateSync(
-      Buffer.concat(chunks),
-      {maxOutputLength:expected}
-    );
-
-    if (raw.length!==expected) return false;
-
-    for (let i=0;i<raw.length;i+=stride) {
-      if (raw[i]>4) return false;
-    }
-
-    return true;
-
-  } catch {
-    return false;
-  }
-}
-
-// JPEG structural validation. The browser
-// performs an additional full image decode.
-
-function validJPEG(buffer) {
-  if (buffer.length<100 ||
-      buffer[0]!==255 || buffer[1]!==216 ||
-      buffer[buffer.length-2]!==255 ||
-      buffer[buffer.length-1]!==217) {
-    return false;
-  }
-
-  let p=2;
-  let dimensions=false;
-
-  while (p<buffer.length-2) {
-    if (buffer[p++]!==255) return false;
-
-    while (buffer[p]===255) p++;
-
-    const marker=buffer[p++];
-
-    if (marker===0xda) {
-      if (!dimensions || p+2>buffer.length) {
-        return false;
-      }
-
-      const length=buffer.readUInt16BE(p);
-
-      return length>=6 &&
-        p+length<buffer.length-2;
-    }
-
-    if (marker===0xd9) return false;
-
-    if (p+2>buffer.length) return false;
-
-    const length=buffer.readUInt16BE(p);
-
-    if (length<2 ||
-        p+length>buffer.length) return false;
-
-    if ([
-      0xc0,0xc1,0xc2,0xc3,
-      0xc5,0xc6,0xc7,
-      0xc9,0xca,0xcb,
-      0xcd,0xce,0xcf
-    ].includes(marker)) {
-
-      if (length<8) return false;
-
-      const h=buffer.readUInt16BE(p+3);
-      const w=buffer.readUInt16BE(p+5);
-
-      if (w<1 || h<1 || w>4096 || h>4096) {
-        return false;
-      }
-
-      dimensions=true;
-    }
-
-    p+=length;
-  }
-
-  return false;
-}
-
-function validImage(buffer) {
-  const type=imageType(buffer);
-
-  if (type==="image/png") return validPNG(buffer);
-  if (type==="image/jpeg") return validJPEG(buffer);
-
-  return false;
-}
-
-function safeImage(value,max) {
-  if (typeof value!=="string" ||
-      value.length>max) return "";
-
-  const m=value.match(
-    /^data:image\/(jpeg|png);base64,([A-Za-z0-9+/=]+)$/
-  );
-
-  if (!m) return "";
-
-  const b=Buffer.from(m[2],"base64");
-
-  return imageType(b)==="image/"+m[1] &&
-    validImage(b) ? value : "";
-}
-
-// ========================================
-// EVENT CONFIGURATION
-// ========================================
-
-function cleanEvent(id,input={}) {
-  let styles=Array.isArray(input.activeStyles)
-    ? NAMES.filter(s=>input.activeStyles.includes(s))
-    : [...NAMES];
-
-  if (!styles.length) styles=[...NAMES];
-
-  const preferred=id==="hollyawards"
-    ? "Award Winner Minion":"3D Cartoon";
-
+// ---------- KEYS ----------
+
+const kEvent = id => ROOT + "event:" + id;
+const kGuard = () => ROOT + "guard";
+const kGlobal = () => ROOT + "global:used";
+const kGlobalDay = d => ROOT + "global:day:" + d;
+const kEventUsed = id => ROOT + "event:used:" + id;
+const kEventDay = (id,d) => ROOT + "event:day:" + id + ":" + d;
+const kQueue = id => ROOT + "queue:" + id;
+const kInflight = id => ROOT + "inflight:" + id;
+const kQueueSeq = id => ROOT + "queue:seq:" + id;
+const kDevice = (id,actor) => ROOT + "device:" + id + ":" + actor;
+const kCurrentJob = (id,actor) => ROOT + "current:" + id + ":" + actor;
+const kJob = (id,actor,requestId) => ROOT + "job:" + id + ":" + actor + ":" + requestId;
+const kMetrics = id => ROOT + "metrics:" + id;
+const kRecent = (id,actor) => ROOT + "recent:" + id + ":" + actor;
+const kPreview = style => ROOT + "preview:" + style;
+const kWorkerLock = id => ROOT + "worker:lock:" + id;
+
+// ---------- DEFAULT EVENT CONFIG ----------
+
+function defaultEvent(id){
   return {
     id,
-
-    revision:typeof input.revision==="string"
-      ? input.revision:"",
-
-    epoch:validId(input.epoch)?input.epoch:"",
-
-    resetAt:cleanText(input.resetAt,40),
-
-    name:cleanText(input.name) ||
-      (id==="hollyawards"
-        ?"HOLLYAWARDS LUNCHEON":"STAR STUDIO"),
-
-    activeStyles:styles,
-
-    style:styles.includes(input.style)
-      ?input.style
-      :styles.includes(preferred)
-        ?preferred:styles[0],
-
-    frame:FRAMES.includes(input.frame)
-      ?input.frame
-      :id==="hollyawards"?"Hollywood":"Gold",
-
-    logo:safeImage(input.logo,180000),
-
-    paused:input.paused===true,
-
-    mode:["economy","balanced","premium"]
-      .includes(input.mode)
-        ?input.mode:"balanced",
-
-    deviceCap:int(input.deviceCap,2,1,2),
-
-    attemptCap:int(input.attemptCap,4,2,4),
-
-    eventCap:int(input.eventCap,400,1,400),
-
-    dailyCap:int(input.dailyCap,400,1,400),
-
-    budgetCents:int(
-      input.budgetCents,6000,1,10000000
-    ),
-
-    estimatedImageCents:int(
-      input.estimatedImageCents,15,1,100000
-    )
+    name: id === "hollyawards" ? "HOLLYAWARDS LUNCHEON" : "STAR STUDIO",
+    style: "Award Winner Minion",
+    frame: "Hollywood",
+    logo: "",
+    paused: false,
+    slotCap: 20,
+    eventCap: 400,
+    dailyCap: 400,
+    queueCap: 200
   };
 }
-
-function cleanGuard(input={}) {
+function cleanEvent(id, input={}){
+  const base = defaultEvent(id);
   return {
-    revision:typeof input.revision==="string"
-      ?input.revision:"",
-
-    paused:input.paused===true,
-
-    dailyCap:int(input.dailyCap,400,1,400)
+    id,
+    name: clean(input.name || base.name, 80),
+    style: STYLE_NAMES.includes(input.style) ? input.style : base.style,
+    frame: ["Hollywood","Gold","Black","White","Blue","Pink"].includes(input.frame) ? input.frame : base.frame,
+    logo: typeof input.logo === "string" ? input.logo.slice(0, 180000) : "",
+    paused: input.paused === true,
+    slotCap: int(input.slotCap, base.slotCap, 1, MAX_SLOTS),
+    eventCap: int(input.eventCap, base.eventCap, 1, 400),
+    dailyCap: int(input.dailyCap, base.dailyCap, 1, 400),
+    queueCap: int(input.queueCap, base.queueCap, 20, MAX_QUEUE)
   };
 }
-
-async function getEvent(id) {
-  return cleanEvent(
-    id,
-    parseObject(await redis(["GET",eventKey(id)]))
-  );
+function cleanGuard(input={}){
+  return {
+    paused: input.paused === true,
+    dailyCap: int(input.dailyCap, 400, 1, 400)
+  };
 }
-
-async function getGuard() {
-  return cleanGuard(
-    parseObject(await redis(["GET",GUARD]))
-  );
+async function getEvent(id){
+  return cleanEvent(id, jsonParse(await redis(["GET", kEvent(id)]), defaultEvent(id)));
 }
-
-function effectiveCap(event) {
-  return Math.min(
-    400,event.eventCap,
-    Math.floor(
-      event.budgetCents/event.estimatedImageCents
-    )
-  );
+async function getGuard(){
+  return cleanGuard(jsonParse(await redis(["GET", kGuard()]), {}));
 }
+async function setEvent(id, value){ await redis(["SET", kEvent(id), JSON.stringify(cleanEvent(id, value))]); }
+async function setGuard(value){ await redis(["SET", kGuard(), JSON.stringify(cleanGuard(value))]); }
 
-function qualityFor(event,style) {
-  if (event.mode==="premium") return "high";
-  if (event.mode==="economy") return "medium";
+// ---------- DEVICE COOKIE ----------
 
-  return HIGH_STYLES.has(style)
-    ?"high":"medium";
+function deviceSecret(){
+  return process.env.DEVICE_SIGNING_SECRET || process.env.OPENAI_API_KEY || "fallback-secret";
 }
-
-const SAVE_SCRIPT=`
-  local raw=redis.call('GET',KEYS[1])
-  local revision=''
-
-  if raw then
-    revision=cjson.decode(raw).revision or ''
-  end
-
-  if revision~=ARGV[1] then return 0 end
-
-  redis.call('SET',KEYS[1],ARGV[2])
-  return 1
-`;
-
-async function saveConfig(key,oldValue,next) {
-  return await redis([
-    "EVAL",SAVE_SCRIPT,"1",
-    key,oldValue.revision,JSON.stringify(next)
-  ])===1;
+function signDevice(id){
+  return createHmac("sha256", deviceSecret()).update("star-studio-65:" + id).digest("hex");
 }
-
-// ========================================
-// DEVICE RECOGNITION
-// ========================================
-
-function signature(id) {
-  const secret=
-    process.env.DEVICE_SIGNING_SECRET ||
-    process.env.OPENAI_API_KEY;
-
-  if (!secret) {
-    throw new Error("Device signing not configured");
+function getDevice(req,res,create=true){
+  const cookieHeader = String(req.headers.cookie || "");
+  const part = cookieHeader.split(";").map(s => s.trim()).find(s => s.startsWith(COOKIE + "="));
+  if(part){
+    const val = part.slice(COOKIE.length + 1);
+    const m = val.match(/^([a-f0-9]{48})\.([a-f0-9]{64})$/);
+    if(m && safeEqual(m[2], signDevice(m[1]))) return m[1];
   }
-
-  return createHmac("sha256",secret)
-    .update("star-device-v1:"+id)
-    .digest("hex");
-}
-
-function getDevice(req,res,create=true) {
-  const cookie=String(req.headers.cookie||"")
-    .split(";").map(s=>s.trim())
-    .find(s=>s.startsWith(COOKIE+"="));
-
-  const value=cookie
-    ?cookie.slice(COOKIE.length+1):"";
-
-  const match=value.match(
-    /^([a-f0-9]{48})\.([a-f0-9]{64})$/
+  if(!create) return null;
+  const id = randomBytes(24).toString("hex");
+  res.setHeader("Set-Cookie",
+    COOKIE + "=" + id + "." + signDevice(id) +
+    "; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax"
   );
-
-  if (match &&
-      equal(match[2],signature(match[1]))) {
-    return match[1];
-  }
-
-  if (!create) return null;
-
-  const id=randomBytes(24).toString("hex");
-
-  res.setHeader(
-    "Set-Cookie",
-    COOKIE+"="+id+"."+signature(id)+
-    "; Path=/; Max-Age=31536000"+
-    "; Secure; HttpOnly; SameSite=Lax"
-  );
-
   return id;
 }
 
-async function deviceStatus(event,actor) {
-  const raw=await redis([
-    "HMGET",deviceKey(event,actor),
-    "used","successful","attempts"
+// ---------- IMAGE HELPERS ----------
+
+function imageType(buffer){
+  if(buffer.length > 4 && buffer[0] === 0xff && buffer[1] === 0xd8) return "image/jpeg";
+  if(buffer.length > 8 && buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47) return "image/png";
+  return "";
+}
+function validImage(buffer){
+  const type = imageType(buffer);
+  if(!type) return false;
+  if(type === "image/jpeg"){
+    return buffer.length > 500 && buffer[buffer.length-2] === 0xff && buffer[buffer.length-1] === 0xd9;
+  }
+  if(type === "image/png"){
+    return buffer.length > 200 && buffer.slice(-12, -8).toString("ascii") === "IEND";
+  }
+  return false;
+}
+async function saveChunks(prefix, data, ttlSec){
+  const encoded = typeof data === "string" ? data : Buffer.from(data).toString("base64");
+  const parts = [];
+  for(let i=0;i<encoded.length;i+=CHUNK) parts.push(encoded.slice(i, i+CHUNK));
+  for(let i=0;i<parts.length;i++){
+    await redis(["SET", prefix + ":" + i, parts[i], "EX", String(ttlSec)]);
+  }
+  return parts.length;
+}
+async function readChunks(prefix, countNum){
+  const parts = [];
+  for(let i=0;i<countNum;i++){
+    const part = await redis(["GET", prefix + ":" + i]);
+    if(typeof part !== "string") return null;
+    parts.push(part);
+  }
+  return parts.join("");
+}
+
+// ---------- PROMPTS ----------
+
+function promptFor(style, group){
+  return [
+    STYLES[style],
+    group ? "Transform everyone in the photo and keep the number of people consistent." : "Create a single subject portrait.",
+    "Do not copy the original composition exactly.",
+    "No text, no watermark, family-friendly."
+  ].join(" ");
+}
+
+// ---------- USAGE / PUBLIC STATE ----------
+
+async function usage(event, guard){
+  const d = day();
+  const [raw, metricsRaw, queueLen, activeLen] = await Promise.all([
+    redis(["MGET", kGlobal(), kGlobalDay(d), kEventUsed(event.id), kEventDay(event.id, d)]),
+    redis(["HGETALL", kMetrics(event.id)]),
+    redis(["ZCARD", kQueue(event.id)]),
+    redis(["ZCARD", kInflight(event.id)])
   ]);
+  const metrics = pairs(metricsRaw);
+  const used = count(raw[0]);
+  const todayUsed = count(raw[1]);
+  const eventUsed = count(raw[2]);
+  const eventToday = count(raw[3]);
 
-  const legacy=count(raw[0]);
+  const maxGen = int(process.env.MAX_GENERATIONS, 400, 1, 1000000);
+  const remaining = Math.max(0, maxGen - used);
+  const eventRemaining = Math.max(0, event.eventCap - eventUsed);
+  const globalDailyRemaining = Math.max(0, guard.dailyCap - todayUsed);
+  const eventDailyRemaining = Math.max(0, event.dailyCap - eventToday);
 
-  const successful=raw[1]===null
-    ?legacy:count(raw[1]);
-
-  const attempts=raw[2]===null
-    ?legacy:count(raw[2]);
-
-  const pending=await redis([
-    "GET",lockKey(actor)
-  ]);
-
+  return {
+    usage:{
+      used,
+      today: todayUsed,
+      remaining,
+      eventUsed,
+      eventRemaining,
+      globalDailyRemaining,
+      eventDailyRemaining,
+      available: Math.min(remaining, eventRemaining, globalDailyRemaining, eventDailyRemaining)
+    },
+    queue:{
+      queued: count(queueLen),
+      active: count(activeLen),
+      slots: event.slotCap
+    },
+    metrics:{
+      attempts: count(metrics.attempts),
+      successful: count(metrics.successful),
+      failed: count(metrics.failed),
+      restored: count(metrics.restored),
+      recoveries: count(metrics.recoveries)
+    }
+  };
+}
+async function deviceState(eventId, actor){
+  const raw = await redis(["HMGET", kDevice(eventId,actor), "successful", "attempts"]);
+  const successful = count(raw[0]);
+  const attempts = count(raw[1]);
   return {
     successful,
     attempts,
-    limit:event.deviceCap,
-    attemptLimit:event.attemptCap,
-
-    remaining:Math.max(
-      0,event.deviceCap-successful
-    ),
-
-    attemptsRemaining:Math.max(
-      0,event.attemptCap-attempts
-    ),
-
-    pending:!!pending
+    limit: 2,
+    attemptLimit: 4,
+    remaining: Math.max(0, 2 - successful),
+    attemptsRemaining: Math.max(0, 4 - attempts)
   };
 }
-
-// ========================================
-// ADMIN AUTHENTICATION
-// ========================================
-
-async function checkAdmin(req,password) {
-  if (!process.env.ADMIN_ACCESS_CODE) {
-    return "missing";
-  }
-
-  const ip=String(
-    req.headers["x-vercel-forwarded-for"] ||
-    req.headers["x-forwarded-for"] ||
-    req.socket?.remoteAddress || "unknown"
-  ).split(",")[0].trim().slice(0,100);
-
-  const result=await redis([
-    "EVAL",
-    `
-      local n=tonumber(
-        redis.call('GET',KEYS[1]) or '0'
-      )
-
-      if n>=20 then return 2 end
-
-      if ARGV[1]=='1' then return 1 end
-
-      n=redis.call('INCR',KEYS[1])
-
-      if n==1 then
-        redis.call('EXPIRE',KEYS[1],600)
-      end
-
-      return 0
-    `,
-    "1",
-    ROOT+"auth:admin:"+hash(ip),
-
-    equal(password,process.env.ADMIN_ACCESS_CODE)
-      ?"1":"0"
-  ]);
-
-  return result===1?"valid":
-    result===2?"limited":"invalid";
-}
-
-// ========================================
-// ATOMIC JOB RESERVATION
-//
-// A paid-attempt reservation increments
-// all spending counters immediately.
-//
-// Successful credits are NOT deducted here.
-//
-// One pending job per actor is allowed.
-// ========================================
-
-const RESERVE_SCRIPT=`
-  local eRaw=redis.call('GET',KEYS[5])
-  local gRaw=redis.call('GET',KEYS[6])
-
-  local er=''
-  local gr=''
-
-  if eRaw then
-    local e=cjson.decode(eRaw)
-    er=e.revision or ''
-
-    if e.paused==true then
-      return {'paused'}
-    end
-  end
-
-  if gRaw then
-    local g=cjson.decode(gRaw)
-    gr=g.revision or ''
-
-    if g.paused==true then
-      return {'paused'}
-    end
-  end
-
-  if er~=ARGV[1] or gr~=ARGV[2] then
-    return {'config_changed'}
-  end
-
-  local existing=redis.call(
-    'HGET',KEYS[9],'status'
-  )
-
-  if existing then
-    return {'existing',existing}
-  end
-
-  if redis.call('EXISTS',KEYS[8])==1 then
-    return {'busy'}
-  end
-
-  local qa=ARGV[3]=='1'
-
-  local function validCount(raw)
-    if not raw then return 0 end
-
-    if not string.match(raw,'^%d+$') then
-      return nil
-    end
-
-    local n=tonumber(raw)
-
-    if not n or n<0 or
-       n>9007199254740990 or
-       n~=math.floor(n) then
-      return nil
-    end
-
-    return n
-  end
-
-  local counters={}
-
-  for i=1,4 do
-    counters[i]=validCount(
-      redis.call('GET',KEYS[i])
-    )
-
-    if counters[i]==nil then
-      return {'invalid_counter'}
-    end
-  end
-
-  if counters[1]>=tonumber(ARGV[4]) then
-    return {'global_limit'}
-  end
-
-  if counters[2]>=tonumber(ARGV[5]) then
-    return {'global_daily_limit'}
-  end
-
-  if counters[3]>=tonumber(ARGV[6]) then
-    return {'event_limit'}
-  end
-
-  if counters[4]>=tonumber(ARGV[7]) then
-    return {'event_daily_limit'}
-  end
-
-  local successful=0
-  local attempts=0
-
-  if not qa then
-    local legacy=redis.call(
-      'HGET',KEYS[7],'used'
-    )
-
-    successful=validCount(
-      redis.call('HGET',KEYS[7],'successful')
-      or legacy
-    )
-
-    attempts=validCount(
-      redis.call('HGET',KEYS[7],'attempts')
-      or legacy
-    )
-
-    if successful==nil or attempts==nil then
-      return {'invalid_counter'}
-    end
-
-    if successful>=tonumber(ARGV[8]) then
-      return {'device_limit'}
-    end
-
-    if attempts>=tonumber(ARGV[9]) then
-      return {'attempt_limit'}
-    end
-
-    if redis.call('EXISTS',KEYS[10])==1 then
-      return {'duplicate_photo'}
-    end
-  end
-
-  local timestamp=tonumber(ARGV[10])
-  local deadline=timestamp+tonumber(ARGV[11])
-
-  local total=redis.call('INCR',KEYS[1])
-
-  redis.call('INCR',KEYS[2])
-  redis.call('EXPIRE',KEYS[2],172800)
-
-  redis.call('INCR',KEYS[3])
-
-  redis.call('INCR',KEYS[4])
-  redis.call('EXPIRE',KEYS[4],172800)
-
-  redis.call(
-    'HINCRBY',KEYS[11],'attempts',1
-  )
-
-  redis.call(
-    'HINCRBY',KEYS[11],'pending',1
-  )
-
-  if not qa then
-    redis.call(
-      'HSET',KEYS[7],
-      'successful',successful,
-      'attempts',attempts+1
-    )
-
-    redis.call(
-      'SET',KEYS[10],KEYS[9],'EX',86400
-    )
-  end
-
-  redis.call(
-    'SET',KEYS[8],KEYS[9]
-  )
-
-  redis.call(
-    'HSET',KEYS[9],
-    'status','pending',
-    'qa',ARGV[3],
-    'created',timestamp,
-    'deadline',deadline,
-    'requestId',ARGV[12],
-    'style',ARGV[13],
-    'quality',ARGV[14],
-    'deviceKey',KEYS[7],
-    'lockKey',KEYS[8],
-    'duplicateKey',KEYS[10],
-    'metricsKey',KEYS[11],
-    'pendingKey',KEYS[12],
-    'recentKey',KEYS[13],
-    'event',ARGV[15]
-  )
-
-  redis.call('EXPIRE',KEYS[9],604800)
-
-  redis.call(
-    'ZADD',KEYS[12],deadline,KEYS[9]
-  )
-
-  return {'ok',total}
-`;
-
-async function reserve({
-  event,guard,actor,qa,id,image,
-  style,quality,group
-}) {
-  const date=day();
-
-  const job=jobKey(event,actor,id);
-
-  const duplicate=
-    ROOT+"guard:duplicate:"+
-    scope(event)+":"+actor+":"+
-    hash(hash(image)+"|"+style+"|"+String(group));
-
-  const result=await redis([
-    "EVAL",RESERVE_SCRIPT,"13",
-
-    GLOBAL,
-    globalDailyKey(date),
-    eventUsedKey(event),
-    eventDailyKey(event,date),
-    eventKey(event.id),
-    GUARD,
-    deviceKey(event,actor),
-    lockKey(actor),
-    job,
-    duplicate,
-    metricsKey(event),
-    pendingKey(event),
-    recentKey(event,actor),
-
-    event.revision,
-    guard.revision,
-    qa?"1":"0",
-    String(globalLimit()),
-    String(guard.dailyCap),
-    String(effectiveCap(event)),
-    String(event.dailyCap),
-    String(event.deviceCap),
-    String(event.attemptCap),
-    String(now()),
-    String(DEADLINE_SECONDS),
-    id,style,quality,event.id
-  ]);
-
-  if (!Array.isArray(result)) {
-    throw new Error("Reservation unavailable");
-  }
-
-  return {
-    code:result[0],
-    state:result[1],
-    key:job
-  };
-}
-
-// ========================================
-// ATOMIC JOB FINALIZATION
-//
-// Terminal states cannot be changed.
-//
-// Failure releases the pending reservation
-// but does not decrement paid-attempt counters.
-//
-// Success charges the guest exactly once,
-// after all recovery image chunks exist.
-// ========================================
-
-const FINISH_SCRIPT=`
-  local job=KEYS[1]
-
-  local state=redis.call('HGET',job,'status')
-
-  if not state then
-    return 'missing'
-  end
-
-  if state~='pending' then
-    return state
-  end
-
-  local values=redis.call(
-    'HMGET',job,
-    'qa','deadline','deviceKey',
-    'lockKey','duplicateKey','metricsKey',
-    'pendingKey','recentKey'
-  )
-
-  local qa=values[1]=='1'
-  local deadline=tonumber(values[2])
-
-  local device=values[3]
-  local lock=values[4]
-  local duplicate=values[5]
-  local metrics=values[6]
-  local pending=values[7]
-  local recent=values[8]
-
-  local timestamp=tonumber(ARGV[2])
-  local target=ARGV[1]
-
-  if target=='timeout' then
-
-    if timestamp<deadline then
-      return 'pending'
-    end
-
-    target='failed'
-  end
-
-  if target=='success' and timestamp>=deadline then
-    return 'late'
-  end
-
-  if target=='success' then
-
-    local chunks=tonumber(ARGV[3])
-
-    if not chunks or chunks<1 or chunks>20 then
-      return 'storage_error'
-    end
-
-    for i=0,chunks-1 do
-      if redis.call(
-        'EXISTS',job..':image:'..i
-      )~=1 then
-        return 'storage_error'
-      end
-    end
-
-    for i=0,chunks-1 do
-      redis.call(
-        'EXPIRE',job..':image:'..i,3600
-      )
-    end
-
-    redis.call(
-      'HSET',job,
-      'status','success',
-      'completed',timestamp,
-      'expires',timestamp+3600,
-      'chunks',chunks,
-      'mime',ARGV[4],
-      'digest',ARGV[5],
-      'bytes',ARGV[6],
-      'aiMs',ARGV[7]
-    )
-
-    redis.call(
-      'HINCRBY',metrics,'successful',1
-    )
-
-    if not qa then
-      redis.call(
-        'HINCRBY',device,'successful',1
-      )
-
-      redis.call('LPUSH',recent,job)
-      redis.call('LTRIM',recent,0,7)
-      redis.call('EXPIRE',recent,3700)
-    end
-
-  elseif target=='failed' then
-
-    redis.call(
-      'HSET',job,
-      'status','failed',
-      'completed',timestamp,
-      'error',ARGV[8]
-    )
-
-    redis.call(
-      'HINCRBY',metrics,'failed',1
-    )
-
-    if not qa then
-
-      redis.call(
-        'HINCRBY',metrics,'restored',1
-      )
-
-      if redis.call('GET',duplicate)==job then
-        redis.call('DEL',duplicate)
-      end
-    end
-
-  else
-    return 'invalid'
-  end
-
-  redis.call(
-    'HINCRBY',metrics,'pending',-1
-  )
-
-  redis.call('ZREM',pending,job)
-
-  if redis.call('GET',lock)==job then
-    redis.call('DEL',lock)
-  end
-
-  return target
-`;
-
-async function finalize(job,status,details={}) {
-  return redis([
-    "EVAL",FINISH_SCRIPT,"1",job,
-
-    status,
-    String(now()),
-    String(details.chunks||0),
-    details.mime||"",
-    details.digest||"",
-    String(details.bytes||0),
-    String(details.aiMs||0),
-    cleanText(details.error,200)
-  ]);
-}
-
-// ========================================
-// TIMEOUT RECONCILIATION
-//
-// A killed serverless invocation can leave
-// a pending job. The next status request
-// reconciles it after the deadline.
-//
-// No automatic paid retry is performed.
-// ========================================
-
-async function reconcileActor(actor) {
-  const key=lockKey(actor);
-
-  const job=await redis(["GET",key]);
-
-  if (!job) return;
-
-  const state=await finalize(job,"timeout",{
-    error:"Generation did not finish before its deadline."
-  });
-
-  if (state==="missing" ||
-      state==="success" ||
-      state==="failed") {
-
-    await redis([
-      "EVAL",
-      `
-        if redis.call('GET',KEYS[1])==ARGV[1] then
-          return redis.call('DEL',KEYS[1])
-        end
-        return 0
-      `,
-      "1",key,job
-    ]);
-  }
-}
-
-async function reconcileEvent(event) {
-  const pending=await redis([
-    "ZRANGEBYSCORE",
-    pendingKey(event),
-    "-inf",String(now()),
-    "LIMIT","0","30"
-  ]);
-
-  if (!Array.isArray(pending)) return;
-
-  for (let i=0;i<pending.length;i+=5) {
-    await Promise.all(
-      pending.slice(i,i+5).map(async job=>{
-        const result=await finalize(job,"timeout",{
-          error:"Generation timed out."
-        });
-
-        if (result==="missing") {
-          await redis([
-            "ZREM",pendingKey(event),job
-          ]);
-        }
-      })
-    );
-  }
-}
-
-// ========================================
-// PRIVATE TEMPORARY IMAGE STORAGE
-// ========================================
-
-async function storeImage(job,buffer,mime,aiMs) {
-  const encoded=buffer.toString("base64");
-  const chunks=[];
-
-  for (let i=0;i<encoded.length;i+=CHUNK_SIZE) {
-    chunks.push(encoded.slice(i,i+CHUNK_SIZE));
-  }
-
-  // Chunking avoids storing a very large
-  // image as a single Redis REST value.
-
-  for (let i=0;i<chunks.length;i+=4) {
-    const results=await Promise.all(
-      chunks.slice(i,i+4).map((chunk,j)=>
-        redis([
-          "SET",
-          job+":image:"+(i+j),
-          chunk,
-          "EX","3700"
-        ])
-      )
-    );
-
-    if (results.some(r=>r!=="OK")) {
-      throw new Error("Temporary image storage failed");
+async function getRecent(eventId, actor){
+  const keys = await redis(["LRANGE", kRecent(eventId,actor), "0", "5"]);
+  if(!Array.isArray(keys)) return [];
+  const out = [];
+  for(const key of keys){
+    const rec = pairs(await redis(["HGETALL", key]));
+    if(rec.status === "success" && Number(rec.expiresAt || 0) > now()){
+      out.push({
+        requestId: rec.requestId,
+        style: rec.style,
+        expires: Number(rec.expiresAt)
+      });
     }
   }
-
-  return {
-    chunks:chunks.length,
-    mime,
-    digest:hash(buffer),
-    bytes:buffer.length,
-    aiMs
-  };
+  return out;
 }
-
-async function getJob(job) {
-  return pairs(await redis(["HGETALL",job]));
-}
-
-async function readStoredImage(job,record) {
-  if (record.status!=="success" ||
-      Number(record.expires)<=now()) {
-    return null;
-  }
-
-  const total=int(record.chunks,0,1,20);
-
-  if (!total) return null;
-
-  const values=[];
-
-  for (let i=0;i<total;i+=4) {
-    values.push(
-      ...await Promise.all(
-        Array.from(
-          {length:Math.min(4,total-i)},
-          (_,j)=>redis([
-            "GET",job+":image:"+(i+j)
-          ])
-        )
-      )
-    );
-  }
-
-  if (values.some(v=>typeof v!=="string")) {
-    return null;
-  }
-
-  const buffer=Buffer.from(values.join(""),"base64");
-
-  if (
-    buffer.length!==Number(record.bytes) ||
-    hash(buffer)!==record.digest ||
-    imageType(buffer)!==record.mime ||
-    !validImage(buffer)
-  ) {
-    return null;
-  }
-
-  return buffer;
-}
-
-async function recentResults(event,actor) {
-  const keys=await redis([
-    "LRANGE",recentKey(event,actor),"0","7"
-  ]);
-
-  if (!Array.isArray(keys)) return [];
-
-  const records=await Promise.all(
-    keys.map(getJob)
-  );
-
-  return records
-    .filter(r=>
-      r.status==="success" &&
-      Number(r.expires)>now()
-    )
-    .map(r=>({
-      id:r.requestId,
-      style:r.style,
-      expires:Number(r.expires)
-    }));
-}
-
-// ========================================
-// USAGE AND METRICS
-// ========================================
-
-async function getPreviews() {
-  const values=await redis([
-    "MGET",...NAMES.map(previewKey)
-  ]);
-
-  const result={};
-
-  NAMES.forEach((style,i)=>{
-    const img=safeImage(values?.[i],100000);
-    if (img) result[style]=img;
+async function getPreviews(){
+  const values = await redis(["MGET", ...STYLE_NAMES.map(kPreview)]);
+  const result = {};
+  STYLE_NAMES.forEach((style,i) => {
+    if(typeof values?.[i] === "string" && values[i].startsWith("data:image/")) result[style] = values[i];
   });
-
   return result;
 }
 
-async function usage(event,guard) {
-  const date=day();
+// ---------- ADMIN AUTH ----------
 
-  const [raw,metricRaw]=await Promise.all([
-    redis([
-      "MGET",
-      GLOBAL,
-      globalDailyKey(date),
-      eventUsedKey(event),
-      eventDailyKey(event,date)
-    ]),
-
-    redis(["HGETALL",metricsKey(event)])
-  ]);
-
-  const [used,today,eventUsed,eventToday]=
-    raw.map(count);
-
-  const metrics=pairs(metricRaw);
-
-  const successful=count(metrics.successful);
-  const failed=count(metrics.failed);
-  const attempts=count(metrics.attempts);
-  const pending=count(metrics.pending);
-
-  const limit=globalLimit();
-  const cap=effectiveCap(event);
-
-  const remaining=Math.max(0,limit-used);
-
-  const eventRemaining=Math.max(
-    0,cap-eventUsed
-  );
-
-  const globalDailyRemaining=Math.max(
-    0,guard.dailyCap-today
-  );
-
-  const eventDailyRemaining=Math.max(
-    0,event.dailyCap-eventToday
-  );
-
-  return {
-    used,limit,remaining,today,
-    eventUsed,eventToday,eventRemaining,
-    globalDailyRemaining,eventDailyRemaining,
-    effectiveCap:cap,
-
-    available:Math.min(
-      remaining,eventRemaining,
-      globalDailyRemaining,eventDailyRemaining
-    ),
-
-    estimatedCostCents:
-      eventUsed*event.estimatedImageCents,
-
-    reliability:{
-      attempts,successful,failed,pending,
-
-      restored:count(metrics.restored),
-
-      recoveries:count(metrics.recoveries),
-
-      legacyAttempts:Math.max(
-        0,eventUsed-attempts
-      ),
-
-      successRate:successful+failed
-        ?Math.round(
-          1000*successful/(successful+failed)
-        )/10
-        :null
-    }
-  };
+async function requireAdmin(code){
+  const secret = process.env.ADMIN_ACCESS_CODE;
+  if(!secret) return "missing";
+  return safeEqual(String(code || ""), secret) ? "valid" : "invalid";
 }
 
-// ========================================
-// ADMIN EVENT RESET
-// ========================================
+// ---------- ATOMIC SCRIPTS ----------
 
-const RESET_SCRIPT=`
-  local raw=redis.call('GET',KEYS[1])
+const ENQUEUE_SCRIPT = `
+local event = cjson.decode(redis.call('GET', KEYS[10]) or '{}')
+local guard = cjson.decode(redis.call('GET', KEYS[11]) or '{}')
 
-  if not raw then return 0 end
+if event.paused == true or guard.paused == true then
+  return {'paused'}
+end
 
-  local event=cjson.decode(raw)
+if redis.call('EXISTS', KEYS[8]) == 1 then
+  return {'busy'}
+end
 
-  if event.paused~=true then return 0 end
+local globalUsed = tonumber(redis.call('GET', KEYS[1]) or '0')
+local globalDay = tonumber(redis.call('GET', KEYS[2]) or '0')
+local eventUsed = tonumber(redis.call('GET', KEYS[3]) or '0')
+local eventDay = tonumber(redis.call('GET', KEYS[4]) or '0')
 
-  if (event.revision or '')~=ARGV[1] then
-    return 0
-  end
+if globalUsed >= tonumber(ARGV[1]) then return {'global_limit'} end
+if globalDay >= tonumber(ARGV[2]) then return {'global_daily_limit'} end
+if eventUsed >= tonumber(ARGV[3]) then return {'event_limit'} end
+if eventDay >= tonumber(ARGV[4]) then return {'event_daily_limit'} end
 
-  if redis.call('ZCARD',KEYS[5])>0 then
-    return 2
-  end
+local queued = tonumber(redis.call('ZCARD', KEYS[6]) or '0')
+local inflight = tonumber(redis.call('ZCARD', KEYS[13]) or '0')
+if queued + inflight >= tonumber(ARGV[11]) then
+  return {'queue_full'}
+end
 
-  local archive=cjson.decode(ARGV[3])
+local successful = tonumber(redis.call('HGET', KEYS[5], 'successful') or '0')
+local attempts = tonumber(redis.call('HGET', KEYS[5], 'attempts') or '0')
+if successful >= 2 then return {'device_success_limit'} end
+if attempts >= 4 then return {'device_attempt_limit'} end
 
-  archive.used=tonumber(
-    redis.call('GET',KEYS[2]) or '0'
-  )
+if redis.call('HEXISTS', KEYS[7], 'status') == 1 then
+  return {'existing'}
+end
 
-  archive.today=tonumber(
-    redis.call('GET',KEYS[3]) or '0'
-  )
+local seq = redis.call('INCR', KEYS[12])
 
-  archive.metrics=redis.call(
-    'HGETALL',KEYS[6]
-  )
+redis.call('INCR', KEYS[1])
+redis.call('INCR', KEYS[2])
+redis.call('EXPIRE', KEYS[2], 172800)
+redis.call('INCR', KEYS[3])
+redis.call('INCR', KEYS[4])
+redis.call('EXPIRE', KEYS[4], 172800)
 
-  redis.call(
-    'SET',KEYS[4],cjson.encode(archive)
-  )
+redis.call('HSET', KEYS[5], 'successful', successful, 'attempts', attempts + 1)
 
-  redis.call('SET',KEYS[1],ARGV[2])
+redis.call('HSET', KEYS[7],
+  'status', 'queued',
+  'requestId', ARGV[5],
+  'style', ARGV[6],
+  'createdAt', ARGV[7],
+  'group', ARGV[8],
+  'actor', ARGV[9],
+  'deviceKey', KEYS[5],
+  'currentKey', KEYS[8],
+  'inputCount', ARGV[10]
+)
+redis.call('EXPIRE', KEYS[7], tonumber(ARGV[12]))
 
-  return 1
+redis.call('SET', KEYS[8], KEYS[7], 'EX', tonumber(ARGV[12]))
+
+redis.call('ZADD', KEYS[6], seq, KEYS[7])
+
+redis.call('HINCRBY', KEYS[9], 'attempts', 1)
+redis.call('HINCRBY', KEYS[9], 'queued', 1)
+
+return {'ok', seq}
 `;
 
-async function resetEvent(event,defaults) {
-  await reconcileEvent(event);
+const CLAIM_SCRIPT = `
+local event = cjson.decode(redis.call('GET', KEYS[4]) or '{}')
+local guard = cjson.decode(redis.call('GET', KEYS[5]) or '{}')
+if event.paused == true or guard.paused == true then return {} end
 
-  const next=cleanEvent(event.id,{
-    ...event,
+local desiredSlots = tonumber(ARGV[1])
+local active = tonumber(redis.call('ZCARD', KEYS[2]) or '0')
+local cap = tonumber(event.slotCap or desiredSlots)
+if cap > desiredSlots then cap = desiredSlots end
+local free = cap - active
+if free < 1 then return {} end
 
-    ...(defaults?{
-      deviceCap:2,
-      attemptCap:4,
-      eventCap:400,
-      dailyCap:400,
-      budgetCents:6000,
-      estimatedImageCents:15,
-      mode:"balanced",
-      activeStyles:[...NAMES]
-    }:{}),
+local jobs = {}
+for i=1,free do
+  local popped = redis.call('ZPOPMIN', KEYS[1], 1)
+  if not popped or not popped[1] then break end
+  local job = popped[1]
+  redis.call('ZADD', KEYS[2], tonumber(ARGV[2]) + tonumber(ARGV[3]), job)
+  redis.call('HSET', job, 'status', 'processing', 'startedAt', ARGV[2], 'leaseUntil', tonumber(ARGV[2]) + tonumber(ARGV[3]))
+  redis.call('HINCRBY', KEYS[3], 'queued', -1)
+  redis.call('HINCRBY', KEYS[3], 'active', 1)
+  table.insert(jobs, job)
+end
+return jobs
+`;
 
-    paused:true,
-    revision:randomUUID(),
-    epoch:randomUUID(),
-    resetAt:new Date().toISOString()
-  });
+const FINALIZE_SCRIPT = `
+local state = redis.call('HGET', KEYS[1], 'status')
+if not state then return 'missing' end
+if state == 'success' or state == 'failed' then return state end
 
-  const result=await redis([
-    "EVAL",RESET_SCRIPT,"6",
+local currentKey = redis.call('HGET', KEYS[1], 'currentKey')
+local style = redis.call('HGET', KEYS[1], 'style')
+local requestId = redis.call('HGET', KEYS[1], 'requestId')
+local actor = redis.call('HGET', KEYS[1], 'actor')
+local deviceKey = redis.call('HGET', KEYS[1], 'deviceKey')
 
-    eventKey(event.id),
-    eventUsedKey(event),
-    eventDailyKey(event),
+redis.call('ZREM', KEYS[2], KEYS[1])
+redis.call('HINCRBY', KEYS[4], 'active', -1)
 
-    ROOT+"archive:event:"+
-      scope(event)+":"+randomUUID(),
+if currentKey and redis.call('GET', currentKey) == KEYS[1] then
+  redis.call('DEL', currentKey)
+end
 
-    pendingKey(event),
-    metricsKey(event),
+if ARGV[1] == 'success' then
+  redis.call('HSET', KEYS[1],
+    'status', 'success',
+    'completedAt', ARGV[2],
+    'outputCount', ARGV[3],
+    'outputMime', ARGV[4],
+    'expiresAt', ARGV[5]
+  )
+  redis.call('HINCRBY', deviceKey, 'successful', 1)
+  redis.call('HINCRBY', KEYS[4], 'successful', 1)
+  redis.call('LPUSH', KEYS[5], KEYS[1])
+  redis.call('LTRIM', KEYS[5], 0, 5)
+  redis.call('EXPIRE', KEYS[5], 7200)
+  return 'success'
+else
+  redis.call('HSET', KEYS[1],
+    'status', 'failed',
+    'completedAt', ARGV[2],
+    'error', ARGV[6]
+  )
+  redis.call('HINCRBY', KEYS[4], 'failed', 1)
+  redis.call('HINCRBY', KEYS[4], 'restored', 1)
+  return 'failed'
+end
+`;
 
-    event.revision,
-    JSON.stringify(next),
+// ---------- QUEUE OPS ----------
 
-    JSON.stringify({
-      event,
-      archivedAt:next.resetAt
-    })
+async function enqueueJob({ event, guard, actor, requestId, style, imageB64, group }){
+  const jobKey = kJob(event.id, actor, requestId);
+  const inputPrefix = jobKey + ":input";
+  const inputCount = await saveChunks(inputPrefix, imageB64, INPUT_TTL);
+
+  const result = await redis([
+    "EVAL", ENQUEUE_SCRIPT, "13",
+    kGlobal(),
+    kGlobalDay(day()),
+    kEventUsed(event.id),
+    kEventDay(event.id, day()),
+    kDevice(event.id, actor),
+    kQueue(event.id),
+    jobKey,
+    kCurrentJob(event.id, actor),
+    kMetrics(event.id),
+    kEvent(event.id),
+    kGuard(),
+    kQueueSeq(event.id),
+    kInflight(event.id),
+
+    String(int(process.env.MAX_GENERATIONS, 400, 1, 1000000)),
+    String(guard.dailyCap),
+    String(event.eventCap),
+    String(event.dailyCap),
+    requestId,
+    style,
+    String(now()),
+    group ? "1" : "0",
+    actor,
+    String(inputCount),
+    String(event.queueCap),
+    String(JOB_TTL)
   ]);
 
-  return {result,next};
-}
-
-// ========================================
-// NO-IMAGE-COST SECURITY QA
-//
-// Actual production reservation and
-// finalization scripts, isolated Redis keys.
-// ========================================
-
-async function securityQA() {
-  const cases=[
-    ["Reserve first attempt","ok","reserve"],
-    ["Second successful image","success","second"],
-    ["Third successful image blocked","device_limit","device"],
-    ["Four paid attempts exhausted","attempt_limit","attempt"],
-    ["Failure preserves guest credit","failed","failure"],
-    ["Failure finalization is idempotent","failed","doublefail"],
-    ["Success finalization is idempotent","success","doublesuccess"],
-    ["Success followed by failure is not refunded","success","latefail"],
-    ["Missing recovery chunks prevent charge","storage_error","storage"],
-    ["Timeout releases guest reservation","failed","timeout"],
-    ["Active request cannot be reconciled early","pending","early"],
-    ["Late success cannot consume a credit","late","late"],
-    ["Duplicate request ID","existing","request"],
-    ["Duplicate photo protection","duplicate_photo","photo"],
-    ["Concurrent device request","busy","busy"],
-    ["Lifetime quota","global_limit","global"],
-    ["Global daily quota","global_daily_limit","daily"],
-    ["Event quota","event_limit","event"],
-    ["Event daily quota","event_daily_limit","eventday"],
-    ["Zero budget allowance","event_limit","budget"],
-    ["Emergency pause","paused","pause"],
-    ["Event pause","paused","eventpause"],
-    ["Changed configuration","config_changed","revision"],
-    ["Legacy device usage preserved","device_limit","legacy"],
-    ["Admin QA bypasses device allowance","ok","qa"],
-    ["Admin QA still obeys global quota","global_limit","qaglobal"],
-    ["Concurrent reservations reserve once","busy,ok","race"],
-    ["Corrupted counter fails closed","invalid_counter","invalid"],
-    ["Reset requires paused event","0","resetblocked"],
-    ["Reset blocks while job is pending","2","resetpending"],
-    ["Reset preserves lifetime usage","1","reset"],
-    ["Cross-device job lookup is isolated","missing","ownership"]
-  ];
-
-  async function runOne(test,index) {
-    const [name,expected,scenario]=test;
-
-    const prefix=
-      ROOT+"qa64:"+randomUUID()+":"+index+":";
-
-    const k=Array.from(
-      {length:20},
-      (_,i)=>prefix+i
-    );
-
-    const started=Date.now();
-
-    const results={
-      name,expected,actual:"",
-      countersCorrect:false,
-      passed:false
-    };
-
-    const timestamp=now();
-
-    let keys=[...k];
-
-    try {
-      const initial=[0,0,0,0];
-
-      if (["global","qaglobal"].includes(scenario)) {
-        initial[0]=10;
-      }
-
-      if (scenario==="daily") initial[1]=10;
-      if (scenario==="event") initial[2]=10;
-      if (scenario==="eventday") initial[3]=10;
-
-      const resetCase=[
-        "reset","resetblocked","resetpending"
-      ].includes(scenario);
-
-      if (scenario==="reset") {
-        initial.splice(0,4,7,3,4,2);
-      }
-
-      const startSuccess=
-        scenario==="second"?1:
-        ["device","legacy","qa"].includes(scenario)?2:0;
-
-      const startAttempts=
-        scenario==="attempt"?4:startSuccess;
-
-      await redis([
-        "EVAL",
-        `
-          local data=cjson.decode(ARGV[1])
-
-          for i=1,4 do
-            redis.call('SET',KEYS[i],data.initial[i])
-          end
-
-          redis.call('SET',KEYS[5],data.event)
-          redis.call('SET',KEYS[6],data.guard)
-
-          if data.scenario=='legacy' then
-            redis.call('HSET',KEYS[7],'used',2)
-          else
-            redis.call(
-              'HSET',KEYS[7],
-              'successful',data.success,
-              'attempts',data.attempts
-            )
-          end
-
-          if data.scenario=='photo' then
-            redis.call('SET',KEYS[10],'existing')
-          elseif data.scenario=='busy' then
-            redis.call('SET',KEYS[8],'existing')
-          elseif data.scenario=='invalid' then
-            redis.call('SET',KEYS[1],'broken')
-          elseif data.scenario=='resetpending' then
-            redis.call('ZADD',KEYS[12],9999999999,'job')
-          end
-
-          for i=1,#KEYS do
-            redis.call('EXPIRE',KEYS[i],600)
-          end
-
-          return 1
-        `,
-        String(k.length),...k,
-
-        JSON.stringify({
-          initial,
-          scenario,
-          success:startSuccess,
-          attempts:startAttempts,
-
-          event:JSON.stringify({
-            revision:scenario==="revision"?"changed":"e1",
-
-            paused:
-              scenario==="eventpause" ||
-              scenario==="reset" ||
-              scenario==="resetpending"
-          }),
-
-          guard:JSON.stringify({
-            revision:"g1",
-            paused:scenario==="pause"
-          })
-        })
-      ]);
-
-      const command=[
-        "EVAL",RESERVE_SCRIPT,"13",
-        ...k.slice(0,13),
-
-        "e1","g1",
-
-        ["qa","qaglobal"].includes(scenario)?"1":"0",
-
-        "10","10",
-        scenario==="budget"?"0":"10",
-        "10","2","4",
-
-        String(timestamp),"150",
-        "test-request","Space Minion",
-        "medium","test-event"
-      ];
-
-      let actual;
-      let reserved=0;
-      let charged=0;
-      let failed=0;
-
-      const finish=(
-        target,
-        at=timestamp,
-        chunks=0
-      )=>redis([
-        "EVAL",FINISH_SCRIPT,"1",k[8],
-        target,String(at),String(chunks),
-        "image/png","test-digest","3","5","Test failure"
-      ]);
-
-      if (resetCase) {
-
-        actual=String(await redis([
-          "EVAL",RESET_SCRIPT,"6",
-
-          k[4],k[2],k[3],k[13],k[11],k[10],
-
-          "e1",
-          '{"revision":"e2","paused":true}',
-          '{"archived":true}'
-        ]));
-
-      } else if (scenario==="ownership") {
-
-        const other=await getJob(k[19]);
-        actual=other.status||"missing";
-
-      } else if (scenario==="race") {
-
-        const second=[...command];
-
-        second[11]=k[14];
-        second[12]=k[15];
-
-        const pair=await Promise.all([
-          redis(command),redis(second)
-        ]);
-
-        actual=pair.map(r=>r[0]).sort().join(",");
-
-        reserved=1;
-
-      } else {
-
-        const first=await redis(command);
-        actual=first[0];
-
-        if (actual==="ok") reserved=1;
-
-        if (scenario==="request") {
-          actual=(await redis(command))[0];
-
-        } else if ([
-          "failure","doublefail"
-        ].includes(scenario)) {
-
-          actual=await finish("failed");
-
-          if (scenario==="doublefail") {
-            actual=await finish("failed");
-          }
-
-          failed=1;
-
-        } else if ([
-          "second","doublesuccess","latefail"
-        ].includes(scenario)) {
-
-          const imageKey=k[8]+":image:0";
-          keys.push(imageKey);
-
-          await redis([
-            "SET",imageKey,"abc","EX","600"
-          ]);
-
-          actual=await finish(
-            "success",timestamp+1,1
-          );
-
-          if (scenario==="doublesuccess") {
-            actual=await finish(
-              "success",timestamp+2,1
-            );
-          }
-
-          if (scenario==="latefail") {
-            actual=await finish("failed");
-          }
-
-          charged=1;
-
-        } else if (scenario==="storage") {
-
-          actual=await finish(
-            "success",timestamp+1,1
-          );
-
-        } else if (scenario==="timeout") {
-
-          actual=await finish(
-            "timeout",timestamp+151
-          );
-
-          failed=1;
-
-        } else if (scenario==="early") {
-
-          actual=await finish(
-            "timeout",timestamp+1
-          );
-
-        } else if (scenario==="late") {
-
-          actual=await finish(
-            "success",timestamp+151,1
-          );
-        }
-      }
-
-      const [counters,device,metrics]=
-        await Promise.all([
-          redis(["MGET",...k.slice(0,4)]),
-          redis(["HGETALL",k[6]]),
-          redis(["HGETALL",k[10]])
-        ]);
-
-      const d=pairs(device);
-      const m=pairs(metrics);
-
-      const countersOK=counters.every((v,i)=>
-        scenario==="invalid"&&i===0
-          ?v==="broken"
-          :Number(v||0)===initial[i]+reserved
-      );
-
-      const isQA=["qa","qaglobal"].includes(scenario);
-
-      const deviceOK=
-        Number(d.successful??d.used??0)
-          ===startSuccess+charged &&
-        Number(d.attempts??d.used??0)
-          ===startAttempts+
-            (isQA?0:reserved);
-
-      const metricsOK=
-        Number(m.attempts||0)===reserved &&
-        Number(m.successful||0)===charged &&
-        Number(m.failed||0)===failed &&
-        Number(m.restored||0)===failed &&
-        Number(m.pending||0)===
-          reserved-charged-failed;
-
-      let resetOK=true;
-
-      if (scenario==="reset") {
-
-        const archive=parseObject(
-          await redis(["GET",k[13]])
-        );
-
-        resetOK=
-          archive.used===4 &&
-          archive.today===2;
-      }
-
-      results.actual=String(actual);
-
-      results.countersCorrect=
-        countersOK&&deviceOK&&metricsOK&&resetOK;
-
-      results.passed=
-        results.actual===expected &&
-        results.countersCorrect;
-
-    } catch(error) {
-
-      results.actual=redact(error.message);
-
-    } finally {
-
-      try {
-        await redis(["DEL",...keys]);
-      } catch {}
-    }
-
-    return {
-      ...results,
-      ms:Date.now()-started
-    };
+  if(result[0] !== "ok"){
+    // clean up stored input if rejected
+    for(let i=0;i<inputCount;i++) await redis(["DEL", inputPrefix + ":" + i]).catch(()=>{});
+    return { code: result[0] };
   }
 
-  const results=[];
-
-  for (let i=0;i<cases.length;i+=4) {
-    results.push(
-      ...await Promise.all(
-        cases.slice(i,i+4)
-          .map((test,j)=>runOne(test,i+j))
-      )
-    );
-  }
-
-  const passed=results.filter(r=>r.passed).length;
-
+  const rank = await redis(["ZRANK", kQueue(event.id), jobKey]);
+  const queueInfo = await redis(["MGET", kQueue(event.id), kInflight(event.id)]).catch(() => []);
   return {
-    total:results.length,
-    passed,
-    failed:results.length-passed,
-    openAICalls:0,
-    results
+    code: "ok",
+    position: rank === null ? 1 : Number(rank) + 1
   };
 }
 
-// ========================================
-// ERRORS
-// ========================================
+async function readJobByRequest(eventId, actor, requestId){
+  const key = kJob(eventId, actor, requestId);
+  const rec = pairs(await redis(["HGETALL", key]));
+  return { key, rec };
+}
 
-const ERRORS={
-  paused:"The studio is temporarily paused.",
+async function jobStatus(event, actor, requestId){
+  const { key, rec } = await readJobByRequest(event.id, actor, requestId);
+  if(!rec.status) return null;
+  const queueStats = await usage(event, await getGuard());
+  const out = {
+    requestId,
+    state: rec.status,
+    active: queueStats.queue.active,
+    slots: queueStats.queue.slots
+  };
+  if(rec.status === "queued"){
+    const rank = await redis(["ZRANK", kQueue(event.id), key]);
+    out.position = rank === null ? null : Number(rank) + 1;
+  }else if(rec.status === "failed"){
+    out.error = rec.error || "Generation failed.";
+  }else if(rec.status === "success"){
+    out.recoverable = Number(rec.expiresAt || 0) > now();
+  }
+  return out;
+}
 
-  config_changed:
-    "Studio settings changed. Refresh the page.",
+async function recoverResult(eventId, actor, requestId){
+  const key = kJob(eventId, actor, requestId);
+  const rec = pairs(await redis(["HGETALL", key]));
+  if(rec.status !== "success") return null;
+  if(Number(rec.expiresAt || 0) <= now()) return null;
+  const countNum = count(rec.outputCount);
+  const encoded = await readChunks(key + ":output", countNum);
+  if(!encoded) return null;
+  const buffer = Buffer.from(encoded, "base64");
+  if(!validImage(buffer)) return null;
+  await redis(["HINCRBY", kMetrics(eventId), "recoveries", "1"]);
+  return { buffer, mime: rec.outputMime || imageType(buffer) || "image/png" };
+}
 
-  existing:
-    "This request has already been submitted.",
+// ---------- WORKER ----------
 
-  busy:
-    "A generation is already in progress.",
+async function reconcileExpired(eventId){
+  const expired = await redis(["ZRANGEBYSCORE", kInflight(eventId), "-inf", String(now())]);
+  if(!Array.isArray(expired) || !expired.length) return 0;
+  let countFail = 0;
+  for(const key of expired){
+    const done = await redis([
+      "EVAL", FINALIZE_SCRIPT, "5",
+      key,
+      kInflight(eventId),
+      kCurrentJob(eventId, "noop"), // unused
+      kMetrics(eventId),
+      kRecent(eventId, "noop"),
+      "failed",
+      String(now()),
+      "0",
+      "",
+      "0",
+      "Processing lease expired."
+    ]).catch(()=>null);
+    if(done === "failed") countFail++;
+  }
+  return countFail;
+}
 
-  duplicate_photo:
-    "This selfie and style were already submitted. Choose another style or recover your image.",
+async function claimJobs(eventId){
+  return await redis([
+    "EVAL", CLAIM_SCRIPT, "5",
+    kQueue(eventId),
+    kInflight(eventId),
+    kMetrics(eventId),
+    kEvent(eventId),
+    kGuard(),
+    String(MAX_SLOTS),
+    String(now()),
+    String(LEASE_SECONDS)
+  ]);
+}
 
-  device_limit:
-    "You have received your complimentary creations.",
+async function finalizeJob(eventId, jobKey, ok, details={}){
+  const rec = pairs(await redis(["HGETALL", jobKey]));
+  const actor = rec.actor || "unknown";
+  return await redis([
+    "EVAL", FINALIZE_SCRIPT, "5",
+    jobKey,
+    kInflight(eventId),
+    kCurrentJob(eventId, actor),
+    kMetrics(eventId),
+    kRecent(eventId, actor),
+    ok ? "success" : "failed",
+    String(now()),
+    String(details.outputCount || 0),
+    details.mime || "",
+    String(ok ? now() + OUTPUT_TTL : 0),
+    clean(details.error || "", 180)
+  ]);
+}
 
-  attempt_limit:
-    "This device has reached its maximum generation attempts.",
+async function processJob(eventId, jobKey){
+  const rec = pairs(await redis(["HGETALL", jobKey]));
+  if(rec.status !== "processing") return;
+  const inputCount = count(rec.inputCount);
+  const inputEncoded = await readChunks(jobKey + ":input", inputCount);
+  if(!inputEncoded){
+    await finalizeJob(eventId, jobKey, false, { error:"Queued selfie expired before processing." });
+    return;
+  }
 
-  global_limit:
-    "The lifetime generation allowance has been reached.",
+  const imageBuffer = Buffer.from(inputEncoded, "base64");
+  if(!validImage(imageBuffer)){
+    await finalizeJob(eventId, jobKey, false, { error:"Queued selfie is invalid or corrupted." });
+    return;
+  }
 
-  global_daily_limit:
-    "The global daily allowance has been reached.",
+  const model = clean(process.env.IMAGE_MODEL || "gpt-image-2", 60) || "gpt-image-2";
+  const apiKey = String(process.env.OPENAI_API_KEY || "").trim();
+  if(!apiKey){
+    await finalizeJob(eventId, jobKey, false, { error:"AI service is not configured." });
+    return;
+  }
 
-  event_limit:
-    "The event generation or estimated budget allowance has been reached.",
+  const style = rec.style;
+  const prompt = promptFor(style, rec.group === "1");
 
-  event_daily_limit:
-    "The event daily allowance has been reached.",
+  try{
+    const form = new FormData();
+    form.append("model", model);
+    form.append("image", new Blob([imageBuffer], { type: "image/jpeg" }), "input.jpg");
+    form.append("prompt", prompt);
+    form.append("size", "1024x1024");
+    form.append("quality", "medium");
+    form.append("n", "1");
 
-  invalid_counter:
-    "A usage counter requires administrator attention."
-};
-
-// ========================================
-// MAIN API
-// ========================================
-
-module.exports=async function handler(req,res) {
-  const started=Date.now();
-
-  res.setHeader("Cache-Control","no-store, private");
-  res.setHeader("X-Content-Type-Options","nosniff");
-  res.setHeader("Referrer-Policy","no-referrer");
-
-  let job=null;
-  let actor=null;
-  let event=null;
-  let qa=false;
-  let reserved=false;
-  let stage="server";
-
-  function fail(status,message,extra={}) {
-    return res.status(status).json({
-      error:message,
-      ...extra
+    const response = await fetch("https://api.openai.com/v1/images/edits", {
+      method:"POST",
+      headers:{ Authorization: "Bearer " + apiKey },
+      body: form,
+      signal: AbortSignal.timeout(95000)
     });
-  }
 
-  async function failJob(message,status=502,details={}) {
-    let state="unknown";
-
-    if (job&&reserved) {
-      try {
-        state=await finalize(job,"failed",{
-          error:message
-        });
-      } catch {}
+    if(!response.ok){
+      const err = await response.json().catch(() => ({}));
+      await finalizeJob(eventId, jobKey, false, {
+        error: clean(err.error?.message || ("AI error " + response.status), 180)
+      });
+      return;
     }
 
-    const extra={
-      state,
-
-      creditRestored:
-        !qa&&state==="failed",
-
-      ...(qa?{
-        diagnostics:{
-          stage,
-          ...details,
-          serverMs:Date.now()-started
-        }
-      }:{})
-    };
-
-    return fail(status,message,extra);
-  }
-
-  function sendImage(buffer,type,record) {
-    res.setHeader("Content-Type",type);
-
-    if (qa) {
-      res.setHeader(
-        "X-Studio-Model",
-        process.env.IMAGE_MODEL||""
-      );
-
-      res.setHeader(
-        "X-Studio-Quality",record.quality||""
-      );
-
-      res.setHeader(
-        "X-Studio-Background",
-        STYLES[record.style]?.background||""
-      );
-
-      res.setHeader(
-        "X-Studio-AI-MS",String(record.aiMs||0)
-      );
-
-      res.setHeader(
-        "X-Studio-Server-MS",
-        String(Date.now()-started)
-      );
+    const json = await response.json();
+    const output = json.data?.[0]?.b64_json;
+    if(typeof output !== "string" || !output){
+      await finalizeJob(eventId, jobKey, false, { error:"AI returned no image." });
+      return;
     }
 
-    return res.status(200).send(buffer);
+    const buffer = Buffer.from(output, "base64");
+    const mime = imageType(buffer);
+    if(!mime || !validImage(buffer)){
+      await finalizeJob(eventId, jobKey, false, { error:"Generated image was invalid or corrupted." });
+      return;
+    }
+
+    if(hash(buffer) === hash(imageBuffer)){
+      await finalizeJob(eventId, jobKey, false, { error:"The service returned the original photo instead of a transformation." });
+      return;
+    }
+
+    const outputCount = await saveChunks(jobKey + ":output", output, OUTPUT_TTL);
+    await finalizeJob(eventId, jobKey, true, { outputCount, mime });
+  }catch(err){
+    await finalizeJob(eventId, jobKey, false, { error: clean(err.name === "AbortError" ? "Generation timed out." : err.message || "Generation failed.", 180) });
   }
+}
 
-  try {
-    // ------------------------------------
-    // PUBLIC CONFIGURATION AND RECOVERY
-    // ------------------------------------
+async function kickWorker(req, eventId){
+  try{
+    const proto = String(req.headers["x-forwarded-proto"] || "https");
+    const host = req.headers.host;
+    const secret = process.env.WORKER_SECRET || "";
+    if(!host || !secret) return;
+    fetch(proto + "://" + host + "/api/transform?action=worker&event=" + encodeURIComponent(eventId), {
+      method:"GET",
+      headers:{ "x-worker-secret": secret }
+    }).catch(()=>{});
+  }catch{}
+}
 
-    if (req.method==="GET") {
-      const id=eventId(req.query?.event);
+async function runWorker(eventId){
+  await reconcileExpired(eventId);
+  const started = Date.now();
+  let processed = 0;
 
-      if (id!==PUBLIC_EVENT) {
-        return fail(403,"This public event is not active.");
+  // worker lock to avoid too many overlapping workers
+  const lockId = randomUUID();
+  const lock = await redis(["SET", kWorkerLock(eventId), lockId, "NX", "EX", "110"]);
+  if(lock !== "OK") return { processed:0, locked:true };
+
+  try{
+    while(Date.now() - started < 100000){
+      const jobs = await claimJobs(eventId);
+      if(!Array.isArray(jobs) || !jobs.length) break;
+      await Promise.allSettled(jobs.map(jobKey => processJob(eventId, jobKey)));
+      processed += jobs.length;
+    }
+    return { processed, locked:false };
+  } finally {
+    await redis([
+      "EVAL",
+      "if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) else return 0 end",
+      "1",
+      kWorkerLock(eventId),
+      lockId
+    ]).catch(()=>{});
+  }
+}
+
+// ---------- LOAD QA ----------
+
+async function simulateLoadQA(event){
+  const temp = ROOT + "simqa:" + randomUUID() + ":";
+  const queueKey = temp + "queue";
+  const inflightKey = temp + "inflight";
+  const metricsKey = temp + "metrics";
+  const eventKey = temp + "event";
+  const guardKey = temp + "guard";
+  const seqKey = temp + "seq";
+
+  await redis(["SET", eventKey, JSON.stringify({ slotCap:event.slotCap, paused:false })]);
+  await redis(["SET", guardKey, JSON.stringify({ paused:false })]);
+
+  for(let i=0;i<200;i++){
+    const job = temp + "job:" + i;
+    await redis(["HSET", job, "status", "queued", "requestId", String(i), "style", "Award Winner Minion"]);
+    await redis(["EXPIRE", job, "600"]);
+    await redis(["INCR", seqKey]);
+    await redis(["ZADD", queueKey, String(i+1), job]);
+  }
+  await redis(["HSET", metricsKey, "queued", "200", "active", "0"]);
+
+  const claimed = await redis([
+    "EVAL", CLAIM_SCRIPT, "5",
+    queueKey, inflightKey, metricsKey, eventKey, guardKey,
+    String(MAX_SLOTS), String(now()), String(LEASE_SECONDS)
+  ]);
+
+  const queueLen = await redis(["ZCARD", queueKey]);
+  const activeLen = await redis(["ZCARD", inflightKey]);
+  const metrics = pairs(await redis(["HGETALL", metricsKey]));
+
+  const result = {
+    accepted: 200,
+    claimedNow: Array.isArray(claimed) ? claimed.length : 0,
+    queuedRemaining: count(queueLen),
+    activeNow: count(activeLen),
+    configuredSlots: event.slotCap,
+    metrics
+  };
+
+  // cleanup
+  await redis(["DEL", queueKey, inflightKey, metricsKey, eventKey, guardKey, seqKey]).catch(()=>{});
+  return result;
+}
+
+// ---------- PUBLIC HANDLER ----------
+
+module.exports = async function handler(req, res){
+  res.setHeader("Cache-Control", "no-store, private");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+
+  try{
+    const eventName = eventId(req.query?.event);
+    const event = await getEvent(eventName);
+    const guard = await getGuard();
+
+    // CRON / WORKER
+    if(req.method === "GET" && req.query?.action === "worker"){
+      const allowedByCron = !!req.headers["x-vercel-cron"];
+      const allowedBySecret = process.env.WORKER_SECRET && safeEqual(String(req.headers["x-worker-secret"] || ""), process.env.WORKER_SECRET);
+      if(!allowedByCron && !allowedBySecret) return res.status(403).json({ error:"Worker not authorized." });
+      const result = await runWorker(eventName);
+      return res.status(200).json({ success:true, version:VERSION, worker:result });
+    }
+
+    // PUBLIC GET
+    if(req.method === "GET"){
+      if(eventName !== PUBLIC_EVENT_ID) return res.status(403).json({ error:"This public event is not active." });
+
+      const actor = getDevice(req,res,true);
+
+      if(req.query?.action === "job"){
+        const requestId = req.query?.requestId;
+        if(!validId(requestId)) return res.status(400).json({ error:"Invalid request ID." });
+        const status = await jobStatus(event, actor, requestId);
+        if(!status) return res.status(404).json({ error:"No matching request found." });
+        await kickWorker(req, eventName);
+        return res.status(200).json(status);
       }
 
-      event=await getEvent(id);
-
-      const action=String(req.query?.action||"");
-
-      actor=getDevice(req,res,!action);
-
-      if (!actor) {
-        return fail(403,"A valid device session is required.");
+      if(req.query?.action === "recover"){
+        const requestId = req.query?.requestId;
+        if(!validId(requestId)) return res.status(400).json({ error:"Invalid request ID." });
+        const result = await recoverResult(eventName, actor, requestId);
+        if(!result) return res.status(404).json({ error:"Recovery image unavailable." });
+        res.setHeader("Content-Type", result.mime);
+        return res.status(200).send(result.buffer);
       }
 
-      await reconcileActor(actor);
-
-      if (action==="recover" || action==="job") {
-        const id=req.query?.requestId;
-
-        if (!validId(id)) {
-          return fail(400,"Invalid request ID.");
-        }
-
-        const key=jobKey(event,actor,id);
-        const record=await getJob(key);
-
-        if (!record.status) {
-          return fail(404,"No matching image was found.");
-        }
-
-        if (action==="job") {
-          return res.status(200).json({
-            state:record.status,
-
-            error:record.status==="failed"
-              ?record.error:"",
-
-            recoverable:
-              record.status==="success" &&
-              Number(record.expires)>now()
-          });
-        }
-
-        if (record.status==="pending") {
-          return fail(409,"Image is still being generated.");
-        }
-
-        if (record.status==="failed") {
-          return fail(
-            410,
-            "The generation failed. No successful creation credit was consumed."
-          );
-        }
-
-        const image=await readStoredImage(key,record);
-
-        if (!image) {
-          return fail(
-            410,
-            "The recovery image is expired or unavailable."
-          );
-        }
-
-        await redis([
-          "HINCRBY",metricsKey(event),
-          "recoveries",1
-        ]);
-
-        return sendImage(
-          image,record.mime,record
-        );
-      }
-
-      if (action) {
-        return fail(400,"Unknown action.");
-      }
-
-      const guard=await getGuard();
-
-      const [stats,device,previews,recent]=
-        await Promise.all([
-          usage(event,guard),
-          deviceStatus(event,actor),
-          getPreviews(),
-          recentResults(event,actor)
-        ]);
+      const [u, d, recents, previews] = await Promise.all([
+        usage(event, guard),
+        deviceState(eventName, actor),
+        getRecent(eventName, actor),
+        getPreviews()
+      ]);
 
       return res.status(200).json({
-        version:VERSION,
-        publicEvent:PUBLIC_EVENT,
-
-        enabled:
-          enabled()&&!event.paused&&!guard.paused,
-
-        available:stats.available,
-
-        event:{
-          id,
-          name:event.name,
-          style:event.style,
-          activeStyles:event.activeStyles,
-          logo:event.logo,
-          frame:event.frame
-        },
-
-        device,
-        previews,
-        recent,
-
-        styleBackgrounds:Object.fromEntries(
-          NAMES.map(s=>[s,STYLES[s].background])
-        )
+        version: VERSION,
+        enabled: enabled() && !event.paused && !guard.paused,
+        event,
+        device: d,
+        queue: u.queue,
+        usage: u.usage,
+        recent: recents,
+        previews
       });
     }
 
-    if (req.method!=="POST") {
-      return fail(405,"Method not allowed.");
+    if(req.method !== "POST"){
+      return res.status(405).json({ error:"Method not allowed." });
     }
 
-    if (req.headers.origin) {
-      try {
-        if (
-          new URL(req.headers.origin).host
-          !==req.headers.host
-        ) {
-          return fail(403,"Origin not allowed.");
-        }
-      } catch {
-        return fail(403,"Origin not allowed.");
-      }
+    let body = req.body;
+    if(typeof body === "string"){
+      try{ body = JSON.parse(body); }catch{ return res.status(400).json({ error:"Invalid request body." }); }
+    }
+    if(!body || typeof body !== "object" || Array.isArray(body)){
+      return res.status(400).json({ error:"Invalid request body." });
     }
 
-    let body=req.body||{};
+    // ADMIN
+    if(body.action === "admin"){
+      const auth = await requireAdmin(body.adminCode);
+      if(auth === "missing") return res.status(503).json({ error:"Administrator password is not configured." });
+      if(auth !== "valid") return res.status(403).json({ error:"Incorrect administrator password." });
 
-    if (typeof body==="string") {
-      try { body=JSON.parse(body); }
-      catch { return fail(400,"Invalid request."); }
-    }
-
-    if (!body || typeof body!=="object" ||
-        Array.isArray(body)) {
-      return fail(400,"Invalid request.");
-    }
-
-    const isAdmin=body.action==="admin";
-    const isQA=body.action==="qa";
-
-    const id=eventId(body.event);
-
-    if (!isAdmin&&!isQA&&id!==PUBLIC_EVENT) {
-      return fail(403,"This public event is not active.");
-    }
-
-    if (isAdmin||isQA) {
-      const auth=await checkAdmin(
-        req,body.adminCode
-      );
-
-      if (auth==="missing") {
-        return fail(
-          503,"Administrator password not configured."
-        );
-      }
-
-      if (auth==="limited") {
-        return fail(429,"Too many password attempts.");
-      }
-
-      if (auth!=="valid") {
-        return fail(403,"Incorrect administrator password.");
-      }
-
-      qa=isQA;
-    }
-
-    let guard;
-
-    [event,guard]=await Promise.all([
-      getEvent(id),getGuard()
-    ]);
-
-    // ------------------------------------
-    // ADMINISTRATOR OPERATIONS
-    // ------------------------------------
-
-    if (isAdmin) {
-      let report;
-
-      if (body.operation==="save") {
-        const input=body.config||{};
-
-        if (Array.isArray(input.activeStyles) &&
-            !NAMES.some(s=>input.activeStyles.includes(s))) {
-          return fail(400,"Enable at least one character.");
-        }
-
-        const allowed=[
-          "name","style","frame","logo",
-          "activeStyles","paused","mode",
-          "deviceCap","attemptCap",
-          "eventCap","dailyCap",
-          "budgetCents","estimatedImageCents"
-        ];
-
-        const changes={};
-
-        for (const field of allowed) {
-          if (own(input,field)) changes[field]=input[field];
-        }
-
-        const next=cleanEvent(id,{
-          ...event,...changes,
-          revision:randomUUID()
+      if(body.operation === "status"){
+        const [u, previews] = await Promise.all([usage(event, guard), getPreviews()]);
+        return res.status(200).json({
+          success:true,
+          version:VERSION,
+          model: clean(process.env.IMAGE_MODEL || "gpt-image-2", 60),
+          event,
+          guard,
+          usage:u.usage,
+          queue:u.queue,
+          metrics:u.metrics,
+          previews
         });
-
-        if (!await saveConfig(
-          eventKey(id),event,next
-        )) {
-          return fail(409,"Settings changed. Reload.");
-        }
-
-        event=next;
-
-      } else if (body.operation==="saveGuard") {
-
-        const next=cleanGuard({
-          ...guard,
-          dailyCap:body.config?.dailyCap,
-          revision:randomUUID()
-        });
-
-        if (!await saveConfig(GUARD,guard,next)) {
-          return fail(409,"Global settings changed. Reload.");
-        }
-
-        guard=next;
-
-      } else if (body.operation==="emergency") {
-
-        if (typeof body.paused!=="boolean") {
-          return fail(400,"Invalid pause setting.");
-        }
-
-        await redis([
-          "EVAL",
-          `
-            local raw=redis.call('GET',KEYS[1])
-            local g=raw and cjson.decode(raw) or {}
-            g.paused=ARGV[1]=='1'
-            g.revision=ARGV[2]
-            redis.call('SET',KEYS[1],cjson.encode(g))
-            return 1
-          `,
-          "1",GUARD,
-          body.paused?"1":"0",randomUUID()
-        ]);
-
-        guard=await getGuard();
-
-      } else if (body.operation==="resetEvent") {
-
-        if (body.confirmation!=="RESET "+id) {
-          return fail(400,"Explicit reset confirmation required.");
-        }
-
-        if (!event.paused) {
-          return fail(409,"Pause the event before resetting.");
-        }
-
-        const reset=await resetEvent(
-          event,body.restoreDefaults===true
-        );
-
-        if (reset.result===2) {
-          return fail(
-            409,"Active generations remain. Wait for completion or timeout before resetting."
-          );
-        }
-
-        if (reset.result!==1) {
-          return fail(409,"Event settings changed. Reload.");
-        }
-
-        event=reset.next;
-
-      } else if (body.operation==="savePreview") {
-
-        if (!own(STYLES,body.style)) {
-          return fail(400,"Unknown character.");
-        }
-
-        const preview=safeImage(
-          body.preview,100000
-        );
-
-        if (!preview) {
-          return fail(400,"Invalid thumbnail.");
-        }
-
-        await redis([
-          "SET",previewKey(body.style),preview
-        ]);
-
-      } else if (body.operation==="removePreview") {
-
-        if (!own(STYLES,body.style)) {
-          return fail(400,"Unknown character.");
-        }
-
-        await redis([
-          "DEL",previewKey(body.style)
-        ]);
-
-      } else if (body.operation==="securityQA") {
-
-        const key=ROOT+"qa64:lock";
-        const token=randomUUID();
-
-        const lock=await redis([
-          "SET",key,token,"NX","EX","180"
-        ]);
-
-        if (lock!=="OK") {
-          return fail(409,"Security QA is already running.");
-        }
-
-        try {
-          report=await securityQA();
-
-        } finally {
-
-          try {
-            await redis([
-              "EVAL",
-              `
-                if redis.call('GET',KEYS[1])==ARGV[1] then
-                  return redis.call('DEL',KEYS[1])
-                end
-                return 0
-              `,
-              "1",key,token
-            ]);
-          } catch {}
-        }
-
-      } else if (body.operation!=="status") {
-
-        return fail(
-          400,"Unknown administrator operation."
-        );
       }
 
-      await reconcileEvent(event);
+      if(body.operation === "save"){
+        const input = body.config || {};
+        const next = cleanEvent(eventName, { ...event, ...input });
+        await setEvent(eventName, next);
+        const [u, previews] = await Promise.all([usage(next, guard), getPreviews()]);
+        return res.status(200).json({
+          success:true,
+          version:VERSION,
+          model: clean(process.env.IMAGE_MODEL || "gpt-image-2", 60),
+          event:next,
+          guard,
+          usage:u.usage,
+          queue:u.queue,
+          metrics:u.metrics,
+          previews
+        });
+      }
 
-      const [stats,previews]=await Promise.all([
-        usage(event,guard),getPreviews()
-      ]);
+      if(body.operation === "savePreview"){
+        if(!STYLE_NAMES.includes(body.style)) return res.status(400).json({ error:"Unknown style." });
+        if(typeof body.preview !== "string" || !body.preview.startsWith("data:image/")) return res.status(400).json({ error:"Invalid preview image." });
+        await redis(["SET", kPreview(body.style), body.preview]);
+        const [u, previews] = await Promise.all([usage(event, guard), getPreviews()]);
+        return res.status(200).json({
+          success:true, version:VERSION, model: clean(process.env.IMAGE_MODEL || "gpt-image-2", 60),
+          event, guard, usage:u.usage, queue:u.queue, metrics:u.metrics, previews
+        });
+      }
 
+      if(body.operation === "removePreview"){
+        if(!STYLE_NAMES.includes(body.style)) return res.status(400).json({ error:"Unknown style." });
+        await redis(["DEL", kPreview(body.style)]);
+        const [u, previews] = await Promise.all([usage(event, guard), getPreviews()]);
+        return res.status(200).json({
+          success:true, version:VERSION, model: clean(process.env.IMAGE_MODEL || "gpt-image-2", 60),
+          event, guard, usage:u.usage, queue:u.queue, metrics:u.metrics, previews
+        });
+      }
+
+      if(body.operation === "emergency"){
+        await setGuard({ ...guard, paused: body.paused === true });
+        const nextGuard = await getGuard();
+        const [u, previews] = await Promise.all([usage(event, nextGuard), getPreviews()]);
+        return res.status(200).json({
+          success:true, version:VERSION, model: clean(process.env.IMAGE_MODEL || "gpt-image-2", 60),
+          event, guard:nextGuard, usage:u.usage, queue:u.queue, metrics:u.metrics, previews
+        });
+      }
+
+      if(body.operation === "loadQA"){
+        const loadQA = await simulateLoadQA(event);
+        const [u, previews] = await Promise.all([usage(event, guard), getPreviews()]);
+        return res.status(200).json({
+          success:true, version:VERSION, model: clean(process.env.IMAGE_MODEL || "gpt-image-2", 60),
+          event, guard, usage:u.usage, queue:u.queue, metrics:u.metrics, previews, loadQA
+        });
+      }
+
+      return res.status(400).json({ error:"Unknown admin operation." });
+    }
+
+    // GENERATE / ENQUEUE
+    if(body.action === "generate"){
+      if(!enabled() || event.paused || guard.paused){
+        return res.status(503).json({ error:"The studio is paused." });
+      }
+
+      const actor = getDevice(req,res,false);
+      if(!actor) return res.status(403).json({ error:"Device cookie is required. Refresh and try again." });
+
+      if(body.consent !== true) return res.status(400).json({ error:"Consent is required." });
+      if(!validId(body.requestId)) return res.status(400).json({ error:"Invalid request identifier." });
+      if(!STYLE_NAMES.includes(body.style)) return res.status(400).json({ error:"Unknown style." });
+      if(typeof body.image !== "string" || body.image.length > 3000000 || !/^[A-Za-z0-9+/=]+$/.test(body.image)){
+        return res.status(400).json({ error:"Invalid image payload." });
+      }
+
+      const imageBuffer = Buffer.from(body.image, "base64");
+      if(!validImage(imageBuffer)){
+        return res.status(400).json({ error:"Please upload a valid JPEG or PNG image." });
+      }
+
+      const result = await enqueueJob({
+        event, guard, actor,
+        requestId: body.requestId,
+        style: body.style,
+        imageB64: body.image,
+        group: body.group === true
+      });
+
+      const errors = {
+        paused: "The studio is paused.",
+        busy: "You already have one queued or processing request on this device.",
+        existing: "This request already exists.",
+        global_limit: "The lifetime generation allowance has been reached.",
+        global_daily_limit: "The global daily allowance has been reached.",
+        event_limit: "The event allowance has been reached.",
+        event_daily_limit: "The event daily allowance has been reached.",
+        queue_full: "The queue is currently full. Please try again shortly.",
+        device_success_limit: "You have already received your two successful images.",
+        device_attempt_limit: "This device has reached four attempts."
+      };
+
+      if(result.code !== "ok"){
+        const status = ["paused"].includes(result.code) ? 503 :
+                       ["busy","queue_full","existing"].includes(result.code) ? 409 : 429;
+        return res.status(status).json({ error: errors[result.code] || "Unable to queue request." });
+      }
+
+      kickWorker(req, eventName);
+
+      const u = await usage(event, guard);
       return res.status(200).json({
         success:true,
         version:VERSION,
-        publicEvent:PUBLIC_EVENT,
-
-        enabled:
-          enabled()&&!event.paused&&!guard.paused,
-
-        environmentEnabled:enabled(),
-
-        model:process.env.IMAGE_MODEL||"",
-
-        event,guard,previews,
-        ...stats,
-
-        ...(report?{securityQA:report}:{})
+        state:"queued",
+        position: result.position,
+        active: u.queue.active,
+        slots: u.queue.slots
       });
     }
 
-    // ------------------------------------
-    // GENERATION
-    // ------------------------------------
-
-    if (body.action!=="generate"&&!isQA) {
-      return fail(400,"Unsupported request.");
-    }
-
-    if (!enabled()||event.paused||guard.paused) {
-      return fail(503,"The studio is paused.");
-    }
-
-    if (body.consent!==true) {
-      return fail(400,"Photo consent is required.");
-    }
-
-    if (!own(STYLES,body.style)) {
-      return fail(400,"Unknown character.");
-    }
-
-    const style=body.style;
-
-    if (!qa&&!event.activeStyles.includes(style)) {
-      return fail(403,"This character is disabled.");
-    }
-
-    if (!validId(body.requestId)) {
-      return fail(400,"Invalid request identifier.");
-    }
-
-    if (
-      typeof body.image!=="string" ||
-      body.image.length>2800000 ||
-      !/^[A-Za-z0-9+/=]+$/.test(body.image)
-    ) {
-      return fail(400,"Invalid or oversized photograph.");
-    }
-
-    const image=Buffer.from(body.image,"base64");
-
-    if (!validJPEG(image)) {
-      return fail(400,"A valid JPEG photograph is required.");
-    }
-
-    const model=String(
-      process.env.IMAGE_MODEL||""
-    ).trim();
-
-    const apiKey=String(
-      process.env.OPENAI_API_KEY||""
-    ).trim();
-
-    if (!model||!apiKey) {
-      return fail(503,"AI service is not configured.");
-    }
-
-    let quality=qualityFor(event,style);
-
-    if (qa&&["medium","high"].includes(body.quality)) {
-      quality=body.quality;
-    }
-
-    actor=qa?"qa":getDevice(req,res,false);
-
-    if (!actor) {
-      return fail(403,"Enable cookies and refresh the studio.");
-    }
-
-    await reconcileActor(actor);
-
-    const group=body.group===true;
-
-    stage="reservation";
-
-    // Derive the job key before reserving so a
-    // lost Redis response can be reconciled
-    // on a later status request.
-
-    job=jobKey(event,actor,body.requestId);
-
-    const reservation=await reserve({
-      event,guard,actor,qa,
-      id:body.requestId,image,
-      style,quality,group
-    });
-
-    if (reservation.code==="existing") {
-
-      const record=await getJob(job);
-
-      if (record.status==="success") {
-
-        const previous=await readStoredImage(
-          job,record
-        );
-
-        if (previous) {
-          return sendImage(
-            previous,record.mime,record
-          );
-        }
-      }
-
-      return fail(
-        409,ERRORS.existing,
-        {state:record.status}
-      );
-    }
-
-    if (reservation.code!=="ok") {
-      const code=reservation.code;
-
-      const status=[
-        "paused","invalid_counter"
-      ].includes(code)?503:
-      [
-        "busy","duplicate_photo","config_changed"
-      ].includes(code)?409:429;
-
-      return fail(
-        status,
-        ERRORS[code]||"Generation not authorized.",
-        {reason:code}
-      );
-    }
-
-    reserved=true;
-
-    stage="openai";
-
-    const form=new FormData();
-
-    form.append("model",model);
-
-    form.append(
-      "image",
-      new Blob([image],{type:"image/jpeg"}),
-      "reference.jpg"
-    );
-
-    form.append("size","1024x1024");
-    form.append("quality",quality);
-    form.append("n","1");
-    form.append("prompt",createPrompt(style,group));
-
-    const aiStarted=Date.now();
-
-    // One upstream request only.
-
-    const response=await fetch(
-      "https://api.openai.com/v1/images/edits",
-      {
-        method:"POST",
-
-        headers:{
-          Authorization:"Bearer "+apiKey
-        },
-
-        body:form,
-        signal:AbortSignal.timeout(95000)
-      }
-    );
-
-    const aiMs=Date.now()-aiStarted;
-
-    if (!response.ok) {
-
-      const data=await response.json()
-        .catch(()=>({}));
-
-      const details={
-        model,quality,style,
-        upstreamStatus:response.status,
-        errorCode:redact(data.error?.code),
-        errorParameter:redact(data.error?.param),
-        errorMessage:redact(data.error?.message),
-        requestId:redact(
-          response.headers.get("x-request-id")
-        ),
-        aiMs
-      };
-
-      console.error("STAR STUDIO image error",details);
-
-      return await failJob(
-        "The AI service could not create this character.",
-        502,details
-      );
-    }
-
-    const data=await response.json();
-
-    stage="validation";
-
-    const encoded=data.data?.[0]?.b64_json;
-
-    if (typeof encoded!=="string"||
-        !encoded||
-        encoded.length>6000000||
-        !/^[A-Za-z0-9+/=]+$/.test(encoded)) {
-
-      return await failJob(
-        "The AI service returned an incomplete or oversized image."
-      );
-    }
-
-    const output=Buffer.from(encoded,"base64");
-    const type=imageType(output);
-
-    if (!type||!validImage(output)) {
-
-      return await failJob(
-        "The generated image was invalid or corrupted."
-      );
-    }
-
-    if (hash(image)===hash(output)) {
-
-      return await failJob(
-        "The original selfie was returned instead of a transformation."
-      );
-    }
-
-    if (output.length>MAX_OUTPUT) {
-
-      return await failJob(
-        "The generated image exceeds the delivery size limit."
-      );
-    }
-
-    // Store first. Finalize success second.
-    // Never charge a successful-image credit
-    // before recovery data is available.
-
-    stage="storage";
-
-    const storage=await storeImage(
-      job,output,type,aiMs
-    );
-
-    stage="finalization";
-
-    const terminal=await finalize(
-      job,"success",storage
-    );
-
-    if (terminal!=="success") {
-
-      return await failJob(
-        "The image could not be safely finalized."
-      );
-    }
-
-    reserved=false;
-
-    return sendImage(output,type,{
-      style,quality,aiMs
-    });
-
-  } catch(error) {
-
-    const timeout=
-      error.name==="TimeoutError" ||
-      error.name==="AbortError";
-
-    console.error("STAR STUDIO reliability error",{
-      stage,
-      name:redact(error.name)
-    });
-
-    if (job&&reserved) {
-
-      return await failJob(
-        timeout
-          ?"The generation timed out."
-          :"The character could not be completed safely.",
-        timeout?504:502,
-        {errorName:redact(error.name)}
-      );
-    }
-
-    return fail(
-      timeout?504:503,
-
-      "The studio could not confirm the request. Check generation status before trying again.",
-
-      {state:"unknown"}
-    );
+    return res.status(400).json({ error:"Unsupported action." });
+  } catch(error){
+    console.error("STAR STUDIO 6.5 error", redact(error.message));
+    return res.status(500).json({ error:"Server error: " + redact(error.message) });
   }
 };
