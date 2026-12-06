@@ -54,6 +54,10 @@ function clean(v,max=120){
     .trim().slice(0,max);
 }
 
+// Per guest browser: 2 successful creations plus 1 extra attempt = 3 attempts.
+// Also the maximum, so an older saved value of 4 is read as 3.
+const ATTEMPT_CAP=3;
+
 function integer(v,fallback,min,max){
   const n=Number(v);
   return Number.isSafeInteger(n)&&n>=min&&n<=max
@@ -268,7 +272,7 @@ function cleanEvent(input={}){
     paused:input.paused===true,
 
     deviceCap:integer(input.deviceCap,2,1,2),
-    attemptCap:integer(input.attemptCap,4,2,4),
+    attemptCap:integer(input.attemptCap,ATTEMPT_CAP,2,ATTEMPT_CAP),
 
     eventCap:integer(input.eventCap,400,1,400),
     dailyCap:integer(input.dailyCap,400,1,400),
@@ -1965,7 +1969,7 @@ async function loadQA(slots){
       String(t),
       "test-"+i+"-"+id,
       NAMES[0],"0","0",
-      "SIMULATED_INPUT","2","4"
+      "SIMULATED_INPUT","2",String(ATTEMPT_CAP)
     ]);
   }
 
@@ -1980,7 +1984,7 @@ async function loadQA(slots){
       shared[4],k[6],k[7],k[14],audit,opKey,
       "e1",mode,"STAR-TEST"+i,
       new Date().toISOString(),
-      "Isolated test","2","4",op
+      "Isolated test","2",String(ATTEMPT_CAP),op
     ]);
   }
 
@@ -2108,7 +2112,7 @@ async function loadQA(slots){
 
     const k=keys(201);
     await redis([
-      "HSET",k[6],"successful","2","attempts","4"
+      "HSET",k[6],"successful","2","attempts",String(ATTEMPT_CAP)
     ]);
 
     const before=await redis([
@@ -2128,7 +2132,7 @@ async function loadQA(slots){
     check("One extra creation and attempt",
       grant[0]==="ok"&&
       Number(d.successAllowance)===3&&
-      Number(d.attemptAllowance)===5,d);
+      Number(d.attemptAllowance)===ATTEMPT_CAP+1,d);
 
     check("Repeated administrator grant not applied twice",
       duplicateGrant[0]==="existing",duplicateGrant[0]);
@@ -2141,7 +2145,7 @@ async function loadQA(slots){
 
     check("Attempt reset leaves success allowance unchanged",
       Number(d.successAllowance)===3&&
-      Number(d.attemptAllowance)===8,d);
+      Number(d.attemptAllowance)===2*ATTEMPT_CAP,d);
 
     await adjustment(
       201,"resetDevice","full"
@@ -2149,12 +2153,12 @@ async function loadQA(slots){
 
     d=pairs(await redis(["HGETALL",k[6]]));
 
-    check("Full reset restores two creations and four attempts",
+    check("Full reset restores two creations and the standard attempt allowance",
       Number(d.successAllowance)-Number(d.successful)===2&&
-      Number(d.attemptAllowance)-Number(d.attempts)===4,d);
+      Number(d.attemptAllowance)-Number(d.attempts)===ATTEMPT_CAP,d);
 
     check("Historical usage preserved",
-      Number(d.successful)===2&&Number(d.attempts)===4,d);
+      Number(d.successful)===2&&Number(d.attempts)===ATTEMPT_CAP,d);
 
     const after=await redis([
       "MGET",...shared.slice(0,4)
@@ -2177,7 +2181,7 @@ async function loadQA(slots){
 
     await redis([
       "HSET",exhausted[6],
-      "successful","2","attempts","4"
+      "successful","2","attempts",String(ATTEMPT_CAP)
     ]);
 
     const noCredit=await admit(202);
@@ -2196,12 +2200,12 @@ async function loadQA(slots){
 
     await redis([
       "HSET",attemptOnly[6],
-      "successful","0","attempts","4"
+      "successful","0","attempts",String(ATTEMPT_CAP)
     ]);
 
     const noAttempt=await admit(203);
 
-    check("Four-attempt cap enforced",
+    check("Attempt cap (2 creations + 1 extra) enforced",
       noAttempt[0]==="attempt_limit",noAttempt[0]);
 
     await redis(["SET",shared[0],"400"]);
