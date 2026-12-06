@@ -2,11 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
- content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0b0d">
-<title>STAR STUDIO 5.1 | Cinematic AI Portraits</title>
-
+<title>STAR STUDIO 6.0 | Ultra Character Edition</title>
 <style>
 :root{
   color-scheme:dark;
@@ -14,634 +12,201 @@
   --panel:#161619;
   --field:#202025;
   --gold:#d9b879;
-  --ink:#f6f3ec;
-  --muted:#aaa7ad;
+  --ink:#f7f3eb;
+  --muted:#a9a6ab;
   --border:#343438;
-  --green:#79c99a;
-  --red:#eb858a;
+  --green:#80c79d;
+  --red:#ec868a;
 }
-
 *{box-sizing:border-box}
-
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,
-    "Segoe UI",Arial,sans-serif;
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 }
-
-main{
-  max-width:680px;
-  margin:auto;
-  padding:25px 18px 40px;
-}
-
-main.adminMode{max-width:1050px}
-
-header{
-  text-align:center;
-  padding:14px 0 25px;
-}
-
+main{max-width:720px;margin:auto;padding:24px 18px 40px}
+main.adminMode{max-width:1080px}
+header{text-align:center;padding:12px 0 20px}
 h1{
-  font-family:Georgia,serif;
-  color:var(--gold);
-  font-weight:normal;
-  font-size:clamp(30px,7vw,50px);
-  letter-spacing:4px;
-  margin:12px 0;
+  font-family:Georgia,serif;font-weight:400;letter-spacing:4px;
+  color:var(--gold);font-size:clamp(30px,7vw,50px);margin:10px 0;
 }
-
 h2{font-size:20px;margin:0 0 14px}
 h3{font-size:15px;margin:10px 0}
-p{line-height:1.6}
-
-.eyebrow{
-  font-size:10px;
-  font-weight:bold;
-  color:var(--gold);
-  letter-spacing:2px;
-}
-
-.hero{
-  font-family:Georgia,serif;
-  font-size:28px;
-  margin:22px 0 4px;
-}
-
-.muted{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-}
-
-#logo{
-  display:block;
-  max-width:160px;
-  max-height:80px;
-  object-fit:contain;
-  margin:10px auto;
-}
-
+p{line-height:1.55}
+.eyebrow{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:2px}
+.hero{font-family:Georgia,serif;font-size:28px;margin:18px 0 4px}
+.muted{font-size:12px;color:var(--muted);line-height:1.6}
 .section{margin:24px 0}
-
 .panel,details{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:16px;
-  margin:15px 0;
+  background:var(--panel);border:1px solid var(--border);border-radius:14px;
+  padding:16px;margin:14px 0
 }
-
-summary{
-  cursor:pointer;
-  font-size:13px;
-  font-weight:600;
-  color:var(--gold);
-}
-
+summary{cursor:pointer;color:var(--gold);font-size:13px;font-weight:700}
 button,.download{
-  display:block;
-  width:100%;
-  padding:14px 12px;
-  margin:8px 0;
-  border:0;
-  border-radius:9px;
-  background:var(--gold);
-  color:#17130c;
-  font:inherit;
-  font-size:14px;
-  font-weight:650;
-  text-decoration:none;
-  text-align:center;
-  cursor:pointer;
+  display:block;width:100%;padding:14px 12px;margin:8px 0;
+  border:0;border-radius:10px;background:var(--gold);color:#16120c;
+  font:inherit;font-weight:700;text-decoration:none;text-align:center;cursor:pointer
 }
-
-button.secondary{
-  background:transparent;
-  color:var(--ink);
-  border:1px solid var(--border);
-}
-
-button.textButton{
-  background:transparent;
-  color:var(--gold);
-}
-
-button.danger{
-  background:#792d39;
-  color:white;
-}
-
-button:disabled{opacity:.4;cursor:default}
-
-button:focus-visible,summary:focus-visible,
-a:focus-visible,input:focus-visible,
-select:focus-visible{
-  outline:2px solid var(--gold);
-  outline-offset:2px;
-}
-
-label.field{
-  display:block;
-  font-size:12px;
-  font-weight:600;
-  margin:14px 0 7px;
-}
-
+button.secondary{background:transparent;color:var(--ink);border:1px solid var(--border)}
+button.textButton{background:transparent;color:var(--gold)}
+button.danger{background:#742d37;color:#fff}
+button:disabled{opacity:.45;cursor:default}
+label.field{display:block;font-size:12px;font-weight:700;margin:14px 0 7px}
 input:not([type=checkbox]),select{
-  background:var(--field);
-  color:var(--ink);
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:13px;
-  font:inherit;
-  font-size:16px;
-  width:100%;
+  width:100%;padding:13px;border-radius:10px;border:1px solid var(--border);
+  background:var(--field);color:var(--ink);font:inherit;font-size:16px
 }
-
-.check{
-  display:flex;
-  gap:10px;
-  align-items:flex-start;
-  margin:13px 0;
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.5;
-}
-
-.check input{
-  width:18px;
-  height:18px;
-  margin:0;
-  flex-shrink:0;
-  accent-color:var(--gold);
-}
-
-.two{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:12px;color:var(--muted)}
+.check input{width:18px;height:18px;margin:0;accent-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tabs{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:5px;
-  padding:5px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:11px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;
+  background:var(--panel);border:1px solid var(--border);border-radius:11px
 }
-
-.tabs button{
-  background:transparent;
-  color:var(--muted);
-  margin:0;
-  padding:10px 4px;
-  font-size:12px;
-}
-
-.tabs button.active{
-  background:var(--gold);
-  color:#14110c;
-}
-
-.styleGrid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-  margin-top:12px;
-}
-
+.tabs button{background:transparent;color:var(--muted);margin:0;padding:10px 4px;font-size:12px}
+.tabs button.active{background:var(--gold);color:#17130d}
+.styleGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .styleCard{
-  overflow:hidden;
-  position:relative;
-  background:var(--panel);
-  border:1px solid var(--border);
-  color:var(--ink);
-  border-radius:11px;
-  padding:0;
-  margin:0;
+  overflow:hidden;background:var(--panel);border:1px solid var(--border);border-radius:12px;
+  padding:0;margin:0;color:var(--ink)
 }
-
-.styleCard.selected{
-  border-color:var(--gold);
-  box-shadow:0 0 0 1px var(--gold);
-}
-
+.styleCard.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .cardMedia{
-  display:block;
-  aspect-ratio:4/3;
-  background:radial-gradient(
-    ellipse at center,#50412766,#18181c 75%
-  );
-  overflow:hidden;
+  display:block;aspect-ratio:4/3;overflow:hidden;
+  background:radial-gradient(ellipse at center,#5b492566,#151519 75%)
 }
-
-.cardMedia img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
+.cardMedia img{width:100%;height:100%;object-fit:cover;display:block}
 .placeholder{
-  display:grid;
-  place-content:center;
-  height:100%;
-  text-align:center;
-  color:var(--gold);
-  font-family:Georgia,serif;
-  font-size:24px;
-  letter-spacing:2px;
+  height:100%;display:grid;place-items:center;
+  color:var(--gold);font-family:Georgia,serif;font-size:22px;letter-spacing:2px;text-align:center;padding:8px
 }
-
-.cardLabel{
-  display:block;
-  padding:11px 5px;
-  font-size:12px;
-}
-
+.cardLabel{display:block;padding:11px 8px;font-size:12px}
 .cameraStage{
-  min-height:210px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;
-  position:relative;
-  overflow:hidden;
-  display:grid;
-  place-items:center;
+  min-height:220px;background:var(--panel);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;position:relative;display:grid;place-items:center
 }
-
-.cameraStage video,.cameraStage img{
-  width:100%;
-  max-height:550px;
-  display:block;
-  object-fit:contain;
-}
-
+.cameraStage video,.cameraStage img{width:100%;max-height:580px;object-fit:contain;display:block}
 #camera{transform:scaleX(-1)}
-
-.cameraPlaceholder{
-  padding:25px 18px;
-  text-align:center;
-}
-
+.cameraPlaceholder{text-align:center;padding:24px 16px}
 #countdown{
-  position:absolute;
-  inset:0;
-  display:grid;
-  place-items:center;
-  background:#0008;
-  color:white;
-  font-size:100px;
-  font-weight:bold;
+  position:absolute;inset:0;display:grid;place-items:center;background:#0008;
+  color:#fff;font-size:96px;font-weight:800
 }
-
 .resultImage{
-  width:100%;
-  max-height:700px;
-  object-fit:contain;
-  display:block;
-  border-radius:14px;
-  border:1px solid var(--border);
-  background:var(--panel);
+  width:100%;max-height:740px;object-fit:contain;display:block;
+  background:var(--panel);border:1px solid var(--border);border-radius:14px
 }
-
-.compare button.active{
-  color:var(--gold);
-  border-color:var(--gold);
-}
-
-#status,#adminStatus,#qaStatus{
-  font-size:13px;
-  color:var(--gold);
-  overflow-wrap:anywhere;
-  line-height:1.6;
-}
-
-.metrics{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin:16px 0;
-}
-
-.metric{
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:13px 4px;
-  font-size:11px;
-  text-align:center;
-}
-
-.metric strong{
-  display:block;
-  color:var(--gold);
-  font-size:24px;
-  margin-bottom:6px;
-}
-
-.gallery,.qaResults{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.metric{border:1px solid var(--border);border-radius:10px;padding:12px 4px;text-align:center;font-size:11px}
+.metric strong{display:block;color:var(--gold);font-size:24px;margin-bottom:5px}
+.gallery,.qaResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .galleryItem,.testCard{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:10px;
-  min-width:0;
+  background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px
 }
-
-.galleryItem img{
-  width:100%;
-  height:150px;
-  object-fit:contain;
-}
-
-.galleryItem button,.galleryItem a{
-  font-size:11px;
-  padding:9px 4px;
-}
-
-.adminImage{
-  width:100%;
-  max-height:220px;
-  object-fit:contain;
-  margin:12px 0;
-}
-
-.qaChoices{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:0 12px;
-  margin:12px 0;
-}
-
-.qaChoices .check{
-  margin:7px 0;
-}
-
-.qaPair{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:7px;
-}
-
+.galleryItem img{width:100%;height:150px;object-fit:contain}
+.adminImage{width:100%;max-height:220px;object-fit:contain;margin:12px 0}
+.qaChoices{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:12px 0}
+.qaPair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .qaPair img{
-  width:100%;
-  aspect-ratio:1/1;
-  object-fit:contain;
-  background:#090909;
-  border-radius:7px;
+  width:100%;aspect-ratio:1/1;object-fit:contain;background:#090909;border-radius:8px
 }
-
-.qaPair small{
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-  margin:5px 0;
+.testStatus{font-size:11px;font-weight:700;margin:8px 0}
+.good{color:var(--green)} .warn{color:var(--gold)} .bad{color:var(--red)}
+#status,#adminStatus,#qaStatus{
+  font-size:13px;color:var(--gold);line-height:1.6;overflow-wrap:anywhere
 }
-
-.testCard h3{
-  overflow-wrap:anywhere;
-}
-
-.testCard button{
-  font-size:12px;
-  padding:10px 7px;
-}
-
-.testCard pre{
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  font-size:11px;
-  background:#0b0b0d;
-  padding:10px;
-  border-radius:7px;
-}
-
-.testStatus{
-  font-size:11px;
-  font-weight:bold;
-  margin:8px 0;
-}
-
-.good{color:var(--green)}
-.warn{color:var(--gold)}
-.bad{color:var(--red)}
-
-progress{
-  width:100%;
-  height:10px;
-  accent-color:var(--gold);
-}
-
+progress{width:100%;height:10px;accent-color:var(--gold)}
+#logo{display:block;max-width:160px;max-height:80px;object-fit:contain;margin:10px auto}
 #loadingScreen{
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:#0b0b0dfc;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  text-align:center;
-  padding:25px;
+  position:fixed;inset:0;z-index:100;background:#0b0b0df5;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px
 }
-
 .orbit{
-  width:90px;
-  height:90px;
-  border:2px solid #d9b87925;
-  border-top-color:var(--gold);
-  border-radius:50%;
-  animation:spin 1.5s linear infinite;
-  margin-bottom:25px;
+  width:90px;height:90px;border:2px solid #d9b87928;border-top-color:var(--gold);
+  border-radius:50%;animation:spin 1.4s linear infinite;margin-bottom:24px
 }
-
-@keyframes spin{
-  to{transform:rotate(360deg)}
-}
-
-footer{
-  color:var(--muted);
-  text-align:center;
-  font-size:11px;
-  line-height:1.6;
-  margin-top:25px;
-}
-
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.6;margin-top:25px}
 a{color:var(--gold)}
-
 [hidden]{display:none!important}
-
 #printArea{display:none}
-
-@media(min-width:600px){
-  .styleGrid{
-    grid-template-columns:repeat(4,minmax(0,1fr));
-  }
-  .qaChoices{
-    grid-template-columns:repeat(3,1fr);
-  }
+@media(min-width:640px){
+  .styleGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .qaChoices{grid-template-columns:repeat(3,1fr)}
 }
-
-@media(max-width:550px){
-  .qaResults{grid-template-columns:1fr}
-}
-
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation:none!important}
-}
-
+@media(max-width:560px){.qaResults{grid-template-columns:1fr}}
 @media print{
   body{margin:0;background:#fff!important}
   main,#loadingScreen{display:none!important}
   #printArea{display:block!important}
-  #printImage{width:100%;height:auto;display:block}
+  #printImage{width:100%;display:block}
   @page{margin:0}
 }
 </style>
-
 <style id="printPageStyle"></style>
 </head>
 <body>
-
 <main id="main">
 
-<!-- ======================================
-     GUEST PHOTO STUDIO
-======================================= -->
-
 <section id="guest">
-
 <header>
   <img id="logo" alt="Event logo" hidden>
-  <div class="eyebrow">CINEMATIC AI PORTRAITS</div>
+  <div class="eyebrow">ULTRA CHARACTER EDITION</div>
   <h1>STAR STUDIO</h1>
-  <div id="eventName" class="muted">MINION ME!</div>
-  <p class="hero">Become extraordinary.</p>
-  <p class="muted">One selfie. A cinematic transformation.</p>
+  <div id="eventName" class="muted">STAR STUDIO</div>
+  <p class="hero">Turn your selfie into a character.</p>
+  <p class="muted">Ultra generation only · mobile-first booth</p>
 </header>
 
 <div id="captureScreen">
-
   <section class="section">
-
-    <h2>Choose your look</h2>
-
-    <div id="collections" class="tabs">
-      <button data-category="hollywood">Hollywood</button>
-      <button data-category="minions">Minions</button>
-      <button data-category="creative">Creative</button>
+    <h2>Choose your style</h2>
+    <div class="tabs" id="collections">
+      <button data-category="featured" class="active">Featured</button>
+      <button data-category="toon">Toons</button>
+      <button data-category="anime">Anime & More</button>
     </div>
-
     <div id="styleCards" class="styleGrid"></div>
-
     <p id="selectedStyle" class="muted"></p>
-
   </section>
 
   <section class="section">
-
-    <h2>Capture your portrait</h2>
-
+    <h2>Capture your photo</h2>
     <div class="cameraStage">
-
       <div id="welcome" class="cameraPlaceholder">
-
-        <svg width="55" height="55"
-          viewBox="0 0 64 64" fill="none"
-          stroke="#d9b879" stroke-width="2"
-          aria-hidden="true">
-          <rect x="6" y="18" width="52"
-            height="36" rx="7"/>
-          <path d="M20 18L25 10H39L44 18"/>
-          <circle cx="32" cy="35" r="11"/>
-          <path d="M48 26H51"/>
+        <svg width="55" height="55" viewBox="0 0 64 64" fill="none" stroke="#d9b879" stroke-width="2">
+          <rect x="6" y="18" width="52" height="36" rx="7"/>
+          <path d="M20 18L25 10H39L44 18"/><circle cx="32" cy="35" r="11"/><path d="M48 26H51"/>
         </svg>
-
-        <h3>Your moment in the spotlight</h3>
-
-        <p class="muted">
-          Use a clear, well-lit selfie.
-        </p>
-
+        <h3>Ready for your transformation</h3>
+        <p class="muted">Use a clear, well-lit selfie.</p>
       </div>
-
-      <video id="camera"
-        autoplay playsinline muted hidden></video>
-
+      <video id="camera" autoplay playsinline muted hidden></video>
       <img id="preview" alt="Selected selfie" hidden>
-
       <div id="countdown" hidden></div>
-
     </div>
-
     <button id="start">Take a photo</button>
-
-    <button id="capture" hidden>
-      Capture · 3-second countdown
-    </button>
-
-    <button id="cancelCamera"
-      class="secondary" hidden>Cancel camera</button>
-
+    <button id="capture" hidden>Capture · 3-second countdown</button>
+    <button id="cancelCamera" class="secondary" hidden>Cancel camera</button>
     <div class="two">
       <button id="upload" class="secondary">Upload selfie</button>
       <button id="deviceCamera" class="secondary">Phone camera</button>
     </div>
-
     <input id="file" type="file" accept="image/*" hidden>
-
-    <input id="mobile" type="file"
-      accept="image/*" capture="user" hidden>
-
+    <input id="mobile" type="file" accept="image/*" capture="user" hidden>
   </section>
 
-  <details id="advanced">
-
-    <summary>Customize portrait</summary>
-
+  <details>
+    <summary>Advanced</summary>
     <label class="field" for="background">Background</label>
     <select id="background"></select>
-
-    <label class="field" for="enhancement">Enhancement</label>
-    <select id="enhancement">
-      <option>Cinematic</option>
-      <option>Glamour</option>
-      <option>Studio</option>
-      <option>Natural</option>
-    </select>
-
-    <label class="field" for="wardrobe">Wardrobe</label>
-    <select id="wardrobe">
-      <option value="Style appropriate">Style appropriate</option>
-      <option value="Modern formal">Modern formal attire</option>
-      <option value="Original clothing">Keep original clothing</option>
-    </select>
-
-    <label class="field" for="quality">Rendering quality</label>
-    <select id="quality">
-      <option value="medium">Standard</option>
-      <option value="high">Ultra · Higher cost</option>
-    </select>
-
-    <p class="muted">
-      Ultra may cost more and take longer.
-    </p>
 
     <label class="check">
       <input id="group" type="checkbox">
       <span>Group photo — transform everyone pictured.</span>
     </label>
 
+    <p class="muted">Ultra rendering is always enabled.</p>
   </details>
 
   <label class="field" for="access">Event access code</label>
@@ -649,59 +214,37 @@ a{color:var(--gold)}
 
   <label class="check">
     <input id="consent" type="checkbox">
-    <span>
-      I have permission from everyone pictured,
-      including any required guardian consent,
-      and agree to send this photo to an AI service
-      for transformation.
-    </span>
+    <span>I have permission from everyone pictured and agree to send this image to an AI service for transformation.</span>
   </label>
 
-  <button id="generate" disabled>
-    Create my cinematic portrait
-  </button>
-
+  <button id="generate" disabled>Create ultra character portrait</button>
   <p id="requirements" class="muted"></p>
-
 </div>
 
-<!-- GUEST RESULTS -->
-
 <section id="resultScreen" hidden>
+  <div class="eyebrow">YOUR RESULT</div>
+  <h2>Ultra character portrait</h2>
 
-  <div class="eyebrow">YOUR STAR MOMENT</div>
+  <img id="resultImage" class="resultImage" alt="Generated portrait">
 
-  <h2>Your cinematic portrait</h2>
-
-  <img id="resultImage"
-    class="resultImage" alt="Your AI portrait">
-
-  <div class="two compare">
+  <div class="two">
     <button id="showBefore" class="secondary">Original</button>
-    <button id="showAfter" class="secondary active">AI portrait</button>
+    <button id="showAfter" class="secondary">AI portrait</button>
   </div>
 
   <a id="download" class="download">Download portrait</a>
-
   <button id="share" class="secondary">Share portrait</button>
 
-  <details id="souvenirSettings">
-
-    <summary>Personalize your souvenir</summary>
-
-    <label class="field" for="guestName">Guest name</label>
-    <input id="guestName" maxlength="60">
-
-    <label class="field" for="award">Award category</label>
-    <select id="award"></select>
+  <details>
+    <summary>Souvenir layout</summary>
 
     <label class="field" for="layout">Template</label>
     <select id="layout">
-      <option value="clean">Clean AI portrait</option>
-      <option value="classic">Branded event portrait</option>
-      <option value="award">HollyAwards portrait</option>
-      <option value="magazine">VIP magazine cover</option>
-      <option value="certificate">Award certificate</option>
+      <option value="clean">Clean portrait</option>
+      <option value="classic">Branded portrait</option>
+      <option value="award">Award card</option>
+      <option value="magazine">Magazine cover</option>
+      <option value="certificate">Certificate</option>
     </select>
 
     <div class="two">
@@ -714,107 +257,69 @@ a{color:var(--gold)}
           <option value="landscape">Landscape</option>
         </select>
       </div>
-
       <div>
         <label class="field" for="frame">Frame</label>
         <select id="frame"></select>
       </div>
     </div>
 
-    <button id="reframe">Apply souvenir changes</button>
-
-    <p class="muted">No additional AI generation required.</p>
-
+    <button id="reframe">Apply layout</button>
+    <p class="muted">No extra AI generation is used.</p>
   </details>
 
   <details>
-
     <summary>Print and gallery</summary>
-
     <div class="two">
       <button id="printDownload" class="secondary">Save 4×6 JPEG</button>
       <button id="printButton" class="secondary">Print 4×6</button>
     </div>
-
-    <button id="saveResult" class="secondary">
-      Save to device gallery
-    </button>
-
+    <button id="saveResult" class="secondary">Save to device gallery</button>
   </details>
 
-  <button id="newStyle" class="secondary">Try another look</button>
+  <button id="newStyle" class="secondary">Try another style</button>
   <button id="reset" class="textButton">Take a new selfie</button>
-
 </section>
 
 <p id="status" role="status" aria-live="polite"></p>
 
 <details>
   <summary>My device gallery</summary>
-
-  <p class="muted">
-    Saved portraits remain in this browser.
-    Others sharing this browser may see them.
-  </p>
-
+  <p class="muted">Saved images stay in this browser.</p>
   <div id="gallery" class="gallery"></div>
-
-  <button id="clearGallery" class="danger">
-    Clear device gallery
-  </button>
+  <button id="clearGallery" class="danger">Clear device gallery</button>
 </details>
 
 <details>
   <summary>Invite friends</summary>
-
   <button id="qr" class="secondary">Open event QR code</button>
   <button id="copyLink" class="secondary">Copy event link</button>
 </details>
 
 <footer>
-  <p>
-    Your source photo is sent to the AI provider when
-    you request transformation. This website does not
-    intentionally retain original selfies on its server.
-    Provider data policies apply.
-  </p>
-  <p>Celebrity portraits and awards are fictional souvenirs.</p>
+  <p>Your original photo is sent to the AI provider only when you request a transformation.</p>
   <a href="#admin">Event administration</a>
-  <p>STAR STUDIO 5.1 · Powered by MINION ME!</p>
+  <p>STAR STUDIO 6.0 · Ultra Character Edition</p>
 </footer>
-
 </section>
 
-<!-- ======================================
-     PRIVATE ADMINISTRATOR DASHBOARD
-======================================= -->
-
 <section id="admin" hidden>
-
 <header>
   <div class="eyebrow">PRIVATE ADMINISTRATION</div>
   <h1>STAR STUDIO</h1>
-  <p class="muted">Event management and AI quality testing</p>
+  <p class="muted">QA testing, event branding and style thumbnails</p>
 </header>
 
 <div class="panel">
-
-  <label class="field" for="adminCode">
-    Administrator password
-  </label>
-
+  <label class="field" for="adminCode">Administrator password</label>
   <input id="adminCode" type="password" autocomplete="off">
 
   <label class="field" for="adminId">Event ID</label>
-
   <input id="adminId" maxlength="50" placeholder="hollyawards">
 
   <button id="adminLoad">Load administrator dashboard</button>
-
 </div>
 
 <div id="adminDetails" hidden>
-
   <div class="metrics">
     <div class="metric"><strong id="used">—</strong>Used</div>
     <div class="metric"><strong id="limit">—</strong>Total limit</div>
@@ -823,262 +328,134 @@ a{color:var(--gold)}
 
   <p id="modelInfo" class="muted"></p>
 
-  <!-- QUALITY ASSURANCE LAB -->
+  <section class="panel">
+    <div class="eyebrow">QUALITY ASSURANCE</div>
+    <h2>Ultra QA Lab</h2>
+    <p class="muted">Runs sequential tests using the same backend and the same Redis quota.</p>
 
-  <section class="panel" id="qaLab">
-
-    <div class="eyebrow">VERSION 5.1</div>
-
-    <h2>AI Quality Testing Lab</h2>
-
-    <p class="muted">
-      Test every character using the same reference
-      photograph. Tests run sequentially and consume
-      the existing generation allowance.
-    </p>
-
-    <label class="field" for="qaFile">
-      Reference test photograph
-    </label>
-
+    <label class="field" for="qaFile">Reference test photo</label>
     <input id="qaFile" type="file" accept="image/*">
-
-    <img id="qaReference" class="adminImage"
-      alt="QA reference photograph" hidden>
+    <img id="qaReference" class="adminImage" alt="QA reference" hidden>
 
     <label class="check">
       <input id="qaConsent" type="checkbox">
-      <span>
-        I have permission to use this photograph
-        for repeated AI testing.
-      </span>
+      <span>I have permission to use this image for repeated AI testing.</span>
     </label>
 
     <label class="check">
       <input id="qaGroup" type="checkbox">
-      <span>This is a group photograph.</span>
+      <span>This is a group photo.</span>
     </label>
 
-    <p class="muted">
-      For a meaningful ensemble-cast test, use a
-      separate group reference photograph.
-    </p>
-
-    <label class="field" for="qaQuality">Test quality</label>
-
-    <select id="qaQuality">
-      <option value="medium">Standard only</option>
-      <option value="high">Ultra only</option>
-      <option value="both">Compare Standard and Ultra</option>
-    </select>
-
-    <label class="field">Styles to test</label>
-
     <div class="two">
-      <button id="qaSelectAll" class="secondary">Select all 24</button>
+      <button id="qaSelectAll" class="secondary">Select all styles</button>
       <button id="qaSelectNone" class="secondary">Clear selection</button>
     </div>
 
     <div id="qaStyles" class="qaChoices"></div>
-
     <p id="qaPlan" class="muted"></p>
 
-    <button id="qaStart">Run selected tests</button>
-
-    <button id="qaStop" class="danger" disabled>
-      Stop after current request
-    </button>
+    <button id="qaStart">Run selected ultra tests</button>
+    <button id="qaStop" class="danger" disabled>Stop after current request</button>
 
     <progress id="qaProgress" value="0" max="1"></progress>
-
     <p id="qaStatus" role="status" aria-live="polite"></p>
 
     <div class="metrics">
-      <div class="metric">
-        <strong id="qaPassed">0</strong>Approved
-      </div>
-      <div class="metric">
-        <strong id="qaReview">0</strong>Needs review
-      </div>
-      <div class="metric">
-        <strong id="qaFailed">0</strong>Failed / rejected
-      </div>
+      <div class="metric"><strong id="qaPassed">0</strong>Approved</div>
+      <div class="metric"><strong id="qaReview">0</strong>Review</div>
+      <div class="metric"><strong id="qaFailed">0</strong>Failed</div>
     </div>
 
-    <button id="qaExport" class="secondary">
-      Download QA report CSV
-    </button>
-
-    <button id="qaClear" class="secondary">
-      Clear test images and results
-    </button>
-
-    <p class="muted">
-      Similarity checks are approximate whole-image
-      comparisons, not facial recognition or identity
-      verification. Review every successful output.
-      Test images remain in this page's memory until
-      cleared or the page is closed.
-    </p>
+    <button id="qaExport" class="secondary">Download QA report CSV</button>
+    <button id="qaClear" class="secondary">Clear QA results</button>
 
     <div id="qaResults" class="qaResults"></div>
-
   </section>
 
-  <!-- EXISTING EVENT BRANDING -->
-
   <details>
-
-    <summary>Event branding and defaults</summary>
+    <summary>Event branding</summary>
 
     <label class="field" for="adminName">Event name</label>
     <input id="adminName" maxlength="80">
 
-    <label class="field" for="adminTheme">Branding type</label>
-    <select id="adminTheme">
-      <option value="classic">STAR STUDIO</option>
-      <option value="hollywood">HollyAwards VIP</option>
-    </select>
-
-    <label class="field" for="adminStyle">Default character</label>
+    <label class="field" for="adminStyle">Default style</label>
     <select id="adminStyle"></select>
-
-    <label class="field" for="adminBackground">Default background</label>
-    <select id="adminBackground"></select>
 
     <label class="field" for="adminFrame">Default frame</label>
     <select id="adminFrame"></select>
 
-    <label class="field" for="adminQuality">Default quality</label>
-    <select id="adminQuality">
-      <option value="medium">Standard</option>
-      <option value="high">Ultra</option>
-    </select>
-
     <label class="field" for="adminLogo">Event logo</label>
-    <input id="adminLogo" type="file"
-      accept="image/png,image/jpeg,image/webp">
+    <input id="adminLogo" type="file" accept="image/png,image/jpeg,image/webp">
 
-    <img id="adminLogoPreview" class="adminImage"
-      alt="Event logo" hidden>
+    <img id="adminLogoPreview" class="adminImage" alt="Event logo" hidden>
 
     <button id="removeLogo" class="secondary">Remove logo</button>
     <button id="adminSave">Save event branding</button>
-
   </details>
 
   <details>
+    <summary>Style thumbnails</summary>
+    <p class="muted">Public thumbnails are shared across events.</p>
 
-    <summary>Style preview photographs</summary>
-
-    <p class="muted">
-      Preview images are public and shared across
-      all events. Upload only images you have
-      permission to publish.
-    </p>
-
-    <label class="field" for="previewStyle">Character style</label>
+    <label class="field" for="previewStyle">Style</label>
     <select id="previewStyle"></select>
 
-    <img id="adminStylePreview" class="adminImage"
-      alt="Published style preview" hidden>
+    <img id="adminStylePreview" class="adminImage" alt="Current preview" hidden>
 
-    <input id="previewUpload" type="file"
-      accept="image/png,image/jpeg,image/webp">
-
-    <button id="savePreview">Publish style photograph</button>
-
-    <button id="removePreview" class="secondary">
-      Remove uploaded preview
-    </button>
-
+    <input id="previewUpload" type="file" accept="image/png,image/jpeg,image/webp">
+    <button id="savePreview">Publish style thumbnail</button>
+    <button id="removePreview" class="secondary">Remove thumbnail</button>
     <p id="previewCount" class="muted"></p>
-
   </details>
 
   <details>
-
     <summary>Event QR code</summary>
-
     <input id="eventLink" readonly>
-
     <button id="adminQR">Generate event QR code</button>
-
     <button id="adminCopy" class="secondary">Copy event link</button>
-
     <button id="openEvent" class="secondary">Open guest studio</button>
-
   </details>
-
 </div>
 
 <p id="adminStatus" role="status"></p>
-
 <a id="returnGuest" href="#guest">Return to studio</a>
-
 </section>
 
 </main>
 
-<!-- GENERATION ANIMATION -->
-
 <div id="loadingScreen" hidden role="status" aria-live="polite">
   <div class="orbit"></div>
-  <h2>Creating your cinematic portrait</h2>
-  <p class="muted">
-    Reimagining your look. Please keep this page open.
-  </p>
+  <h2>Creating your ultra character portrait</h2>
+  <p class="muted">Please keep this page open.</p>
 </div>
 
-<div id="printArea">
-  <img id="printImage" alt="Printable souvenir">
-</div>
+<div id="printArea"><img id="printImage" alt="Printable souvenir"></div>
 
 <script>
 "use strict";
-
 const $ = id => document.getElementById(id);
 
-// ======================================
-// STYLE AND EVENT CONFIGURATION
-// ======================================
-
-const collections = {
-  hollywood:[
-    "Hollywood Movie Star","Red Carpet Minion",
-    "Award Winner Minion","Animated Award Winner",
-    "Old Hollywood","Magazine Cover Star",
-    "Golden Trophy Avatar","Best Ensemble Cast"
-  ],
-  minions:[
-    "Party Minion","VIP Minion","Superhero Minion",
-    "DJ Minion","Space Minion","Vacation Minion",
-    "Sports Minion","Royal Minion"
-  ],
-  creative:[
-    "3D Cartoon","Brick Toy","Action Figure",
-    "Anime Avatar","Classic Cartoon","Caricature",
-    "Cyberpunk","Plush Toy"
-  ]
-};
-
-const styles = Object.values(collections).flat();
-
-const backgrounds = [
-  "Auto","Confetti","Red Carpet","Neon Disco",
-  "Beach","Outer Space","Sports Arena","Royal Palace",
-  "Studio","Garden","City Skyline","Awards Stage",
-  "Black and Gold","Paparazzi","Golden Curtain",
-  "Movie Premiere","Vintage Cinema"
+const styleList = [
+  { name:"3D Cartoon", category:"featured" },
+  { name:"Minion Style", category:"featured" },
+  { name:"Action Figure", category:"featured" },
+  { name:"Anime Avatar", category:"anime" },
+  { name:"Classic Cartoon", category:"toon" },
+  { name:"Cyberpunk", category:"featured" },
+  { name:"Plush Toy", category:"featured" },
+  { name:"Springfield Toon", category:"toon" },
+  { name:"Adult Sitcom Toon", category:"toon" },
+  { name:"Battle Anime Hero", category:"anime" },
+  { name:"Monster Trainer Anime", category:"anime" },
+  { name:"Undersea Sponge Toon", category:"toon" },
+  { name:"Gothic Academy", category:"anime" }
 ];
 
-const awards = [
-  "Lunch Legend","Star of the Day","Best Smile",
-  "Best Dressed","Lifetime Achievement",
-  "People's Choice","Best Supporting Colleague",
-  "Most Valuable Teammate","Best Ensemble Cast",
-  "Best Sense of Humor","Hollywood Superstar",
-  "Red Carpet Icon"
+const backgrounds = [
+  "Auto","Studio","Playful Lab","Toy Studio","Anime City","Cartoon Backdrop",
+  "Neon City","Soft Studio","Suburban Cartoon Street","Animated Living Room",
+  "Energy Arena","Adventure Field","Underwater Cartoon World","Dark Academy"
 ];
 
 const frames = {
@@ -1090,1316 +467,680 @@ const frames = {
   Hollywood:"#101012"
 };
 
-const requestedEvent = (
-  new URLSearchParams(location.search).get("event")
-  || "default"
-).toLowerCase();
-
-const currentEvent =
-  /^[a-z0-9-]{1,50}$/.test(requestedEvent)
-    ? requestedEvent : "default";
-
-const hollywoodEvent = currentEvent === "hollyawards";
+const requestedEvent = (new URLSearchParams(location.search).get("event") || "default").toLowerCase();
+const currentEvent = /^[a-z0-9-]{1,50}$/.test(requestedEvent) ? requestedEvent : "default";
 
 let config = {
-  id:currentEvent,
-  name:hollywoodEvent
-    ? "HOLLYAWARDS LUNCHEON" : "MINION ME!",
-  theme:hollywoodEvent ? "hollywood" : "classic",
-  style:hollywoodEvent
-    ? "Award Winner Minion" : "Party Minion",
-  background:"Auto",
-  frame:hollywoodEvent ? "Hollywood" : "Gold",
-  quality:"medium",
-  logo:""
+  id: currentEvent,
+  name: currentEvent === "hollyawards" ? "HOLLYAWARDS LUNCHEON" : "STAR STUDIO",
+  style: currentEvent === "hollyawards" ? "3D Cartoon" : "Minion Style",
+  background: "Auto",
+  frame: currentEvent === "hollyawards" ? "Hollywood" : "Gold",
+  logo: ""
 };
-
 let previews = {};
 let styleBackgrounds = {};
 let boothEnabled = false;
-
 let selectedStyle = config.style;
-let category = "hollywood";
+let category = "featured";
 
-let busy = false;
-let stream = null;
-let counting = false;
-let openingCamera = false;
-let cameraToken = 0;
-let countToken = 0;
+let busy = false, stream = null, counting = false, openingCamera = false;
+let cameraToken = 0, countToken = 0;
+let photo = null, rawResult = null, finishedPhoto = null;
+let photoUrl = null, resultUrl = null, printUrl = null;
 
-let photo = null;
-let rawResult = null;
-let finishedPhoto = null;
+let adminLoaded = false, adminBusy = false, adminLogoData = "", pendingPreview = "", adminRemaining = 0;
+let qaRunning = false, qaStopRequested = false, qaReferenceBlob = null, qaReferenceUrl = null, qaRecords = [], qaPlanned = 0;
 
-let photoUrl = null;
-let resultUrl = null;
-let printUrl = null;
+function say(t){ $("status").textContent = t; }
+function adminSay(t){ $("adminStatus").textContent = t; }
+function qaSay(t){ $("qaStatus").textContent = t; }
 
-let adminLoaded = false;
-let adminBusy = false;
-let adminLogoData = "";
-let pendingPreview = "";
-let adminRemaining = 0;
-
-let qaRunning = false;
-let qaStopRequested = false;
-let qaReferenceBlob = null;
-let qaReferenceUrl = null;
-let qaRecords = [];
-let qaPlanned = 0;
-
-function say(text){
-  $("status").textContent = text;
-}
-
-function adminSay(text){
-  $("adminStatus").textContent = text;
-}
-
-function qaSay(text){
-  $("qaStatus").textContent = text;
-}
-
-function fill(id,values){
+function fill(id, values){
   $(id).replaceChildren();
-
   values.forEach(value=>{
-    const option = document.createElement("option");
-    option.value = value;
-    option.textContent =
-      value==="Auto" ? "Auto · Match character" : value;
-    $(id).append(option);
+    const o = document.createElement("option");
+    o.value = value;
+    o.textContent = value === "Auto" ? "Auto · Match style" : value;
+    $(id).append(o);
   });
 }
+fill("background", backgrounds);
+fill("frame", Object.keys(frames));
+fill("adminFrame", Object.keys(frames));
+fill("adminStyle", styleList.map(s=>s.name));
+fill("previewStyle", styleList.map(s=>s.name));
 
-["adminStyle","previewStyle"].forEach(
-  id=>fill(id,styles)
-);
-
-["background","adminBackground"].forEach(
-  id=>fill(id,backgrounds)
-);
-
-["frame","adminFrame"].forEach(
-  id=>fill(id,Object.keys(frames))
-);
-
-fill("award",awards);
-
-function styleCategory(style){
-  return Object.keys(collections).find(
-    key=>collections[key].includes(style)
-  ) || "minions";
+function slug(value){
+  return value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 }
-
-function slug(style){
-  return style.toLowerCase()
-    .replace(/[^a-z0-9]+/g,"-")
-    .replace(/^-|-$/g,"");
-}
-
-function staticPreview(style){
-  return "/previews/"+slug(style)+".jpg";
-}
+function staticPreview(style){ return "/previews/" + slug(style) + ".jpg"; }
+function styleCategory(style){ return styleList.find(s=>s.name===style)?.category || "featured"; }
 
 function renderStyles(){
   $("styleCards").replaceChildren();
-
-  document.querySelectorAll(
-    "#collections button"
-  ).forEach(button=>{
-    const active = button.dataset.category===category;
-    button.classList.toggle("active",active);
-    button.setAttribute("aria-pressed",String(active));
+  document.querySelectorAll("#collections button").forEach(button=>{
+    button.classList.toggle("active", button.dataset.category===category);
   });
 
-  collections[category].forEach(style=>{
+  styleList.filter(s=>s.category===category).forEach(item=>{
     const button = document.createElement("button");
-    button.className = "styleCard";
     button.type = "button";
-
-    const selected = style===selectedStyle;
-
-    button.classList.toggle("selected",selected);
-    button.setAttribute("aria-pressed",String(selected));
+    button.className = "styleCard";
+    const selected = item.name === selectedStyle;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
 
     const media = document.createElement("span");
     media.className = "cardMedia";
-
     const image = document.createElement("img");
-    image.alt = style+" example";
+    image.alt = item.name + " example";
     image.loading = "lazy";
-
     image.onerror = ()=>{
       image.remove();
-
-      const fallback = document.createElement("span");
-      fallback.className = "placeholder";
-      fallback.textContent = style.split(" ")
-        .slice(0,3).map(word=>word[0]).join("");
-
-      media.append(fallback);
+      const span = document.createElement("span");
+      span.className = "placeholder";
+      span.textContent = item.name.split(" ").map(w=>w[0]).join("");
+      media.append(span);
     };
-
+    image.src = previews[item.name] || staticPreview(item.name);
     media.append(image);
-    image.src = previews[style] || staticPreview(style);
 
     const label = document.createElement("span");
     label.className = "cardLabel";
-    label.textContent = style;
+    label.textContent = item.name;
 
     button.append(media,label);
-
     button.onclick = ()=>{
-      if(busy||counting||openingCamera)return;
-
-      selectStyle(style);
+      if(busy||counting||openingCamera) return;
+      selectedStyle = item.name;
+      $("background").value = "Auto";
+      $("group").checked = false;
+      renderStyles();
     };
-
     $("styleCards").append(button);
   });
 
-  const background = $("background").value;
+  const effective = $("background").value === "Auto"
+    ? styleBackgrounds[selectedStyle] || "Automatic"
+    : $("background").value;
 
-  const effective =
-    background==="Auto"
-      ? styleBackgrounds[selectedStyle] || "Automatic"
-      : background;
-
-  $("selectedStyle").textContent =
-    selectedStyle+" · "+effective;
-
+  $("selectedStyle").textContent = selectedStyle + " · " + effective;
   updateGuest();
 }
 
-function selectStyle(style){
-  selectedStyle = style;
-
-  // Switching looks resets the background and
-  // clears a previous ensemble-only group setting.
-
-  $("background").value = "Auto";
-  $("group").checked = style==="Best Ensemble Cast";
-
-  renderStyles();
-}
-
-document.querySelectorAll(
-  "#collections button"
-).forEach(button=>{
+document.querySelectorAll("#collections button").forEach(button=>{
   button.onclick = ()=>{
-    if(busy||counting||openingCamera)return;
-
+    if(busy||counting||openingCamera) return;
     category = button.dataset.category;
-
-    if(!collections[category].includes(selectedStyle)){
-      selectStyle(collections[category][0]);
-    }else{
-      renderStyles();
+    if(!styleList.filter(s=>s.category===category).some(s=>s.name===selectedStyle)){
+      selectedStyle = styleList.find(s=>s.category===category).name;
     }
+    renderStyles();
   };
 });
 
-$("background").onchange = renderStyles;
-
 function applyBranding(){
   $("eventName").textContent = config.name;
-
   $("logo").hidden = !config.logo;
-
-  if(config.logo){
-    $("logo").src = config.logo;
-  }else{
-    $("logo").removeAttribute("src");
-  }
-
-  selectedStyle = styles.includes(config.style)
-    ? config.style : "Hollywood Movie Star";
-
+  if(config.logo) $("logo").src = config.logo;
+  selectedStyle = styleList.some(s=>s.name===config.style) ? config.style : "3D Cartoon";
   category = styleCategory(selectedStyle);
-
-  $("background").value =
-    backgrounds.includes(config.background)
-      ? config.background : "Auto";
-
-  $("frame").value =
-    Object.keys(frames).includes(config.frame)
-      ? config.frame : "Hollywood";
-
-  $("quality").value =
-    config.quality==="high" ? "high" : "medium";
-
-  $("group").checked =
-    selectedStyle==="Best Ensemble Cast";
-
-  $("layout").value = "clean";
-  $("orientation").value = "native";
-
+  $("background").value = backgrounds.includes(config.background) ? config.background : "Auto";
+  $("frame").value = Object.keys(frames).includes(config.frame) ? config.frame : "Gold";
   renderStyles();
 }
 
 function updateGuest(){
-  const locked = busy||counting||openingCamera;
+  const locked = busy || counting || openingCamera;
   const missing = [];
+  if(!photo) missing.push("capture or upload a photo");
+  if(!$("access").value.trim()) missing.push("enter access code");
+  if(!$("consent").checked) missing.push("confirm consent");
+  if(stream) missing.push("finish camera capture");
 
-  if(!photo)missing.push("capture or upload a photo");
-  if(!$("access").value.trim())missing.push("enter access code");
-  if(!$("consent").checked)missing.push("confirm consent");
-  if(stream)missing.push("finish camera capture");
-
-  $("generate").disabled =
-    locked||!boothEnabled||missing.length>0;
-
-  $("requirements").textContent =
-    !boothEnabled
-      ? "The studio is currently offline."
-      : missing.length
-        ? "To continue: "+missing.join(", ")+"."
-        : "Ready to create your portrait.";
+  $("generate").disabled = locked || !boothEnabled || missing.length > 0;
+  $("requirements").textContent = !boothEnabled
+    ? "The studio is currently offline."
+    : missing.length ? "To continue: " + missing.join(", ") + "." : "Ready to generate.";
 
   [
-    "start","capture","upload","deviceCamera",
-    "access","consent","background","enhancement",
-    "wardrobe","quality","group","guestName","award",
-    "layout","orientation","frame","reframe","share",
-    "printDownload","printButton","saveResult",
+    "start","capture","upload","deviceCamera","access","consent","background",
+    "group","share","reframe","printDownload","printButton","saveResult",
     "newStyle","reset","clearGallery"
-  ].forEach(id=>$(id).disabled=locked);
+  ].forEach(id => $(id).disabled = locked);
 
-  document.querySelectorAll(
-    "#styleCards button,#collections button"
-  ).forEach(button=>button.disabled=locked);
+  document.querySelectorAll("#styleCards button,#collections button").forEach(b=>b.disabled = locked);
 }
 
 async function loadEvent(){
-  busy=true;
-  updateGuest();
-
+  busy = true; updateGuest();
   try{
-    const response = await fetch(
-      "/api/transform?event="+encodeURIComponent(currentEvent),
-      {cache:"no-store"}
-    );
-
-    if(!response.ok)throw new Error();
-
-    const data = await response.json();
-
-    if(data.version!=="5.1")throw new Error();
-
+    const res = await fetch("/api/transform?event=" + encodeURIComponent(currentEvent), {cache:"no-store"});
+    if(!res.ok) throw new Error();
+    const data = await res.json();
     config = data.event;
-    previews = data.previews||{};
-    styleBackgrounds = data.styleBackgrounds||{};
-    boothEnabled = data.enabled===true;
-
-    say(boothEnabled?"":"The studio is offline.");
-
+    previews = data.previews || {};
+    styleBackgrounds = data.styleBackgrounds || {};
+    boothEnabled = data.enabled === true;
+    say(boothEnabled ? "" : "The studio is offline.");
   }catch{
-    boothEnabled=false;
-    say("Studio configuration could not load. Check deployment.");
+    boothEnabled = false;
+    say("Studio configuration could not load.");
   }finally{
-    busy=false;
+    busy = false;
     applyBranding();
     updateGuest();
   }
 }
 
-// ======================================
-// IMAGE UTILITIES
-// ======================================
-
 function decodeImage(source){
   return new Promise((resolve,reject)=>{
-    const image=new Image();
-    const owned=source instanceof Blob;
-    const url=owned?URL.createObjectURL(source):source;
-
-    image.onload=()=>{
-      if(owned)URL.revokeObjectURL(url);
-      resolve(image);
-    };
-
-    image.onerror=()=>{
-      if(owned)URL.revokeObjectURL(url);
-      reject(new Error("Unable to decode image."));
-    };
-
-    image.src=url;
+    const img = new Image();
+    const owned = source instanceof Blob;
+    const url = owned ? URL.createObjectURL(source) : source;
+    img.onload = ()=>{ if(owned) URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = ()=>{ if(owned) URL.revokeObjectURL(url); reject(new Error("Image decode failed.")); };
+    img.src = url;
   });
 }
-
-function canvasBlob(canvas,quality=.96){
+function canvasBlob(canvas,quality=.95){
   return new Promise((resolve,reject)=>{
-    canvas.toBlob(blob=>{
-      if(blob)resolve(blob);
-      else reject(new Error("Image encoding failed."));
-    },"image/jpeg",quality);
+    canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("Encoding failed.")), "image/jpeg", quality);
   });
 }
-
 function asDataUrl(blob){
   return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=()=>resolve(reader.result);
-    reader.onerror=()=>reject(new Error("Image reading failed."));
-    reader.readAsDataURL(blob);
+    const r = new FileReader();
+    r.onload = ()=>resolve(r.result);
+    r.onerror = ()=>reject(new Error("Read failed."));
+    r.readAsDataURL(blob);
   });
 }
-
 async function compressPhoto(canvas){
-  let blob=await canvasBlob(canvas,.92);
-
-  if(blob.size>2000000){
-    blob=await canvasBlob(canvas,.82);
-  }
-
-  if(blob.size>2000000){
-    throw new Error("Photo is too large.");
-  }
-
+  let blob = await canvasBlob(canvas,.92);
+  if(blob.size>2000000) blob = await canvasBlob(canvas,.82);
+  if(blob.size>2000000) throw new Error("Photo is too large.");
   return blob;
 }
-
 async function resizePhoto(file){
-  if(file.size>20*1024*1024){
-    throw new Error("Choose a photo under 20 MB.");
-  }
-
-  const image=await decodeImage(file);
-
-  const scale=Math.min(
-    1,1600/Math.max(image.naturalWidth,image.naturalHeight)
-  );
-
-  const canvas=document.createElement("canvas");
-
-  canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
-  canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
-
-  const ctx=canvas.getContext("2d");
-
-  ctx.imageSmoothingQuality="high";
-  ctx.fillStyle="#fff";
-  ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.drawImage(image,0,0,canvas.width,canvas.height);
-
-  return compressPhoto(canvas);
+  if(file.size > 20*1024*1024) throw new Error("Choose a photo under 20 MB.");
+  const img = await decodeImage(file);
+  const scale = Math.min(1, 1600/Math.max(img.naturalWidth,img.naturalHeight));
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(img.naturalWidth*scale));
+  c.height = Math.max(1, Math.round(img.naturalHeight*scale));
+  const x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.fillRect(0,0,c.width,c.height);
+  x.drawImage(img,0,0,c.width,c.height);
+  return compressPhoto(c);
 }
-
-async function smallImage(
-  source,maxSize,maxLength,preserveAlpha=false
-){
-  if(source instanceof Blob && source.size>10*1024*1024){
-    throw new Error("Choose an image under 10 MB.");
-  }
-
-  const image=await decodeImage(source);
-
-  const scale=Math.min(
-    1,maxSize/Math.max(image.naturalWidth,image.naturalHeight)
-  );
-
-  const canvas=document.createElement("canvas");
-
-  canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
-  canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
-
-  const ctx=canvas.getContext("2d");
-
-  if(!preserveAlpha){
-    ctx.fillStyle="#151519";
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-  }
-
-  ctx.drawImage(image,0,0,canvas.width,canvas.height);
-
-  let data=preserveAlpha
-    ? canvas.toDataURL("image/png")
-    : canvas.toDataURL("image/jpeg",.82);
-
-  if(data.length>maxLength){
-    ctx.globalCompositeOperation="destination-over";
-    ctx.fillStyle="#fff";
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-    data=canvas.toDataURL("image/jpeg",.65);
-  }
-
-  if(data.length>maxLength){
-    data=canvas.toDataURL("image/jpeg",.45);
-  }
-
-  if(data.length>maxLength){
-    throw new Error("Image is too large for preview storage.");
-  }
-
+async function smallImage(source,maxSize,maxLength,preserveAlpha=false){
+  const img = await decodeImage(source);
+  const scale = Math.min(1,maxSize/Math.max(img.naturalWidth,img.naturalHeight));
+  const c = document.createElement("canvas");
+  c.width = Math.max(1,Math.round(img.naturalWidth*scale));
+  c.height = Math.max(1,Math.round(img.naturalHeight*scale));
+  const x = c.getContext("2d");
+  if(!preserveAlpha){ x.fillStyle="#151519"; x.fillRect(0,0,c.width,c.height); }
+  x.drawImage(img,0,0,c.width,c.height);
+  let data = preserveAlpha ? c.toDataURL("image/png") : c.toDataURL("image/jpeg",.82);
+  if(data.length > maxLength) data = c.toDataURL("image/jpeg",.6);
+  if(data.length > maxLength) throw new Error("Image too large.");
   return data;
 }
-
-function extension(blob){
-  return blob.type==="image/png"?"png":"jpg";
-}
-
+function extension(blob){ return blob.type === "image/png" ? "png" : "jpg"; }
 function downloadBlob(blob,filename){
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-
-  a.href=url;
-  a.download=filename;
-
-  document.body.append(a);
-  a.click();
-  a.remove();
-
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.append(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 
-// ======================================
-// GUEST CAMERA
-// ======================================
-
 function stopCamera(){
-  cameraToken++;
-  countToken++;
-  counting=false;
-
-  if(stream){
-    stream.getTracks().forEach(track=>track.stop());
-    stream=null;
-  }
-
-  $("camera").srcObject=null;
-  $("camera").hidden=true;
-  $("capture").hidden=true;
-  $("cancelCamera").hidden=true;
-  $("countdown").hidden=true;
-
+  cameraToken++; countToken++; counting = false;
+  if(stream){ stream.getTracks().forEach(t=>t.stop()); stream = null; }
+  $("camera").srcObject = null;
+  $("camera").hidden = true;
+  $("capture").hidden = true;
+  $("cancelCamera").hidden = true;
+  $("countdown").hidden = true;
   updateGuest();
 }
-
-function clearPhotoUrls(){
-  [photoUrl,resultUrl,printUrl].forEach(url=>{
-    if(url)URL.revokeObjectURL(url);
-  });
-
-  photoUrl=null;
-  resultUrl=null;
-  printUrl=null;
+function clearObjectUrls(){
+  [photoUrl,resultUrl,printUrl].forEach(url=>{ if(url) URL.revokeObjectURL(url); });
+  photoUrl = resultUrl = printUrl = null;
 }
-
 function setPhoto(blob){
-  stopCamera();
-  clearPhotoUrls();
-
-  photo=blob;
-  rawResult=null;
-  finishedPhoto=null;
-
-  photoUrl=URL.createObjectURL(blob);
-
-  $("preview").src=photoUrl;
-  $("preview").hidden=false;
-  $("welcome").hidden=true;
-
-  $("consent").checked=false;
-  $("resultScreen").hidden=true;
-  $("captureScreen").hidden=false;
-  $("download").removeAttribute("href");
-
+  stopCamera(); clearObjectUrls();
+  photo = blob; rawResult = null; finishedPhoto = null;
+  photoUrl = URL.createObjectURL(blob);
+  $("preview").src = photoUrl;
+  $("preview").hidden = false;
+  $("welcome").hidden = true;
+  $("consent").checked = false;
+  $("captureScreen").hidden = false;
+  $("resultScreen").hidden = true;
   say("Photo ready.");
   updateGuest();
 }
 
-$("start").onclick=async()=>{
-  if(busy||openingCamera)return;
-
+$("start").onclick = async ()=>{
+  if(busy||openingCamera) return;
   stopCamera();
-
-  const token=++cameraToken;
-  openingCamera=true;
-  updateGuest();
-
+  const token = ++cameraToken;
+  openingCamera = true; updateGuest();
   try{
-    const next=await navigator.mediaDevices.getUserMedia({
-      video:{
-        facingMode:"user",
-        width:{ideal:1920},
-        height:{ideal:1080}
-      },
-      audio:false
+    const next = await navigator.mediaDevices.getUserMedia({
+      video:{ facingMode:"user", width:{ideal:1920}, height:{ideal:1080} }, audio:false
     });
-
-    if(token!==cameraToken){
-      next.getTracks().forEach(track=>track.stop());
-      return;
-    }
-
-    stream=next;
-
-    $("camera").srcObject=stream;
-    $("camera").hidden=false;
-    $("preview").hidden=true;
-    $("welcome").hidden=true;
-    $("capture").hidden=false;
-    $("cancelCamera").hidden=false;
-
-    say("Ready when you are.");
-
+    if(token !== cameraToken){ next.getTracks().forEach(t=>t.stop()); return; }
+    stream = next;
+    $("camera").srcObject = stream;
+    $("camera").hidden = false;
+    $("preview").hidden = true;
+    $("welcome").hidden = true;
+    $("capture").hidden = false;
+    $("cancelCamera").hidden = false;
+    say("Camera ready.");
   }catch{
-    say("Camera unavailable. Try Phone camera or Upload selfie.");
+    say("Camera unavailable. Try upload instead.");
   }finally{
-    openingCamera=false;
-    updateGuest();
+    openingCamera = false; updateGuest();
   }
 };
 
-const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
 
-$("capture").onclick=async()=>{
-  if(!stream||counting||busy)return;
-
-  const video=$("camera");
-
-  if(!video.videoWidth||!video.videoHeight){
-    say("Camera is still starting.");
-    return;
-  }
-
-  const token=++countToken;
-
-  counting=true;
-  $("countdown").hidden=false;
-  updateGuest();
-
+$("capture").onclick = async ()=>{
+  if(!stream||counting||busy) return;
+  const video = $("camera");
+  if(!video.videoWidth || !video.videoHeight){ say("Camera is still starting."); return; }
+  const token = ++countToken;
+  counting = true; $("countdown").hidden = false; updateGuest();
   try{
     for(let i=3;i>0;i--){
-      if(token!==countToken||!stream)return;
-      $("countdown").textContent=i;
+      if(token!==countToken||!stream) return;
+      $("countdown").textContent = i;
       await sleep(1000);
     }
-
-    if(token!==countToken||!stream)return;
-
-    const scale=Math.min(
-      1,1600/Math.max(video.videoWidth,video.videoHeight)
-    );
-
-    const canvas=document.createElement("canvas");
-    canvas.width=Math.round(video.videoWidth*scale);
-    canvas.height=Math.round(video.videoHeight*scale);
-
-    const ctx=canvas.getContext("2d");
-    ctx.imageSmoothingQuality="high";
-    ctx.drawImage(video,0,0,canvas.width,canvas.height);
-
-    const blob=await compressPhoto(canvas);
-
-    if(token===countToken)setPhoto(blob);
-
+    const scale = Math.min(1,1600/Math.max(video.videoWidth,video.videoHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.round(video.videoWidth*scale);
+    c.height = Math.round(video.videoHeight*scale);
+    const x = c.getContext("2d");
+    x.drawImage(video,0,0,c.width,c.height);
+    const blob = await compressPhoto(c);
+    if(token===countToken) setPhoto(blob);
   }catch(error){
     say(error.message);
   }finally{
-    if(token===countToken){
-      counting=false;
-      $("countdown").hidden=true;
-      updateGuest();
-    }
+    if(token===countToken){ counting=false; $("countdown").hidden=true; updateGuest(); }
   }
 };
 
-$("cancelCamera").onclick=()=>{
+$("cancelCamera").onclick = ()=>{
   stopCamera();
-
-  $("preview").hidden=!photoUrl;
-  $("welcome").hidden=!!photoUrl;
-
-  if(photoUrl)$("preview").src=photoUrl;
+  $("preview").hidden = !photoUrl;
+  $("welcome").hidden = !!photoUrl;
+  if(photoUrl) $("preview").src = photoUrl;
 };
-
-$("upload").onclick=()=>$("file").click();
-$("deviceCamera").onclick=()=>$("mobile").click();
+$("upload").onclick = ()=>$("file").click();
+$("deviceCamera").onclick = ()=>$("mobile").click();
 
 ["file","mobile"].forEach(id=>{
-  $(id).onchange=async event=>{
-    const file=event.target.files?.[0];
-    if(!file||busy)return;
-
-    busy=true;
-    updateGuest();
-
-    try{
-      setPhoto(await resizePhoto(file));
-    }catch(error){
-      say(error.message);
-    }finally{
-      busy=false;
-      event.target.value="";
-      updateGuest();
-    }
+  $(id).onchange = async e=>{
+    const file = e.target.files?.[0];
+    if(!file||busy) return;
+    busy=true; updateGuest();
+    try{ setPhoto(await resizePhoto(file)); }
+    catch(error){ say(error.message); }
+    finally{ busy=false; e.target.value=""; updateGuest(); }
   };
 });
 
-$("access").oninput=updateGuest;
-$("access").onchange=updateGuest;
-$("consent").onchange=updateGuest;
-
-// ======================================
-// GUEST AI GENERATION
-// ======================================
+$("access").oninput = updateGuest;
+$("consent").onchange = updateGuest;
 
 async function generateRequest(payload){
-  const response=await fetch("/api/transform",{
+  const res = await fetch("/api/transform",{
     method:"POST",
-    headers:{"Content-Type":"application/json"},
+    headers:{ "Content-Type":"application/json" },
     body:JSON.stringify(payload)
   });
-
-  if(!response.ok){
-    const data=await response.json().catch(()=>({}));
-
-    const error=new Error(
-      data.error||"Generation failed."
-    );
-
-    error.status=response.status;
-    error.diagnostics=data.diagnostics||{};
-
+  if(!res.ok){
+    const data = await res.json().catch(()=>({}));
+    const error = new Error(data.error || "Generation failed.");
+    error.status = res.status;
+    error.diagnostics = data.diagnostics || {};
     throw error;
   }
-
-  const blob=await response.blob();
-
-  if(!/^image\/(png|jpeg)$/.test(blob.type)){
-    throw new Error("Invalid image response.");
-  }
-
-  return {blob,headers:response.headers};
+  const blob = await res.blob();
+  if(!/^image\/(png|jpeg)$/.test(blob.type)) throw new Error("Invalid image response.");
+  return { blob, headers:res.headers };
 }
 
-$("generate").onclick=async()=>{
+$("generate").onclick = async ()=>{
   updateGuest();
-
-  if($("generate").disabled)return;
-
-  busy=true;
-  updateGuest();
-  $("loadingScreen").hidden=false;
-
+  if($("generate").disabled) return;
+  busy = true; updateGuest(); $("loadingScreen").hidden = false;
   try{
-    const dataUrl=await asDataUrl(photo);
-
-    const result=await generateRequest({
-      image:dataUrl.split(",")[1],
-      consent:$("consent").checked,
-      code:$("access").value.trim(),
-      event:currentEvent,
-      style:selectedStyle,
-      background:$("background").value,
-      enhancement:$("enhancement").value,
-      wardrobe:$("wardrobe").value,
-      quality:$("quality").value,
-      group:$("group").checked
+    const dataUrl = await asDataUrl(photo);
+    const result = await generateRequest({
+      image: dataUrl.split(",")[1],
+      consent: $("consent").checked,
+      code: $("access").value.trim(),
+      event: currentEvent,
+      style: selectedStyle,
+      background: $("background").value,
+      group: $("group").checked
     });
-
     await decodeImage(result.blob);
-
-    rawResult=result.blob;
-
-    $("layout").value="clean";
-    $("orientation").value="native";
-
+    rawResult = result.blob;
+    $("layout").value = "clean";
+    $("orientation").value = "native";
     await refreshFinishedPhoto();
-
-    $("captureScreen").hidden=true;
-    $("resultScreen").hidden=false;
-
-    say("Your cinematic portrait is ready.");
-
+    $("captureScreen").hidden = true;
+    $("resultScreen").hidden = false;
+    say("Your portrait is ready.");
     window.scrollTo({top:0,behavior:"smooth"});
-
   }catch(error){
     say(error.message);
   }finally{
-    busy=false;
-    $("loadingScreen").hidden=true;
-    updateGuest();
+    busy = false; $("loadingScreen").hidden = true; updateGuest();
   }
 };
 
-// ======================================
-// SOUVENIR TEMPLATES
-// ======================================
-
-function contain(ctx,image,x,y,w,h){
-  const iw=image.naturalWidth||image.width;
-  const ih=image.naturalHeight||image.height;
-
-  if(!iw||!ih||w<=0||h<=0)return;
-
-  const scale=Math.min(w/iw,h/ih);
-
-  const dw=iw*scale;
-  const dh=ih*scale;
-
-  ctx.drawImage(
-    image,x+(w-dw)/2,y+(h-dh)/2,dw,dh
-  );
+function contain(ctx,img,x,y,w,h){
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  const scale = Math.min(w/iw,h/ih);
+  const dw = iw*scale, dh = ih*scale;
+  ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
 }
-
-function text(ctx,value,x,y,maxWidth,size,color,family="Arial"){
-  const content=String(value||"");
-
-  size=Math.max(12,Math.round(size));
-  ctx.font="bold "+size+"px "+family;
-
-  while(ctx.measureText(content).width>maxWidth&&size>12){
-    size--;
-    ctx.font="bold "+size+"px "+family;
+function drawText(ctx,text,x,y,max,size,color,family="Arial"){
+  let s = Math.max(12,Math.round(size));
+  ctx.font = "bold " + s + "px " + family;
+  while(ctx.measureText(text).width > max && s > 12){
+    s--; ctx.font = "bold " + s + "px " + family;
   }
-
-  ctx.fillStyle=color;
-  ctx.textAlign="center";
-  ctx.textBaseline="middle";
-  ctx.fillText(content,x,y,maxWidth);
+  ctx.fillStyle = color;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text,x,y,max);
 }
-
-function rule(ctx,x1,y1,x2,y2,color){
-  ctx.strokeStyle=color;
-  ctx.lineWidth=2;
-  ctx.beginPath();
-  ctx.moveTo(x1,y1);
-  ctx.lineTo(x2,y2);
-  ctx.stroke();
+function line(ctx,x1,y1,x2,y2,color){
+  ctx.strokeStyle = color; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
 }
-
 function star(ctx,x,y,r,color){
   ctx.beginPath();
-
   for(let i=0;i<10;i++){
-    const angle=-Math.PI/2+i*Math.PI/5;
-    const radius=i%2?r*.42:r;
-
-    const px=x+Math.cos(angle)*radius;
-    const py=y+Math.sin(angle)*radius;
-
-    if(i===0)ctx.moveTo(px,py);
-    else ctx.lineTo(px,py);
+    const angle=-Math.PI/2+i*Math.PI/5, radius=i%2?r*.42:r;
+    const px=x+Math.cos(angle)*radius, py=y+Math.sin(angle)*radius;
+    i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
   }
-
-  ctx.closePath();
-  ctx.fillStyle=color;
-  ctx.fill();
+  ctx.closePath(); ctx.fillStyle=color; ctx.fill();
 }
-
 async function renderPhoto(printMode=false){
-  if(!rawResult)throw new Error("Generate a portrait first.");
+  if(!rawResult) throw new Error("Generate a portrait first.");
+  const layout = $("layout").value;
+  const orientation = $("orientation").value;
+  const frame = $("frame").value;
 
-  const layout=$("layout").value;
-  const orientation=$("orientation").value;
-  const frame=$("frame").value;
+  if(!printMode && layout==="clean" && orientation==="native") return rawResult;
 
-  // Native download retains the exact AI image.
+  const img = await decodeImage(rawResult);
+  const c = document.createElement("canvas");
+  if(printMode){ c.width = orientation==="landscape"?1800:1200; c.height = orientation==="landscape"?1200:1800; }
+  else if(orientation==="landscape"){ c.width=1600; c.height=1100; }
+  else if(orientation==="square"){ c.width=1200; c.height=1200; }
+  else { c.width=1200; c.height=1600; }
 
-  if(!printMode&&layout==="clean"&&orientation==="native"){
-    return rawResult;
-  }
+  const w=c.width, h=c.height, x=c.getContext("2d");
+  const color = frames[frame] || frames.Gold;
+  const ink = ["Gold","White"].includes(frame) ? "#173b80" : frame==="Hollywood" ? "#d9b879" : "#fff";
+  const brand = "STAR STUDIO";
+  const p = Math.round(w*.045);
 
-  const image=await decodeImage(rawResult);
-  const canvas=document.createElement("canvas");
-
-  if(printMode){
-    canvas.width=orientation==="landscape"?1800:1200;
-    canvas.height=orientation==="landscape"?1200:1800;
-  }else if(orientation==="landscape"){
-    canvas.width=1600;
-    canvas.height=1100;
-  }else if(orientation==="square"){
-    canvas.width=1200;
-    canvas.height=1200;
-  }else{
-    canvas.width=1200;
-    canvas.height=1600;
-  }
-
-  const w=canvas.width;
-  const h=canvas.height;
-  const ctx=canvas.getContext("2d");
-
-  ctx.imageSmoothingQuality="high";
-
-  const color=frames[frame]||frames.Hollywood;
-
-  const ink=["Gold","White"].includes(frame)
-    ? "#173b80"
-    : frame==="Hollywood"?"#d9b879":"#fff";
-
-  const brand=config.theme==="hollywood"
-    ?"HOLLYAWARDS":"STAR STUDIO";
-
-  const name=$("guestName").value
-    .replace(/[\u0000-\u001f\u007f]/g,"")
-    .trim().slice(0,60);
-
-  const award=$("award").value;
-  const p=Math.round(w*.045);
-
-  ctx.fillStyle=color;
-  ctx.fillRect(0,0,w,h);
+  x.fillStyle=color; x.fillRect(0,0,w,h);
 
   if(layout==="clean"){
-    contain(ctx,image,p,p,w-2*p,h-2*p);
-    return canvasBlob(canvas);
+    contain(x,img,p,p,w-2*p,h-2*p);
+    return canvasBlob(c);
   }
 
   if(frame==="Hollywood"){
-    ctx.strokeStyle="#d9b879";
-    ctx.lineWidth=3;
-    ctx.strokeRect(p/2,p/2,w-p,h-p);
-    ctx.strokeRect(p*.7,p*.7,w-p*1.4,h-p*1.4);
+    x.strokeStyle="#d9b879"; x.lineWidth=3;
+    x.strokeRect(p/2,p/2,w-p,h-p);
+    x.strokeRect(p*.7,p*.7,w-p*1.4,h-p*1.4);
   }
 
-  let tx=w/2;
-  let tw=w-2*p;
-
+  let tx=w/2, tw=w-2*p;
   if(config.logo){
     try{
-      const logo=await decodeImage(config.logo);
-      contain(ctx,logo,p,h*.035,w*.18,h*.10);
-      tx=w*.60;
-      tw=w*.69;
+      const logo = await decodeImage(config.logo);
+      contain(x,logo,p,h*.035,w*.18,h*.10);
+      tx = w*.60; tw = w*.69;
     }catch{}
   }
 
-  text(ctx,brand,tx,h*.065,tw,w*.058,ink,"Georgia");
-  text(ctx,config.name,tx,h*.115,tw,w*.028,ink);
-  rule(ctx,p,h*.145,w-p,h*.145,ink);
+  drawText(x,brand,tx,h*.065,tw,w*.058,ink,"Georgia");
+  drawText(x,config.name,tx,h*.115,tw,w*.026,ink);
+  line(x,p,h*.145,w-p,h*.145,ink);
 
-  const T=(value,y,size,family="Arial")=>
-    text(ctx,value,w/2,h*y,w-2*p,w*size,ink,family);
+  const T=(value,y,size,f="Arial")=>drawText(x,value,w/2,h*y,w-2*p,w*size,ink,f);
 
   if(layout==="certificate"){
-
-    star(ctx,w/2,h*.19,Math.min(w,h)*.03,ink);
-
-    T("CERTIFICATE OF ACHIEVEMENT",.25,.035,"Georgia");
-    T("PRESENTED TO",.31,.025);
-    T(name||"OUR HONORED GUEST",.375,.055,"Georgia");
-
-    rule(ctx,w*.2,h*.415,w*.8,h*.415,ink);
-
-    T("IN CELEBRATION OF",.45,.025);
-    T(award.toUpperCase(),.515,.043);
-
-    contain(ctx,image,w*.22,h*.56,w*.56,h*.29);
-
-    T("HONORING YOUR STAR MOMENT",.895,.027);
-    T("COMMEMORATIVE EVENT SOUVENIR",.945,.02);
-
+    star(x,w/2,h*.19,Math.min(w,h)*.03,ink);
+    T("CERTIFICATE OF RECOGNITION",.25,.035,"Georgia");
+    T("PRESENTED TO",.31,.024);
+    T("STAR GUEST",.375,.055,"Georgia");
+    line(x,w*.2,h*.415,w*.8,h*.415,ink);
+    T("FOR AN OUTSTANDING CHARACTER TRANSFORMATION",.47,.022);
+    contain(x,img,w*.22,h*.56,w*.56,h*.29);
+    T("COMMEMORATIVE EVENT SOUVENIR",.92,.022);
   }else if(layout==="magazine"){
-
-    T("VIP MAGAZINE",.19,.058,"Georgia");
-    T("SPECIAL EVENT EDITION",.235,.022);
-
-    contain(ctx,image,p,h*.27,w-2*p,h*.48);
-
-    rule(ctx,p,h*.775,w-p,h*.775,ink);
-
-    T((name||"THE STAR").toUpperCase(),.825,.057);
-    T(award.toUpperCase(),.875,.035);
-    T("THE STAR EVERYONE IS CELEBRATING",.93,.023);
-
+    T("STAR MAGAZINE",.19,.058,"Georgia");
+    T("SPECIAL EDITION",.235,.022);
+    contain(x,img,p,h*.27,w-2*p,h*.48);
+    line(x,p,h*.775,w-p,h*.775,ink);
+    T("ULTRA CHARACTER EDITION",.83,.045);
+    T("A TRANSFORMED STAR MOMENT",.89,.025);
   }else if(layout==="award"){
-
-    contain(ctx,image,p,h*.175,w-2*p,h*.56);
-
-    rule(ctx,p,h*.765,w-p,h*.765,ink);
-
-    T("AND THE AWARD GOES TO...",.80,.025);
-    T(name||"OUR STAR",.85,.052,"Georgia");
-    T(award.toUpperCase(),.905,.039);
-    T("VIP EVENT SOUVENIR",.95,.021);
-
+    contain(x,img,p,h*.175,w-2*p,h*.56);
+    line(x,p,h*.765,w-p,h*.765,ink);
+    T("AND THE AWARD GOES TO...",.81,.025);
+    T("STAR GUEST",.86,.052,"Georgia");
+    T("ULTRA CHARACTER PORTRAIT",.915,.032);
   }else{
-
-    contain(ctx,image,p,h*.17,w-2*p,h*.67);
-
-    T(name||"YOUR CINEMATIC SOUVENIR",.885,.036);
-    T("STAR STUDIO · AI PORTRAIT EXPERIENCE",.945,.021);
-
+    contain(x,img,p,h*.17,w-2*p,h*.67);
+    T("STAR STUDIO SOUVENIR",.89,.036);
+    T("ULTRA CHARACTER EDITION",.945,.021);
   }
-
-  return canvasBlob(canvas);
+  return canvasBlob(c);
 }
 
 function showAfter(){
-  if(!resultUrl)return;
-
-  $("resultImage").src=resultUrl;
-
-  $("showAfter").classList.add("active");
-  $("showBefore").classList.remove("active");
-
-  $("showAfter").setAttribute("aria-pressed","true");
-  $("showBefore").setAttribute("aria-pressed","false");
+  if(!resultUrl) return;
+  $("resultImage").src = resultUrl;
 }
-
 function showBefore(){
-  if(!photoUrl)return;
-
-  $("resultImage").src=photoUrl;
-
-  $("showBefore").classList.add("active");
-  $("showAfter").classList.remove("active");
-
-  $("showBefore").setAttribute("aria-pressed","true");
-  $("showAfter").setAttribute("aria-pressed","false");
+  if(!photoUrl) return;
+  $("resultImage").src = photoUrl;
 }
-
 async function refreshFinishedPhoto(){
-  const next=await renderPhoto(false);
-
-  if(resultUrl)URL.revokeObjectURL(resultUrl);
-
-  finishedPhoto=next;
-  resultUrl=URL.createObjectURL(next);
-
-  $("download").href=resultUrl;
-  $("download").download="star-studio."+extension(next);
-
+  const next = await renderPhoto(false);
+  if(resultUrl) URL.revokeObjectURL(resultUrl);
+  finishedPhoto = next;
+  resultUrl = URL.createObjectURL(next);
+  $("download").href = resultUrl;
+  $("download").download = "star-studio." + extension(next);
   showAfter();
 }
 
-$("showBefore").onclick=showBefore;
-$("showAfter").onclick=showAfter;
+$("showBefore").onclick = showBefore;
+$("showAfter").onclick = showAfter;
 
 async function guestTask(task){
-  if(busy)return;
-
-  busy=true;
-  updateGuest();
-
-  try{
-    await task();
-  }catch(error){
-    say(error.message||"Operation failed.");
-  }finally{
-    busy=false;
-    updateGuest();
-  }
+  if(busy) return;
+  busy = true; updateGuest();
+  try{ await task(); }
+  catch(error){ say(error.message || "Operation failed."); }
+  finally{ busy = false; updateGuest(); }
 }
 
-$("reframe").onclick=()=>guestTask(async()=>{
+$("reframe").onclick = ()=>guestTask(async()=>{
   await refreshFinishedPhoto();
-  say("Souvenir updated. No AI generation used.");
+  say("Layout updated.");
 });
-
-$("share").onclick=async()=>{
-  if(!finishedPhoto)return;
-
-  const filename="star-studio."+extension(finishedPhoto);
-
-  const file=new File(
-    [finishedPhoto],filename,
-    {type:finishedPhoto.type}
-  );
-
+$("share").onclick = async ()=>{
+  if(!finishedPhoto) return;
+  const file = new File([finishedPhoto],"star-studio."+extension(finishedPhoto),{type:finishedPhoto.type});
   try{
     if(navigator.canShare?.({files:[file]})){
-      await navigator.share({
-        title:"My STAR STUDIO portrait",
-        files:[file]
-      });
+      await navigator.share({title:"My STAR STUDIO portrait",files:[file]});
     }else{
-      downloadBlob(finishedPhoto,filename);
+      downloadBlob(finishedPhoto,"star-studio."+extension(finishedPhoto));
     }
   }catch(error){
-    if(error.name!=="AbortError"){
-      say("Sharing unavailable. Download the portrait instead.");
-    }
+    if(error.name!=="AbortError") say("Sharing unavailable. Download instead.");
   }
 };
-
-$("printDownload").onclick=()=>guestTask(async()=>{
-  downloadBlob(
-    await renderPhoto(true),"star-studio-4x6.jpg"
-  );
-
-  say("Your 4×6 JPEG is ready.");
+$("printDownload").onclick = ()=>guestTask(async()=>{
+  downloadBlob(await renderPhoto(true),"star-studio-4x6.jpg"); say("4×6 JPEG ready.");
 });
-
-$("printButton").onclick=()=>guestTask(async()=>{
-  const blob=await renderPhoto(true);
-
-  if(printUrl)URL.revokeObjectURL(printUrl);
-
-  printUrl=URL.createObjectURL(blob);
-
-  $("printPageStyle").textContent=
-    $("orientation").value==="landscape"
-      ?"@page{size:6in 4in;margin:0}"
-      :"@page{size:4in 6in;margin:0}";
-
-  $("printImage").src=printUrl;
-
+$("printButton").onclick = ()=>guestTask(async()=>{
+  const blob = await renderPhoto(true);
+  if(printUrl) URL.revokeObjectURL(printUrl);
+  printUrl = URL.createObjectURL(blob);
+  $("printPageStyle").textContent = $("orientation").value==="landscape"
+    ? "@page{size:6in 4in;margin:0}" : "@page{size:4in 6in;margin:0}";
+  $("printImage").src = printUrl;
   await $("printImage").decode();
-
   window.print();
 });
-
-$("newStyle").onclick=()=>{
-  if(busy)return;
-
-  $("captureScreen").hidden=false;
-  $("resultScreen").hidden=true;
-
-  say("Choose another look. A new generation will be used.");
-
-  window.scrollTo({top:0,behavior:"smooth"});
+$("newStyle").onclick = ()=>{
+  if(busy) return;
+  $("captureScreen").hidden = false;
+  $("resultScreen").hidden = true;
+  say("Choose another style. A new generation will be used.");
+};
+$("reset").onclick = ()=>{
+  if(busy) return;
+  stopCamera(); clearObjectUrls();
+  photo = rawResult = finishedPhoto = null;
+  ["preview","resultImage","printImage"].forEach(id=>$(id).removeAttribute("src"));
+  $("preview").hidden = true; $("welcome").hidden = false;
+  $("captureScreen").hidden = false; $("resultScreen").hidden = true;
+  $("consent").checked = false; $("group").checked = false;
+  $("layout").value = "clean"; $("orientation").value = "native";
+  say(""); updateGuest();
 };
 
-$("reset").onclick=()=>{
-  if(busy)return;
-
-  stopCamera();
-  clearPhotoUrls();
-
-  photo=null;
-  rawResult=null;
-  finishedPhoto=null;
-
-  ["preview","resultImage","printImage"].forEach(
-    id=>$(id).removeAttribute("src")
-  );
-
-  $("download").removeAttribute("href");
-  $("preview").hidden=true;
-  $("welcome").hidden=false;
-  $("captureScreen").hidden=false;
-  $("resultScreen").hidden=true;
-
-  $("guestName").value="";
-  $("award").selectedIndex=0;
-  $("consent").checked=false;
-  $("group").checked=false;
-  $("wardrobe").value="Style appropriate";
-  $("enhancement").value="Cinematic";
-  $("quality").value=config.quality==="high"?"high":"medium";
-
-  $("advanced").open=false;
-  $("souvenirSettings").open=false;
-
-  say("");
-  updateGuest();
-
-  window.scrollTo({top:0,behavior:"smooth"});
-};
-
-// ======================================
-// EXISTING LOCAL GALLERY
-// ======================================
-
-let dbPromise=null;
-let galleryUrls=[];
-
+let dbPromise = null, galleryUrls = [];
 function openGallery(){
   if(!dbPromise){
-    dbPromise=new Promise((resolve,reject)=>{
-      const request=indexedDB.open("minion-me-gallery",1);
-
-      request.onupgradeneeded=()=>{
-        if(!request.result.objectStoreNames.contains("photos")){
-          request.result.createObjectStore(
-            "photos",{keyPath:"id"}
-          );
+    dbPromise = new Promise((resolve,reject)=>{
+      const req = indexedDB.open("minion-me-gallery",1);
+      req.onupgradeneeded = ()=>{
+        if(!req.result.objectStoreNames.contains("photos")){
+          req.result.createObjectStore("photos",{keyPath:"id"});
         }
       };
-
-      request.onsuccess=()=>resolve(request.result);
-      request.onerror=()=>reject(request.error);
+      req.onsuccess = ()=>resolve(req.result);
+      req.onerror = ()=>reject(req.error);
     });
   }
-
   return dbPromise;
 }
-
 async function galleryRequest(mode,operation){
-  const db=await openGallery();
-
+  const db = await openGallery();
   return new Promise((resolve,reject)=>{
-    const tx=db.transaction("photos",mode);
-    const request=operation(tx.objectStore("photos"));
+    const tx = db.transaction("photos",mode);
+    const req = operation(tx.objectStore("photos"));
     let result;
-
-    request.onsuccess=()=>{result=request.result};
-
-    tx.oncomplete=()=>resolve(result);
-    tx.onerror=()=>reject(tx.error);
-    tx.onabort=()=>reject(tx.error);
+    req.onsuccess = ()=>result = req.result;
+    tx.oncomplete = ()=>resolve(result);
+    tx.onerror = ()=>reject(tx.error);
+    tx.onabort = ()=>reject(tx.error);
   });
 }
-
-function makeButton(label,callback,secondary=true){
-  const button=document.createElement("button");
-  button.type="button";
-  button.textContent=label;
-
-  if(secondary)button.className="secondary";
-
-  button.onclick=callback;
-
-  return button;
+function mkButton(label,callback,secondary=true){
+  const b=document.createElement("button"); b.type="button"; b.textContent=label; if(secondary) b.className="secondary"; b.onclick=callback; return b;
 }
-
 async function renderGallery(){
-  galleryUrls.forEach(url=>URL.revokeObjectURL(url));
-  galleryUrls=[];
-
-  const container=$("gallery");
-  container.replaceChildren();
-
+  galleryUrls.forEach(url=>URL.revokeObjectURL(url)); galleryUrls=[];
+  const container = $("gallery"); container.replaceChildren();
   try{
-    const records=await galleryRequest(
-      "readonly",store=>store.getAll()
-    );
-
+    const records = await galleryRequest("readonly",store=>store.getAll());
     records.sort((a,b)=>b.created-a.created);
-
-    if(!records.length){
-      container.textContent="No saved portraits.";
-      return;
-    }
-
-    for(const record of records){
-      const item=document.createElement("div");
-      item.className="galleryItem";
-
-      const url=URL.createObjectURL(record.blob);
-      galleryUrls.push(url);
-
-      const image=document.createElement("img");
-      image.src=url;
-      image.alt="Saved portrait";
-
-      const label=document.createElement("p");
-      label.className="muted";
-      label.textContent=record.name;
-
-      const download=document.createElement("a");
-      download.href=url;
-      download.className="download";
-      download.download="star-studio."+extension(record.blob);
-      download.textContent="Download";
-
-      const remove=makeButton("Delete",async()=>{
-        try{
-          await galleryRequest(
-            "readwrite",store=>store.delete(record.id)
-          );
-          await renderGallery();
-        }catch{
-          say("Unable to delete portrait.");
-        }
+    if(!records.length){ container.textContent="No saved portraits."; return; }
+    for(const r of records){
+      const item = document.createElement("div"); item.className="galleryItem";
+      const url = URL.createObjectURL(r.blob); galleryUrls.push(url);
+      const img = document.createElement("img"); img.src=url; img.alt="Saved portrait";
+      const p = document.createElement("p"); p.className="muted"; p.textContent = r.name;
+      const a = document.createElement("a"); a.href=url; a.className="download"; a.download="star-studio."+extension(r.blob); a.textContent="Download";
+      const del = mkButton("Delete", async()=>{
+        try{ await galleryRequest("readwrite",store=>store.delete(r.id)); await renderGallery(); }
+        catch{ say("Unable to delete portrait."); }
       });
-
-      item.append(image,label,download,remove);
+      item.append(img,p,a,del);
       container.append(item);
     }
-
   }catch{
-    container.textContent="Gallery unavailable in this browser.";
+    container.textContent="Gallery unavailable.";
   }
 }
-
-$("saveResult").onclick=()=>guestTask(async()=>{
-  if(!finishedPhoto)return;
-
-  const records=await galleryRequest(
-    "readonly",store=>store.getAll()
-  );
-
+$("saveResult").onclick = ()=>guestTask(async()=>{
+  if(!finishedPhoto) return;
+  const records = await galleryRequest("readonly",store=>store.getAll());
   records.sort((a,b)=>a.created-b.created);
-
   while(records.length>=20){
-    const oldest=records.shift();
-
-    await galleryRequest(
-      "readwrite",store=>store.delete(oldest.id)
-    );
+    const oldest = records.shift();
+    await galleryRequest("readwrite",store=>store.delete(oldest.id));
   }
-
   await galleryRequest("readwrite",store=>store.put({
-    id:crypto.randomUUID(),
-    created:Date.now(),
-    event:currentEvent,
-    name:config.name,
-    blob:finishedPhoto
+    id: crypto.randomUUID(),
+    created: Date.now(),
+    event: currentEvent,
+    name: config.name,
+    blob: finishedPhoto
   }));
-
   await renderGallery();
-
-  say("Saved to your device gallery.");
+  say("Saved to device gallery.");
 });
-
-$("clearGallery").onclick=()=>guestTask(async()=>{
-  if(!confirm("Delete all saved portraits on this device?"))return;
-
+$("clearGallery").onclick = ()=>guestTask(async()=>{
+  if(!confirm("Delete all saved portraits on this device?")) return;
   await galleryRequest("readwrite",store=>store.clear());
   await renderGallery();
 });
 
-// ======================================
-// QR AND EVENT LINKS
-// ======================================
-
 function guestLink(id){
-  const url=new URL("/",location.origin);
-
-  if(id&&id!=="default")url.searchParams.set("event",id);
-
+  const url = new URL("/",location.origin);
+  if(id && id!=="default") url.searchParams.set("event",id);
   return url.href;
 }
-
 function openQR(url){
-  window.open(
-    "https://api.qrserver.com/v1/create-qr-code/"+
-    "?size=1000x1000&data="+encodeURIComponent(url),
-    "_blank","noopener,noreferrer"
-  );
+  window.open("https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&data="+encodeURIComponent(url),"_blank","noopener,noreferrer");
 }
-
 async function copyText(value,target){
-  try{
-    await navigator.clipboard.writeText(value);
-    target.textContent="Link copied.";
-  }catch{
-    target.textContent=value;
-  }
+  try{ await navigator.clipboard.writeText(value); target.textContent="Link copied."; }
+  catch{ target.textContent=value; }
 }
-
-$("qr").onclick=()=>openQR(guestLink(currentEvent));
-
-$("copyLink").onclick=()=>copyText(
-  guestLink(currentEvent),$("status")
-);
-
-// ======================================
-// ADMINISTRATOR AUTHENTICATION
-// ======================================
+$("qr").onclick = ()=>openQR(guestLink(currentEvent));
+$("copyLink").onclick = ()=>copyText(guestLink(currentEvent),$("status"));
 
 function readAdminId(){
-  const id=$("adminId").value.trim().toLowerCase();
-
-  if(!/^[a-z0-9-]{1,50}$/.test(id)){
-    throw new Error("Enter a valid event ID.");
-  }
-
+  const id = $("adminId").value.trim().toLowerCase();
+  if(!/^[a-z0-9-]{1,50}$/.test(id)) throw new Error("Enter a valid event ID.");
   return id;
 }
-
 async function adminRequest(operation,extra={}){
-  const response=await fetch("/api/transform",{
+  const res = await fetch("/api/transform",{
     method:"POST",
-    headers:{"Content-Type":"application/json"},
+    headers:{ "Content-Type":"application/json" },
     body:JSON.stringify({
       action:"admin",
       operation,
@@ -2408,799 +1149,347 @@ async function adminRequest(operation,extra={}){
       ...extra
     })
   });
-
-  const data=await response.json().catch(()=>({}));
-
-  if(!response.ok){
-    throw new Error(data.error||"Admin request failed.");
-  }
-
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.error || "Admin request failed.");
   return data;
 }
-
 function updateUsage(data){
-  $("used").textContent=data.used;
-  $("limit").textContent=data.limit;
-  $("remaining").textContent=data.remaining;
-
-  adminRemaining=Number(data.remaining);
-
-  $("modelInfo").textContent=
-    "Model: "+data.model+
-    " | Studio: "+(data.enabled?"ONLINE":"OFFLINE");
-
-  $("qaPlan").textContent=qaPlanText();
+  $("used").textContent = data.used;
+  $("limit").textContent = data.limit;
+  $("remaining").textContent = data.remaining;
+  adminRemaining = Number(data.remaining);
+  $("modelInfo").textContent = "Model: " + data.model + " | Studio: " + (data.enabled ? "ONLINE" : "OFFLINE") + " | Ultra only";
+  $("qaPlan").textContent = qaPlanText();
 }
-
 function showAdminPreview(){
-  const style=$("previewStyle").value;
-
-  pendingPreview="";
-
-  const image=$("adminStylePreview");
-
-  image.hidden=false;
-  image.onerror=()=>{image.hidden=true};
-  image.src=previews[style]||staticPreview(style);
-
-  $("previewCount").textContent=
-    Object.keys(previews).length+" published previews out of 24.";
+  const style = $("previewStyle").value;
+  pendingPreview = "";
+  const image = $("adminStylePreview");
+  image.hidden = false;
+  image.onerror = ()=>image.hidden=true;
+  image.src = previews[style] || staticPreview(style);
+  $("previewCount").textContent = Object.keys(previews).length + " published thumbnails.";
 }
-
 function refreshPublicPreviews(data){
-  previews=data.previews||{};
-  renderStyles();
-  showAdminPreview();
+  previews = data.previews || {};
+  renderStyles(); showAdminPreview();
 }
-
 function displayAdmin(data){
-  adminLoaded=true;
-  $("adminDetails").hidden=false;
-
+  adminLoaded = true; $("adminDetails").hidden = false;
   updateUsage(data);
-
-  $("adminName").value=data.event.name;
-  $("adminTheme").value=data.event.theme;
-  $("adminStyle").value=data.event.style;
-  $("adminBackground").value=data.event.background;
-  $("adminFrame").value=data.event.frame;
-  $("adminQuality").value=data.event.quality||"medium";
-
-  adminLogoData=data.event.logo||"";
-
-  $("adminLogoPreview").hidden=!adminLogoData;
-
-  if(adminLogoData){
-    $("adminLogoPreview").src=adminLogoData;
-  }else{
-    $("adminLogoPreview").removeAttribute("src");
-  }
-
-  $("eventLink").value=guestLink(data.event.id);
-
+  $("adminName").value = data.event.name;
+  $("adminStyle").value = data.event.style;
+  $("adminFrame").value = data.event.frame;
+  adminLogoData = data.event.logo || "";
+  $("adminLogoPreview").hidden = !adminLogoData;
+  if(adminLogoData) $("adminLogoPreview").src = adminLogoData;
+  $("eventLink").value = guestLink(data.event.id);
   if(data.event.id===currentEvent){
-    config=data.event;
-    boothEnabled=data.enabled===true;
-
-    if(!photo)applyBranding();
+    config = data.event; boothEnabled = data.enabled===true;
+    if(!photo) applyBranding();
   }
-
   refreshPublicPreviews(data);
 }
-
 function updateAdminLocks(){
-  const locked=adminBusy||qaRunning;
-
-  $("admin").querySelectorAll(
-    "button,input,select"
-  ).forEach(element=>element.disabled=locked);
-
-  $("qaStop").disabled=!qaRunning||qaStopRequested;
-
-  $("returnGuest").setAttribute(
-    "aria-disabled",String(locked)
-  );
-
-  if(!locked){
-    $("qaStart").disabled=!adminLoaded;
-    $("qaStop").disabled=true;
-  }
-
-  $("qaPlan").textContent=qaPlanText();
+  const locked = adminBusy || qaRunning;
+  $("admin").querySelectorAll("button,input,select").forEach(el=>el.disabled = locked);
+  $("qaStop").disabled = !qaRunning || qaStopRequested;
+  if(!locked){ $("qaStart").disabled = !adminLoaded; }
+  $("qaPlan").textContent = qaPlanText();
 }
-
 async function adminTask(task){
-  if(adminBusy||qaRunning)return;
-
-  adminBusy=true;
-  updateAdminLocks();
-
-  try{
-    await task();
-  }catch(error){
-    adminSay(error.message);
-  }finally{
-    adminBusy=false;
-    updateAdminLocks();
-  }
+  if(adminBusy||qaRunning) return;
+  adminBusy = true; updateAdminLocks();
+  try{ await task(); }catch(error){ adminSay(error.message); }
+  finally{ adminBusy = false; updateAdminLocks(); }
 }
-
 function clearQA(){
-  qaRecords.forEach(record=>{
-    if(record.url)URL.revokeObjectURL(record.url);
-  });
-
-  qaRecords=[];
-  qaPlanned=0;
-
-  $("qaProgress").max=1;
-  $("qaProgress").value=0;
-
+  qaRecords.forEach(r=>{ if(r.url) URL.revokeObjectURL(r.url); });
+  qaRecords = []; qaPlanned = 0;
+  $("qaProgress").max = 1; $("qaProgress").value = 0;
   renderQAResults();
 }
-
 function clearQAReference(){
-  if(qaReferenceUrl)URL.revokeObjectURL(qaReferenceUrl);
-
-  qaReferenceBlob=null;
-  qaReferenceUrl=null;
-
-  $("qaReference").hidden=true;
+  if(qaReferenceUrl) URL.revokeObjectURL(qaReferenceUrl);
+  qaReferenceBlob = null; qaReferenceUrl = null;
+  $("qaReference").hidden = true;
   $("qaReference").removeAttribute("src");
-  $("qaFile").value="";
-  $("qaConsent").checked=false;
+  $("qaFile").value = "";
+  $("qaConsent").checked = false;
 }
-
 function invalidateAdmin(){
-  adminLoaded=false;
-  pendingPreview="";
-
-  clearQA();
-  clearQAReference();
-
-  $("adminDetails").hidden=true;
+  adminLoaded = false; pendingPreview = "";
+  clearQA(); clearQAReference();
+  $("adminDetails").hidden = true;
 }
+$("adminId").oninput = invalidateAdmin;
+$("adminCode").oninput = invalidateAdmin;
 
-$("adminId").oninput=invalidateAdmin;
-$("adminCode").oninput=invalidateAdmin;
-
-$("adminLoad").onclick=()=>adminTask(async()=>{
-  try{
-    displayAdmin(await adminRequest("status"));
-    adminSay("Administrator dashboard loaded.");
-  }catch(error){
-    invalidateAdmin();
-    throw error;
-  }
+$("adminLoad").onclick = ()=>adminTask(async()=>{
+  try{ displayAdmin(await adminRequest("status")); adminSay("Administrator dashboard loaded."); }
+  catch(error){ invalidateAdmin(); throw error; }
 });
 
-$("adminLogo").onchange=event=>adminTask(async()=>{
-  const file=event.target.files?.[0];
-
-  if(!file)return;
-
+$("adminLogo").onchange = e=>adminTask(async()=>{
+  const file = e.target.files?.[0];
+  if(!file) return;
   try{
-    adminLogoData=await smallImage(
-      file,400,180000,true
-    );
-
-    $("adminLogoPreview").src=adminLogoData;
-    $("adminLogoPreview").hidden=false;
-
+    adminLogoData = await smallImage(file,400,180000,true);
+    $("adminLogoPreview").src = adminLogoData;
+    $("adminLogoPreview").hidden = false;
     adminSay("Logo ready. Save event branding.");
-  }finally{
-    event.target.value="";
-  }
+  }finally{ e.target.value = ""; }
 });
-
-$("removeLogo").onclick=()=>{
-  adminLogoData="";
-  $("adminLogoPreview").hidden=true;
+$("removeLogo").onclick = ()=>{
+  adminLogoData = "";
+  $("adminLogoPreview").hidden = true;
 };
-
-$("adminSave").onclick=()=>adminTask(async()=>{
-  if(!adminLoaded)return;
-
-  const data=await adminRequest("save",{
+$("adminSave").onclick = ()=>adminTask(async()=>{
+  if(!adminLoaded) return;
+  const data = await adminRequest("save",{
     config:{
       name:$("adminName").value,
-      theme:$("adminTheme").value,
       style:$("adminStyle").value,
-      background:$("adminBackground").value,
       frame:$("adminFrame").value,
-      quality:$("adminQuality").value,
+      quality:"high",
+      background:"Auto",
       logo:adminLogoData
     }
   });
-
   displayAdmin(data);
-
   adminSay("Event branding saved.");
 });
 
-$("previewStyle").onchange=showAdminPreview;
-
-$("previewUpload").onchange=event=>adminTask(async()=>{
-  const file=event.target.files?.[0];
-
-  if(!file)return;
-
+$("previewStyle").onchange = showAdminPreview;
+$("previewUpload").onchange = e=>adminTask(async()=>{
+  const file = e.target.files?.[0];
+  if(!file) return;
   try{
-    pendingPreview=await smallImage(file,480,100000);
-
-    $("adminStylePreview").src=pendingPreview;
-    $("adminStylePreview").hidden=false;
-
-    adminSay("Preview ready to publish.");
-  }finally{
-    event.target.value="";
-  }
+    pendingPreview = await smallImage(file,480,100000);
+    $("adminStylePreview").src = pendingPreview;
+    $("adminStylePreview").hidden = false;
+    adminSay("Thumbnail ready to publish.");
+  }finally{ e.target.value = ""; }
 });
-
-$("savePreview").onclick=()=>adminTask(async()=>{
-  if(!adminLoaded||!pendingPreview){
-    throw new Error("Upload a preview photograph first.");
-  }
-
-  if(!confirm("Publish this photograph to every event?"))return;
-
-  const data=await adminRequest("savePreview",{
+$("savePreview").onclick = ()=>adminTask(async()=>{
+  if(!adminLoaded || !pendingPreview) throw new Error("Upload a thumbnail first.");
+  if(!confirm("Publish this thumbnail publicly?")) return;
+  const data = await adminRequest("savePreview",{
     style:$("previewStyle").value,
     preview:pendingPreview
   });
-
-  updateUsage(data);
-  refreshPublicPreviews(data);
-
-  adminSay("Style preview published.");
+  updateUsage(data); refreshPublicPreviews(data); adminSay("Thumbnail published.");
 });
-
-$("removePreview").onclick=()=>adminTask(async()=>{
-  if(!adminLoaded)return;
-
-  const data=await adminRequest("removePreview",{
-    style:$("previewStyle").value
-  });
-
-  updateUsage(data);
-  refreshPublicPreviews(data);
-
-  adminSay("Uploaded preview removed.");
+$("removePreview").onclick = ()=>adminTask(async()=>{
+  if(!adminLoaded) return;
+  const data = await adminRequest("removePreview",{ style:$("previewStyle").value });
+  updateUsage(data); refreshPublicPreviews(data); adminSay("Thumbnail removed.");
 });
-
-$("adminQR").onclick=()=>openQR($("eventLink").value);
-
-$("adminCopy").onclick=()=>copyText(
-  $("eventLink").value,$("adminStatus")
-);
-
-$("openEvent").onclick=()=>{
-  if(!qaRunning&&!adminBusy){
-    location.href=$("eventLink").value;
-  }
-};
-
-// ======================================
-// QUALITY TESTING LAB — STYLE SELECTION
-// ======================================
+$("adminQR").onclick = ()=>openQR($("eventLink").value);
+$("adminCopy").onclick = ()=>copyText($("eventLink").value,$("adminStatus"));
+$("openEvent").onclick = ()=>{ if(!qaRunning&&!adminBusy) location.href = $("eventLink").value; };
 
 function buildQAChoices(){
   $("qaStyles").replaceChildren();
-
-  for(const style of styles){
-    const label=document.createElement("label");
-    label.className="check";
-
-    const input=document.createElement("input");
-    input.type="checkbox";
-    input.value=style;
-    input.checked=false;
-
-    input.onchange=()=>{
-      $("qaPlan").textContent=qaPlanText();
-    };
-
-    const title=document.createElement("span");
-    title.textContent=style;
-
-    label.append(input,title);
+  styleList.forEach(item=>{
+    const label = document.createElement("label");
+    label.className = "check";
+    const input = document.createElement("input");
+    input.type = "checkbox"; input.value = item.name;
+    input.onchange = ()=> $("qaPlan").textContent = qaPlanText();
+    const span = document.createElement("span"); span.textContent = item.name;
+    label.append(input,span);
     $("qaStyles").append(label);
-  }
+  });
 }
-
 function selectedQAStyles(){
-  return Array.from(
-    $("qaStyles").querySelectorAll("input:checked")
-  ).map(input=>input.value);
+  return Array.from($("qaStyles").querySelectorAll("input:checked")).map(i=>i.value);
 }
-
 function qaPlanText(){
-  const count=selectedQAStyles().length;
-  const multiplier=$("qaQuality").value==="both"?2:1;
-
-  return count+" styles · "+(count*multiplier)+
-    " planned generations · "+
-    adminRemaining+" quota remaining";
+  const count = selectedQAStyles().length;
+  return count + " styles · " + count + " planned ultra generations · " + adminRemaining + " quota remaining";
 }
-
 buildQAChoices();
-
-$("qaSelectAll").onclick=()=>{
-  $("qaStyles").querySelectorAll("input").forEach(
-    input=>input.checked=true
-  );
-  $("qaPlan").textContent=qaPlanText();
-};
-
-$("qaSelectNone").onclick=()=>{
-  $("qaStyles").querySelectorAll("input").forEach(
-    input=>input.checked=false
-  );
-  $("qaPlan").textContent=qaPlanText();
-};
-
-$("qaQuality").onchange=()=>{
-  $("qaPlan").textContent=qaPlanText();
-};
-
-$("qaFile").onchange=event=>adminTask(async()=>{
-  const file=event.target.files?.[0];
-
-  if(!file)return;
-
+$("qaSelectAll").onclick = ()=>{ $("qaStyles").querySelectorAll("input").forEach(i=>i.checked=true); $("qaPlan").textContent = qaPlanText(); };
+$("qaSelectNone").onclick = ()=>{ $("qaStyles").querySelectorAll("input").forEach(i=>i.checked=false); $("qaPlan").textContent = qaPlanText(); };
+$("qaFile").onchange = e=>adminTask(async()=>{
+  const file = e.target.files?.[0];
+  if(!file) return;
   try{
-    const next=await resizePhoto(file);
-
-    clearQA();
-    clearQAReference();
-
-    qaReferenceBlob=next;
-    qaReferenceUrl=URL.createObjectURL(next);
-
-    $("qaReference").src=qaReferenceUrl;
-    $("qaReference").hidden=false;
-
-    qaSay("Reference photograph ready. Confirm consent.");
-
-  }finally{
-    event.target.value="";
-  }
+    const next = await resizePhoto(file);
+    clearQA(); clearQAReference();
+    qaReferenceBlob = next;
+    qaReferenceUrl = URL.createObjectURL(next);
+    $("qaReference").src = qaReferenceUrl;
+    $("qaReference").hidden = false;
+    qaSay("Reference photo ready.");
+  }finally{ e.target.value = ""; }
 });
 
-// ======================================
-// VISUAL SIMILARITY DETECTION
-// ======================================
-
-// This is a lightweight whole-image comparison.
-// It does NOT verify facial identity.
-// It detects possible unchanged or near-original
-// compositions and requires human review.
-
 function sampleImage(image,width,height){
-  const canvas=document.createElement("canvas");
-
-  canvas.width=width;
-  canvas.height=height;
-
-  const ctx=canvas.getContext("2d",{
-    willReadFrequently:true
-  });
-
-  ctx.fillStyle="#fff";
-  ctx.fillRect(0,0,width,height);
-
-  // Normalize both images to the same sample grid.
-
-  ctx.drawImage(image,0,0,width,height);
-
-  return ctx.getImageData(0,0,width,height).data;
+  const c=document.createElement("canvas"); c.width=width; c.height=height;
+  const x=c.getContext("2d",{willReadFrequently:true});
+  x.fillStyle="#fff"; x.fillRect(0,0,width,height); x.drawImage(image,0,0,width,height);
+  return x.getImageData(0,0,width,height).data;
 }
-
-function luminance(data,index){
-  return (
-    .299*data[index]+
-    .587*data[index+1]+
-    .114*data[index+2]
-  );
-}
-
+function luminance(data,index){ return .299*data[index]+.587*data[index+1]+.114*data[index+2]; }
 function differenceHash(image){
-  const data=sampleImage(image,9,8);
-  const hash=[];
-
-  for(let y=0;y<8;y++){
-    for(let x=0;x<8;x++){
-      const left=(y*9+x)*4;
-      const right=left+4;
-
-      hash.push(
-        luminance(data,left)>luminance(data,right)
-          ?1:0
-      );
-    }
+  const data=sampleImage(image,9,8), hash=[];
+  for(let y=0;y<8;y++) for(let x=0;x<8;x++){
+    const left=(y*9+x)*4, right=left+4;
+    hash.push(luminance(data,left)>luminance(data,right)?1:0);
   }
-
   return hash;
 }
-
 async function compareImages(reference,output){
-  const [a,b]=await Promise.all([
-    decodeImage(reference),
-    decodeImage(output)
-  ]);
-
-  const hashA=differenceHash(a);
-  const hashB=differenceHash(b);
-
-  let differences=0;
-
-  for(let i=0;i<hashA.length;i++){
-    if(hashA[i]!==hashB[i])differences++;
+  const [a,b]=await Promise.all([decodeImage(reference),decodeImage(output)]);
+  const hashA=differenceHash(a), hashB=differenceHash(b);
+  let diff=0;
+  for(let i=0;i<hashA.length;i++) if(hashA[i]!==hashB[i]) diff++;
+  const structureScore=100*(1-diff/64);
+  const pa=sampleImage(a,32,32), pb=sampleImage(b,32,32);
+  let total=0;
+  for(let i=0;i<pa.length;i+=4){
+    total += Math.abs(pa[i]-pb[i]) + Math.abs(pa[i+1]-pb[i+1]) + Math.abs(pa[i+2]-pb[i+2]);
   }
-
-  const structureScore=100*(1-differences/64);
-
-  const pixelsA=sampleImage(a,32,32);
-  const pixelsB=sampleImage(b,32,32);
-
-  let totalDifference=0;
-
-  for(let i=0;i<pixelsA.length;i+=4){
-    totalDifference+=Math.abs(pixelsA[i]-pixelsB[i]);
-    totalDifference+=Math.abs(pixelsA[i+1]-pixelsB[i+1]);
-    totalDifference+=Math.abs(pixelsA[i+2]-pixelsB[i+2]);
-  }
-
-  const colorScore=100*(
-    1-totalDifference/(32*32*3*255)
-  );
-
-  const similarity=Math.round(
-    .65*structureScore+.35*colorScore
-  );
-
-  // Heuristic threshold, not calibrated probability.
-
+  const colorScore=100*(1-total/(32*32*3*255));
+  const similarity=Math.round(.65*structureScore + .35*colorScore);
   return {
     similarity,
     structureScore:Math.round(structureScore),
     colorScore:Math.round(colorScore),
-    nearOriginal:
-      structureScore>=90&&colorScore>=86
+    nearOriginal: structureScore>=90 && colorScore>=86
   };
 }
-
-// ======================================
-// QA RESULTS AND HUMAN APPROVAL
-// ======================================
-
 function addText(parent,tag,value,className){
-  const element=document.createElement(tag);
-  element.textContent=value;
-  if(className)element.className=className;
-  parent.append(element);
-  return element;
+  const el=document.createElement(tag); el.textContent=value; if(className) el.className=className; parent.append(el); return el;
 }
-
 function renderQAResults(){
-  const container=$("qaResults");
+  const container = $("qaResults");
   container.replaceChildren();
+  let passed=0, review=0, failed=0;
 
-  let passed=0;
-  let review=0;
-  let failed=0;
-
-  for(const record of qaRecords){
+  qaRecords.forEach(record=>{
     const card=document.createElement("article");
     card.className="testCard";
-
     addText(card,"h3",record.style);
+    addText(card,"p","Ultra quality","muted");
 
-    addText(
-      card,"p",
-      record.quality==="high"?"Ultra quality":"Standard quality",
-      "muted"
-    );
-
-    let status;
-    let className;
-
-    if(record.error){
-      failed++;
-      status="GENERATION FAILED";
-      className="bad";
-    }else if(record.verdict==="approved"){
-      passed++;
-      status="APPROVED";
-      className="good";
-    }else if(record.verdict==="rejected"){
-      failed++;
-      status="REJECTED";
-      className="bad";
-    }else{
-      review++;
-
-      status=record.nearOriginal
-        ?"POSSIBLE UNCHANGED SELFIE"
-        :"AWAITING VISUAL REVIEW";
-
-      className="warn";
-    }
+    let status,className;
+    if(record.error){ failed++; status="GENERATION FAILED"; className="bad"; }
+    else if(record.verdict==="approved"){ passed++; status="APPROVED"; className="good"; }
+    else if(record.verdict==="rejected"){ failed++; status="REJECTED"; className="bad"; }
+    else { review++; status = record.nearOriginal ? "POSSIBLE ORIGINAL-LIKE RESULT" : "AWAITING REVIEW"; className="warn"; }
 
     addText(card,"div",status,"testStatus "+className);
-
-    addText(
-      card,"p",
-      "End-to-end: "+(record.elapsedMs/1000).toFixed(1)+" sec",
-      "muted"
-    );
-
-    if(Number.isFinite(record.aiMs)){
-      addText(
-        card,"p",
-        "AI request: "+(record.aiMs/1000).toFixed(1)+" sec",
-        "muted"
-      );
-    }
+    addText(card,"p","End-to-end: " + (record.elapsedMs/1000).toFixed(1) + " sec","muted");
+    if(Number.isFinite(record.aiMs)) addText(card,"p","AI request: " + (record.aiMs/1000).toFixed(1) + " sec","muted");
 
     if(record.error){
-      const diagnostic={
+      const pre=document.createElement("pre");
+      pre.textContent=JSON.stringify({
         error:record.error,
         httpStatus:record.httpStatus,
         ...record.diagnostics
-      };
-
-      addText(card,"pre",JSON.stringify(diagnostic,null,2));
-
+      },null,2);
+      card.append(pre);
       container.append(card);
-      continue;
+      return;
     }
 
     const pair=document.createElement("div");
     pair.className="qaPair";
-
-    [
-      ["Reference",qaReferenceUrl],
-      ["Generated",record.url]
-    ].forEach(([label,url])=>{
-      const column=document.createElement("div");
-      const image=document.createElement("img");
-
-      image.src=url;
-      image.alt=label+" portrait";
-      image.loading="lazy";
-
-      column.append(image);
-      addText(column,"small",label);
-
-      pair.append(column);
+    [["Reference",qaReferenceUrl],["Generated",record.url]].forEach(([label,url])=>{
+      const col=document.createElement("div");
+      const img=document.createElement("img"); img.src=url; img.alt=label;
+      const sm=document.createElement("small"); sm.textContent=label; sm.className="muted";
+      col.append(img,sm); pair.append(col);
     });
-
     card.append(pair);
-
-    addText(
-      card,"p",
-      "Background: "+record.background,
-      "muted"
-    );
-
-    addText(
-      card,"p",
-      "Visual similarity: "+
-        (record.similarity===null
-          ?"Unavailable"
-          :record.similarity+"/100"),
-      "muted"
-    );
-
-    if(record.similarity!==null){
-      addText(
-        card,"p",
-        "Structure "+record.structureScore+
-        " · Color "+record.colorScore,
-        "muted"
-      );
-    }
+    addText(card,"p","Background: " + record.background,"muted");
+    addText(card,"p","Visual similarity: " + (record.similarity===null ? "Unavailable" : record.similarity+"/100"),"muted");
 
     const controls=document.createElement("div");
     controls.className="two";
-
     controls.append(
-      makeButton("Approve",()=>{
-        record.verdict="approved";
-        renderQAResults();
-        updateAdminLocks();
-      }),
-      makeButton("Reject",()=>{
-        record.verdict="rejected";
-        renderQAResults();
-        updateAdminLocks();
-      })
+      mkButton("Approve",()=>{ record.verdict="approved"; renderQAResults(); }),
+      mkButton("Reject",()=>{ record.verdict="rejected"; renderQAResults(); })
     );
-
     card.append(controls);
 
-    card.append(
-      makeButton("Download result",()=>{
-        downloadBlob(
-          record.blob,
-          slug(record.style)+"-"+record.quality+
-          "."+extension(record.blob)
-        );
-      })
-    );
-
-    // Publishing requires manual approval plus
-    // explicit confirmation of publication consent.
+    card.append(mkButton("Download result",()=>{
+      downloadBlob(record.blob,slug(record.style)+".jpg");
+    }));
 
     if(record.verdict==="approved"){
-      card.append(
-        makeButton("Publish as style thumbnail",()=>{
-          adminTask(async()=>{
-            if(!adminLoaded)return;
-
-            if(!confirm(
-              "Confirm you have permission from everyone "+
-              "pictured to publish this image publicly "+
-              "across all events."
-            ))return;
-
-            const preview=await smallImage(
-              record.blob,480,100000
-            );
-
-            const data=await adminRequest("savePreview",{
-              style:record.style,
-              preview
-            });
-
-            record.published=true;
-
-            updateUsage(data);
-            refreshPublicPreviews(data);
-            renderQAResults();
-
-            qaSay(record.style+" thumbnail published.");
-          });
-        },false)
-      );
+      card.append(mkButton("Publish as style thumbnail",()=>adminTask(async()=>{
+        if(!adminLoaded) return;
+        if(!confirm("Confirm you have permission to publish this image publicly.")) return;
+        const preview=await smallImage(record.blob,480,100000);
+        const data=await adminRequest("savePreview",{ style:record.style, preview });
+        record.published=true;
+        updateUsage(data); refreshPublicPreviews(data); renderQAResults();
+        qaSay(record.style + " thumbnail published.");
+      }),false));
     }
 
-    if(record.published){
-      addText(card,"p","Published as a public preview.","good muted");
-    }
-
+    if(record.published) addText(card,"p","Published as a public thumbnail.","good muted");
     container.append(card);
-  }
+  });
 
-  $("qaPassed").textContent=passed;
-  $("qaReview").textContent=review;
-  $("qaFailed").textContent=failed;
-
-  $("qaProgress").max=Math.max(1,qaPlanned);
-  $("qaProgress").value=qaRecords.length;
-
-  updateAdminLocks();
+  $("qaPassed").textContent = passed;
+  $("qaReview").textContent = review;
+  $("qaFailed").textContent = failed;
+  $("qaProgress").max = Math.max(1,qaPlanned);
+  $("qaProgress").value = qaRecords.length;
 }
-
-// ======================================
-// AUTOMATED SEQUENTIAL QA RUNNER
-// ======================================
 
 function numericHeader(headers,name){
   const value=headers.get(name);
-
-  if(value===null||value==="")return null;
-
-  const number=Number(value);
-
-  return Number.isFinite(number)?number:null;
+  if(value===null || value==="") return null;
+  const num=Number(value);
+  return Number.isFinite(num) ? num : null;
 }
 
-$("qaStart").onclick=async()=>{
-  if(qaRunning||adminBusy||!adminLoaded)return;
+$("qaStart").onclick = async ()=>{
+  if(qaRunning||adminBusy||!adminLoaded) return;
+  const selected = selectedQAStyles();
+  if(!qaReferenceBlob){ qaSay("Upload a reference photo first."); return; }
+  if(!$("qaConsent").checked){ qaSay("Confirm permission for testing."); return; }
+  if(!selected.length){ qaSay("Select at least one style."); return; }
 
-  const selected=selectedQAStyles();
+  if(!confirm("Run " + selected.length + " paid ultra generation attempts? Each attempt uses the existing Redis allowance.")) return;
 
-  if(!qaReferenceBlob){
-    qaSay("Upload a reference photograph first.");
-    return;
-  }
-
-  if(!$("qaConsent").checked){
-    qaSay("Confirm permission for repeated AI testing.");
-    return;
-  }
-
-  if(!selected.length){
-    qaSay("Select at least one character style.");
-    return;
-  }
-
-  const qualities=$("qaQuality").value==="both"
-    ?["medium","high"]
-    :[$("qaQuality").value];
-
-  const jobs=selected.flatMap(
-    style=>qualities.map(quality=>({style,quality}))
-  );
-
-  if(!confirm(
-    "Run "+jobs.length+" paid AI generation attempts? "+
-    "Every attempt, including failures, uses the existing "+
-    "generation allowance. Previous QA results will be cleared."
-  ))return;
-
-  qaRunning=true;
-  qaStopRequested=false;
-  updateAdminLocks();
-
+  qaRunning=true; qaStopRequested=false; updateAdminLocks();
   try{
-    // Refresh authoritative quota before testing.
-
     const current=await adminRequest("status");
-
     updateUsage(current);
-
-    if(!current.enabled){
-      throw new Error("The studio is offline.");
+    if(!current.enabled) throw new Error("The studio is offline.");
+    if(current.remaining < selected.length){
+      throw new Error("Only " + current.remaining + " generation slots remain.");
     }
 
-    if(current.remaining<jobs.length){
-      throw new Error(
-        "Only "+current.remaining+
-        " generation slots remain. Select fewer tests "+
-        "or adjust MAX_GENERATIONS."
-      );
-    }
-
-    const reference=qaReferenceBlob;
-
-    const dataUrl=await asDataUrl(reference);
+    const dataUrl=await asDataUrl(qaReferenceBlob);
     const image=dataUrl.split(",")[1];
-
     const password=$("adminCode").value;
     const event=readAdminId();
     const group=$("qaGroup").checked;
 
-    clearQA();
-    qaPlanned=jobs.length;
+    clearQA(); qaPlanned = selected.length; $("qaProgress").max = selected.length;
 
-    $("qaProgress").max=jobs.length;
-
-    for(let i=0;i<jobs.length;i++){
-      if(qaStopRequested)break;
-
-      const job=jobs[i];
-
-      qaSay(
-        "Test "+(i+1)+" of "+jobs.length+
-        " · "+job.style+
-        " · "+(job.quality==="high"?"Ultra":"Standard")
-      );
+    for(let i=0;i<selected.length;i++){
+      if(qaStopRequested) break;
+      const style=selected[i];
+      qaSay("Test " + (i+1) + " of " + selected.length + " · " + style);
 
       const started=performance.now();
-
       const record={
-        style:job.style,
-        quality:job.quality,
-        model:current.model,
-        background:styleBackgrounds[job.style]||"Auto",
-        elapsedMs:0,
-        aiMs:null,
-        serverMs:null,
-        similarity:null,
-        structureScore:null,
-        colorScore:null,
-        nearOriginal:false,
-        verdict:"pending",
-        error:"",
-        diagnostics:{},
-        published:false
+        style, model:current.model, background:styleBackgrounds[style] || "Auto",
+        elapsedMs:0, aiMs:null, serverMs:null, similarity:null, structureScore:null,
+        colorScore:null, nearOriginal:false, verdict:"pending", error:"", diagnostics:{}, published:false
       };
 
       let mustStop=false;
-
       try{
         const result=await generateRequest({
           action:"qa",
@@ -3208,314 +1497,129 @@ $("qaStart").onclick=async()=>{
           event,
           image,
           consent:true,
-          style:job.style,
+          style,
           background:"Auto",
-          enhancement:"Cinematic",
-          wardrobe:"Style appropriate",
-          quality:job.quality,
-          group:group||job.style==="Best Ensemble Cast"
+          group
         });
 
-        record.elapsedMs=Math.round(
-          performance.now()-started
-        );
-
+        record.elapsedMs=Math.round(performance.now()-started);
         await decodeImage(result.blob);
-
         record.blob=result.blob;
         record.url=URL.createObjectURL(result.blob);
-
-        record.model=
-          result.headers.get("X-Studio-Model")
-          ||record.model;
-
-        record.background=
-          result.headers.get("X-Studio-Background")
-          ||record.background;
-
-        record.aiMs=numericHeader(
-          result.headers,"X-Studio-AI-MS"
-        );
-
-        record.serverMs=numericHeader(
-          result.headers,"X-Studio-Server-MS"
-        );
-
-        const remaining=numericHeader(
-          result.headers,"X-Studio-Remaining"
-        );
-
-        if(remaining!==null){
-          adminRemaining=remaining;
-          $("remaining").textContent=remaining;
-        }
-
-        // A comparison failure is not an AI failure.
-
-        try{
-          Object.assign(
-            record,
-            await compareImages(reference,result.blob)
-          );
-        }catch{
-          record.similarity=null;
-          record.nearOriginal=false;
-        }
-
-        if(remaining===0)mustStop=true;
-
+        record.model=result.headers.get("X-Studio-Model") || record.model;
+        record.background=result.headers.get("X-Studio-Background") || record.background;
+        record.aiMs=numericHeader(result.headers,"X-Studio-AI-MS");
+        record.serverMs=numericHeader(result.headers,"X-Studio-Server-MS");
+        const remaining=numericHeader(result.headers,"X-Studio-Remaining");
+        if(remaining!==null){ adminRemaining=remaining; $("remaining").textContent=remaining; }
+        try{ Object.assign(record, await compareImages(qaReferenceBlob,result.blob)); }catch{}
+        if(remaining===0) mustStop=true;
       }catch(error){
-        record.elapsedMs=Math.round(
-          performance.now()-started
-        );
-
+        record.elapsedMs=Math.round(performance.now()-started);
         record.error=error.message;
         record.httpStatus=error.status||null;
         record.diagnostics=error.diagnostics||{};
-
-        if(Number.isFinite(record.diagnostics.aiMs)){
-          record.aiMs=record.diagnostics.aiMs;
-        }
-
-        if(Number.isFinite(record.diagnostics.serverMs)){
-          record.serverMs=record.diagnostics.serverMs;
-        }
-
+        if(Number.isFinite(record.diagnostics.aiMs)) record.aiMs=record.diagnostics.aiMs;
+        if(Number.isFinite(record.diagnostics.serverMs)) record.serverMs=record.diagnostics.serverMs;
         if(Number.isFinite(record.diagnostics.remaining)){
           adminRemaining=record.diagnostics.remaining;
           $("remaining").textContent=adminRemaining;
         }
-
-        // Stop on systemic errors rather than
-        // consuming the entire remaining allowance.
-
         const upstream=record.diagnostics.upstreamStatus;
         const stage=record.diagnostics.stage;
-
-        mustStop=
-          [401,403,429,503,504].includes(error.status)||
-          [401,403,429].includes(upstream)||
-          stage==="quota"||
-          stage==="configuration"||
-          stage==="openai-connection"||
-          record.diagnostics.errorParameter==="model"||
-          record.diagnostics.errorParameter==="quality"||
-          record.diagnostics.remaining===0||
-          !error.status;
-
+        mustStop=[401,403,429,503,504].includes(error.status)
+          || [401,403,429].includes(upstream)
+          || stage==="quota" || stage==="configuration" || stage==="openai-connection"
+          || record.diagnostics.errorParameter==="model"
+          || record.diagnostics.remaining===0
+          || !error.status;
       }
 
       qaRecords.push(record);
-
       renderQAResults();
 
       if(mustStop){
         qaStopRequested=true;
-        qaSay(
-          "Testing stopped because of a system error "+
-          "or exhausted generation allowance."
-        );
+        qaSay("Testing stopped because of a system error or exhausted quota.");
         break;
       }
-
-      // Brief spacing between sequential requests.
-      // No automatic retries.
-
-      if(i<jobs.length-1&&!qaStopRequested){
-        await sleep(500);
-      }
+      if(i<selected.length-1 && !qaStopRequested) await sleep(500);
     }
 
-    qaSay(
-      (qaStopRequested?"Stopped. ":"Batch complete. ")+
-      qaRecords.length+" of "+jobs.length+
-      " tests completed. Review successful images "+
-      "before approving or publishing them."
-    );
-
+    qaSay((qaStopRequested?"Stopped. ":"Batch complete. ") + qaRecords.length + " of " + selected.length + " tests completed.");
   }catch(error){
     qaSay(error.message);
   }finally{
-
-    // Reconcile actual Redis usage after the batch.
-
     try{
       const finalStatus=await adminRequest("status");
       updateUsage(finalStatus);
       previews=finalStatus.previews||previews;
       renderStyles();
     }catch{
-      adminSay("Unable to refresh quota. Reload administrator dashboard.");
+      adminSay("Unable to refresh quota.");
     }
-
-    qaRunning=false;
-    qaStopRequested=false;
-
-    renderQAResults();
-    updateAdminLocks();
+    qaRunning=false; qaStopRequested=false;
+    renderQAResults(); updateAdminLocks();
   }
 };
 
-$("qaStop").onclick=()=>{
-  if(!qaRunning)return;
-
+$("qaStop").onclick = ()=>{
+  if(!qaRunning) return;
   qaStopRequested=true;
-
   $("qaStop").disabled=true;
-
-  qaSay(
-    "Stopping after the current request finishes. "+
-    "The current generation may still consume one slot."
-  );
+  qaSay("Stopping after current request.");
 };
-
-$("qaClear").onclick=()=>{
-  if(qaRunning)return;
-
-  if(confirm("Clear all QA test images and results?")){
-    clearQA();
-    clearQAReference();
-    qaSay("QA reference and results cleared.");
+$("qaClear").onclick = ()=>{
+  if(qaRunning) return;
+  if(confirm("Clear all QA results?")){
+    clearQA(); clearQAReference(); qaSay("QA cleared.");
   }
 };
-
-// ======================================
-// DOWNLOAD QA CSV REPORT
-// ======================================
 
 function csvCell(value){
   let text=String(value??"");
-
-  // Prevent spreadsheet formula injection.
-
-  if(/^[\s]*[=+\-@]/.test(text)){
-    text="'"+text;
-  }
-
-  return '"'+text.replace(/"/g,'""')+'"';
+  if(/^[\s]*[=+\-@]/.test(text)) text="'"+text;
+  return '"' + text.replace(/"/g,'""') + '"';
 }
-
-$("qaExport").onclick=()=>{
-  if(!qaRecords.length){
-    qaSay("No test results to export.");
-    return;
-  }
-
-  const columns=[
-    "Style","Quality","Model","Background",
-    "Technical status","Visual verdict",
-    "End-to-end milliseconds","AI milliseconds",
-    "Server milliseconds","Visual similarity",
-    "Structure similarity","Color similarity",
-    "Near-original warning","HTTP status",
-    "OpenAI status","Error code","Error parameter",
-    "Error message","Published thumbnail"
-  ];
-
-  const rows=qaRecords.map(record=>[
-    record.style,
-    record.quality,
-    record.model,
-    record.background,
-    record.error?"Failed":"Success",
-    record.error?"Not applicable":record.verdict,
-    record.elapsedMs,
-    record.aiMs,
-    record.serverMs,
-    record.similarity,
-    record.structureScore,
-    record.colorScore,
-    record.nearOriginal?"Yes":"No",
-    record.httpStatus,
-    record.diagnostics.upstreamStatus,
-    record.diagnostics.errorCode,
-    record.diagnostics.errorParameter,
-    record.diagnostics.errorMessage||record.error,
-    record.published?"Yes":"No"
+$("qaExport").onclick = ()=>{
+  if(!qaRecords.length){ qaSay("No test results to export."); return; }
+  const columns=["Style","Quality","Model","Background","Technical status","Visual verdict","End-to-end ms","AI ms","Server ms","Similarity","Structure similarity","Color similarity","Near-original warning","HTTP status","OpenAI status","Error code","Error parameter","Error message","Published thumbnail"];
+  const rows=qaRecords.map(r=>[
+    r.style,"Ultra",r.model,r.background,r.error?"Failed":"Success",r.error?"Not applicable":r.verdict,
+    r.elapsedMs,r.aiMs,r.serverMs,r.similarity,r.structureScore,r.colorScore,
+    r.nearOriginal?"Yes":"No",r.httpStatus,r.diagnostics.upstreamStatus,
+    r.diagnostics.errorCode,r.diagnostics.errorParameter,r.diagnostics.errorMessage||r.error,
+    r.published?"Yes":"No"
   ]);
-
-  const csv=[columns,...rows]
-    .map(row=>row.map(csvCell).join(","))
-    .join("\r\n");
-
-  const blob=new Blob(
-    ["\uFEFF"+csv],
-    {type:"text/csv;charset=utf-8"}
-  );
-
-  downloadBlob(blob,"star-studio-qa-report.csv");
+  const csv=[columns,...rows].map(row=>row.map(csvCell).join(",")).join("\r\n");
+  downloadBlob(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}),"star-studio-qa-report.csv");
 };
 
-// ======================================
-// PAGE ROUTING AND PRIVACY
-// ======================================
-
 function routePage(){
-  const admin=location.hash==="#admin";
-
-  // Prevent accidental route changes during a batch.
-
-  if(!admin&&(qaRunning||adminBusy)){
-    location.hash="#admin";
-    return;
-  }
+  const admin = location.hash==="#admin";
+  if(!admin && (qaRunning||adminBusy)){ location.hash="#admin"; return; }
 
   if(admin){
     stopCamera();
-
     if($("admin").hidden){
-      $("adminId").value=currentEvent;
-      $("adminCode").value="";
-      invalidateAdmin();
+      $("adminId").value=currentEvent; $("adminCode").value=""; invalidateAdmin();
     }
-
   }else{
     $("adminCode").value="";
-
-    if(!$("admin").hidden){
-      invalidateAdmin();
-    }
-
-    if(photoUrl){
-      $("preview").src=photoUrl;
-      $("preview").hidden=false;
-      $("welcome").hidden=true;
-    }else{
-      $("welcome").hidden=false;
-      $("preview").hidden=true;
-    }
+    if(!$("admin").hidden) invalidateAdmin();
+    if(photoUrl){ $("preview").src=photoUrl; $("preview").hidden=false; $("welcome").hidden=true; }
+    else { $("welcome").hidden=false; $("preview").hidden=true; }
   }
 
   $("main").classList.toggle("adminMode",admin);
   $("guest").hidden=admin;
   $("admin").hidden=!admin;
-
   updateGuest();
 }
-
-$("returnGuest").onclick=event=>{
-  if(qaRunning||adminBusy)event.preventDefault();
-};
-
+$("returnGuest").onclick = e=>{ if(qaRunning||adminBusy) e.preventDefault(); };
 window.addEventListener("hashchange",routePage);
-
-window.addEventListener("beforeunload",event=>{
-  if(qaRunning||busy){
-    event.preventDefault();
-    event.returnValue="";
-  }
-});
-
-window.addEventListener("pagehide",()=>{
-  stopCamera();
-  qaStopRequested=true;
-});
-
-window.addEventListener("pageshow",event=>{
-  if(event.persisted)updateGuest();
-});
-
-// INITIALIZE
+window.addEventListener("beforeunload",e=>{ if(qaRunning||busy){ e.preventDefault(); e.returnValue=""; } });
+window.addEventListener("pagehide",()=>{ stopCamera(); qaStopRequested=true; });
 
 applyBranding();
 routePage();
@@ -3523,7 +1627,6 @@ loadEvent();
 renderGallery();
 updateGuest();
 updateAdminLocks();
-
 </script>
 </body>
 </html>
