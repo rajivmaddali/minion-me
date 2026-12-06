@@ -1,1 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+ content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffdf32">
+<title>MINION ME! AI Party Booth</title>
 
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  background: #ffdf32;
+  background-image:
+    radial-gradient(circle, #ed6295 3px, transparent 4px),
+    radial-gradient(circle, #4384dc 3px, transparent 4px);
+  background-size: 113px 137px, 157px 179px;
+  color: #173b80;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+main {
+  max-width: 460px;
+  margin: auto;
+}
+
+h1 {
+  font-size: clamp(42px, 11vw, 68px);
+  letter-spacing: -3px;
+  margin: 15px 0 4px;
+  font-weight: 900;
+}
+
+.tag {
+  background: #173b80;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 30px;
+  display: inline-block;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+button, .download {
+  background: #173b80;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  width: 100%;
+  padding: 17px 12px;
+  margin: 7px 0;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
+}
+
+button.secondary {
+  color: #173b80;
+  background: #fff5be;
+  border: 2px solid #173b80;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.stage {
+  background: #fff5be;
+  border: 4px solid white;
+  border-radius: 26px;
+  margin: 22px 0;
+  min-height: 220px;
+  padding: 10px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+video, img {
+  width: 100%;
+  border-radius: 16px;
+}
+
+video {
+  transform: scaleX(-1);
+}
+
+#access {
+  width: 100%;
+  border: 1px solid #c6ae40;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.consent {
+  text-align: left;
+  font-size: 13px;
+  background: #fff5be;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+  line-height: 1.5;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.consent input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+#status {
+  font-size: 15px;
+  font-weight: bold;
+  min-height: 22px;
+  line-height: 1.5;
+}
+
+small {
+  font-size: 12px;
+  line-height: 1.5;
+  display: block;
+  margin-top: 20px;
+}
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 5px solid #fff5be;
+  border-top-color: #173b80;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 12px auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+[hidden] {
+  display: none !important;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<div class="tag">🎉 PARTY EDITION 🎉</div>
+<h1>MINION ME!</h1>
+<h3 id="eventName">THE AI SELFIE BOOTH</h3>
+<p>Snap it. Minionize it. Party on!</p>
+
+<div class="stage">
+
+<svg id="mascot" width="200" height="225"
+ viewBox="0 0 200 225">
+
+<ellipse cx="100" cy="213" rx="65" ry="9"
+ fill="#d8b537" opacity=".5"/>
+
+<rect x="42" y="31" width="116" height="170"
+ rx="56" fill="#f7c728"/>
+
+<path d="M43 145 L68 145 L68 132 L132 132
+ L132 145 L157 145 L157 171
+ Q150 201 100 201 Q50 201 43 171Z"
+ fill="#2868ac"/>
+
+<rect x="81" y="155" width="38" height="28"
+ rx="6" fill="#164d8a"/>
+
+<ellipse cx="76" cy="205" rx="22" ry="10"
+ fill="#282b35"/>
+
+<ellipse cx="124" cy="205" rx="22" ry="10"
+ fill="#282b35"/>
+
+<rect x="36" y="77" width="128" height="15"
+ rx="4" fill="#292b35"/>
+
+<circle cx="73" cy="84" r="30" fill="#969da5"/>
+<circle cx="127" cy="84" r="30" fill="#969da5"/>
+<circle cx="73" cy="84" r="22" fill="white"/>
+<circle cx="127" cy="84" r="22" fill="white"/>
+<circle cx="73" cy="84" r="12" fill="#69432a"/>
+<circle cx="127" cy="84" r="12" fill="#69432a"/>
+<circle cx="73" cy="84" r="6" fill="#25252b"/>
+<circle cx="127" cy="84" r="6" fill="#25252b"/>
+
+<path d="M80 119 Q100 133 120 119
+ Q111 145 100 145 Q89 145 80 119"
+ fill="#743b27"/>
+
+<path d="M70 43 L100 0 L130 43Z"
+ fill="#ef579b"/>
+
+<circle cx="100" cy="5" r="7" fill="#3277cc"/>
+</svg>
+
+<video id="camera" autoplay playsinline muted hidden>
+</video>
+
+<img id="preview" alt="Your photo" hidden>
+
+</div>
+
+<button id="start">📷 TAKE A SELFIE</button>
+<button id="capture" hidden>CAPTURE PHOTO</button>
+<button id="upload" class="secondary">
+  UPLOAD A PHOTO
+</button>
+
+<input id="file" type="file" accept="image/*" hidden>
+<input id="mobile" type="file"
+ accept="image/*" capture="user" hidden>
+
+<input id="access" type="password"
+ placeholder="Enter event access code"
+ autocomplete="off"
+ aria-label="Event access code">
+
+<label class="consent">
+  <input id="consent" type="checkbox">
+  <span>
+    I have permission to use this photo.
+    I agree to send it to an AI service
+    to create my personalized party character.
+  </span>
+</label>
+
+<button id="generate" disabled>
+  ✨ MINIONIZE ME!
+</button>
+
+<div id="loading" class="spinner" hidden></div>
+
+<p id="status" aria-live="polite">
+  Ready for your party makeover!
+</p>
+
+<a id="download" class="download"
+ download="minion-me.jpg" hidden>
+  ⬇ DOWNLOAD MY MINION
+</a>
+
+<button id="share" hidden>SHARE MY MINION</button>
+
+<button id="reset" class="secondary">
+  START OVER
+</button>
+
+<small>
+  No app download or account required.
+  Your photo is sent to an AI provider only when
+  you request a transformation. This booth does
+  not intentionally store guest photos permanently.
+  The AI provider's data policies also apply.
+</small>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let stream = null;
+let photo = null;
+let result = null;
+let previewUrl = null;
+let busy = false;
+
+const params = new URLSearchParams(location.search);
+const event = params.get("event");
+
+if (event) {
+  $("eventName").textContent = event.slice(0, 80);
+}
+
+function say(message) {
+  $("status").textContent = message;
+}
+
+function update() {
+  $("generate").disabled =
+    !photo ||
+    !$("consent").checked ||
+    !$("access").value.trim() ||
+    busy ||
+    Boolean(stream);
+
+  ["start", "capture", "upload",
+   "reset", "access", "consent"].forEach(id => {
+    $(id).disabled = busy;
+  });
+
+  $("loading").hidden = !busy;
+}
+
+function stopCamera() {
+  if (stream) {
+    stream.getTracks().forEach(t => t.stop());
+    stream = null;
+  }
+  $("camera").srcObject = null;
+}
+
+function preview(blob) {
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+
+  previewUrl = URL.createObjectURL(blob);
+  $("preview").src = previewUrl;
+  $("preview").hidden = false;
+  $("mascot").hidden = true;
+  $("camera").hidden = true;
+}
+
+function setPhoto(blob) {
+  if (!blob) {
+    say("Unable to read photo. Please try again.");
+    return;
+  }
+
+  stopCamera();
+  photo = blob;
+  result = null;
+  preview(blob);
+  $("capture").hidden = true;
+  $("download").hidden = true;
+  $("share").hidden = true;
+
+  say("Photo ready! Let's make your Minion.");
+  update();
+}
+
+async function resizePhoto(file) {
+  const image = await createImageBitmap(file);
+  const canvas = document.createElement("canvas");
+
+  const scale = Math.min(
+    1, 1200 / Math.max(image.width, image.height)
+  );
+
+  canvas.width = Math.max(
+    1, Math.round(image.width * scale)
+  );
+
+  canvas.height = Math.max(
+    1, Math.round(image.height * scale)
+  );
+
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "white";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.drawImage(
+    image, 0, 0, canvas.width, canvas.height
+  );
+
+  image.close();
+
+  return new Promise(resolve => {
+    canvas.toBlob(resolve, "image/jpeg", 0.85);
+  });
+}
+
+$("start").onclick = async () => {
+  try {
+    stopCamera();
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user" },
+      audio: false
+    });
+
+    $("camera").srcObject = stream;
+    $("camera").hidden = false;
+    $("mascot").hidden = true;
+    $("preview").hidden = true;
+    $("capture").hidden = false;
+
+    say("Smile for your selfie!");
+    update();
+
+  } catch {
+    $("mobile").click();
+  }
+};
+
+$("capture").onclick = () => {
+  const video = $("camera");
+
+  if (!video.videoWidth) {
+    say("Camera is getting ready. Try again.");
+    return;
+  }
+
+  const canvas = document.createElement("canvas");
+
+  const scale = Math.min(
+    1, 1200 / Math.max(
+      video.videoWidth, video.videoHeight
+    )
+  );
+
+  canvas.width = Math.round(video.videoWidth * scale);
+  canvas.height = Math.round(video.videoHeight * scale);
+
+  const ctx = canvas.getContext("2d");
+
+  ctx.translate(canvas.width, 0);
+  ctx.scale(-1, 1);
+  ctx.drawImage(
+    video, 0, 0, canvas.width, canvas.height
+  );
+
+  canvas.toBlob(setPhoto, "image/jpeg", 0.85);
+};
+
+$("upload").onclick = () => $("file").click();
+
+["file", "mobile"].forEach(id => {
+  $(id).onchange = async e => {
+    try {
+      const file = e.target.files[0];
+
+      if (!file) return;
+
+      if (file.size > 20 * 1024 * 1024) {
+        say("Please select a photo under 20 MB.");
+        return;
+      }
+
+      setPhoto(await resizePhoto(file));
+
+    } catch {
+      say("Please choose a supported photo.");
+    } finally {
+      e.target.value = "";
+    }
+  };
+});
+
+$("consent").onchange = update;
+$("access").oninput = update;
+
+$("generate").onclick = async () => {
+  if (
+    !photo || busy || !$("consent").checked ||
+    !$("access").value.trim() || stream
+  ) return;
+
+  busy = true;
+  update();
+
+  say("🍌 Creating your Minion. Please keep this page open.");
+
+  try {
+    const dataUrl = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(photo);
+    });
+
+    const response = await fetch("/api/transform", {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        image: dataUrl.split(",")[1],
+        consent: true,
+        code: $("access").value.trim()
+      })
+    });
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+
+      throw new Error(
+        data.error || "Unable to create your Minion."
+      );
+    }
+
+    result = await response.blob();
+    preview(result);
+
+    $("download").href = previewUrl;
+    $("download").hidden = false;
+    $("share").hidden = !navigator.share;
+
+    say("🎉 BANANA! Your Minion is ready!");
+
+  } catch (error) {
+    say(error.message || "Please try again.");
+
+  } finally {
+    busy = false;
+    update();
+  }
+};
+
+$("share").onclick = async () => {
+  if (!result) return;
+
+  const file = new File(
+    [result],
+    "minion-me.jpg",
+    { type: "image/jpeg" }
+  );
+
+  try {
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: "MINION ME!"
+      });
+    } else {
+      say("Download your photo to share it.");
+    }
+  } catch {}
+};
+
+$("reset").onclick = () => {
+  stopCamera();
+  location.reload();
+};
+
+window.addEventListener("pagehide", stopCamera);
+update();
+</script>
+
+</body>
+</html>
