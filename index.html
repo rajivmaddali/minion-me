@@ -766,13 +766,12 @@ hr{
 
   </div>
 
-  <a id="download" class="download">
-    Download portrait
-  </a>
-
-  <button id="share" class="secondary">
-    Share portrait
+  <button id="share">
+    Share or save portrait
   </button>
+  <p id="shareHint" class="muted" aria-live="polite">
+    Opens your phone's share menu. Choose "Save Image" to keep it in Photos.
+  </p>
 
   <details>
 
@@ -837,10 +836,6 @@ hr{
     </div>
 
   </details>
-
-  <button id="saveGallery" class="secondary">
-    Save to device gallery
-  </button>
 
   <button id="reuse" class="secondary">
     Choose another character
@@ -2601,9 +2596,6 @@ async function applyLayout(){
   resultUrl=URL.createObjectURL(finished);
 
   $("resultImage").src=resultUrl;
-  $("download").href=resultUrl;
-  $("download").download=
-    "star-studio-"+slug(resultStyle)+".jpg";
 }
 
 $("before").onclick=()=>{
@@ -2623,6 +2615,23 @@ $("applyLayout").onclick=async()=>{
   }
 };
 
+async function keepInGallery(){
+  // Best effort: copy into this app's own gallery (browser storage). Never blocks sharing.
+  try{
+    const records=await galleryRequest("readonly",s=>s.getAll());
+    records.sort((a,b)=>a.created-b.created);
+    while(records.length>=20){
+      const old=records.shift();
+      await galleryRequest("readwrite",s=>s.delete(old.id));
+    }
+    await galleryRequest("readwrite",s=>s.put({
+      id:crypto.randomUUID(),created:Date.now(),
+      event:EVENT,name:config.name,blob:finished
+    }));
+    await renderGallery();
+  }catch{}
+}
+
 $("share").onclick=async()=>{
   if(!finished)return;
 
@@ -2630,6 +2639,8 @@ $("share").onclick=async()=>{
     [finished],"star-studio.jpg",
     {type:"image/jpeg"}
   );
+  const hint="If nothing was saved, press and hold the picture and choose Save to Photos.";
+  let delivered=false;
 
   try{
     if(navigator.canShare?.({files:[file]})){
@@ -2637,13 +2648,25 @@ $("share").onclick=async()=>{
         title:"My STAR STUDIO portrait",
         files:[file]
       });
+      delivered=true;
     }else{
       download(finished,file.name);
+      delivered=true;
+      say("Your portrait was downloaded. "+hint,"good");
     }
   }catch(error){
-    if(error.name!=="AbortError")
-      say("Sharing unavailable. Download instead.");
+    if(error.name!=="AbortError"){
+      try{
+        download(finished,file.name);
+        delivered=true;
+        say("Sharing is not available here, so the portrait was downloaded. "+hint,"good");
+      }catch{
+        say("Could not save automatically. "+hint);
+      }
+    }
   }
+
+  if(delivered)await keepInGallery();
 };
 
 $("download46").onclick=async()=>{
@@ -2810,37 +2833,6 @@ async function renderGallery(){
     add(root,"p","Gallery unavailable.","muted");
   }
 }
-
-$("saveGallery").onclick=async()=>{
-  if(!finished)return;
-
-  try{
-    const records=await galleryRequest(
-      "readonly",s=>s.getAll()
-    );
-
-    records.sort((a,b)=>a.created-b.created);
-
-    while(records.length>=20){
-      const old=records.shift();
-
-      await galleryRequest("readwrite",s=>s.delete(old.id));
-    }
-
-    await galleryRequest("readwrite",s=>s.put({
-      id:crypto.randomUUID(),
-      created:Date.now(),
-      event:EVENT,
-      name:config.name,
-      blob:finished
-    }));
-
-    await renderGallery();
-
-    say("Saved to your device gallery.","good");
-
-  }catch(error){say(error.message)}
-};
 
 $("clearGallery").onclick=async()=>{
   if(!confirm("Delete all saved device gallery photos?"))return;
