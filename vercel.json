@@ -3,11 +3,5 @@
     "api/transform.js": {
       "maxDuration": 120
     }
-  },
-  "crons": [
-    {
-      "path": "/api/transform?action=worker&event=hollyawards",
-      "schedule": "*/1 * * * *"
-    }
-  ]
+  }
 }
