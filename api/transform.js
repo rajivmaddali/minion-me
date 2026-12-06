@@ -1,235 +1,162 @@
-const { timingSafeEqual } = require("node:crypto");
+const {
+  timingSafeEqual,
+  createHash
+} = require("node:crypto");
 
-// MINION ME! 4.2 PREMIUM CINEMATIC EDITION
+// STAR STUDIO 5.0
+// Preserve existing cumulative generation protection.
 
 const QUOTA_KEY = "minion-me:total-generations";
 
-// ==================================================
-// 24 CHARACTER STYLES WITH CONTROLLED WARDROBES
-// ==================================================
-
 const STYLES = {
   "Party Minion": [
-    "Premium expressive yellow Minion-style 3D character",
-    "Blue denim overalls, silver goggles, playful party accessories"
+    "A fully reconstructed premium yellow Minion-style character, physically rendered in sophisticated cinematic 3D",
+    "Blue denim overalls, metallic goggles and tasteful party accessories"
   ],
-
   "VIP Minion": [
-    "Luxury cinematic yellow Minion-style character",
-    "Contemporary black tuxedo or elegant modern evening gown"
+    "An exceptionally detailed luxury yellow Minion-style celebrity character",
+    "Contemporary black tuxedo or modern formal evening gown"
   ],
-
   "Superhero Minion": [
-    "Feature-film-quality yellow Minion-style superhero",
-    "Original superhero costume, cape and coordinated boots"
+    "A cinematic yellow Minion-style superhero with expressive character anatomy",
+    "Original superhero suit, elegant cape and detailed costume materials"
   ],
-
   "DJ Minion": [
-    "Expressive yellow Minion-style music performer",
-    "Modern streetwear, premium headphones and DJ accessories"
+    "A premium yellow Minion-style music performer with sophisticated neon lighting",
+    "Modern streetwear and realistic premium headphones"
   ],
-
   "Space Minion": [
-    "Highly detailed yellow Minion-style astronaut",
-    "Futuristic astronaut suit and appropriate space accessories"
+    "A hyperrealistically rendered yellow Minion-style astronaut",
+    "Detailed futuristic astronaut suit and helmet accessories"
   ],
-
   "Vacation Minion": [
-    "Cheerful cinematic yellow Minion-style tourist",
-    "Modern tropical shirt, casual resort clothing and sunglasses"
+    "A premium cinematic yellow Minion-style vacation character",
+    "Contemporary tropical shirt or tasteful modern resort clothing"
   ],
-
   "Sports Minion": [
-    "Dynamic yellow Minion-style athlete",
-    "Contemporary sports jersey and athletic clothing"
+    "A dynamic premium yellow Minion-style athlete",
+    "Contemporary athletic jersey and sportswear"
   ],
-
   "Royal Minion": [
-    "Luxury yellow Minion-style royal character",
-    "Fictional fantasy royal jacket, cape and crown"
+    "A sophisticated fictional yellow Minion-style royal character",
+    "Fantasy royal jacket, ornate crown and elegant cape"
   ],
-
   "3D Cartoon": [
-    "Premium feature-film-quality 3D animated human character",
-    "Stylized version of original clothing"
+    "A fully reconstructed feature-film-quality stylized 3D human character with rich expressive facial anatomy",
+    "Sophisticated animated interpretation of the original outfit"
   ],
-
   "Brick Toy": [
-    "Premium collectible construction-brick toy minifigure",
-    "Toy interpretation of original clothing"
+    "A photorealistically rendered collectible plastic construction-brick minifigure",
+    "Toy interpretation of the original clothing"
   ],
-
   "Action Figure": [
-    "Highly detailed collectible action figure in display packaging",
-    "Stylized original clothing with appropriate toy accessories"
+    "A premium realistic miniature collectible action figure in elegant display packaging",
+    "Detailed miniature interpretation of original clothing"
   ],
-
   "Anime Avatar": [
-    "Sophisticated expressive cinematic anime illustration",
-    "Modern anime interpretation of original clothing"
+    "An expressive high-end cinematic anime illustration with refined artistic detail",
+    "Sophisticated contemporary anime interpretation of original clothing"
   ],
-
   "Classic Cartoon": [
-    "Rich expressive classic two-dimensional cartoon illustration",
-    "Cartoon adaptation of original clothing"
+    "A refined expressive classic two-dimensional cartoon illustration",
+    "Stylized interpretation of original clothing"
   ],
-
   "Caricature": [
-    "Professional affectionate artistic caricature with refined detail",
-    "Preserve recognizable original clothing"
+    "An elaborate affectionate professional caricature with expressive artistic detail",
+    "Recognizable interpretation of original clothing"
   ],
-
   "Cyberpunk": [
-    "Sophisticated cinematic futuristic cyberpunk portrait",
-    "Modern futuristic jacket or armor with tasteful neon accents"
+    "A hyperrealistic cinematic science-fiction character with intricate facial and material detail",
+    "Contemporary futuristic jacket or detailed armor with neon accents"
   ],
-
   "Plush Toy": [
-    "Highly detailed handmade collectible plush character",
+    "A photorealistic miniature handcrafted plush character with intricate fabric and embroidered detail",
     "Soft fabric interpretation of original clothing"
   ],
-
   "Award Winner Minion": [
-    "Premium yellow Minion-style award winner holding an original golden star trophy",
-    "Contemporary black tuxedo or modern luxury evening gown"
+    "A luxurious cinematic yellow Minion-style award winner holding an original golden star trophy",
+    "Modern tailored black tuxedo or elegant contemporary formal gown"
   ],
-
   "Red Carpet Minion": [
-    "Glamorous premium yellow Minion-style celebrity",
-    "Contemporary red-carpet suit or modern evening gown"
+    "A hyperrealistically rendered yellow Minion-style celebrity on a prestigious red carpet",
+    "Contemporary black formal suit or modern luxury evening gown"
   ],
-
   "Hollywood Movie Star": [
-    "Photorealistic luxury celebrity editorial portrait of the actual subject",
-    "Modern designer-inspired suit, tuxedo or contemporary formal gown"
+    "A completely new hyperrealistic celebrity editorial photograph of the actual subject, with an elegant three-quarter professional pose",
+    "Luxury modern tailored suit, tuxedo or contemporary designer-inspired evening gown"
   ],
-
   "Animated Award Winner": [
-    "Premium expressive 3D animated person holding an original golden star award",
-    "Contemporary Hollywood formal evening clothing"
+    "A sophisticated feature-film-quality 3D animated human character holding an original golden star award",
+    "Modern Hollywood formal evening attire"
   ],
-
   "Old Hollywood": [
-    "Classic vintage black-and-white cinematic studio portrait",
-    "Classic Western cinema tuxedo or vintage evening gown"
+    "A completely reconstructed vintage black-and-white Hollywood studio photograph with dramatic classic cinema lighting",
+    "Classic cinema tuxedo or vintage Western-style evening gown"
   ],
-
   "Magazine Cover Star": [
-    "High-end editorial celebrity fashion portrait without typography",
-    "Contemporary luxury editorial fashion and formal clothing"
+    "A newly composed hyperrealistic luxury fashion editorial portrait with dramatic magazine photography",
+    "Contemporary elegant editorial fashion, without brand logos"
   ],
-
   "Golden Trophy Avatar": [
-    "Personalized sophisticated metallic golden award sculpture on black marble pedestal",
-    "Sculptural gold interpretation of the subject's silhouette"
+    "A detailed personalized golden metallic award sculpture, physically realistic metal and intricate recognizable facial sculpting",
+    "Sculptural gold interpretation of the subject on an elegant black marble pedestal"
   ],
-
   "Best Ensemble Cast": [
-    "Luxury cinematic group portrait of the original people holding golden star awards",
-    "Coordinated modern formal suits, tuxedos and contemporary evening gowns"
+    "A completely reconstructed luxury cinematic ensemble portrait of the original people as movie award winners",
+    "Coordinated modern suits, tuxedos and contemporary evening gowns"
   ]
 };
 
 const BACKGROUNDS = {
-  "Confetti": "Celebration confetti and colorful balloons",
-  "Red Carpet": "Luxury red carpet with velvet ropes and paparazzi",
-  "Neon Disco": "Sophisticated neon dance floor and colorful lights",
-  "Beach": "Beautiful tropical beach with cinematic sunset",
-  "Outer Space": "Stars, planets and cosmic nebulae",
+  "Confetti": "Elegant celebration confetti and balloons",
+  "Red Carpet": "Prestigious red carpet with velvet ropes and soft photographic flashes",
+  "Neon Disco": "Cinematic neon dance floor",
+  "Beach": "Beautiful tropical beach at golden hour",
+  "Outer Space": "Spectacular outer-space environment",
   "Sports Arena": "Dramatically illuminated sports stadium",
-  "Royal Palace": "Elegant fictional golden palace interior",
+  "Royal Palace": "Elegant fictional golden palace",
   "Studio": "Luxury professional photography studio",
-  "Garden": "Beautiful garden with soft fairy lights",
-  "City Skyline": "Cinematic city skyline",
-  "Awards Stage": "Luxury awards stage with elegant golden spotlights",
-  "Black and Gold": "Sophisticated black velvet and golden accents",
-  "Paparazzi": "Celebrity press line with photographic flashes",
-  "Golden Curtain": "Elegant shimmering golden theater curtains",
-  "Movie Premiere": "Glamorous contemporary movie premiere",
-  "Vintage Cinema": "Classic Art Deco cinema with dramatic lighting"
+  "Garden": "Sophisticated garden with fairy lights",
+  "City Skyline": "Cinematic nighttime city skyline",
+  "Awards Stage": "Luxury black and gold awards stage with theatrical spotlights",
+  "Black and Gold": "Sophisticated black velvet with champagne-gold highlights",
+  "Paparazzi": "Luxury celebrity press line with photographic flashes",
+  "Golden Curtain": "Elegant golden theater curtains",
+  "Movie Premiere": "Prestigious cinema premiere entrance",
+  "Vintage Cinema": "Classic Art Deco cinema environment"
 };
 
 const ENHANCEMENTS = {
-  "Natural": `
-    Preserve authentic appearance. Apply subtle lighting
-    correction, natural color balance and minimal retouching.
-  `,
-
-  "Studio": `
-    Use professional softbox lighting, balanced shadows,
-    refined natural texture and exceptional facial clarity.
-  `,
-
-  "Glamour": `
-    Create premium celebrity editorial photography with
-    sophisticated retouching, luxurious lighting, elegant
-    presentation and natural facial texture.
-  `,
-
-  "Cinematic": `
-    Create visually rich, multidimensional facial rendering,
-    sophisticated cinematic color grading, dimensional
-    shading, realistic reflections, detailed materials,
-    soft key lighting and elegant rim lighting.
-  `
+  "Natural":
+    "Authentic natural texture, refined lighting and subtle professional retouching",
+  "Studio":
+    "Luxury studio portrait photography, soft key lighting and refined facial detail",
+  "Glamour":
+    "High-end celebrity fashion editorial presentation with sophisticated retouching",
+  "Cinematic":
+    "Exceptional cinematic depth, rich tonal separation, dramatic but flattering lighting, refined micro-detail and realistic material rendering"
 };
 
 const WARDROBES = {
-  "Style appropriate": `
-    Follow the specific wardrobe prescribed for the
-    selected character style.
-  `,
-
-  "Original clothing": `
-    Preserve the original clothing, neckline, colors,
-    coverage and recognizable accessories. Translate
-    these garments into the selected artistic medium.
-    Do not replace them with unrelated formalwear.
-  `,
-
-  "Modern formal": `
-    Use tasteful contemporary formal clothing such as
-    a modern suit, tuxedo or elegant evening gown.
-    Choose appropriate coverage consistent with the
-    subject's original presentation. For astronaut,
-    superhero, sports or sculpture styles, adapt this
-    instruction without breaking the essential costume.
-  `
+  "Style appropriate":
+    "Use the explicitly prescribed costume for this style. Do not invent unrelated garments.",
+  "Original clothing":
+    "Preserve the original clothing and coverage. Reconstruct its appearance faithfully in the new scene or artistic medium.",
+  "Modern formal":
+    "Use contemporary Western-style formal fashion, tailored suits, tuxedos or elegant modern gowns. Preserve appropriate coverage. Retain essential character costume elements where required."
 };
 
 const FRAMES = [
-  "Gold",
-  "Blue",
-  "Pink",
-  "White",
-  "Black",
-  "Hollywood"
+  "Gold", "Blue", "Pink", "White",
+  "Black", "Hollywood"
 ];
 
-// ==================================================
-// SECURITY AND EVENT UTILITIES
-// ==================================================
-
-function matchesSecret(received, expected) {
-  if (
-    typeof received !== "string" ||
-    typeof expected !== "string" ||
-    !expected ||
-    received.length > 1024
-  ) return false;
-
-  const a = Buffer.from(received);
-  const b = Buffer.from(expected);
-
-  return a.length === b.length &&
-    timingSafeEqual(a, b);
-}
+const STYLE_NAMES = Object.keys(STYLES);
 
 function choose(value, options, fallback) {
   return typeof value === "string" &&
     Object.prototype.hasOwnProperty.call(options, value)
-      ? value
-      : fallback;
+      ? value : fallback;
 }
 
 function cleanText(value, limit = 80) {
@@ -245,18 +172,49 @@ function eventId(value) {
     .trim();
 
   return /^[a-z0-9-]{1,50}$/.test(id)
-    ? id
-    : "default";
+    ? id : "default";
 }
 
-function safeLogo(value) {
+function safeImageData(value, maxLength) {
   if (
     typeof value !== "string" ||
-    value.length > 180000
+    value.length > maxLength
   ) return "";
 
-  return /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/
-    .test(value) ? value : "";
+  const match = value.match(
+    /^data:image\/(png|jpeg);base64,([A-Za-z0-9+/=]+)$/
+  );
+
+  if (!match) return "";
+
+  const buffer = Buffer.from(match[2], "base64");
+
+  const jpeg =
+    buffer[0] === 255 && buffer[1] === 216;
+
+  const png = buffer.subarray(0, 8).equals(
+    Buffer.from([137,80,78,71,13,10,26,10])
+  );
+
+  if (match[1] === "jpeg" && !jpeg) return "";
+  if (match[1] === "png" && !png) return "";
+
+  return value;
+}
+
+function matchesSecret(received, expected) {
+  if (
+    typeof received !== "string" ||
+    typeof expected !== "string" ||
+    !expected ||
+    received.length > 1024
+  ) return false;
+
+  const a = Buffer.from(received);
+  const b = Buffer.from(expected);
+
+  return a.length === b.length &&
+    timingSafeEqual(a, b);
 }
 
 function eventDefaults(id) {
@@ -275,23 +233,23 @@ function eventDefaults(id) {
       : "Confetti",
     frame: hollywood ? "Hollywood" : "Gold",
     theme: hollywood ? "hollywood" : "classic",
-    logo: ""
+    logo: "",
+    quality: "medium"
   };
 }
 
 function cleanEvent(id, input) {
+  const defaults = eventDefaults(id);
+
   if (!input || typeof input !== "object") {
     input = {};
   }
-
-  const defaults = eventDefaults(id);
 
   return {
     id,
 
     name:
-      cleanText(input.name) ||
-      defaults.name,
+      cleanText(input.name) || defaults.name,
 
     style:
       choose(input.style, STYLES, defaults.style),
@@ -305,52 +263,50 @@ function cleanEvent(id, input) {
 
     frame:
       FRAMES.includes(input.frame)
-        ? input.frame
-        : defaults.frame,
+        ? input.frame : defaults.frame,
+
+    // Retain compatibility with existing event data.
+    // Both themes use the same dark website design.
 
     theme:
       ["classic", "hollywood"].includes(input.theme)
-        ? input.theme
-        : defaults.theme,
+        ? input.theme : defaults.theme,
 
-    logo: safeLogo(input.logo)
+    logo:
+      safeImageData(input.logo, 180000),
+
+    quality:
+      input.quality === "high" ? "high" : "medium"
   };
 }
 
-function sanitizeLog(value) {
-  return String(value || "")
-    .replace(/sk-[A-Za-z0-9_-]+/g, "[REDACTED]")
-    .replace(/[A-Za-z0-9+/=]{80,}/g, "[REDACTED]")
-    .slice(0, 500);
-}
-
-// ==================================================
-// EXISTING REDIS CONNECTION
-// ==================================================
+// ============================================
+// REDIS
+// ============================================
 
 async function redis(command) {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const url =
+    process.env.UPSTASH_REDIS_REST_URL;
+
+  const token =
+    process.env.UPSTASH_REDIS_REST_TOKEN;
 
   if (!url || !token) {
-    throw new Error("Redis not configured");
+    throw new Error("Redis is not configured");
   }
 
   const response = await fetch(url, {
     method: "POST",
-
     headers: {
       Authorization: "Bearer " + token,
       "Content-Type": "application/json"
     },
-
     body: JSON.stringify(command),
-
     signal: AbortSignal.timeout(6000)
   });
 
   if (!response.ok) {
-    throw new Error("Redis connection failed");
+    throw new Error("Redis request failed");
   }
 
   const data = await response.json();
@@ -363,17 +319,21 @@ async function redis(command) {
 }
 
 function generationLimit() {
-  const limit = Number(process.env.MAX_GENERATIONS);
+  const limit =
+    Number(process.env.MAX_GENERATIONS);
 
-  if (!Number.isSafeInteger(limit) || limit < 1) {
+  if (
+    !Number.isSafeInteger(limit) ||
+    limit < 1
+  ) {
     throw new Error("Invalid generation limit");
   }
 
   return limit;
 }
 
-// SAME CUMULATIVE QUOTA KEY AS PREVIOUS VERSIONS.
-// Atomic reservation protects concurrent requests.
+// Preserve the SAME generation counter.
+// Failed AI attempts still count.
 
 async function reserveGeneration() {
   const script = `
@@ -407,53 +367,55 @@ async function reserveGeneration() {
   return result === 1;
 }
 
-// Basic password attempt throttling.
-
 async function checkPassword(
   req, received, expected, role
 ) {
-  const rawIp = String(
+  const ip = String(
     req.headers["x-vercel-forwarded-for"] ||
     req.headers["x-forwarded-for"] ||
     req.socket?.remoteAddress ||
     "unknown"
-  );
+  ).split(",")[0].trim().slice(0,100);
 
-  const ip = rawIp.split(",")[0]
-    .trim()
-    .slice(0, 100);
+  const key = "minion-me:auth:" + role + ":" + ip;
 
-  const key =
-    "minion-me:auth:" + role + ":" + ip;
+  const valid = matchesSecret(received, expected);
 
-  const attempts = Number(
-    await redis(["GET", key]) || 0
-  );
+  // Atomic password attempt protection.
 
-  if (attempts >= 20) {
-    return "limited";
-  }
-
-  if (matchesSecret(received, expected)) {
-    return "valid";
-  }
-
-  await redis([
+  const result = await redis([
     "EVAL",
     `
+      local attempts = tonumber(
+        redis.call('GET', KEYS[1]) or '0'
+      )
+
+      if attempts >= 20 then
+        return 2
+      end
+
+      if ARGV[1] == '1' then
+        return 1
+      end
+
       local n = redis.call('INCR', KEYS[1])
 
       if n == 1 then
         redis.call('EXPIRE', KEYS[1], 600)
       end
 
-      return n
+      return 0
     `,
     "1",
-    key
+    key,
+    valid ? "1" : "0"
   ]);
 
-  return "invalid";
+  if (result === 2) return "limited";
+  if (result === 1) return "valid";
+  if (result === 0) return "invalid";
+
+  throw new Error("Authentication check failed");
 }
 
 async function getEvent(id) {
@@ -476,224 +438,319 @@ async function getEvent(id) {
   }
 }
 
-// ==================================================
-// PREMIUM FACIAL DETAIL ENGINE
-// ==================================================
+// ============================================
+// STYLE PREVIEW PHOTOGRAPHS
+// ============================================
 
-function createPrompt(
+// Shared example images, NOT guest selfies.
+// Preview uploads are limited to 100KB of data URL.
+
+function previewKey(style) {
+  return "minion-me:preview:" + style;
+}
+
+async function getPreviews() {
+  const result = await redis([
+    "MGET",
+    ...STYLE_NAMES.map(previewKey)
+  ]);
+
+  if (!Array.isArray(result)) {
+    throw new Error("Preview lookup failed");
+  }
+
+  const previews = {};
+
+  STYLE_NAMES.forEach((style,index) => {
+    const image = safeImageData(
+      result[index], 100000
+    );
+
+    if (image) {
+      previews[style] = image;
+    }
+  });
+
+  return previews;
+}
+
+// ============================================
+// HYPERREALISTIC TRANSFORMATION ENGINE
+// ============================================
+
+function createPrompt({
   style,
   background,
   enhancement,
   wardrobe,
   group
-) {
+}) {
   const [character, costume] = STYLES[style];
 
+  const realistic = [
+    "Hollywood Movie Star",
+    "Old Hollywood",
+    "Magazine Cover Star",
+    "Best Ensemble Cast"
+  ].includes(style);
+
   return `
-    CREATE A PREMIUM PERSONALIZED AI PORTRAIT.
+    STAR STUDIO — PREMIUM CINEMATIC TRANSFORMATION
 
-    The supplied photograph is the identity reference.
-    Do not simply copy the selfie composition or place
-    an unchanged face onto an unrelated body.
+    Create an entirely new, professionally art-directed
+    portrait using the supplied image as an identity
+    reference.
 
-    CHARACTER:
+    This is a substantial creative transformation.
+    It is NOT a minor photo edit, selfie enhancement,
+    face overlay, or simple beauty filter.
+
+    CHARACTER STYLE:
     ${character}
 
-    DEFAULT CHARACTER COSTUME:
+    PRESCRIBED COSTUME:
     ${costume}
 
-    BACKGROUND:
-    ${BACKGROUNDS[background]}
-
-    PORTRAIT ENHANCEMENT:
-    ${ENHANCEMENTS[enhancement]}
-
-    SELECTED WARDROBE RULE:
+    SELECTED WARDROBE:
     ${WARDROBES[wardrobe]}
 
-    FACIAL IDENTITY — HIGHEST PRIORITY:
+    The selected wardrobe rule overrides the default
+    costume where compatible with the character style.
 
-    Preserve recognizable facial proportions,
-    face shape, eye shape and spacing, nose,
-    lips, jawline, hairline and distinctive
-    personal features.
+    NEW ENVIRONMENT:
+    ${BACKGROUNDS[background]}
 
-    Preserve apparent age and natural complexion
-    where appropriate to the selected medium.
+    VISUAL FINISH:
+    ${ENHANCEMENTS[enhancement]}
 
-    For yellow Minion-style characters, translate
-    the person's identity into expressive yellow
-    character anatomy. Do not paste realistic
-    human skin onto a Minion body.
+    MANDATORY CREATIVE RECONSTRUCTION:
 
-    For realistic Hollywood portraits, preserve
-    the actual subject's recognizable face.
-    Do not replace it with a generic model,
-    famous celebrity or another person's face.
+    Create a new camera viewpoint, composition,
+    body pose, lighting setup and environment.
 
-    RICH FACIAL DETAIL:
+    Replace the original casual selfie background
+    completely.
 
-    Create sophisticated, multidimensional
-    facial rendering with refined micro-details.
+    Do not preserve the original arm-length camera
+    perspective or casual selfie composition.
 
-    Render expressive eyes, natural catchlights,
-    appropriate iris details, individual hair
-    strands, eyebrows and facial hair.
+    Show the subject as a professionally posed star,
+    preferably an elegant head-and-shoulders or
+    three-quarter portrait.
 
-    Retain natural smiles and facial expressions.
-    Avoid artificial teeth, distorted eyes,
-    crossed eyes, duplicated facial features,
-    unnatural facial symmetry or forced smiles.
+    Apply a substantially different cinematic
+    lighting arrangement.
 
-    Improve poor selfie lighting, excessive shine,
-    harsh shadows and distracting color casts.
+    Change wardrobe according to the chosen preset.
+    If original clothing is selected, preserve the
+    clothing but reconstruct everything else.
 
-    Apply tasteful professional retouching.
-    Reduce temporary blemishes where appropriate
-    without removing distinctive permanent
-    features or changing the person's identity.
+    The result must be visibly different from the
+    uploaded selfie, even at thumbnail size.
 
-    Do not excessively smooth skin or create
-    plastic-looking realistic human faces.
+    FACIAL IDENTITY:
 
-    ARTISTIC MEDIUM:
+    Preserve the recognizable person, not the
+    original photographic pixels.
 
-    Adapt facial detail to the intended style.
+    Retain distinctive facial geometry, eye shape
+    and spacing, nose, lips, jawline, hairline,
+    apparent age, hair color and facial hair.
 
-    For realistic portraits, retain believable
-    skin texture and professional photographic depth.
+    Preserve natural complexion where appropriate
+    to the requested artistic medium.
 
-    For animated characters, use expressive
-    feature-film-quality shapes, dimensional
-    shading and sophisticated material detail.
+    Do not substitute a generic fashion model,
+    famous celebrity or unrelated person's face.
 
-    For brick toys, plush toys and sculptures,
-    use convincing material-specific textures
-    instead of realistic human skin pores.
+    Render the face as an integrated part of the
+    new portrait, never as a pasted face.
+
+    HIGH-END FACIAL DETAIL:
+
+    Refined natural facial texture, realistic
+    eyelashes, eyebrows, iris details, catchlights,
+    individual hair strands and facial hair.
+
+    Sophisticated facial depth, dimensional
+    shading and physically plausible highlights.
+
+    Correct uneven lighting and distracting color
+    casts. Apply tasteful professional retouching
+    without excessive smoothing or loss of identity.
+
+    Maintain natural expressions and believable
+    facial anatomy.
+
+    Avoid unnatural teeth, malformed eyes, duplicated
+    features and artificial plastic-looking human skin.
+
+    ${
+      realistic
+        ? `
+          REALISTIC PORTRAIT REQUIREMENTS:
+
+          Produce convincing high-end professional
+          photographic realism.
+
+          Use an elegant 85mm portrait-lens aesthetic,
+          natural optical depth, sophisticated
+          studio lighting and believable skin detail.
+
+          Create the appearance of a luxury celebrity
+          editorial photoshoot in a completely new
+          environment.
+
+          Do not simply return the source photograph
+          with a changed background.
+
+          For Old Hollywood, maintain the requested
+          vintage monochrome aesthetic.
+        `
+        : `
+          CHARACTER AND ARTISTIC REQUIREMENTS:
+
+          Translate recognizable individual traits
+          into the requested artistic medium.
+
+          For Minions, reconstruct the entire subject
+          as a genuine stylized yellow character,
+          with sophisticated character anatomy,
+          expressive eyes, realistic goggles and
+          detailed costume materials.
+
+          Do not place an unchanged human face onto
+          a Minion body.
+
+          For animated characters, use feature-film
+          quality design, expressive shapes and
+          refined dimensional rendering.
+
+          For toys and trophies, use convincing
+          physical materials, realistic metallic
+          reflections or detailed fabric textures.
+
+          For anime and classic cartoons, retain
+          their intended illustrative aesthetic.
+          Do not convert them into ordinary human
+          photography.
+        `
+    }
 
     STRICT WARDROBE CONTROL:
 
-    Follow the selected wardrobe rule and the
-    requested character style.
+    Use the requested costume or wardrobe preference.
 
-    When modern formal clothing is requested,
-    use contemporary suits, tuxedos, dresses
-    or modern evening gowns.
+    For modern formal fashion, choose contemporary
+    tailored suits, tuxedos or modern evening gowns.
 
-    Do not introduce sarees, lehengas,
-    traditional ceremonial attire or religious
-    garments that were not requested or present
-    in the original photograph.
+    Do not introduce sarees, lehengas, traditional
+    ethnic garments or religious clothing absent
+    from the original photograph and not requested
+    by the selected style.
 
-    Do not infer cultural clothing preferences
-    from ethnicity, facial features, nationality,
-    skin tone or assumed background.
+    Never infer clothing from ethnicity, skin tone,
+    nationality or facial appearance.
 
-    When original clothing is selected, preserve
-    it faithfully, including traditional garments
-    or religious accessories already present.
+    When preserving original clothing, respect
+    garments and personal accessories already present.
 
-    Preserve original modesty and clothing coverage.
-    Do not sexualize the subject.
-
-    Do not add unrelated accessories or uniforms.
+    Maintain appropriate modesty and coverage.
 
     ${
       group
         ? `
           GROUP PORTRAIT:
 
-          Transform every person in the photograph.
+          Reconstruct a professionally directed group
+          portrait containing the same number of people.
 
-          Preserve the number of people and their
-          relative positions.
+          Preserve individual identities, distinctive
+          features and relative positions.
 
-          Preserve each person's individual facial
-          identity, hairstyle, glasses, facial hair
-          and distinctive characteristics.
+          Every person must be recognizable.
 
-          Do not blend, exchange, duplicate or
-          merge faces.
-
+          Do not merge, duplicate or exchange faces.
           Do not introduce additional people.
 
-          Keep every participant clearly visible
-          with balanced professional lighting.
+          Give each participant balanced lighting
+          and appropriate visual attention.
         `
         : `
-          INDIVIDUAL PORTRAIT:
+          SOLO PORTRAIT:
 
-          Focus on the primary subject.
-          Preserve that person's individuality.
-
-          Use a flattering natural pose and
-          sophisticated professional composition.
+          Focus on the main subject. Create a flattering
+          professional pose that clearly differs from
+          the original selfie composition.
         `
     }
 
-    FINAL QUALITY:
+    FINAL QUALITY REQUIREMENTS:
 
-    Professional composition and polished lighting.
+    Professional art direction.
+    Rich visual detail.
+    Sophisticated material textures.
     Strong personal resemblance.
-    Expressive, richly detailed facial rendering.
-    Elegant background separation.
-    Natural and family-friendly presentation.
-    Correct anatomy appropriate to the art style.
+    Elegant cinematic depth.
+    Believable facial anatomy.
+    Complete scene reconstruction.
 
-    Keep enough space around all subjects
-    for later photo framing.
+    Keep all subjects visible and leave sufficient
+    space for optional souvenir framing.
 
-    Do not include text, captions, watermarks
-    or official award organization logos.
+    No unwanted wardrobe substitutions.
+    No official award organization logos.
+    No generated lettering or watermarks.
 
-    Event names and award titles will be
-    added separately after generation.
+    Event branding is added separately.
+
+    Deliver a genuinely new and visually striking
+    professional portrait.
   `;
 }
 
-// ==================================================
-// MAIN API HANDLER
-// ==================================================
+// ============================================
+// API HANDLER
+// ============================================
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
-
-  res.setHeader(
-    "X-Content-Type-Options",
-    "nosniff"
-  );
+  res.setHeader("X-Content-Type-Options", "nosniff");
 
   const enabled =
     (process.env.BOOTH_ENABLED || "")
-      .trim()
-      .toLowerCase() === "true";
+      .trim().toLowerCase() === "true";
 
   try {
-
-    // PUBLIC EVENT CONFIGURATION
+    // Public event and approved preview images.
 
     if (req.method === "GET") {
       const id = eventId(req.query?.event);
 
+      const [event, previews] = await Promise.all([
+        getEvent(id),
+        getPreviews()
+      ]);
+
       return res.status(200).json({
-        version: "4.2",
+        version: "5.0",
         enabled,
-        event: await getEvent(id),
-        styles: Object.keys(STYLES),
-        backgrounds: Object.keys(BACKGROUNDS),
-        frames: FRAMES
+        event,
+        previews
       });
     }
 
     if (req.method !== "POST") {
       return res.status(405).json({
-        error: "Method not allowed"
+        error: "Method not allowed."
       });
     }
 
     const body = req.body || {};
 
-    // ADMINISTRATOR DASHBOARD
+    // ========================================
+    // ADMIN DASHBOARD
+    // ========================================
 
     if (body.action === "admin") {
       if (!process.env.ADMIN_ACCESS_CODE) {
@@ -724,27 +781,67 @@ module.exports = async function handler(req, res) {
       const id = eventId(body.event);
 
       if (body.operation === "save") {
-        const config = cleanEvent(
-          id,
-          body.config
-        );
-
         await redis([
           "SET",
           "minion-me:event:" + id,
-          JSON.stringify(config)
+          JSON.stringify(
+            cleanEvent(id, body.config)
+          )
+        ]);
+
+      } else if (
+        body.operation === "savePreview"
+      ) {
+        if (!STYLE_NAMES.includes(body.style)) {
+          return res.status(400).json({
+            error: "Invalid preview style."
+          });
+        }
+
+        const image = safeImageData(
+          body.preview, 100000
+        );
+
+        if (!image) {
+          return res.status(400).json({
+            error: "Invalid or oversized preview photograph."
+          });
+        }
+
+        await redis([
+          "SET",
+          previewKey(body.style),
+          image
+        ]);
+
+      } else if (
+        body.operation === "removePreview"
+      ) {
+        if (!STYLE_NAMES.includes(body.style)) {
+          return res.status(400).json({
+            error: "Invalid preview style."
+          });
+        }
+
+        await redis([
+          "DEL",
+          previewKey(body.style)
         ]);
 
       } else if (body.operation !== "status") {
         return res.status(400).json({
-          error: "Invalid admin operation."
+          error: "Invalid administrator operation."
         });
       }
 
-      const used = Number(
-        await redis(["GET", QUOTA_KEY]) || 0
-      );
+      const [usedRaw, event, previews] =
+        await Promise.all([
+          redis(["GET", QUOTA_KEY]),
+          getEvent(id),
+          getPreviews()
+        ]);
 
+      const used = Number(usedRaw || 0);
       const limit = generationLimit();
 
       return res.status(200).json({
@@ -753,16 +850,19 @@ module.exports = async function handler(req, res) {
         model: process.env.IMAGE_MODEL || "",
         used,
         limit,
-        remaining: Math.max(0, limit - used),
-        event: await getEvent(id)
+        remaining: Math.max(0, limit-used),
+        event,
+        previews
       });
     }
 
-    // AI GENERATION
+    // ========================================
+    // GENERATION
+    // ========================================
 
     if (!enabled) {
       return res.status(503).json({
-        error: "The booth is currently offline."
+        error: "The photo studio is currently offline."
       });
     }
 
@@ -772,8 +872,7 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // Preserve the actual working model.
-    // No hardcoded obsolete model names.
+    // KEEP the working image model.
 
     const model =
       (process.env.IMAGE_MODEL || "").trim();
@@ -806,11 +905,9 @@ module.exports = async function handler(req, res) {
 
     if (auth !== "valid") {
       return res.status(403).json({
-        error: "Incorrect booth access code."
+        error: "Incorrect event access code."
       });
     }
-
-    // VALIDATE PHOTO
 
     if (
       typeof body.image !== "string" ||
@@ -818,13 +915,12 @@ module.exports = async function handler(req, res) {
       !/^[A-Za-z0-9+/=]+$/.test(body.image)
     ) {
       return res.status(400).json({
-        error: "Invalid or oversized photo."
+        error: "Invalid or oversized photograph."
       });
     }
 
     const image = Buffer.from(
-      body.image,
-      "base64"
+      body.image, "base64"
     );
 
     if (
@@ -833,22 +929,16 @@ module.exports = async function handler(req, res) {
       image[1] !== 216
     ) {
       return res.status(400).json({
-        error: "A JPEG photo is required."
+        error: "A JPEG photograph is required."
       });
     }
 
-    // ACCEPT ONLY APPROVED PRESETS
-
     const style = choose(
-      body.style,
-      STYLES,
-      "Party Minion"
+      body.style, STYLES, "Party Minion"
     );
 
     const background = choose(
-      body.background,
-      BACKGROUNDS,
-      "Confetti"
+      body.background, BACKGROUNDS, "Studio"
     );
 
     const enhancement = choose(
@@ -867,32 +957,22 @@ module.exports = async function handler(req, res) {
       body.group === true ||
       style === "Best Ensemble Cast";
 
-    // Preserve medium quality as the default.
-    // Ultra mode is explicitly requested.
-
     const quality =
       body.quality === "high"
-        ? "high"
-        : "medium";
+        ? "high" : "medium";
 
-    // RESERVE ONE GENERATION ATTEMPT.
-    // Keep existing cumulative Redis protection.
+    // Reserve exactly one AI generation.
+    // Existing usage is NOT reset.
 
     if (!(await reserveGeneration())) {
       return res.status(429).json({
-        error:
-          "The booth generation limit has been reached."
+        error: "The studio generation limit has been reached."
       });
     }
 
-    console.log("MINION ME 4.2 generation", {
-      model,
-      style,
-      background,
-      enhancement,
-      wardrobe,
-      quality,
-      group
+    console.log("STAR STUDIO 5.0", {
+      model, style, quality, group,
+      background, enhancement, wardrobe
     });
 
     const form = new FormData();
@@ -904,8 +984,11 @@ module.exports = async function handler(req, res) {
       new Blob([image], {
         type: "image/jpeg"
       }),
-      "selfie.jpg"
+      "reference.jpg"
     );
+
+    // Preserve previously working size and n.
+    // Ultra mode explicitly requests high quality.
 
     form.append("size", "1024x1024");
     form.append("quality", quality);
@@ -913,26 +996,23 @@ module.exports = async function handler(req, res) {
 
     form.append(
       "prompt",
-      createPrompt(
+      createPrompt({
         style,
         background,
         enhancement,
         wardrobe,
         group
-      )
+      })
     );
 
     const response = await fetch(
       "https://api.openai.com/v1/images/edits",
       {
         method: "POST",
-
         headers: {
           Authorization: "Bearer " + apiKey
         },
-
         body: form,
-
         signal: AbortSignal.timeout(95000)
       }
     );
@@ -941,25 +1021,23 @@ module.exports = async function handler(req, res) {
       const data = await response.json()
         .catch(() => ({}));
 
-      console.error(
-        "OpenAI status:",
-        response.status
-      );
+      const safeMessage = String(
+        data.error?.message || ""
+      )
+      .replace(
+        /sk-[A-Za-z0-9_-]+/g,
+        "[REDACTED]"
+      )
+      .replace(
+        /[A-Za-z0-9+/=]{80,}/g,
+        "[REDACTED]"
+      )
+      .slice(0,500);
 
-      console.error(
-        "OpenAI error code:",
-        sanitizeLog(data.error?.code)
-      );
-
-      console.error(
-        "OpenAI error parameter:",
-        sanitizeLog(data.error?.param)
-      );
-
-      console.error(
-        "OpenAI error message:",
-        sanitizeLog(data.error?.message)
-      );
+      console.error("OpenAI status:", response.status);
+      console.error("OpenAI code:", data.error?.code);
+      console.error("OpenAI parameter:", data.error?.param);
+      console.error("OpenAI message:", safeMessage);
 
       if (
         quality === "high" &&
@@ -967,73 +1045,73 @@ module.exports = async function handler(req, res) {
         data.error?.param === "quality"
       ) {
         return res.status(502).json({
-          error:
-            "Ultra quality is unavailable for this model. Select Standard quality."
+          error: "Ultra mode is unavailable for this model. Use Standard."
         });
       }
 
       return res.status(502).json({
-        error:
-          "AI generation unavailable. Contact the booth operator."
+        error: "AI generation unavailable. Contact the booth operator."
       });
     }
 
     const data = await response.json();
-
     const output = data.data?.[0]?.b64_json;
 
     if (!output) {
-      throw new Error("No AI image returned");
+      throw new Error("AI returned no photograph");
     }
 
-    const result = Buffer.from(
-      output,
-      "base64"
+    const result = Buffer.from(output, "base64");
+
+    // Reject byte-identical copies of the input.
+    // This does NOT detect subtle visual similarity.
+
+    const inputHash = createHash("sha256")
+      .update(image).digest("hex");
+
+    const outputHash = createHash("sha256")
+      .update(result).digest("hex");
+
+    if (inputHash === outputHash) {
+      return res.status(502).json({
+        error: "The AI returned the original photo without transformation."
+      });
+    }
+
+    const jpeg =
+      result[0] === 255 && result[1] === 216;
+
+    const png = result.subarray(0,8).equals(
+      Buffer.from([137,80,78,71,13,10,26,10])
     );
 
-    const isJPEG =
-      result[0] === 255 &&
-      result[1] === 216;
-
-    const isPNG = result.subarray(0, 8)
-      .equals(
-        Buffer.from([
-          137, 80, 78, 71,
-          13, 10, 26, 10
-        ])
-      );
-
-    if (!isJPEG && !isPNG) {
+    if (!jpeg && !png) {
       throw new Error("Unexpected image format");
     }
 
     res.setHeader(
       "Content-Type",
-      isJPEG ? "image/jpeg" : "image/png"
+      jpeg ? "image/jpeg" : "image/png"
     );
 
-    console.log(
-      "MINION ME 4.2 generation completed"
-    );
+    console.log("STAR STUDIO generation completed");
 
     return res.status(200).send(result);
 
   } catch (error) {
-    console.error("Booth error:", error.name);
+    console.error("Studio error:", error.name);
 
     if (
       error.name === "TimeoutError" ||
       error.name === "AbortError"
     ) {
       return res.status(504).json({
-        error:
-          "The request timed out. Please contact the booth operator."
+        error: "Generation timed out. Contact the booth operator."
       });
     }
 
     return res.status(500).json({
-      error:
-        "The booth could not complete your request."
+      error: "The studio could not complete your request."
     });
   }
 };
