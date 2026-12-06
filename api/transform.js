@@ -1,7 +1,8 @@
 const crypto = require("node:crypto");
 const sharp = require("sharp");
 
-const VERSION = "6.7";
+const VERSION = "6.8";
+const { configuration, authenticate, createDelivery } = require("../lib/delivery");
 const ROOT = "minion-me:";
 const GLOBAL = ROOT + "total-generations";
 const GUARD = ROOT + "guard:global";
@@ -1013,7 +1014,7 @@ local deadline=tonumber(
   redis.call('HGET',job,'queueDeadline') or '0'
 )
 
-if deadline<=t then return {} end
+if deadline<=t or redis.call('HEXISTS',job,'paidStarted')==1 then return {} end
 
 redis.call('ZREM',KEYS[1],job)
 redis.call('ZADD',KEYS[2],t+180,job)
@@ -1021,6 +1022,7 @@ redis.call('ZADD',KEYS[2],t+180,job)
 redis.call(
   'HSET',job,
   'status','processing',
+  'workerVersion','6.8',
   'workerToken',ARGV[3],
   'started',t,
   'leaseUntil',t+180
@@ -1090,6 +1092,7 @@ if target=='success' then
   redis.call(
     'HSET',job,
     'status','success',
+    'paidOutcome','success',
     'completed',t,
     'expires',t+3600,
     'digest',ARGV[5]
@@ -1116,10 +1119,13 @@ elseif target=='failed' then
 
   redis.call('HINCRBY',v[8],'failed',1)
 
+  if state=='processing' and (redis.call('HEXISTS',job,'paidStarted')==1 or redis.call('HGET',job,'workerVersion')~='6.8') then
+    redis.call('HSET',job,'paidOutcome','uncertain')
+  end
   if not qa then
     redis.call('HINCRBY',v[8],'restored',1)
 
-    if redis.call('GET',v[7])==job then
+    if redis.call('GET',v[7])==job and redis.call('HGET',job,'paidOutcome')~='uncertain' then
       redis.call('DEL',v[7])
     end
   end
@@ -1151,6 +1157,39 @@ async function finish(job,target,token="",output=null,error=""){
   ]);
 }
 
+// Only a positively identified 6.8 pre-paid claim can be reclaimed. Legacy
+// processing records have no paid marker and therefore remain ambiguous.
+const REQUEUE_SAFE=`
+local job=KEYS[1]
+if redis.call('HGET',job,'status')~='processing' then return 0 end
+if redis.call('HGET',job,'workerVersion')~='6.8' then return 0 end
+if redis.call('HEXISTS',job,'paidStarted')==1 then return 0 end
+local t=tonumber(ARGV[1])
+if tonumber(redis.call('HGET',job,'leaseUntil') or '0')>t then return 0 end
+if tonumber(redis.call('HGET',job,'queueDeadline') or '0')<=t then return 0 end
+if redis.call('EXISTS',job..':input')==0 then return 0 end
+local q=redis.call('HGET',job,'queueKey')
+local a=redis.call('HGET',job,'activeKey')
+redis.call('ZREM',a,job)
+redis.call('ZADD',q,redis.call('HGET',job,'created'),job)
+redis.call('HSET',job,'status','queued','recoveredAt',t)
+redis.call('HDEL',job,'workerToken','leaseUntil')
+return 1
+`;
+const BEGIN_PAID=`
+for i=2,3 do
+  local raw=redis.call('GET',KEYS[i])
+  local config=raw and cjson.decode(raw) or {}
+  if config.paused==true or (config.revision or '')~=ARGV[i+1] then return 0 end
+end
+if redis.call('HGET',KEYS[1],'status')~='processing' then return 0 end
+if redis.call('HGET',KEYS[1],'workerToken')~=ARGV[1] then return 0 end
+if tonumber(redis.call('HGET',KEYS[1],'leaseUntil') or '0')<=tonumber(ARGV[2]) then return 0 end
+if redis.call('HEXISTS',KEYS[1],'paidStarted')==1 then return 0 end
+redis.call('HSET',KEYS[1],'paidStarted',ARGV[2],'paidOutcome','uncertain')
+return 1
+`;
+
 async function reconcile(e){
   const [queued,active]=await Promise.all([
     redis([
@@ -1170,10 +1209,15 @@ async function reconcile(e){
   for(let i=0;i<jobs.length;i+=8){
     await Promise.all(
       jobs.slice(i,i+8).map(async job=>{
+        if(await redis(["EVAL",REQUEUE_SAFE,"1",job,String(now())])===1){
+          await delivery.event("safe_requeue",{requestId:job.split(":").pop()});
+          return;
+        }
         const status=await finish(
           job,"timeout","",null,
-          "The generation expired before completion."
+          "Request expired. Any uncertain paid generation will not be retried automatically."
         );
+        await delivery.event("reconciled",{requestId:job.split(":").pop(),state:status});
 
         if(status==="missing"){
           await Promise.all([
@@ -1190,50 +1234,19 @@ async function reconcile(e){
 // QSTASH — EXISTING WATCHDOG COMPATIBLE
 // ========================================
 
-function workerConfigured(){
-  return !!(
-    process.env.QSTASH_TOKEN &&
-    process.env.WORKER_SECRET &&
-    process.env.APP_BASE_URL
-  );
-}
-
-async function kick(){
-  try{
-    if(!workerConfigured())return false;
-
-    const base=new URL(process.env.APP_BASE_URL);
-
-    if(base.protocol!=="https:")
-      throw new Error("HTTPS required");
-
-    const target=new URL("/api/transform",base);
-    target.searchParams.set("action","worker");
-
-    const res=await fetch(
-      "https://qstash.upstash.io/v2/publish/"+target.href,
-      {
-        method:"POST",
-        headers:{
-          Authorization:"Bearer "+process.env.QSTASH_TOKEN,
-          "Content-Type":"application/json",
-          "Upstash-Forward-Authorization":
-            "Bearer "+process.env.WORKER_SECRET,
-          "Upstash-Retries":"2"
-        },
-        body:JSON.stringify({version:VERSION}),
-        signal:AbortSignal.timeout(8000)
-      }
-    );
-
-    return res.ok;
-  }catch(error){
-    safeLog(error);
-    return false;
-  }
-}
+function workerConfigured(){ return configuration().ready; }
+const delivery = createDelivery(redis, ROOT+"q68:delivery:"+EVENT);
+async function kick(){ return (await delivery.publish("worker")).ok; }
 
 async function dispatch(){
+  const lock=ROOT+"q68:dispatch-lock:"+EVENT;
+  const token=uuid();
+  if(await redis(["SET",lock,token,"NX","EX","30"])!=="OK")
+    return {published:0,locked:true};
+  try { return await dispatchUnlocked(); }
+  finally { await redis(["EVAL",`if redis.call('GET',KEYS[1])==ARGV[1] then return redis.call('DEL',KEYS[1]) end return 0`,"1",lock,token]); }
+}
+async function dispatchUnlocked(){
   const [e,g]=await Promise.all([getEvent(),getGuard()]);
 
   await reconcile(e);
@@ -1264,7 +1277,7 @@ async function dispatch(){
 // IMAGE WORKER — NO PAID AUTOMATIC RETRY
 // ========================================
 
-async function runWorker(){
+async function runWorker(context={}){
   const [e,g]=await Promise.all([getEvent(),getGuard()]);
 
   if(!enabled()||e.paused||g.paused)
@@ -1282,8 +1295,10 @@ async function runWorker(){
 
   const [job,token]=claim;
   let terminal="unknown";
+  const requestId=job.split(":").pop();
 
   try{
+    await delivery.event("claimed",{requestId,wakeId:context.wakeId});
     const [raw,input]=await Promise.all([
       redis(["HGETALL",job]),
       redis(["GET",job+":input"])
@@ -1347,6 +1362,11 @@ async function runWorker(){
     form.append("quality","medium");
     form.append("n","1");
 
+    // Persist the irreversible boundary BEFORE sending bytes to the paid provider.
+    // A timeout saving this marker is treated conservatively: never send/retry.
+    if(await redis(["EVAL",BEGIN_PAID,"3",job,eventKey(),GUARD,token,String(now()),e.revision,g.revision])!==1)
+      return {claimed:true,state:"not_owner"};
+    await delivery.event("paid_started",{requestId,wakeId:context.wakeId});
     const started=Date.now();
 
     const res=await fetch(
@@ -1447,6 +1467,7 @@ async function runWorker(){
     return {claimed:true,state:terminal};
 
   }finally{
+    try{ await delivery.event("job_finished",{requestId,state:terminal,wakeId:context.wakeId}); }catch{}
     try{
       if(Number(await redis([
         "ZCARD",queueKey(e)
@@ -2200,24 +2221,9 @@ module.exports=async function handler(req,res){
   try{
     const action=String(req.query?.action||"");
 
-    // Worker and watchdog authentication.
-    if(["worker","dispatch"].includes(action)){
-      if(req.method!=="POST")
-        return fail(405,"Method not allowed");
-
-      const secret=process.env.WORKER_SECRET;
-
-      if(!secret||!equal(
-        req.headers.authorization,"Bearer "+secret
-      ))return fail(403,"Worker not authorized");
-
-      const result=action==="worker"
-        ?await runWorker():await dispatch();
-
-      return res.status(200).json({
-        version:VERSION,...result
-      });
-    }
+    // Legacy action URLs remain usable by existing bearer-authenticated watchdogs.
+    if(["worker","dispatch"].includes(action))
+      return deliveryHandler(req,res,action,true);
 
     if(req.method==="GET"){
       if(req.query?.event&&req.query.event!==EVENT)
@@ -2449,6 +2455,11 @@ module.exports=async function handler(req,res){
 
         await redis(["DEL",previewKey(body.style)]);
 
+      }else if(body.operation==="connectivityProbe"){
+        const probe=await delivery.probe();
+        return res.status(200).json({version:VERSION,probe,reliability:await delivery.diagnostics()});
+      }else if(body.operation==="deliveryStatus"){
+        return res.status(200).json({version:VERSION,reliability:await delivery.diagnostics()});
       }else if(body.operation==="dispatch"){
         const result=await dispatch();
         notice="Worker messages published: "+result.published;
@@ -2513,6 +2524,7 @@ module.exports=async function handler(req,res){
         version:VERSION,
         enabled:enabled()&&!e.paused&&!g.paused,
         workerConfigured:workerConfigured(),
+        reliability:await delivery.diagnostics(),
         model:process.env.IMAGE_MODEL||"gpt-image-2",
         event:e,guard:g,previews:examples,
         ...stats,
@@ -2589,6 +2601,7 @@ module.exports=async function handler(req,res){
       );
     }
 
+    await delivery.event("admitted",{requestId:body.requestId,state:result[0]});
     const scheduled=await kick();
 
     const status=await jobStatus(e,actor,body.requestId);
@@ -2610,3 +2623,34 @@ module.exports=async function handler(req,res){
     );
   }
 };
+
+
+async function deliveryHandler(req,res,kind,legacy=false){
+  res.setHeader("Cache-Control","no-store, private");
+  if(req.method!=="POST")return res.status(405).json({error:"POST required"});
+  let body;
+  try{
+    body=await authenticate(req,legacy?"/api/transform?action="+kind:"/api/"+kind,legacy);
+  }catch{
+    await delivery.event("authentication_failed",{kind,code:"signature_or_secret"}).catch(()=>{});
+    return res.status(403).json({error:"Delivery authentication failed"});
+  }
+  try{
+    if(kind==="delivery"){
+      // Failure callbacks contain full upstream headers/body: never store or return them.
+      await delivery.event("delivery_failed",{
+        messageId:body.sourceMessageId,status:Number(body.status)||0,code:"qstash_delivery_exhausted"
+      });
+      return res.status(200).json({received:true});
+    }
+    const result=await delivery.receive(kind,body,kind==="worker"?()=>runWorker({wakeId:body.wakeId}):dispatch);
+    return res.status(200).json({version:VERSION,...result});
+  }catch(error){
+    safeLog(error);
+    await delivery.event("execution_failed",{kind,code:"internal_error"}).catch(()=>{});
+    return res.status(503).json({error:"Delivery could not complete safely"});
+  }
+}
+module.exports.deliveryHandler=deliveryHandler;
+// Local tests exercise the real Lua and worker implementation, never a paid HTTP endpoint.
+module.exports.testing={ENQUEUE,CLAIM,FINISH,REQUEUE_SAFE,BEGIN_PAID,loadQA,runWorker,dispatch,reconcile,delivery,cleanEvent,cleanGuard,normalizeImage};

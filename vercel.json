@@ -2,6 +2,15 @@
   "functions": {
     "api/transform.js": {
       "maxDuration": 120
+    },
+    "api/worker.js": {
+      "maxDuration": 120
+    },
+    "api/dispatch.js": {
+      "maxDuration": 60
+    },
+    "api/delivery.js": {
+      "maxDuration": 30
     }
   }
 }
