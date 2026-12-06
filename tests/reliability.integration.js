@@ -5,10 +5,11 @@ const os=require('node:os');const path=require('node:path');const http=require('
 const {spawn}=require('node:child_process');const crypto=require('node:crypto');
 const {createClient}=require('redis');const sharp=require('sharp');
 // Every setting is replaced before importing the application. Never use a user's .env.
-Object.assign(process.env,{PUBLIC_EVENT_ID:'integration',APP_BASE_URL:'https://studio.example',UPSTASH_REDIS_REST_URL:'https://redis.invalid',UPSTASH_REDIS_REST_TOKEN:'test-redis',QSTASH_TOKEN:'test-qstash',QSTASH_CURRENT_SIGNING_KEY:'current',QSTASH_NEXT_SIGNING_KEY:'next',WORKER_SECRET:'test-worker',OPENAI_API_KEY:'test-only-not-real',DEVICE_SIGNING_SECRET:'test-cookie',ADMIN_ACCESS_CODE:'test-admin',MAX_GENERATIONS:'10000',BOOTH_ENABLED:'true'});
+Object.assign(process.env,{PUBLIC_EVENT_ID:'integration',APP_BASE_URL:'https://studio.example',UPSTASH_REDIS_REST_URL:'https://redis.invalid',UPSTASH_REDIS_REST_TOKEN:'test-redis',QSTASH_TOKEN:'test-qstash',QSTASH_CURRENT_SIGNING_KEY:'current',QSTASH_NEXT_SIGNING_KEY:'next',WORKER_SECRET:'test-worker',OPENAI_API_KEY:'test-only-not-real',DEVICE_SIGNING_SECRET:'test-cookie',ADMIN_ACCESS_CODE:'test-admin',MAX_GENERATIONS:'10000',BOOTH_ENABLED:'true',EXECUTION_MODE:'qstash'});
 delete process.env.QSTASH_URL;delete process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
 const studio=require('../api/transform');const T=studio.testing;
 const originalFetch=global.fetch;
+let inflight=0,maxInflight=0;
 let client,server,child,temp,base,original,generated,paid=0,published=[],publishStatus=200,paidMode='success';
 const e=T.cleanEvent(),root='minion-me:',scope='integration';
 const jobPrefix=root+'q66:job:'+scope+':';
@@ -47,6 +48,7 @@ before(async()=>{
      paid++;assert.equal(options.body.get('quality'),'medium');assert.equal(options.body.get('n'),'1');
      if(paidMode==='timeout')throw new DOMException('Simulated timeout','TimeoutError');
      if(paidMode==='model404')return new Response(JSON.stringify({error:{code:'model_not_found',message:'secret-sk-should-never-be-stored'}}),{status:404,headers:{'x-request-id':'req_abc123'}});
+     inflight++;maxInflight=Math.max(maxInflight,inflight);await new Promise(r=>setTimeout(r,8));inflight--;
      return new Response(JSON.stringify({data:[{b64_json:generated.toString('base64')}]}));
    }
    throw Error('NETWORK BLOCKED: unexpected destination');
@@ -186,4 +188,44 @@ test('successful provider call is recorded without stored credentials',async()=>
  const j=await seed('model-ok');await deliver('worker',{kind:'work',wakeId:crypto.randomUUID()});
  assert.equal(await redis('HGET',j.job,'status'),'success');
  assert.equal(await redis('HGET',root+'q68:delivery:'+scope+':openai','outcome'),'ok');
+});
+
+const guestPost=(cookie,id)=>originalFetch(base+'/api/transform',{method:'POST',headers:{cookie,'content-type':'application/json'},body:JSON.stringify({action:'generate',requestId:id,style:'3D Cartoon',consent:true,image:original.toString('base64')})});
+test('direct mode: guest admission runs the worker in-process with no QStash call and recovers the image',async()=>{
+ process.env.EXECUTION_MODE='direct';const publishedBefore=published.length,before=paid;
+ try{
+  const init=await originalFetch(base+'/api/transform');const cookie=init.headers.get('set-cookie').split(';')[0];const id=crypto.randomUUID();
+  const r=await guestPost(cookie,id);assert.equal(r.status,202,await r.text());
+  await studio.idle();
+  const status=await(await originalFetch(base+'/api/transform?action=job&requestId='+id,{headers:{cookie}})).json();
+  assert.equal(status.state,'success');assert.equal(paid-before,1);assert.equal(published.length,publishedBefore,'no QStash publish in direct mode');
+  const rec=await originalFetch(base+'/api/transform?action=recover&requestId='+id,{headers:{cookie}});assert.equal(rec.status,200);assert.equal(rec.headers.get('content-type'),'image/jpeg');
+  // Duplicate submission of the same request must not create a second paid call.
+  const again=await guestPost(cookie,id);await studio.idle();assert.equal(paid-before,1);assert.ok([200,202].includes(again.status));
+ }finally{process.env.EXECUTION_MODE='qstash';}
+});
+test('direct mode: 60 queued guests drain with bounded concurrency, no duplicate paid calls, exact accounting',async()=>{
+ process.env.EXECUTION_MODE='direct';maxInflight=0;const before=paid;
+ try{
+  const fixtures=[];for(let i=0;i<60;i++)fixtures.push(await seed('direct-load-'+i));
+  for(let round=0;round<20&&Number(await redis('ZCARD',root+'q66:queue:'+scope))>0;round++){await T.dispatch();await studio.idle();}
+  assert.equal(paid-before,60);
+  assert.ok(maxInflight<=20,'concurrency cap respected, saw '+maxInflight);
+  assert.equal(Number(await redis('ZCARD',root+'q66:queue:'+scope)),0);assert.equal(Number(await redis('ZCARD',root+'q66:active:'+scope)),0);
+  for(const j of fixtures)assert.equal(await redis('HGET',j.job,'status'),'success');
+  // Extra wakes after everything is done must not repeat any paid request.
+  const done=paid;await T.dispatch();await studio.idle();assert.equal(paid,done);
+ }finally{process.env.EXECUTION_MODE='qstash';}
+});
+test('direct mode: a guest status poll wakes a job whose earlier publish failed (replaces the watchdog)',async()=>{
+ const init=await originalFetch(base+'/api/transform');const cookie=init.headers.get('set-cookie').split(';')[0];const id=crypto.randomUUID();
+ publishStatus=401;const before=paid;
+ try{const r=await guestPost(cookie,id);assert.equal(r.status,202);}finally{publishStatus=200;}
+ assert.equal(paid,before,'publish failure leaves the job queued, unpaid');
+ process.env.EXECUTION_MODE='direct';
+ try{
+  const status=await(await originalFetch(base+'/api/transform?action=job&requestId='+id,{headers:{cookie}})).json();await studio.idle();
+  const final=await(await originalFetch(base+'/api/transform?action=job&requestId='+id,{headers:{cookie}})).json();
+  assert.ok(['queued','processing','success'].includes(status.state));assert.equal(final.state,'success');assert.equal(paid-before,1);
+ }finally{process.env.EXECUTION_MODE='qstash';}
 });

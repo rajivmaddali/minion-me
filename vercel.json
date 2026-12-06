@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/transform.js": {
-      "maxDuration": 120
+      "maxDuration": 300
     },
     "api/worker.js": {
       "maxDuration": 120

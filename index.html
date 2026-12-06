@@ -2939,7 +2939,8 @@ function showDelivery(data){
   const c=data.configuration,s=data.state,p=data.probe;
   const when=v=>v?new Date(Number(v)*1000).toLocaleString():"Not observed";
   $("deliveryState").textContent=[
-    "Configuration: "+(c.ready?"Ready (delivery still needs verification)":c.missing.join(", ")),
+    "Execution mode: "+(c.mode==="direct"?"Direct (no QStash; worker runs inside the studio function)":"QStash"),
+    "Configuration: "+(c.ready?(c.mode==="direct"?"Ready":"Ready (delivery still needs verification)"):c.missing.join(", ")),
     "Destination: "+(c.destination||"Invalid"),
     "Last publish: "+when(s.lastPublish)+" · "+(s.lastPublishOK==="1"?"Accepted":s.lastPublishCode||"Not observed"),
     "Last message ID: "+(s.lastMessageId||"—"),
