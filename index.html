@@ -2,30 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0b0d">
 <meta name="referrer" content="no-referrer">
-<title>STAR STUDIO 6.1 | Character Experience</title>
+<title>STAR STUDIO 6.1 | Character Studio</title>
 
 <style>
-:root {
-  color-scheme: dark;
+:root{
+  color-scheme:dark;
   --bg:#0b0b0d;
-  --panel:#171719;
-  --field:#222226;
+  --panel:#161619;
+  --field:#222225;
   --gold:#d9b879;
-  --ink:#f6f1e8;
+  --ink:#f8f5ef;
   --muted:#aaa7ad;
-  --line:#363439;
-  --green:#8dccaa;
-  --red:#ee9696;
+  --border:#353539;
+  --green:#80c79d;
+  --red:#ef858a;
 }
 
-* {box-sizing:border-box}
-[hidden] {display:none!important}
+*{box-sizing:border-box}
 
-body {
+body{
   margin:0;
   background:var(--bg);
   color:var(--ink);
@@ -33,70 +31,70 @@ body {
     "Segoe UI",Arial,sans-serif;
 }
 
-main {
-  max-width:740px;
+main{
+  max-width:760px;
   margin:auto;
-  padding:20px 16px 40px;
+  padding:22px 16px 40px;
 }
 
-main.adminMode {max-width:1100px}
+main.adminMode{max-width:1100px}
 
-header {
+header{
   text-align:center;
-  padding:14px 0 20px;
+  padding:18px 0 24px;
 }
 
-h1 {
+h1{
   font-family:Georgia,serif;
-  font-size:clamp(32px,8vw,52px);
   font-weight:400;
-  letter-spacing:5px;
   color:var(--gold);
+  font-size:clamp(32px,7vw,56px);
+  letter-spacing:4px;
   margin:12px 0;
 }
 
-h2 {font-size:21px;margin:8px 0 14px}
-h3 {font-size:15px;margin:10px 0}
-p {line-height:1.55}
+h2{font-size:21px;margin:0 0 14px}
+h3{font-size:16px;margin:10px 0}
+p{line-height:1.6}
 
-.eyebrow {
+.eyebrow{
+  color:var(--gold);
   font-size:10px;
   font-weight:700;
-  letter-spacing:2px;
-  color:var(--gold);
+  letter-spacing:2.5px;
 }
 
-.hero {
-  font:25px Georgia,serif;
+.hero{
+  font:26px Georgia,serif;
   margin:20px 0 8px;
 }
 
-.muted {
-  font-size:12px;
+.muted{
   color:var(--muted);
+  font-size:12px;
   line-height:1.6;
 }
 
-.good {color:var(--green)}
-.bad {color:var(--red)}
-.gold {color:var(--gold)}
-
-.panel,details {
-  padding:16px;
-  margin:14px 0;
+.panel,details{
   background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:15px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  margin:16px 0;
 }
 
-summary {
+summary{
   cursor:pointer;
   color:var(--gold);
   font-size:14px;
   font-weight:700;
 }
 
-button,.download {
+details[open] summary{
+  margin-bottom:16px;
+}
+
+button,.download{
   display:block;
   width:100%;
   padding:14px 12px;
@@ -104,511 +102,715 @@ button,.download {
   border:0;
   border-radius:10px;
   background:var(--gold);
-  color:#18130c;
+  color:#16120c;
   font:inherit;
   font-weight:700;
-  cursor:pointer;
   text-align:center;
   text-decoration:none;
+  cursor:pointer;
 }
 
-button.secondary {
+button.secondary{
   background:transparent;
   color:var(--ink);
-  border:1px solid var(--line);
+  border:1px solid var(--border);
 }
 
-button.danger {
-  background:#792e39;
-  color:white;
-}
-
-button.textButton {
+button.textButton{
   background:transparent;
   color:var(--gold);
 }
 
-button:disabled {
-  opacity:.4;
-  cursor:not-allowed;
+button.danger{
+  background:#762e38;
+  color:#fff;
 }
 
-label.field {
+button:disabled{
+  opacity:.4;
+  cursor:default;
+}
+
+label.field{
   display:block;
   font-size:12px;
   font-weight:700;
   margin:14px 0 7px;
 }
 
-input:not([type=checkbox]),select {
+input:not([type=checkbox]),select{
   width:100%;
   padding:13px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--field);
+  color:var(--ink);
   font:inherit;
   font-size:16px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  color:var(--ink);
-  background:var(--field);
 }
 
-.check {
+input[type=file]{
+  font-size:12px;
+}
+
+.check{
   display:flex;
-  gap:9px;
+  gap:10px;
   align-items:flex-start;
-  font-size:13px;
+  margin:12px 0;
   color:var(--muted);
-  margin:13px 0;
+  font-size:13px;
 }
 
-.check input {
+.check input{
   width:18px;
   height:18px;
-  flex:none;
+  flex-shrink:0;
   margin:0;
   accent-color:var(--gold);
 }
 
-.two,.three {
+.two{
   display:grid;
+  grid-template-columns:1fr 1fr;
   gap:10px;
-  grid-template-columns:repeat(2,minmax(0,1fr));
 }
 
-.three {
-  grid-template-columns:repeat(3,minmax(0,1fr));
-}
-
-.metrics {
+.tabs{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:9px;
-  margin:14px 0;
+  grid-template-columns:1fr 1fr;
+  gap:5px;
+  padding:5px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--panel);
 }
 
-.metric {
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:#101012;
-  padding:13px 10px;
-  text-align:center;
-  font-size:11px;
+.tabs button{
+  margin:0;
+  padding:12px 5px;
+  font-size:12px;
+  background:transparent;
   color:var(--muted);
 }
 
-.metric strong {
-  display:block;
-  color:var(--gold);
-  font-size:25px;
-  margin-bottom:5px;
+.tabs button.active{
+  background:var(--gold);
+  color:#17130d;
 }
 
-.creditPanel {
-  border:1px solid #655337;
-  border-radius:15px;
-  padding:16px;
-  margin:12px 0 24px;
-  background:linear-gradient(130deg,#221d15,#151517);
-}
-
-.creditCount {
-  color:var(--gold);
-  font:36px Georgia,serif;
-  margin:5px 0;
-}
-
-.styleGrid {
+.styleGrid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:11px;
-  margin:14px 0;
+  gap:10px;
+  margin-top:12px;
 }
 
-.styleCard {
+.styleCard{
   background:var(--panel);
-  color:var(--ink);
-  border:1px solid var(--line);
-  padding:0;
-  margin:0;
-  overflow:hidden;
+  border:1px solid var(--border);
   border-radius:12px;
+  overflow:hidden;
+  margin:0;
+  padding:0;
+  color:var(--ink);
 }
 
-.styleCard.selected {
+.styleCard.selected{
   border-color:var(--gold);
   box-shadow:0 0 0 1px var(--gold);
 }
 
-.cardMedia {
-  display:grid;
-  place-items:center;
+.cardMedia{
+  display:block;
   aspect-ratio:4/3;
   overflow:hidden;
   background:radial-gradient(
-    ellipse,#65503270,#151518 80%
+    ellipse at center,
+    #69542e80,
+    #151519 75%
   );
 }
 
-.cardMedia img {
+.cardMedia img{
   width:100%;
   height:100%;
   object-fit:cover;
-}
-
-.placeholder {
-  text-align:center;
-  color:var(--gold);
-  font:30px Georgia,serif;
-}
-
-.cardLabel {
   display:block;
-  padding:11px 7px;
+}
+
+.placeholder{
+  height:100%;
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:30px;
+}
+
+.cardLabel{
+  display:block;
+  padding:12px 6px;
   font-size:12px;
 }
 
-.cameraStage {
-  min-height:230px;
-  position:relative;
+.passPanel{
+  border:1px solid #635236;
+  border-radius:14px;
+  background:linear-gradient(
+    140deg,#201c16,#141416
+  );
+  padding:17px;
+  margin:12px 0 24px;
+}
+
+.passNumber{
+  color:var(--gold);
+  font-size:36px;
+  font-family:Georgia,serif;
+}
+
+.passBars{
+  display:flex;
+  gap:5px;
+  margin-top:10px;
+}
+
+.passBars span{
+  height:5px;
+  flex:1;
+  border-radius:4px;
+  background:#45413a;
+}
+
+.passBars span.available{
+  background:var(--gold);
+}
+
+.section{margin:25px 0}
+
+.cameraStage{
+  min-height:240px;
   display:grid;
   place-items:center;
+  position:relative;
   overflow:hidden;
   background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:15px;
+  border:1px solid var(--border);
+  border-radius:16px;
 }
 
-.cameraStage video,.cameraStage img {
-  display:block;
+.cameraStage video,
+.cameraStage img{
   width:100%;
-  max-height:580px;
+  max-height:560px;
   object-fit:contain;
+  display:block;
 }
 
-#camera {transform:scaleX(-1)}
+#camera{transform:scaleX(-1)}
 
-.cameraPlaceholder {
-  padding:35px 15px;
+.cameraPlaceholder{
+  padding:30px 16px;
   text-align:center;
 }
 
-#countdown {
+#countdown{
   position:absolute;
   inset:0;
   display:grid;
   place-items:center;
   background:#0009;
-  color:white;
-  font-size:90px;
+  color:#fff;
+  font-size:100px;
   font-weight:800;
 }
 
-.resultImage {
-  display:block;
+.resultImage{
   width:100%;
+  display:block;
   max-height:760px;
   object-fit:contain;
-  background:#101012;
-  border:1px solid var(--line);
+  border:1px solid var(--border);
   border-radius:14px;
+  background:var(--panel);
 }
 
-.adminImage {
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:14px 0;
+}
+
+.metric{
+  padding:14px 5px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--panel);
+  text-align:center;
+  font-size:11px;
+}
+
+.metric strong{
   display:block;
-  width:100%;
-  max-height:230px;
-  object-fit:contain;
-  margin:10px 0;
+  color:var(--gold);
+  font-size:23px;
+  margin-bottom:5px;
+  overflow-wrap:anywhere;
 }
 
-#logo {
-  display:block;
-  max-width:160px;
-  max-height:80px;
-  margin:10px auto;
-  object-fit:contain;
-}
-
-.gallery,.qaResults,.passGrid {
+.gallery,.qaResults,.passGrid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px;
 }
 
-.galleryItem,.testCard,.passCard {
-  padding:10px;
-  border:1px solid var(--line);
-  border-radius:12px;
+.galleryItem,.testCard,.ticket{
   background:var(--panel);
-  min-width:0;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  overflow:hidden;
 }
 
-.galleryItem img {
+.galleryItem img{
   width:100%;
   height:160px;
   object-fit:contain;
 }
 
-.qaPair {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
-}
-
-.qaPair img {
+.adminImage{
   width:100%;
-  aspect-ratio:1;
+  max-height:240px;
   object-fit:contain;
-  background:#080809;
-  border-radius:8px;
+  margin:12px 0;
 }
 
-.passCard {
-  text-align:center;
-  overflow-wrap:anywhere;
-}
-
-.passCard canvas {
-  max-width:100%;
-  height:auto;
-  background:white;
-}
-
-.choices {
+.qaChoices{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:0 12px;
 }
 
-pre {
+.qaPair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.qaPair img{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:contain;
+  background:#090909;
+  border-radius:8px;
+}
+
+.securityRow{
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.ticket img{
+  width:100%;
+  max-width:240px;
+  display:block;
+  margin:auto;
+  background:#fff;
+  padding:8px;
+}
+
+.ticket a{
+  display:block;
+  font-size:11px;
+  overflow-wrap:anywhere;
+  margin:10px 0;
+}
+
+.good{color:var(--green)}
+.warn{color:var(--gold)}
+.bad{color:var(--red)}
+
+pre{
   font-size:11px;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
-  color:var(--muted);
+  background:#101012;
+  padding:10px;
+  border-radius:8px;
 }
 
-progress {
-  width:100%;
-  accent-color:var(--gold);
-}
-
-.status {
+#status,#adminStatus,#qaStatus,#securityStatus{
   color:var(--gold);
   font-size:13px;
   line-height:1.6;
   overflow-wrap:anywhere;
 }
 
-#loadingScreen {
+progress{
+  width:100%;
+  height:10px;
+  accent-color:var(--gold);
+}
+
+#logo{
+  display:block;
+  max-width:170px;
+  max-height:85px;
+  object-fit:contain;
+  margin:10px auto;
+}
+
+#loadingScreen{
   position:fixed;
   inset:0;
   z-index:100;
   display:flex;
-  flex-direction:column;
   align-items:center;
   justify-content:center;
+  flex-direction:column;
+  background:#0b0b0df5;
   text-align:center;
-  padding:24px;
-  background:#0b0b0df7;
+  padding:25px;
 }
 
-.orbit {
-  width:85px;
-  height:85px;
+.orbit{
+  width:90px;
+  height:90px;
   border:2px solid #d9b87930;
   border-top-color:var(--gold);
   border-radius:50%;
-  animation:spin 1.3s linear infinite;
+  animation:spin 1.4s linear infinite;
   margin-bottom:25px;
 }
 
-@keyframes spin {
-  to {transform:rotate(360deg)}
+@keyframes spin{
+  to{transform:rotate(360deg)}
 }
 
-footer {
-  margin-top:25px;
+footer{
   text-align:center;
   font-size:11px;
   color:var(--muted);
-  line-height:1.7;
+  line-height:1.6;
+  margin-top:25px;
 }
 
-a {color:var(--gold)}
-#printArea,#passPrint {display:none}
+a{color:var(--gold)}
 
-@media(min-width:650px) {
-  .styleGrid {grid-template-columns:repeat(4,minmax(0,1fr))}
-  .metrics {grid-template-columns:repeat(4,minmax(0,1fr))}
-  .choices {grid-template-columns:repeat(3,minmax(0,1fr))}
-  .passGrid {grid-template-columns:repeat(3,minmax(0,1fr))}
+[hidden]{display:none!important}
+
+#printArea{display:none}
+
+@media(min-width:640px){
+  .styleGrid{
+    grid-template-columns:repeat(3,minmax(0,1fr))
+  }
+
+  .qaChoices{
+    grid-template-columns:repeat(3,minmax(0,1fr))
+  }
 }
 
-@media(max-width:540px) {
-  .qaResults {grid-template-columns:1fr}
+@media(max-width:550px){
+  .qaResults,.passGrid{
+    grid-template-columns:1fr
+  }
 }
 
-@media print {
-  body {margin:0;background:white!important;color:black}
-  main,#loadingScreen {display:none!important}
-  body[data-print="photo"] #printArea {
-    display:block!important;
+@media print{
+  body{
+    background:#fff!important;
+    margin:0
   }
-  body[data-print="passes"] #passPrint {
-    display:block!important;
+
+  main,#loadingScreen{
+    display:none!important
   }
-  #printImage {width:100%;display:block}
-  #passPrint .passGrid {
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:12px;
+
+  #printArea{
+    display:block!important
   }
-  #passPrint .passCard {
-    background:white;
-    color:black;
-    border:1px solid #aaa;
-    break-inside:avoid;
-    padding:12px;
+
+  #printImage{
+    width:100%;
+    display:block
   }
-  #passPrint canvas {
-    width:48mm;
-    height:48mm;
-  }
-  @page {margin:0}
+
+  @page{margin:0}
 }
 </style>
+
 <style id="printPageStyle"></style>
 </head>
 
 <body>
+
 <main id="main">
 
-<!-- GUEST STUDIO -->
+<!-- =================================
+     GUEST STUDIO
+================================== -->
 
 <section id="guest">
 
 <header>
   <img id="logo" alt="Event logo" hidden>
-  <div class="eyebrow">THE CHARACTER EXPERIENCE</div>
+  <div class="eyebrow">
+    PREMIUM CHARACTER EXPERIENCE
+  </div>
   <h1>STAR STUDIO</h1>
-  <div id="eventName" class="muted">STAR STUDIO</div>
-  <p class="hero">One selfie. A whole new character.</p>
+  <div id="eventName" class="muted">
+    STAR STUDIO
+  </div>
+  <p class="hero">
+    Become your favorite character.
+  </p>
+  <p class="muted">
+    One selfie. Extraordinary transformations.
+  </p>
 </header>
 
-<div class="creditPanel">
-  <div class="eyebrow">YOUR GUEST PASS</div>
-  <div class="creditCount" id="credits">—</div>
-  <p id="passInfo" class="muted">
-    Checking your guest pass.
-  </p>
+<section class="passPanel">
+  <div class="eyebrow">
+    YOUR CHARACTER PASS
+  </div>
 
-  <button id="redeem" hidden>
-    Activate my QR pass
-  </button>
+  <div id="creditCount" class="passNumber">
+    —
+  </div>
 
-  <button id="refreshPass" class="secondary">
-    Refresh pass status
-  </button>
-</div>
+  <div id="passInfo" class="muted">
+    Checking your guest pass...
+  </div>
+
+  <div id="creditBars" class="passBars"></div>
+
+  <div id="redeemPanel">
+    <label class="field" for="passInput">
+      Enter your unique guest pass
+    </label>
+
+    <input
+      id="passInput"
+      type="text"
+      maxlength="32"
+      autocomplete="off"
+      placeholder="Guest pass code">
+
+    <button id="redeemButton">
+      Activate guest pass
+    </button>
+
+    <p class="muted">
+      Scan your individual event QR pass,
+      or enter the code provided by the organizer.
+    </p>
+  </div>
+</section>
 
 <div id="captureScreen">
 
+<section class="section">
   <h2>Choose your character</h2>
-  <div id="styles" class="styleGrid"></div>
-  <p id="selected" class="muted"></p>
 
+  <div class="tabs" id="collections">
+    <button data-category="minions">
+      Minion Universe
+    </button>
+
+    <button data-category="other">
+      Character Studio
+    </button>
+  </div>
+
+  <div id="styleCards" class="styleGrid"></div>
+
+  <p id="selectedStyle" class="muted"></p>
+</section>
+
+<section class="section">
   <h2>Capture your selfie</h2>
 
   <div class="cameraStage">
+
     <div id="welcome" class="cameraPlaceholder">
-      <svg width="58" height="58" viewBox="0 0 64 64"
-           fill="none" stroke="#d9b879" stroke-width="2">
-        <rect x="6" y="18" width="52" height="36" rx="7"/>
+      <svg width="60" height="60"
+        viewBox="0 0 64 64"
+        fill="none"
+        stroke="#d9b879"
+        stroke-width="2">
+
+        <rect
+          x="6" y="18"
+          width="52" height="36"
+          rx="7"/>
+
         <path d="M20 18L25 10H39L44 18"/>
+
         <circle cx="32" cy="35" r="11"/>
       </svg>
+
       <h3>Ready for your transformation</h3>
-      <p class="muted">Use a clear, well-lit photograph.</p>
+
+      <p class="muted">
+        Use a clear, well-lit selfie.
+      </p>
     </div>
 
-    <video id="camera" autoplay playsinline muted hidden></video>
-    <img id="preview" alt="Your selected selfie" hidden>
+    <video
+      id="camera"
+      autoplay
+      playsinline
+      muted
+      hidden></video>
+
+    <img
+      id="preview"
+      alt="Selected selfie"
+      hidden>
+
     <div id="countdown" hidden></div>
   </div>
 
-  <button id="startCamera">Take a photo</button>
-  <button id="capture" hidden>Capture · 3 seconds</button>
-  <button id="cancelCamera" class="secondary" hidden>
+  <button id="start">
+    Take a photo
+  </button>
+
+  <button id="capture" hidden>
+    Capture · 3-second countdown
+  </button>
+
+  <button
+    id="cancelCamera"
+    class="secondary"
+    hidden>
     Cancel camera
   </button>
 
   <div class="two">
-    <button id="upload" class="secondary">Upload photo</button>
-    <button id="phoneCamera" class="secondary">Phone camera</button>
+    <button id="upload" class="secondary">
+      Upload selfie
+    </button>
+
+    <button id="deviceCamera" class="secondary">
+      Phone camera
+    </button>
   </div>
 
-  <input id="file" type="file" accept="image/*" hidden>
-  <input id="mobile" type="file" accept="image/*"
-         capture="user" hidden>
+  <input
+    id="file"
+    type="file"
+    accept="image/*"
+    hidden>
 
-  <label class="check">
-    <input id="group" type="checkbox">
-    <span>Transform everyone in this group photograph.</span>
-  </label>
+  <input
+    id="mobile"
+    type="file"
+    accept="image/*"
+    capture="user"
+    hidden>
+</section>
 
-  <label class="check">
-    <input id="consent" type="checkbox">
-    <span>
-      I have permission from everyone pictured and consent
-      to sending this photo to an AI service for transformation.
-    </span>
-  </label>
+<label class="check">
+  <input id="group" type="checkbox">
+  <span>
+    Group photograph — transform everyone pictured.
+  </span>
+</label>
 
-  <button id="generate" disabled>
-    Create my character · 1 credit
-  </button>
+<label class="check">
+  <input id="consent" type="checkbox">
+  <span>
+    I have permission from everyone pictured
+    and agree to send this photo to an AI
+    service for transformation.
+  </span>
+</label>
 
-  <p id="requirements" class="muted"></p>
+<button id="generate" disabled>
+  Create my character · 1 credit
+</button>
+
+<p id="requirements" class="muted"></p>
+
 </div>
+
+<!-- =================================
+     GENERATED RESULT
+================================== -->
 
 <section id="resultScreen" hidden>
 
   <div class="eyebrow">YOUR CHARACTER</div>
-  <h2 id="resultTitle">Your portrait</h2>
+  <h2 id="resultTitle">Your new character</h2>
 
-  <img id="resultImage" class="resultImage"
-       alt="Generated character portrait">
+  <img
+    id="resultImage"
+    class="resultImage"
+    alt="Generated portrait">
 
   <div class="two">
-    <button id="before" class="secondary">Original selfie</button>
-    <button id="after" class="secondary">AI character</button>
+    <button id="showBefore" class="secondary">
+      Original
+    </button>
+
+    <button id="showAfter" class="secondary">
+      Character
+    </button>
   </div>
 
-  <a id="download" class="download">Download portrait</a>
-  <button id="share" class="secondary">Share portrait</button>
+  <a id="download" class="download">
+    Download portrait
+  </a>
+
+  <button id="share" class="secondary">
+    Share portrait
+  </button>
 
   <details>
-    <summary>Souvenir layouts</summary>
+    <summary>Souvenir templates</summary>
 
-    <label class="field" for="guestName">Name (optional)</label>
-    <input id="guestName" maxlength="50"
-           placeholder="Star guest">
+    <label class="field" for="souvenirName">
+      Name on souvenir
+    </label>
 
-    <label class="field" for="awardName">Award (optional)</label>
-    <input id="awardName" maxlength="60"
-           placeholder="Star of the Day">
+    <input
+      id="souvenirName"
+      maxlength="60"
+      placeholder="Optional guest name">
 
-    <label class="field" for="layout">Template</label>
+    <label class="field" for="awardText">
+      Award or caption
+    </label>
+
+    <input
+      id="awardText"
+      maxlength="60"
+      placeholder="Star of the Day">
+
+    <label class="field" for="layout">
+      Template
+    </label>
+
     <select id="layout">
       <option value="clean">Clean portrait</option>
-      <option value="classic">Branded souvenir</option>
+      <option value="classic">Branded portrait</option>
       <option value="award">Award card</option>
       <option value="magazine">Magazine cover</option>
       <option value="certificate">Certificate</option>
     </select>
 
     <div class="two">
+
       <div>
-        <label class="field" for="orientation">Format</label>
+        <label class="field" for="orientation">
+          Format
+        </label>
+
         <select id="orientation">
           <option value="native">Original size</option>
           <option value="portrait">Portrait</option>
@@ -616,91 +818,128 @@ a {color:var(--gold)}
           <option value="landscape">Landscape</option>
         </select>
       </div>
+
       <div>
-        <label class="field" for="frame">Frame</label>
+        <label class="field" for="frame">
+          Frame
+        </label>
+
         <select id="frame"></select>
       </div>
+
     </div>
 
-    <button id="applyLayout">Apply souvenir layout</button>
+    <button id="reframe">
+      Apply souvenir layout
+    </button>
 
     <p class="muted">
-      Layout changes do not use generation credits.
+      Souvenir layouts do not use AI credits.
     </p>
+
   </details>
 
   <details>
-    <summary>Print and save</summary>
+    <summary>Print and device gallery</summary>
+
     <div class="two">
-      <button id="printDownload" class="secondary">
+      <button
+        id="printDownload"
+        class="secondary">
         Save 4×6 JPEG
       </button>
-      <button id="printPhoto" class="secondary">
+
+      <button
+        id="printButton"
+        class="secondary">
         Print 4×6
       </button>
     </div>
-    <button id="saveGallery" class="secondary">
-      Save to browser gallery
+
+    <button id="saveResult" class="secondary">
+      Save to device gallery
     </button>
   </details>
 
   <button id="newStyle" class="secondary">
-    Try another character
+    Choose another character
   </button>
 
-  <button id="resetPhoto" class="textButton">
+  <button id="reset" class="textButton">
     Take a new selfie
   </button>
+
 </section>
 
-<p id="status" class="status" role="status"
-   aria-live="polite"></p>
+<p id="status" role="status" aria-live="polite"></p>
 
 <details>
-  <summary>My gallery</summary>
+  <summary>My device gallery</summary>
+
   <p class="muted">
-    Portraits are stored on this browser only.
+    Saved portraits stay in this browser.
+    Downloads do not consume generation credits.
   </p>
+
   <div id="gallery" class="gallery"></div>
+
   <button id="clearGallery" class="danger">
-    Clear my gallery
+    Clear device gallery
   </button>
 </details>
 
 <details>
   <summary>Event information</summary>
-  <button id="copyEvent" class="secondary">
-    Copy event link
+
+  <button id="copyLink" class="secondary">
+    Copy public event link
   </button>
-  <button id="showEventQR" class="secondary">
-    Show event QR
+
+  <button id="qr" class="secondary">
+    View public event QR
   </button>
-  <div id="eventQR" style="text-align:center"></div>
+
   <p class="muted">
-    The general event QR does not include generation credits.
-    Obtain an individual guest pass from the event operator.
+    The public event QR opens the studio.
+    It does not grant generation credits.
   </p>
 </details>
 
 <footer>
   <p>
-    Photos are sent to the AI service when a generation
-    is requested. Downloads and sharing do not use credits.
+    Your selfie is submitted to an AI service
+    when you request a character generation.
   </p>
+
+  <p>
+    A new AI generation consumes one credit.
+    Downloads and souvenir layouts are free
+    of additional AI-generation charges.
+  </p>
+
   <a href="#admin">Event administration</a>
+
   <p>STAR STUDIO 6.1 · Protected Edition</p>
 </footer>
 
 </section>
 
-<!-- ADMINISTRATION -->
+<!-- =================================
+     ADMINISTRATION
+================================== -->
 
 <section id="admin" hidden>
 
 <header>
-  <div class="eyebrow">PRIVATE ADMINISTRATION</div>
+  <div class="eyebrow">
+    PRIVATE ADMINISTRATION
+  </div>
+
   <h1>STAR STUDIO</h1>
-  <p class="muted">Usage protection and event management</p>
+
+  <p class="muted">
+    Cost protection · Guest passes · Quality assurance
+  </p>
 </header>
 
 <div class="panel">
@@ -709,365 +948,656 @@ a {color:var(--gold)}
     Administrator password
   </label>
 
-  <input id="adminCode" type="password" autocomplete="off">
+  <input
+    id="adminCode"
+    type="password"
+    autocomplete="off">
 
-  <label class="field" for="adminId">Event ID</label>
-  <input id="adminId" maxlength="50">
+  <label class="field" for="adminId">
+    Event ID
+  </label>
 
-  <button id="adminLoad">Load dashboard</button>
+  <input
+    id="adminId"
+    maxlength="50"
+    placeholder="hollyawards">
+
+  <button id="adminLoad">
+    Load administrator dashboard
+  </button>
+
 </div>
 
 <div id="adminDetails" hidden>
 
-  <section class="panel">
-    <div class="eyebrow">USAGE PROTECTION</div>
-    <h2>Generation controls</h2>
+<!-- USAGE -->
 
-    <div class="metrics">
-      <div class="metric">
-        <strong id="used">—</strong>Total used
-      </div>
-      <div class="metric">
-        <strong id="remaining">—</strong>Global remaining
-      </div>
-      <div class="metric">
-        <strong id="eventUsed">—</strong>Event used
-      </div>
-      <div class="metric">
-        <strong id="eventRemaining">—</strong>Event remaining
-      </div>
-      <div class="metric">
-        <strong id="today">—</strong>Today globally
-      </div>
-      <div class="metric">
-        <strong id="dailyRemaining">—</strong>Daily remaining
-      </div>
-      <div class="metric">
-        <strong id="estimatedCost">—</strong>Estimated event cost
-      </div>
-      <div class="metric">
-        <strong id="effectiveCap">—</strong>Effective event cap
-      </div>
+<section class="panel">
+
+  <div class="eyebrow">
+    LIVE USAGE CONTROL
+  </div>
+
+  <h2>Generation allowance</h2>
+
+  <div class="metrics">
+    <div class="metric">
+      <strong id="used">—</strong>
+      Total used
     </div>
 
-    <p id="modelInfo" class="muted"></p>
-
-    <button id="pauseAll" class="danger">
-      Emergency stop all generations
-    </button>
-
-    <button id="resumeAll" class="secondary">
-      Resume generations globally
-    </button>
-
-    <button id="refreshAdmin" class="secondary">
-      Refresh usage
-    </button>
-
-    <p class="muted">
-      Emergency stop prevents new reservations.
-      Requests already submitted may still incur charges.
-    </p>
-  </section>
-
-  <details open>
-    <summary>Cost and quality settings</summary>
-
-    <label class="field" for="mode">Rendering mode</label>
-
-    <select id="mode">
-      <option value="economy">Economy · Medium for all</option>
-      <option value="balanced">Balanced · Medium / Ultra</option>
-      <option value="premium">Premium · Ultra for all</option>
-    </select>
-
-    <label class="field" for="creditsPerPass">
-      Generations per QR pass
-    </label>
-
-    <select id="creditsPerPass"></select>
-
-    <label class="field" for="devicePasses">
-      Maximum QR passes per recognized device
-    </label>
-
-    <select id="devicePasses"></select>
-
-    <p id="deviceMaximum" class="gold"></p>
-
-    <div class="two">
-      <div>
-        <label class="field" for="budget">Event budget ($)</label>
-        <input id="budget" type="number"
-               min=".01" max="100000" step=".01">
-      </div>
-      <div>
-        <label class="field" for="estimatedPrice">
-          Estimated cost/image ($)
-        </label>
-        <input id="estimatedPrice" type="number"
-               min=".01" max="1000" step=".01">
-      </div>
-      <div>
-        <label class="field" for="eventCap">
-          Event generation limit
-        </label>
-        <input id="eventCap" type="number" min="1">
-      </div>
-      <div>
-        <label class="field" for="eventDailyCap">
-          Event daily limit
-        </label>
-        <input id="eventDailyCap" type="number" min="1">
-      </div>
+    <div class="metric">
+      <strong id="limit">—</strong>
+      Global limit
     </div>
 
-    <p id="budgetPlan" class="muted"></p>
-
-    <label class="check">
-      <input id="eventPaused" type="checkbox">
-      <span>Pause this event only.</span>
-    </label>
-
-    <button id="saveCost">Save event cost settings</button>
-
-    <label class="field" for="globalDailyCap">
-      Global daily generation limit
-    </label>
-    <input id="globalDailyCap" type="number" min="1">
-
-    <button id="saveGlobalDaily" class="secondary">
-      Save global daily limit
-    </button>
-
-    <p class="muted">
-      Daily counters use UTC. Dollar estimates depend on
-      the cost entered here, not live OpenAI billing.
-    </p>
-  </details>
-
-  <details open>
-    <summary>Character management</summary>
-
-    <p class="muted">
-      Only enabled characters appear in the guest studio.
-      Administrators can test disabled characters in QA.
-    </p>
-
-    <div id="characterChoices" class="choices"></div>
-
-    <button id="enableAll" class="secondary">
-      Enable all ten characters
-    </button>
-
-    <button id="saveCharacters">
-      Save available characters
-    </button>
-  </details>
-
-  <details open>
-    <summary>Issue private QR guest passes</summary>
-
-    <p class="muted">
-      Each QR code can be redeemed once, expires after seven
-      days and belongs to the selected event.
-      Issuing a pass does not generate an AI image.
-    </p>
-
-    <label class="field" for="passCount">
-      Number of guest passes
-    </label>
-
-    <input id="passCount" type="number"
-           min="1" max="100" value="10">
-
-    <button id="issuePasses">Create unique QR passes</button>
-
-    <div id="passTools" hidden>
-      <p class="muted">
-        Download or print these private passes now.
-        They cannot be recovered from this dashboard later.
-      </p>
-
-      <div class="two">
-        <button id="exportPasses" class="secondary">
-          Download pass links CSV
-        </button>
-        <button id="printPasses" class="secondary">
-          Print QR passes
-        </button>
-      </div>
-
-      <div id="passGrid" class="passGrid"></div>
-    </div>
-  </details>
-
-  <!-- QA LAB -->
-
-  <details>
-    <summary>Quality assurance testing</summary>
-
-    <h2>Character QA Lab</h2>
-
-    <p class="muted">
-      QA requests consume the same global, event and daily
-      limits. No guest pass is needed for authenticated QA.
-    </p>
-
-    <label class="field" for="qaFile">Reference photograph</label>
-    <input id="qaFile" type="file" accept="image/*">
-
-    <img id="qaReference" class="adminImage"
-         alt="QA reference photo" hidden>
-
-    <label class="check">
-      <input id="qaConsent" type="checkbox">
-      <span>I have permission to use this photo for AI tests.</span>
-    </label>
-
-    <label class="check">
-      <input id="qaGroup" type="checkbox">
-      <span>Group photograph.</span>
-    </label>
-
-    <label class="field" for="qaQuality">Test quality</label>
-
-    <select id="qaQuality">
-      <option value="auto">Current event rendering mode</option>
-      <option value="medium">Medium only</option>
-      <option value="high">Ultra only</option>
-      <option value="both">Compare Medium and Ultra</option>
-    </select>
-
-    <div class="two">
-      <button id="qaSelectAll" class="secondary">Select all</button>
-      <button id="qaSelectNone" class="secondary">Select none</button>
+    <div class="metric">
+      <strong id="remaining">—</strong>
+      Global remaining
     </div>
 
-    <div id="qaChoices" class="choices"></div>
-
-    <p id="qaPlan" class="muted"></p>
-
-    <button id="qaStart">Run selected tests</button>
-    <button id="qaStop" class="danger" disabled>
-      Stop after current test
-    </button>
-
-    <progress id="qaProgress" value="0" max="1"></progress>
-
-    <p id="qaStatus" class="status" role="status"></p>
-
-    <div class="three">
-      <div class="metric">
-        <strong id="qaApproved">0</strong>Approved
-      </div>
-      <div class="metric">
-        <strong id="qaReview">0</strong>Review
-      </div>
-      <div class="metric">
-        <strong id="qaFailed">0</strong>Failed/rejected
-      </div>
+    <div class="metric">
+      <strong id="today">—</strong>
+      Today · UTC
     </div>
 
-    <button id="qaExport" class="secondary">
-      Download QA report CSV
+    <div class="metric">
+      <strong id="eventUsed">—</strong>
+      Event used
+    </div>
+
+    <div class="metric">
+      <strong id="eventRemaining">—</strong>
+      Event remaining
+    </div>
+
+    <div class="metric">
+      <strong id="estimatedCost">—</strong>
+      Estimated event spend
+    </div>
+
+    <div class="metric">
+      <strong id="effectiveCap">—</strong>
+      Effective event cap
+    </div>
+
+    <div class="metric">
+      <strong id="dailyRemaining">—</strong>
+      Daily remaining
+    </div>
+  </div>
+
+  <progress id="usageProgress" value="0" max="1">
+  </progress>
+
+  <p id="modelInfo" class="muted"></p>
+
+  <button id="refreshUsage" class="secondary">
+    Refresh usage
+  </button>
+
+  <button id="emergencyStop" class="danger">
+    Emergency stop — all events
+  </button>
+
+  <button id="emergencyResume" class="secondary">
+    Resume global generation
+  </button>
+
+  <p class="muted">
+    Emergency stop blocks new reservations.
+    Requests already running may still incur charges.
+  </p>
+
+</section>
+
+<!-- COST SETTINGS -->
+
+<details open>
+
+  <summary>Cost protection settings</summary>
+
+  <label class="field" for="renderMode">
+    Production rendering mode
+  </label>
+
+  <select id="renderMode">
+    <option value="economy">
+      Economy — all Medium
+    </option>
+
+    <option value="balanced">
+      Balanced — mixed quality
+    </option>
+
+    <option value="premium">
+      Premium — all Ultra
+    </option>
+  </select>
+
+  <p class="muted">
+    Balanced mode uses Ultra for 3D Cartoon and
+    Cyberpunk. Other characters use Medium.
+  </p>
+
+  <div class="two">
+
+    <div>
+      <label class="field" for="creditsPerPass">
+        Credits per guest pass
+      </label>
+
+      <input
+        id="creditsPerPass"
+        type="number"
+        min="1"
+        max="10"
+        value="1">
+    </div>
+
+    <div>
+      <label class="field" for="devicePasses">
+        Passes per device
+      </label>
+
+      <input
+        id="devicePasses"
+        type="number"
+        min="1"
+        max="10"
+        value="2">
+    </div>
+
+    <div>
+      <label class="field" for="eventCap">
+        Event generation cap
+      </label>
+
+      <input
+        id="eventCap"
+        type="number"
+        min="1"
+        max="100000"
+        value="100">
+    </div>
+
+    <div>
+      <label class="field" for="eventDailyCap">
+        Event daily cap
+      </label>
+
+      <input
+        id="eventDailyCap"
+        type="number"
+        min="1"
+        max="100000"
+        value="100">
+    </div>
+
+    <div>
+      <label class="field" for="budget">
+        Estimated event budget ($)
+      </label>
+
+      <input
+        id="budget"
+        type="number"
+        min=".01"
+        step=".01"
+        value="30">
+    </div>
+
+    <div>
+      <label class="field" for="costPerImage">
+        Estimated cost/image ($)
+      </label>
+
+      <input
+        id="costPerImage"
+        type="number"
+        min=".01"
+        step=".01"
+        value=".15">
+    </div>
+
+  </div>
+
+  <p id="budgetEstimate" class="muted"></p>
+
+  <label class="check">
+    <input id="eventPaused" type="checkbox">
+    <span>Pause this event</span>
+  </label>
+
+  <p class="muted">
+    Dollar values are estimates. Use a conservative
+    per-image cost based on actual API spending.
+    The generation cap is the enforced limit.
+  </p>
+
+  <button id="saveCost">
+    Save event cost protection
+  </button>
+
+  <label class="field" for="globalDailyCap">
+    Global daily generation cap
+  </label>
+
+  <input
+    id="globalDailyCap"
+    type="number"
+    min="1"
+    max="100000"
+    value="100">
+
+  <button id="saveGlobalDaily" class="secondary">
+    Save global daily cap
+  </button>
+
+</details>
+
+<!-- CHARACTER AVAILABILITY -->
+
+<details>
+
+  <summary>Character availability</summary>
+
+  <p class="muted">
+    Enable or disable characters for this event.
+    Guest requests are checked by the backend.
+  </p>
+
+  <div id="activeStyles" class="qaChoices"></div>
+
+  <button id="saveCharacters">
+    Save available characters
+  </button>
+
+</details>
+
+<!-- QR PASSES -->
+
+<details open>
+
+  <summary>Issue unique guest QR passes</summary>
+
+  <p class="muted">
+    Each pass can be redeemed on one recognized
+    browser. Passes expire after seven days.
+    Issuing passes does not generate AI images.
+  </p>
+
+  <label class="field" for="passCount">
+    Number of unique passes
+  </label>
+
+  <input
+    id="passCount"
+    type="number"
+    min="1"
+    max="100"
+    value="1">
+
+  <button id="issuePasses">
+    Create guest passes
+  </button>
+
+  <p id="passAdminStatus" class="muted"></p>
+
+  <button id="exportPasses" class="secondary" disabled>
+    Download guest passes CSV
+  </button>
+
+  <div id="issuedPasses" class="passGrid"></div>
+
+  <p class="muted">
+    Guest pass links are private credentials.
+    Do not publish them on a public website
+    or share them with a public QR service.
+  </p>
+
+</details>
+
+<!-- SECURITY QA -->
+
+<section class="panel">
+
+  <div class="eyebrow">
+    NO IMAGE-GENERATION COST
+  </div>
+
+  <h2>Automated security QA</h2>
+
+  <p class="muted">
+    Tests the production Redis quota and pass
+    scripts using isolated temporary data.
+    No OpenAI image requests are made.
+  </p>
+
+  <button id="securityRun">
+    Run security dry test
+  </button>
+
+  <div class="metrics">
+    <div class="metric">
+      <strong id="securityTotal">0</strong>
+      Tests
+    </div>
+
+    <div class="metric">
+      <strong id="securityPassed">0</strong>
+      Passed
+    </div>
+
+    <div class="metric">
+      <strong id="securityFailed">0</strong>
+      Failed
+    </div>
+  </div>
+
+  <p
+    id="securityStatus"
+    role="status"
+    aria-live="polite">
+  </p>
+
+  <div id="securityResults"></div>
+
+  <button
+    id="securityExport"
+    class="secondary"
+    disabled>
+    Download security QA report
+  </button>
+
+</section>
+
+<!-- PAID CHARACTER QA -->
+
+<section class="panel">
+
+  <div class="eyebrow">
+    ADMINISTRATOR IMAGE TESTING
+  </div>
+
+  <h2>Character QA laboratory</h2>
+
+  <p class="muted">
+    These tests call the image API and count
+    toward the global, daily and event quotas.
+  </p>
+
+  <label class="field" for="qaFile">
+    Reference selfie
+  </label>
+
+  <input
+    id="qaFile"
+    type="file"
+    accept="image/*">
+
+  <img
+    id="qaReference"
+    class="adminImage"
+    alt="QA reference"
+    hidden>
+
+  <label class="check">
+    <input id="qaConsent" type="checkbox">
+    <span>
+      I have permission to use this image
+      for repeated AI testing.
+    </span>
+  </label>
+
+  <label class="check">
+    <input id="qaGroup" type="checkbox">
+    <span>Group photograph</span>
+  </label>
+
+  <label class="field" for="qaMode">
+    QA rendering mode
+  </label>
+
+  <select id="qaMode">
+    <option value="configured">
+      Current event settings
+    </option>
+
+    <option value="economy">
+      Economy — Medium
+    </option>
+
+    <option value="balanced">
+      Balanced
+    </option>
+
+    <option value="premium">
+      Premium — Ultra
+    </option>
+
+    <option value="comparison">
+      Compare Medium and Ultra
+    </option>
+  </select>
+
+  <div class="two">
+    <button id="qaSelectAll" class="secondary">
+      Select all
     </button>
 
-    <button id="qaClear" class="secondary">
-      Clear QA results
+    <button id="qaSelectNone" class="secondary">
+      Select none
     </button>
+  </div>
 
-    <div id="qaResults" class="qaResults"></div>
-  </details>
+  <div id="qaStyles" class="qaChoices"></div>
 
-  <details>
-    <summary>Event branding</summary>
+  <p id="qaPlan" class="muted"></p>
 
-    <label class="field" for="adminName">Event name</label>
-    <input id="adminName" maxlength="80">
+  <button id="qaStart">
+    Run selected image tests
+  </button>
 
-    <label class="field" for="adminStyle">Default character</label>
-    <select id="adminStyle"></select>
+  <button
+    id="qaStop"
+    class="danger"
+    disabled>
+    Stop after current request
+  </button>
 
-    <label class="field" for="adminFrame">Default frame</label>
-    <select id="adminFrame"></select>
+  <progress id="qaProgress" value="0" max="1">
+  </progress>
 
-    <label class="field" for="adminLogo">Event logo</label>
-    <input id="adminLogo" type="file" accept="image/*">
+  <p id="qaStatus" role="status"></p>
 
-    <img id="adminLogoPreview" class="adminImage"
-         alt="Event logo preview" hidden>
+  <div class="metrics">
+    <div class="metric">
+      <strong id="qaPassed">0</strong>
+      Approved
+    </div>
 
-    <button id="removeLogo" class="secondary">Remove logo</button>
-    <button id="saveBranding">Save event branding</button>
-  </details>
+    <div class="metric">
+      <strong id="qaReview">0</strong>
+      Review
+    </div>
 
-  <details>
-    <summary>Public character thumbnails</summary>
+    <div class="metric">
+      <strong id="qaFailed">0</strong>
+      Failed
+    </div>
+  </div>
 
-    <label class="field" for="previewStyle">Character</label>
-    <select id="previewStyle"></select>
+  <button id="qaExport" class="secondary">
+    Download image QA CSV
+  </button>
 
-    <img id="adminPreview" class="adminImage"
-         alt="Character thumbnail" hidden>
+  <button id="qaClear" class="secondary">
+    Clear image QA
+  </button>
 
-    <input id="previewUpload" type="file" accept="image/*">
+  <div id="qaResults" class="qaResults"></div>
 
-    <button id="publishPreview">Publish thumbnail</button>
-    <button id="removePreview" class="secondary">Remove thumbnail</button>
+</section>
 
-    <p id="previewCount" class="muted"></p>
+<!-- BRANDING -->
 
-    <p class="muted">
-      Publish only images you have permission to display
-      publicly. Thumbnails are shared across events.
-    </p>
-  </details>
+<details>
 
-  <details>
-    <summary>General event link</summary>
-    <input id="adminEventLink" readonly>
-    <button id="adminCopyEvent" class="secondary">
-      Copy general event link
-    </button>
-    <button id="adminEventQR" class="secondary">
-      Show general event QR
-    </button>
-    <div id="adminQRBox" style="text-align:center"></div>
-    <button id="openGuest" class="secondary">
-      Open guest studio
-    </button>
-  </details>
+  <summary>Event branding</summary>
+
+  <label class="field" for="adminName">
+    Event name
+  </label>
+
+  <input id="adminName" maxlength="80">
+
+  <label class="field" for="adminStyle">
+    Default character
+  </label>
+
+  <select id="adminStyle"></select>
+
+  <label class="field" for="adminFrame">
+    Default souvenir frame
+  </label>
+
+  <select id="adminFrame"></select>
+
+  <label class="field" for="adminLogo">
+    Event logo
+  </label>
+
+  <input
+    id="adminLogo"
+    type="file"
+    accept="image/*">
+
+  <img
+    id="adminLogoPreview"
+    class="adminImage"
+    alt="Event logo"
+    hidden>
+
+  <button id="removeLogo" class="secondary">
+    Remove logo
+  </button>
+
+  <button id="adminSave">
+    Save event branding
+  </button>
+
+</details>
+
+<!-- THUMBNAILS -->
+
+<details>
+
+  <summary>Public character thumbnails</summary>
+
+  <p class="muted">
+    Approved example images are publicly
+    visible and shared across events.
+  </p>
+
+  <label class="field" for="previewStyle">
+    Character
+  </label>
+
+  <select id="previewStyle"></select>
+
+  <img
+    id="adminStylePreview"
+    class="adminImage"
+    alt="Character example"
+    hidden>
+
+  <input
+    id="previewUpload"
+    type="file"
+    accept="image/*">
+
+  <button id="savePreview">
+    Publish thumbnail
+  </button>
+
+  <button id="removePreview" class="secondary">
+    Remove thumbnail
+  </button>
+
+  <p id="previewCount" class="muted"></p>
+
+</details>
+
+<!-- EVENT LINK -->
+
+<details>
+
+  <summary>Public event link</summary>
+
+  <input id="eventLink" readonly>
+
+  <button id="adminQR">
+    Public event QR code
+  </button>
+
+  <button id="adminCopy" class="secondary">
+    Copy event link
+  </button>
+
+  <button id="openEvent" class="secondary">
+    Open guest studio
+  </button>
+
+</details>
 
 </div>
 
-<p id="adminStatus" class="status" role="status"></p>
-<a id="logout" href="#guest">Return to guest studio</a>
+<p id="adminStatus" role="status"></p>
+
+<a id="returnGuest" href="#guest">
+  Return to guest studio
+</a>
 
 </section>
+
 </main>
 
-<div id="loadingScreen" hidden role="status">
+<div
+  id="loadingScreen"
+  role="status"
+  aria-live="polite"
+  hidden>
+
   <div class="orbit"></div>
+
   <h2>Creating your character</h2>
+
   <p class="muted">
-    Your generation credit has been submitted.
     Keep this page open.
+    The request will not automatically retry.
   </p>
+
 </div>
 
 <div id="printArea">
   <img id="printImage" alt="Printable souvenir">
 </div>
 
-<div id="passPrint"></div>
+<!-- Local QR encoder. Guest pass secrets
+     are not sent to a QR image service. -->
+
+<script
+  src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"
+  referrerpolicy="no-referrer">
+</script>
 
 <script>
 "use strict";
 
-const $ = id => document.getElementById(id);
-
 const VERSION = "6.1";
+
+const $ = id => document.getElementById(id);
 
 const STYLES = [
   "Space Minion",
@@ -1082,39 +1612,52 @@ const STYLES = [
   "Battle Anime Hero"
 ];
 
-const SYMBOLS = {
-  "Space Minion":"🚀",
-  "Award Winner Minion":"🏆",
-  "Vacation Minion":"🌴",
-  "3D Cartoon":"✨",
-  "Action Figure":"🦸",
-  "Anime Avatar":"🌸",
-  "Classic Cartoon":"✏️",
-  "Cyberpunk":"⚡",
-  "Plush Toy":"🧸",
-  "Battle Anime Hero":"🔥"
-};
+const HIGH_STYLES = new Set([
+  "3D Cartoon",
+  "Cyberpunk"
+]);
 
 const FRAMES = {
-  Gold:"#d8a52e",
+  Gold:"#d9b879",
   Blue:"#173b80",
-  Pink:"#d44c87",
+  Pink:"#d95791",
   White:"#ffffff",
-  Black:"#20232c",
+  Black:"#202025",
   Hollywood:"#101012"
 };
 
-const query = new URLSearchParams(location.search);
-const requestedEvent = query.get("event") || "default";
+const params = new URLSearchParams(location.search);
 
-const EVENT = /^[a-z0-9-]{1,50}$/i.test(requestedEvent)
-  ? requestedEvent.toLowerCase() : "default";
+const requestedEvent =
+  (params.get("event") || "default")
+    .toLowerCase();
 
-let pendingPass = "";
+const currentEvent =
+  /^[a-z0-9-]{1,50}$/.test(requestedEvent)
+    ? requestedEvent
+    : "default";
+
+// Unique guest QR uses a URL fragment
+// so the secret is not part of the
+// initial website HTTP request.
+
+let pendingPass =
+  new URLSearchParams(
+    location.hash.slice(1)
+  ).get("pass") ||
+  params.get("pass") ||
+  "";
+
+if(pendingPass){
+  const clean = new URL(location.href);
+  clean.searchParams.delete("pass");
+  clean.hash = "";
+  history.replaceState(null,"",clean);
+}
+
 let config = {
-  id: EVENT,
-  name: EVENT === "hollyawards"
-    ? "HOLLYAWARDS LUNCHEON" : "STAR STUDIO",
+  id:currentEvent,
+  name:"STAR STUDIO",
   style:"Award Winner Minion",
   activeStyles:[...STYLES],
   frame:"Hollywood",
@@ -1122,26 +1665,30 @@ let config = {
 };
 
 let pass = {
-  credits:0, passesUsed:0, maxPasses:2,
-  deviceUsed:0, deviceCap:2
+  credits:0,
+  passesUsed:0,
+  maxPasses:2,
+  deviceUsed:0,
+  deviceCap:2
 };
 
 let previews = {};
-let backgrounds = {};
+let styleBackgrounds = {};
+let boothEnabled = false;
 let selectedStyle = config.style;
-let generatedStyle = "";
-let enabled = false;
+let category = "minions";
 
 let busy = false;
-let stream = null;
-let cameraToken = 0;
-let countdownToken = 0;
 let openingCamera = false;
 let counting = false;
+let stream = null;
+let cameraToken = 0;
+let countToken = 0;
 
 let photo = null;
 let rawResult = null;
-let finished = null;
+let finishedPhoto = null;
+
 let photoUrl = null;
 let resultUrl = null;
 let printUrl = null;
@@ -1149,739 +1696,3582 @@ let printUrl = null;
 let adminLoaded = false;
 let adminBusy = false;
 let adminData = null;
-let adminLogo = "";
-let pendingThumbnail = "";
-let issuedLinks = [];
+let adminLogoData = "";
+let pendingPreview = "";
+
+let issuedPasses = [];
+let securityReport = null;
 
 let qaRunning = false;
 let qaStopRequested = false;
-let qaBlob = null;
-let qaUrl = null;
+let qaReferenceBlob = null;
+let qaReferenceUrl = null;
 let qaRecords = [];
 let qaPlanned = 0;
 
-function readPassFragment() {
-  const fragment = location.hash.slice(1);
+const sleep = ms =>
+  new Promise(resolve=>setTimeout(resolve,ms));
 
-  if (fragment.startsWith("pass=")) {
-    const code = new URLSearchParams(fragment).get("pass");
+// ===================================
+// GENERAL HELPERS
+// ===================================
 
-    if (/^[A-Za-z0-9_-]{32}$/.test(code || "")) {
-      pendingPass = code;
-    }
-
-    history.replaceState(
-      null, "",
-      location.pathname + location.search
-    );
-  }
-}
-
-readPassFragment();
-
-function say(message) {
+function say(message){
   $("status").textContent = message;
 }
 
-function adminSay(message) {
+function adminSay(message){
   $("adminStatus").textContent = message;
 }
 
-function qaSay(message) {
+function qaSay(message){
   $("qaStatus").textContent = message;
 }
 
-function sleep(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
+function fill(id,values){
+  const el = $(id);
+  el.replaceChildren();
+
+  values.forEach(value=>{
+    const option = document.createElement("option");
+
+    option.value = value;
+    option.textContent = value;
+
+    el.append(option);
+  });
 }
 
-function add(parent, tag, value, className) {
-  const el = document.createElement(tag);
-  el.textContent = value;
-  if (className) el.className = className;
-  parent.append(el);
-  return el;
+fill("frame",Object.keys(FRAMES));
+fill("adminFrame",Object.keys(FRAMES));
+fill("adminStyle",STYLES);
+fill("previewStyle",STYLES);
+
+function slug(value){
+  return value.toLowerCase()
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-|-$/g,"");
 }
 
-function button(label, handler, type = "secondary") {
+function staticPreview(style){
+  return "/previews/" + slug(style) + ".jpg";
+}
+
+function mkButton(label,callback,secondary=true){
   const b = document.createElement("button");
+
   b.type = "button";
   b.textContent = label;
-  b.className = type;
-  b.onclick = handler;
+
+  if(secondary) b.className = "secondary";
+
+  b.onclick = callback;
+
   return b;
 }
 
-function fill(id, values) {
-  $(id).replaceChildren();
-  for (const value of values) {
-    const option = document.createElement("option");
-    option.value = String(value);
-    option.textContent = String(value);
-    $(id).append(option);
+function addText(parent,tag,value,className){
+  const el = document.createElement(tag);
+
+  el.textContent = value;
+
+  if(className) el.className = className;
+
+  parent.append(el);
+
+  return el;
+}
+
+function readNumber(id,min,max){
+  const n = Number($(id).value);
+
+  if(!Number.isInteger(n) || n<min || n>max){
+    throw new Error(
+      "Invalid setting: " + id
+    );
   }
+
+  return n;
 }
 
-fill("frame", Object.keys(FRAMES));
-fill("adminFrame", Object.keys(FRAMES));
-fill("adminStyle", STYLES);
-fill("previewStyle", STYLES);
-fill("creditsPerPass", [1,2,3,4,5,10]);
-fill("devicePasses", [1,2,3,4,5,10]);
-
-function slug(s) {
-  return s.toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+function dollars(cents){
+  return "$" + (Number(cents)/100).toFixed(2);
 }
 
-function fileExtension(blob) {
-  return blob.type === "image/png" ? "png" : "jpg";
+function csvCell(value){
+  let s = String(value ?? "");
+
+  if(/^\s*[=+\-@]/.test(s)){
+    s = "'" + s;
+  }
+
+  return '"' + s.replace(/"/g,'""') + '"';
 }
 
-function money(cents) {
-  return "$" + (Number(cents || 0) / 100).toFixed(2);
-}
-
-function downloadBlob(blob, name) {
+function downloadBlob(blob,filename){
   const url = URL.createObjectURL(blob);
+
   const a = document.createElement("a");
+
   a.href = url;
-  a.download = name;
+  a.download = filename;
+
   document.body.append(a);
+
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
+
+  setTimeout(
+    ()=>URL.revokeObjectURL(url),
+    30000
+  );
 }
 
-async function copy(value, statusElement) {
-  try {
-    await navigator.clipboard.writeText(value);
-    statusElement.textContent = "Copied.";
-  } catch {
-    statusElement.textContent =
-      "Clipboard unavailable. Copy from the displayed field.";
-  }
+function exportCSV(rows,filename){
+  const csv = rows
+    .map(row=>row.map(csvCell).join(","))
+    .join("\r\n");
+
+  downloadBlob(
+    new Blob(
+      ["\uFEFF"+csv],
+      {type:"text/csv;charset=utf-8"}
+    ),
+    filename
+  );
 }
 
-async function request(payload, imageResponse = false) {
-  const controller = new AbortController();
+function extension(blob){
+  return blob.type === "image/png"
+    ? "png" : "jpg";
+}
 
-  const timer = setTimeout(
-    () => controller.abort(), 115000
+// ===================================
+// API COMMUNICATION
+// ===================================
+
+async function requestJSON(payload){
+  const response = await fetch(
+    "/api/transform",
+    {
+      method:"POST",
+
+      credentials:"same-origin",
+
+      headers:{
+        "Content-Type":"application/json"
+      },
+
+      body:JSON.stringify(payload)
+    }
   );
 
-  try {
-    const response = await fetch("/api/transform", {
+  const data = await response.json()
+    .catch(()=>({}));
+
+  if(!response.ok){
+    const error = new Error(
+      data.error || "Request failed."
+    );
+
+    error.status = response.status;
+    error.data = data;
+
+    throw error;
+  }
+
+  return data;
+}
+
+async function generateRequest(payload){
+  const response = await fetch(
+    "/api/transform",
+    {
       method:"POST",
+
       credentials:"same-origin",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify(payload),
-      signal:controller.signal
-    });
 
-    if (!response.ok) {
-      const data = await response.json()
-        .catch(() => ({}));
+      headers:{
+        "Content-Type":"application/json"
+      },
 
-      const error = new Error(
-        data.error || "Request failed."
-      );
-
-      error.status = response.status;
-      error.diagnostics = data.diagnostics || {};
-      throw error;
+      body:JSON.stringify(payload)
     }
+  );
 
-    if (imageResponse) {
-      const blob = await response.blob();
+  if(!response.ok){
+    const data = await response.json()
+      .catch(()=>({}));
 
-      if (!/^image\/(jpeg|png)$/.test(blob.type)) {
-        throw new Error("Invalid image response.");
-      }
+    const error = new Error(
+      data.error || "Generation failed."
+    );
 
-      return {blob, headers:response.headers};
-    }
+    error.status = response.status;
+    error.diagnostics = data.diagnostics || {};
+    error.data = data;
 
-    return await response.json();
-
-  } finally {
-    clearTimeout(timer);
+    throw error;
   }
+
+  const blob = await response.blob();
+
+  if(!/^image\/(jpeg|png)$/.test(blob.type)){
+    throw new Error("Invalid image response.");
+  }
+
+  return {
+    blob,
+    headers:response.headers
+  };
 }
 
-async function loadEvent(applyDefault = false) {
-  try {
-    const response = await fetch(
-      "/api/transform?event=" + encodeURIComponent(EVENT),
-      {
-        cache:"no-store",
-        credentials:"same-origin"
-      }
+async function loadPublic(){
+  const response = await fetch(
+    "/api/transform?event=" +
+      encodeURIComponent(currentEvent),
+    {
+      credentials:"same-origin",
+      cache:"no-store"
+    }
+  );
+
+  if(!response.ok){
+    throw new Error(
+      "Could not load the studio."
     );
-
-    if (!response.ok) throw new Error("Configuration failed.");
-
-    const data = await response.json();
-
-    if (data.version !== VERSION) {
-      throw new Error(
-        "Frontend/backend version mismatch. Contact operator."
-      );
-    }
-
-    config = data.event;
-    previews = data.previews || {};
-    backgrounds = data.styleBackgrounds || {};
-    pass = data.pass || {credits:0};
-    enabled = data.enabled === true;
-
-    if (applyDefault ||
-        !config.activeStyles.includes(selectedStyle)) {
-      selectedStyle = config.style;
-    }
-
-    $("eventName").textContent = config.name;
-    $("logo").hidden = !config.logo;
-
-    if (config.logo) $("logo").src = config.logo;
-
-    if (applyDefault) $("frame").value = config.frame;
-
-    renderStyles();
-    updateGuest();
-
-  } catch (error) {
-    enabled = false;
-    say(error.message || "Studio configuration unavailable.");
-    updateGuest();
   }
-}
 
-function renderStyles() {
-  $("styles").replaceChildren();
+  const data = await response.json();
 
-  STYLES.filter(s =>
-    config.activeStyles.includes(s)
-  ).forEach(style => {
-
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "styleCard";
-
-    card.classList.toggle(
-      "selected", style === selectedStyle
+  if(data.version !== VERSION){
+    throw new Error(
+      "Frontend/backend version mismatch. " +
+      "Expected " + VERSION +
+      ", received " + data.version
     );
+  }
 
-    card.setAttribute("aria-pressed",
-      String(style === selectedStyle)
-    );
+  config = data.event;
+  previews = data.previews || {};
+  styleBackgrounds = data.styleBackgrounds || {};
+  pass = data.pass || pass;
+  boothEnabled = data.enabled === true;
 
-    const media = document.createElement("span");
-    media.className = "cardMedia";
-
-    const image = document.createElement("img");
-    image.alt = style + " example";
-    image.loading = "lazy";
-
-    image.onerror = () => {
-      media.replaceChildren();
-      add(media, "span",
-        SYMBOLS[style] || "★", "placeholder"
-      );
-    };
-
-    image.src = previews[style] ||
-      "/previews/" + slug(style) + ".jpg";
-
-    media.append(image);
-
-    const label = document.createElement("span");
-    label.className = "cardLabel";
-    label.textContent = style;
-
-    card.append(media, label);
-
-    card.onclick = () => {
-      if (busy || counting || openingCamera) return;
-      selectedStyle = style;
-      renderStyles();
-    };
-
-    $("styles").append(card);
-  });
-
-  $("selected").textContent =
-    selectedStyle + " · " +
-    (backgrounds[selectedStyle] || "Automatic background");
-
+  applyBranding();
+  renderPass();
   updateGuest();
 }
 
-function updateGuest() {
-  const locked = busy || openingCamera || counting;
-  const credits = Number(pass.credits || 0);
+// ===================================
+// GUEST PASS
+// ===================================
 
-  $("credits").textContent =
-    credits + (credits === 1 ? " credit" : " credits");
+function renderPass(){
+  const remaining = Math.max(
+    0,Number(pass.credits)||0
+  );
 
-  $("passInfo").textContent = !enabled
-    ? "The studio is currently offline."
-    : credits > 0
-      ? "Choose any enabled character. One image uses one credit."
-      : "Scan an individual guest QR pass to receive a credit.";
+  $("creditCount").textContent =
+    remaining + " credit" +
+    (remaining===1?"":"s");
 
-  if (enabled && credits === 0 &&
-      Number(pass.passesUsed || 0) >=
-      Number(pass.maxPasses || 2)) {
-    $("passInfo").textContent =
-      "This recognized device has reached its pass limit.";
+  $("passInfo").textContent =
+    pass.passesUsed + " of " +
+    pass.maxPasses +
+    " device passes redeemed · " +
+    pass.deviceUsed + " of " +
+    pass.deviceCap +
+    " generation attempts used";
+
+  $("creditBars").replaceChildren();
+
+  const bars = Math.min(
+    20,
+    Math.max(
+      1,
+      Number(pass.deviceCap)||1
+    )
+  );
+
+  for(let i=0;i<bars;i++){
+    const bar = document.createElement("span");
+
+    if(i<remaining){
+      bar.classList.add("available");
+    }
+
+    $("creditBars").append(bar);
   }
 
-  $("redeem").hidden = !pendingPass;
-  $("redeem").disabled = locked || !enabled;
-
-  const missing = [];
-
-  if (!photo) missing.push("add a selfie");
-  if (!$("consent").checked) missing.push("confirm consent");
-  if (credits <= 0) missing.push("activate a valid guest pass");
-  if (stream) missing.push("finish camera capture");
-
-  $("generate").disabled =
-    locked || !enabled || missing.length > 0 ||
-    !config.activeStyles.includes(selectedStyle);
-
-  $("requirements").textContent = !enabled
-    ? "The studio is unavailable."
-    : missing.length
-      ? "To continue: " + missing.join(", ") + "."
-      : "Ready to create your character.";
-
-  [
-    "startCamera","capture","upload","phoneCamera",
-    "consent","group","refreshPass","newStyle",
-    "resetPhoto","applyLayout","saveGallery",
-    "printDownload","printPhoto","clearGallery"
-  ].forEach(id => $(id).disabled = locked);
-
-  document.querySelectorAll("#styles button")
-    .forEach(b => b.disabled = locked);
+  $("redeemPanel").hidden = remaining>0;
 }
 
-$("refreshPass").onclick = () => loadEvent(false);
+async function redeemGuest(code){
+  if(!/^[A-Za-z0-9_-]{32}$/.test(code)){
+    throw new Error(
+      "Enter a valid guest pass code."
+    );
+  }
 
-$("redeem").onclick = async () => {
-  if (!pendingPass || busy || !enabled) return;
+  const data = await requestJSON({
+    action:"redeem",
+    event:currentEvent,
+    pass:code
+  });
+
+  pass = data.pass;
+
+  $("passInput").value = "";
+  pendingPass = "";
+
+  renderPass();
+  say("Guest pass activated.");
+}
+
+$("redeemButton").onclick = async()=>{
+  if(busy) return;
 
   busy = true;
   updateGuest();
 
-  try {
-    const data = await request({
-      action:"redeem",
-      event:EVENT,
-      pass:pendingPass
-    });
-
-    pass = data.pass;
-    pendingPass = "";
-    say("Guest pass activated.");
-
-  } catch (error) {
+  try{
+    await redeemGuest(
+      $("passInput").value.trim()
+    );
+  }catch(error){
     say(error.message);
-
-  } finally {
+  }finally{
     busy = false;
-    await loadEvent(false);
     updateGuest();
   }
 };
 
-// IMAGE PROCESSING AND CAMERA
+// ===================================
+// CHARACTER CARDS
+// ===================================
 
-function decodeImage(source) {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
+function styleCategory(style){
+  return style.includes("Minion")
+    ? "minions" : "other";
+}
+
+function renderStyles(){
+  const allowed = config.activeStyles || STYLES;
+
+  if(!allowed.includes(selectedStyle)){
+    selectedStyle = allowed.includes(config.style)
+      ? config.style
+      : allowed[0] || "";
+  }
+
+  if(!allowed.some(
+    s=>styleCategory(s)===category
+  )){
+    category = styleCategory(selectedStyle);
+  }
+
+  $("styleCards").replaceChildren();
+
+  document.querySelectorAll(
+    "#collections button"
+  ).forEach(button=>{
+    const name = button.dataset.category;
+
+    button.classList.toggle(
+      "active",
+      category===name
+    );
+
+    button.hidden = !allowed.some(
+      s=>styleCategory(s)===name
+    );
+  });
+
+  STYLES.filter(
+    s=>allowed.includes(s) &&
+      styleCategory(s)===category
+  ).forEach(style=>{
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "styleCard";
+
+    button.classList.toggle(
+      "selected",
+      style===selectedStyle
+    );
+
+    button.setAttribute(
+      "aria-pressed",
+      String(style===selectedStyle)
+    );
+
+    const media = document.createElement("span");
+
+    media.className = "cardMedia";
+
+    const image = document.createElement("img");
+
+    image.alt = style + " example";
+    image.loading = "lazy";
+
+    image.onerror = ()=>{
+      image.remove();
+
+      const fallback =
+        document.createElement("span");
+
+      fallback.className = "placeholder";
+
+      fallback.textContent = style
+        .split(" ")
+        .map(s=>s[0])
+        .join("");
+
+      media.append(fallback);
+    };
+
+    image.src =
+      previews[style] ||
+      staticPreview(style);
+
+    media.append(image);
+
+    const label = document.createElement("span");
+
+    label.className = "cardLabel";
+    label.textContent = style;
+
+    button.append(media,label);
+
+    button.onclick = ()=>{
+      if(busy||counting||openingCamera)return;
+
+      selectedStyle = style;
+      renderStyles();
+    };
+
+    $("styleCards").append(button);
+  });
+
+  $("selectedStyle").textContent =
+    selectedStyle + " · " +
+    (
+      styleBackgrounds[selectedStyle] ||
+      "Automatic environment"
+    );
+
+  updateGuest();
+}
+
+document.querySelectorAll(
+  "#collections button"
+).forEach(button=>{
+  button.onclick = ()=>{
+    if(busy||counting||openingCamera)return;
+
+    category = button.dataset.category;
+
+    const allowed = config.activeStyles || STYLES;
+
+    if(styleCategory(selectedStyle)!==category){
+      selectedStyle = allowed.find(
+        s=>styleCategory(s)===category
+      ) || selectedStyle;
+    }
+
+    renderStyles();
+  };
+});
+
+function applyBranding(){
+  $("eventName").textContent =
+    config.name;
+
+  $("logo").hidden = !config.logo;
+
+  if(config.logo){
+    $("logo").src = config.logo;
+  }else{
+    $("logo").removeAttribute("src");
+  }
+
+  if(
+    !(config.activeStyles||[])
+      .includes(selectedStyle)
+  ){
+    selectedStyle = config.style;
+  }
+
+  category = styleCategory(selectedStyle);
+
+  $("frame").value =
+    FRAMES[config.frame]
+      ? config.frame
+      : "Hollywood";
+
+  renderStyles();
+}
+
+function updateGuest(){
+  const locked =
+    busy || counting || openingCamera;
+
+  const missing = [];
+
+  if(!photo){
+    missing.push("capture or upload a selfie");
+  }
+
+  if(!$("consent").checked){
+    missing.push("confirm consent");
+  }
+
+  if(Number(pass.credits)<=0){
+    missing.push("activate a guest pass");
+  }
+
+  if(stream){
+    missing.push("finish camera capture");
+  }
+
+  $("generate").disabled =
+    locked ||
+    !boothEnabled ||
+    !selectedStyle ||
+    missing.length>0;
+
+  $("requirements").textContent =
+    !boothEnabled
+      ? "The studio is currently offline."
+      : missing.length
+        ? "To continue: "+missing.join(", ")+"."
+        : "Ready. This uses one generation credit.";
+
+  [
+    "start","capture","upload",
+    "deviceCamera","group","consent",
+    "redeemButton","passInput","share",
+    "reframe","printDownload","printButton",
+    "saveResult","newStyle","reset",
+    "clearGallery"
+  ].forEach(id=>{
+    $(id).disabled = locked;
+  });
+
+  document.querySelectorAll(
+    "#styleCards button,#collections button"
+  ).forEach(button=>{
+    button.disabled = locked;
+  });
+}
+
+// ===================================
+// IMAGE PROCESSING
+// ===================================
+
+function decodeImage(source){
+  return new Promise((resolve,reject)=>{
+    const img = new Image();
+
     const owned = source instanceof Blob;
-    const url = owned ? URL.createObjectURL(source) : source;
 
-    image.onload = () => {
-      if (owned) URL.revokeObjectURL(url);
-      resolve(image);
+    const url = owned
+      ? URL.createObjectURL(source)
+      : source;
+
+    img.onload = ()=>{
+      if(owned)URL.revokeObjectURL(url);
+      resolve(img);
     };
 
-    image.onerror = () => {
-      if (owned) URL.revokeObjectURL(url);
-      reject(new Error("Unable to read image."));
+    img.onerror = ()=>{
+      if(owned)URL.revokeObjectURL(url);
+      reject(new Error("Image decode failed."));
     };
 
-    image.src = url;
+    img.src = url;
   });
 }
 
-function canvasBlob(canvas, quality = .95) {
-  return new Promise((resolve, reject) => {
-    canvas.toBlob(blob =>
-      blob ? resolve(blob) :
-      reject(new Error("Image encoding failed.")),
-      "image/jpeg", quality
+function canvasBlob(canvas,quality=.95){
+  return new Promise((resolve,reject)=>{
+    canvas.toBlob(
+      blob=>blob
+        ? resolve(blob)
+        : reject(new Error("Image encoding failed.")),
+      "image/jpeg",
+      quality
     );
   });
 }
 
-function dataUrl(blob) {
-  return new Promise((resolve, reject) => {
+function asDataUrl(blob){
+  return new Promise((resolve,reject)=>{
     const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(
-      new Error("Image read failed.")
+
+    reader.onload = ()=>resolve(reader.result);
+
+    reader.onerror = ()=>reject(
+      new Error("Could not read image.")
     );
+
     reader.readAsDataURL(blob);
   });
 }
 
-async function compress(canvas) {
-  let blob = await canvasBlob(canvas, .92);
+async function compressPhoto(canvas){
+  let blob = await canvasBlob(canvas,.92);
 
-  if (blob.size > 2000000) {
-    blob = await canvasBlob(canvas, .80);
+  if(blob.size>2000000){
+    blob = await canvasBlob(canvas,.82);
   }
 
-  if (blob.size > 2000000) {
-    throw new Error("Image is too large.");
+  if(blob.size>2000000){
+    throw new Error("Photo is too large.");
   }
 
   return blob;
 }
 
-async function resizePhoto(file) {
-  if (file.size > 20 * 1024 * 1024) {
-    throw new Error("Choose a photo under 20 MB.");
+async function resizePhoto(file){
+  if(file.size>20*1024*1024){
+    throw new Error(
+      "Choose a photograph under 20 MB."
+    );
   }
 
-  const image = await decodeImage(file);
+  const img = await decodeImage(file);
+
   const scale = Math.min(
-    1, 1600 / Math.max(
-      image.naturalWidth, image.naturalHeight
+    1,
+    1600 / Math.max(
+      img.naturalWidth,
+      img.naturalHeight
     )
   );
 
   const canvas = document.createElement("canvas");
 
-  canvas.width = Math.max(1,
-    Math.round(image.naturalWidth * scale)
+  canvas.width = Math.max(
+    1,
+    Math.round(img.naturalWidth*scale)
   );
 
-  canvas.height = Math.max(1,
-    Math.round(image.naturalHeight * scale)
+  canvas.height = Math.max(
+    1,
+    Math.round(img.naturalHeight*scale)
   );
 
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#fff";
+
+  ctx.fillStyle="#fff";
   ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.drawImage(image,0,0,canvas.width,canvas.height);
 
-  return compress(canvas);
+  ctx.drawImage(
+    img,0,0,canvas.width,canvas.height
+  );
+
+  return compressPhoto(canvas);
 }
 
-async function smallImage(source, size, maxLength, alpha = false) {
-  if (source instanceof Blob &&
-      source.size > 20 * 1024 * 1024) {
-    throw new Error("Choose a smaller image.");
+async function smallImage(
+  source,maxSize,maxLength,alpha=false
+){
+  if(source instanceof Blob &&
+     source.size>20*1024*1024){
+    throw new Error("Image too large.");
   }
 
-  const image = await decodeImage(source);
-  const canvas = document.createElement("canvas");
+  const img = await decodeImage(source);
 
-  for (const factor of [1,.8,.6,.4]) {
-    const scale = Math.min(1,
-      size * factor /
-      Math.max(image.naturalWidth,image.naturalHeight)
+  const scale = Math.min(
+    1,maxSize/Math.max(
+      img.naturalWidth,
+      img.naturalHeight
+    )
+  );
+
+  const canvas=document.createElement("canvas");
+
+  canvas.width=Math.max(
+    1,Math.round(img.naturalWidth*scale)
+  );
+
+  canvas.height=Math.max(
+    1,Math.round(img.naturalHeight*scale)
+  );
+
+  const ctx=canvas.getContext("2d");
+
+  if(!alpha){
+    ctx.fillStyle="#151519";
+
+    ctx.fillRect(
+      0,0,canvas.width,canvas.height
     );
-
-    canvas.width = Math.max(1,
-      Math.round(image.naturalWidth * scale)
-    );
-
-    canvas.height = Math.max(1,
-      Math.round(image.naturalHeight * scale)
-    );
-
-    const ctx = canvas.getContext("2d");
-
-    if (!alpha) {
-      ctx.fillStyle = "#151519";
-      ctx.fillRect(0,0,canvas.width,canvas.height);
-    }
-
-    ctx.drawImage(image,0,0,canvas.width,canvas.height);
-
-    if (alpha) {
-      const png = canvas.toDataURL("image/png");
-      if (png.length <= maxLength) return png;
-    }
-
-    for (const quality of [.85,.70,.55]) {
-      const result = canvas.toDataURL("image/jpeg",quality);
-      if (result.length <= maxLength) return result;
-    }
   }
 
-  throw new Error("Thumbnail is too large.");
+  ctx.drawImage(
+    img,0,0,canvas.width,canvas.height
+  );
+
+  let data = alpha
+    ? canvas.toDataURL("image/png")
+    : canvas.toDataURL("image/jpeg",.82);
+
+  if(data.length>maxLength){
+    data=canvas.toDataURL("image/jpeg",.55);
+  }
+
+  if(data.length>maxLength){
+    throw new Error("Thumbnail is too large.");
+  }
+
+  return data;
 }
 
-function stopCamera() {
+// ===================================
+// CAMERA
+// ===================================
+
+function stopCamera(){
   cameraToken++;
-  countdownToken++;
-  counting = false;
+  countToken++;
+  counting=false;
 
-  if (stream) {
-    stream.getTracks().forEach(t => t.stop());
-    stream = null;
+  if(stream){
+    stream.getTracks().forEach(
+      track=>track.stop()
+    );
+    stream=null;
   }
 
-  $("camera").srcObject = null;
-  $("camera").hidden = true;
-  $("capture").hidden = true;
-  $("cancelCamera").hidden = true;
-  $("countdown").hidden = true;
+  $("camera").srcObject=null;
+  $("camera").hidden=true;
+  $("capture").hidden=true;
+  $("cancelCamera").hidden=true;
+  $("countdown").hidden=true;
+
   updateGuest();
 }
 
-function clearPhotoUrls() {
-  [photoUrl,resultUrl,printUrl].forEach(url => {
-    if (url) URL.revokeObjectURL(url);
-  });
+function clearObjectUrls(){
+  [photoUrl,resultUrl,printUrl].forEach(
+    url=>{
+      if(url)URL.revokeObjectURL(url);
+    }
+  );
 
-  photoUrl = resultUrl = printUrl = null;
+  photoUrl=resultUrl=printUrl=null;
 }
 
-function setPhoto(blob) {
+function setPhoto(blob){
   stopCamera();
-  clearPhotoUrls();
+  clearObjectUrls();
 
-  photo = blob;
-  rawResult = finished = null;
-  photoUrl = URL.createObjectURL(blob);
+  photo=blob;
+  rawResult=null;
+  finishedPhoto=null;
 
-  $("preview").src = photoUrl;
-  $("preview").hidden = false;
-  $("welcome").hidden = true;
-  $("consent").checked = false;
-  $("captureScreen").hidden = false;
-  $("resultScreen").hidden = true;
+  photoUrl=URL.createObjectURL(blob);
 
-  say("Your selfie is ready.");
+  $("preview").src=photoUrl;
+  $("preview").hidden=false;
+  $("welcome").hidden=true;
+
+  $("consent").checked=false;
+
+  $("captureScreen").hidden=false;
+  $("resultScreen").hidden=true;
+
+  say("Selfie ready.");
   updateGuest();
 }
 
-$("startCamera").onclick = async () => {
-  if (busy || openingCamera || counting) return;
+$("start").onclick=async()=>{
+  if(busy||openingCamera)return;
 
   stopCamera();
 
-  const token = ++cameraToken;
-  openingCamera = true;
+  const token=++cameraToken;
+
+  openingCamera=true;
   updateGuest();
 
-  try {
-    const next = await navigator.mediaDevices.getUserMedia({
-      audio:false,
-      video:{
-        facingMode:"user",
-        width:{ideal:1920},
-        height:{ideal:1080}
-      }
-    });
+  try{
+    const next=await navigator.mediaDevices
+      .getUserMedia({
+        video:{
+          facingMode:"user",
+          width:{ideal:1920},
+          height:{ideal:1080}
+        },
+        audio:false
+      });
 
-    if (token !== cameraToken) {
-      next.getTracks().forEach(t => t.stop());
+    if(token!==cameraToken){
+      next.getTracks().forEach(t=>t.stop());
       return;
     }
 
-    stream = next;
+    stream=next;
 
-    $("camera").srcObject = stream;
-    $("camera").hidden = false;
-    $("preview").hidden = true;
-    $("welcome").hidden = true;
-    $("capture").hidden = false;
-    $("cancelCamera").hidden = false;
+    $("camera").srcObject=stream;
+    $("camera").hidden=false;
 
-  } catch {
-    say("Camera unavailable. Try uploading a photo.");
+    $("preview").hidden=true;
+    $("welcome").hidden=true;
+    $("capture").hidden=false;
+    $("cancelCamera").hidden=false;
 
-  } finally {
-    openingCamera = false;
+    say("Camera ready.");
+
+  }catch{
+    say(
+      "Camera unavailable. Try uploading a selfie."
+    );
+  }finally{
+    openingCamera=false;
     updateGuest();
   }
 };
 
-$("capture").onclick = async () => {
-  if (!stream || busy || counting) return;
+$("capture").onclick=async()=>{
+  if(!stream||counting||busy)return;
 
-  const video = $("camera");
+  const video=$("camera");
 
-  if (!video.videoWidth || !video.videoHeight) {
+  if(!video.videoWidth){
     say("Camera is still starting.");
     return;
   }
 
-  const token = ++countdownToken;
+  const token=++countToken;
 
-  counting = true;
-  $("countdown").hidden = false;
+  counting=true;
+  $("countdown").hidden=false;
   updateGuest();
 
-  try {
-    for (let i = 3; i > 0; i--) {
-      if (token !== countdownToken || !stream) return;
-      $("countdown").textContent = i;
+  try{
+    for(let i=3;i>0;i--){
+      if(token!==countToken||!stream)return;
+
+      $("countdown").textContent=i;
+
       await sleep(1000);
     }
 
-    if (token !== countdownToken || !stream) return;
+    if(token!==countToken||!stream)return;
 
-    const canvas = document.createElement("canvas");
-
-    const scale = Math.min(1,
-      1600 / Math.max(video.videoWidth,video.videoHeight)
+    const scale=Math.min(
+      1,1600/Math.max(
+        video.videoWidth,
+        video.videoHeight
+      )
     );
 
-    canvas.width = Math.round(video.videoWidth * scale);
-    canvas.height = Math.round(video.videoHeight * scale);
+    const canvas=document.createElement("canvas");
+
+    canvas.width=Math.round(
+      video.videoWidth*scale
+    );
+
+    canvas.height=Math.round(
+      video.videoHeight*scale
+    );
 
     canvas.getContext("2d").drawImage(
       video,0,0,canvas.width,canvas.height
     );
 
-    const blob = await compress(canvas);
+    const blob=await compressPhoto(canvas);
 
-    if (token === countdownToken) setPhoto(blob);
+    if(token===countToken){
+      setPhoto(blob);
+    }
 
-  } catch (error) {
+  }catch(error){
     say(error.message);
-
-  } finally {
-    if (token === countdownToken) {
-      counting = false;
-      $("countdown").hidden = true;
+  }finally{
+    if(token===countToken){
+      counting=false;
+      $("countdown").hidden=true;
       updateGuest();
     }
   }
 };
 
-$("cancelCamera").onclick = () => {
+$("cancelCamera").onclick=()=>{
   stopCamera();
-  $("preview").hidden = !photoUrl;
-  $("welcome").hidden = !!photoUrl;
+
+  $("preview").hidden=!photoUrl;
+  $("welcome").hidden=!!photoUrl;
+
+  if(photoUrl)$("preview").src=photoUrl;
 };
 
-$("upload").onclick = () => $("file").click();
-$("phoneCamera").onclick = () => $("mobile").click();
+$("upload").onclick=()=>$("file").click();
 
-["file","mobile"].forEach(id => {
-  $(id).onchange = async e => {
-    const file = e.target.files?.[0];
-    if (!file || busy) return;
+$("deviceCamera").onclick=()=>$("mobile").click();
 
-    busy = true;
+["file","mobile"].forEach(id=>{
+  $(id).onchange=async e=>{
+    const file=e.target.files?.[0];
+
+    if(!file||busy)return;
+
+    busy=true;
     updateGuest();
 
-    try {
+    try{
       setPhoto(await resizePhoto(file));
-    } catch (error) {
+    }catch(error){
       say(error.message);
-    } finally {
-      busy = false;
-      e.target.value = "";
+    }finally{
+      busy=false;
+      e.target.value="";
       updateGuest();
     }
   };
 });
 
-$("consent").onchange = updateGuest;
+$("consent").onchange=updateGuest;
 
-// PAID GENERATION — NO AUTOMATIC RETRIES
+// ===================================
+// GUEST IMAGE GENERATION
+// ===================================
 
-$("generate").onclick = async () => {
+$("generate").onclick=async()=>{
   updateGuest();
 
-  if ($("generate").disabled) return;
+  if($("generate").disabled)return;
 
-  busy = true;
+  if(!confirm(
+    "Generate " + selectedStyle +
+    " using one character credit?"
+  ))return;
+
+  busy=true;
   updateGuest();
-  $("loadingScreen").hidden = false;
 
-  const style = selectedStyle;
+  $("loadingScreen").hidden=false;
 
-  try {
-    const source = await dataUrl(photo);
+  try{
+    const dataUrl=await asDataUrl(photo);
 
-    const result = await request({
+    const result=await generateRequest({
       action:"generate",
-      event:EVENT,
+      event:currentEvent,
       requestId:crypto.randomUUID(),
+      image:dataUrl.split(",")[1],
       consent:true,
-      image:source.split(",")[1],
-      style,
+      style:selectedStyle,
       group:$("group").checked
-    }, true);
+    });
+
+    const creditHeader =
+      result.headers.get("X-Studio-Credits");
+
+    if(creditHeader!==null){
+      pass.credits=Math.max(
+        0,Number(creditHeader)
+      );
+    }
 
     await decodeImage(result.blob);
 
-    rawResult = result.blob;
-    generatedStyle = style;
+    rawResult=result.blob;
 
-    $("resultTitle").textContent = style;
-    $("layout").value = "clean";
-    $("orientation").value = "native";
+    $("resultTitle").textContent=selectedStyle;
+    $("layout").value="clean";
+    $("orientation").value="native";
 
-    await refreshResult();
+    await refreshFinishedPhoto();
 
-    $("captureScreen").hidden = true;
-    $("resultScreen").hidden = false;
+    $("captureScreen").hidden=true;
+    $("resultScreen").hidden=false;
 
     say("Your character is ready.");
-    window.scrollTo({top:0,behavior:"smooth"});
 
-  } catch (error) {
-    say(error.name === "AbortError"
-      ? "Request timed out. It was not automatically retried."
-      : error.message
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+
+  }catch(error){
+    say(
+      error.message +
+      " No automatic retry was made."
     );
 
-  } finally {
-    $("loadingScreen").hidden = true;
+    // If generation failed after reservation,
+    // the credit remains consumed.
+  }finally{
 
-    // Refresh balance only. Never repeat the AI request.
-    await loadEvent(false);
+    // Always reconcile with server-side credits.
 
-    busy = false;
+    try{
+      await loadPublic();
+    }catch{
+      boothEnabled=false;
+      pass.credits=0;
+
+      say(
+        "Unable to verify remaining credits. " +
+        "Refresh the page before generating again."
+      );
+    }
+
+    renderPass();
+
+    busy=false;
+    $("loadingScreen").hidden=true;
+
     updateGuest();
   }
 };
 
-// SOUVENIRS
+// ===================================
+// SOUVENIR RENDERING
+// ===================================
 
-function contain(ctx,img,x,y,w,h) {
-  const iw = img.naturalWidth || img.width;
-  const ih = img.naturalHeight || img.height;
+function contain(ctx,img,x,y,w,h){
+  const iw=img.naturalWidth||img.width;
+  const ih=img.naturalHeight||img.height;
 
-  const scale = Math.min(w/iw,h/ih);
+  const scale=Math.min(w/iw,h/ih);
 
-  ctx.drawImage(img,
-    x + (w - iw*scale)/2,
-    y + (h - ih*scale)/2,
-    iw*scale, ih*scale
+  const dw=iw*scale;
+  const dh=ih*scale;
+
+  ctx.drawImage(
+    img,
+    x+(w-dw)/2,
+    y+(h-dh)/2,
+    dw,dh
   );
 }
 
-function drawText(ctx,value,x,y,width,size,color,
-                  family = "Arial") {
-  let s = Math.round(size);
+function drawText(
+  ctx,value,x,y,max,size,color,
+  family="Arial"
+){
+  let s=Math.max(12,Math.round(size));
 
-  ctx.font = "bold " + s + "px " + family;
+  ctx.font="bold "+s+"px "+family;
 
-  while (ctx.measureText(value).width > width
+  while(ctx.measureText(value).width>max&&s>12){
+    s--;
+    ctx.font="bold "+s+"px "+family;
+  }
+
+  ctx.fillStyle=color;
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+
+  ctx.fillText(value,x,y,max);
+}
+
+function line(ctx,x1,y1,x2,y2,color){
+  ctx.strokeStyle=color;
+  ctx.lineWidth=2;
+
+  ctx.beginPath();
+  ctx.moveTo(x1,y1);
+  ctx.lineTo(x2,y2);
+  ctx.stroke();
+}
+
+function star(ctx,x,y,r,color){
+  ctx.beginPath();
+
+  for(let i=0;i<10;i++){
+    const angle=-Math.PI/2+i*Math.PI/5;
+
+    const radius=i%2?r*.42:r;
+
+    const px=x+Math.cos(angle)*radius;
+    const py=y+Math.sin(angle)*radius;
+
+    if(i===0)ctx.moveTo(px,py);
+    else ctx.lineTo(px,py);
+  }
+
+  ctx.closePath();
+  ctx.fillStyle=color;
+  ctx.fill();
+}
+
+async function renderPhoto(printMode=false){
+  if(!rawResult){
+    throw new Error("Generate a character first.");
+  }
+
+  const layout=$("layout").value;
+
+  const orientation=$("orientation").value;
+
+  const frame=$("frame").value;
+
+  if(
+    !printMode &&
+    layout==="clean" &&
+    orientation==="native"
+  ){
+    return rawResult;
+  }
+
+  const img=await decodeImage(rawResult);
+
+  const canvas=document.createElement("canvas");
+
+  if(printMode){
+    canvas.width=orientation==="landscape"
+      ?1800:1200;
+
+    canvas.height=orientation==="landscape"
+      ?1200:1800;
+
+  }else if(orientation==="landscape"){
+    canvas.width=1600;
+    canvas.height=1100;
+
+  }else if(orientation==="square"){
+    canvas.width=1200;
+    canvas.height=1200;
+
+  }else{
+    canvas.width=1200;
+    canvas.height=1600;
+  }
+
+  const w=canvas.width;
+  const h=canvas.height;
+
+  const ctx=canvas.getContext("2d");
+
+  const background=FRAMES[frame]||FRAMES.Hollywood;
+
+  const ink=["Gold","White"].includes(frame)
+    ?"#171717"
+    :frame==="Hollywood"
+      ?"#d9b879":"#ffffff";
+
+  const p=Math.round(w*.045);
+
+  ctx.fillStyle=background;
+  ctx.fillRect(0,0,w,h);
+
+  if(layout==="clean"){
+    contain(ctx,img,p,p,w-2*p,h-2*p);
+    return canvasBlob(canvas);
+  }
+
+  ctx.strokeStyle=ink;
+  ctx.lineWidth=3;
+
+  ctx.strokeRect(
+    p/2,p/2,w-p,h-p
+  );
+
+  const guestName=
+    $("souvenirName").value.trim()||
+    "STAR GUEST";
+
+  const award=
+    $("awardText").value.trim()||
+    "STAR OF THE DAY";
+
+  let tx=w/2;
+  let tw=w-2*p;
+
+  if(config.logo){
+    try{
+      const logo=await decodeImage(config.logo);
+
+      contain(
+        ctx,logo,
+        p,h*.035,
+        w*.18,h*.10
+      );
+
+      tx=w*.60;
+      tw=w*.69;
+    }catch{}
+  }
+
+  drawText(
+    ctx,"STAR STUDIO",
+    tx,h*.065,tw,w*.058,
+    ink,"Georgia"
+  );
+
+  drawText(
+    ctx,config.name,
+    tx,h*.115,tw,w*.026,ink
+  );
+
+  line(ctx,p,h*.145,w-p,h*.145,ink);
+
+  const T=(value,y,size,f="Arial")=>
+    drawText(
+      ctx,value,w/2,h*y,w-2*p,
+      w*size,ink,f
+    );
+
+  if(layout==="certificate"){
+
+    star(
+      ctx,w/2,h*.19,
+      Math.min(w,h)*.03,ink
+    );
+
+    T(
+      "CERTIFICATE OF RECOGNITION",
+      .25,.035,"Georgia"
+    );
+
+    T("PRESENTED TO",.31,.024);
+
+    T(guestName,.375,.055,"Georgia");
+
+    line(
+      ctx,w*.2,h*.415,
+      w*.8,h*.415,ink
+    );
+
+    T(award,.47,.032);
+
+    contain(
+      ctx,img,
+      w*.20,h*.54,
+      w*.60,h*.31
+    );
+
+    T(
+      "COMMEMORATIVE EVENT SOUVENIR",
+      .92,.022
+    );
+
+  }else if(layout==="magazine"){
+
+    T("STAR MAGAZINE",.19,.058,"Georgia");
+
+    T("SPECIAL EDITION",.235,.022);
+
+    contain(
+      ctx,img,p,h*.27,
+      w-2*p,h*.48
+    );
+
+    line(
+      ctx,p,h*.775,w-p,h*.775,ink
+    );
+
+    T(guestName,.83,.046);
+
+    T(award,.89,.026);
+
+  }else if(layout==="award"){
+
+    contain(
+      ctx,img,p,h*.175,
+      w-2*p,h*.55
+    );
+
+    line(
+      ctx,p,h*.765,w-p,h*.765,ink
+    );
+
+    T(
+      "AND THE AWARD GOES TO...",
+      .81,.025
+    );
+
+    T(guestName,.86,.050,"Georgia");
+
+    T(award,.925,.032);
+
+  }else{
+
+    contain(
+      ctx,img,p,h*.17,
+      w-2*p,h*.65
+    );
+
+    T(guestName,.87,.045,"Georgia");
+
+    T(award,.935,.025);
+
+  }
+
+  return canvasBlob(canvas);
+}
+
+async function refreshFinishedPhoto(){
+  const next=await renderPhoto(false);
+
+  if(resultUrl){
+    URL.revokeObjectURL(resultUrl);
+  }
+
+  finishedPhoto=next;
+
+  resultUrl=URL.createObjectURL(next);
+
+  $("resultImage").src=resultUrl;
+
+  $("download").href=resultUrl;
+
+  $("download").download=
+    "star-studio."+extension(next);
+}
+
+$("showBefore").onclick=()=>{
+  if(photoUrl)$("resultImage").src=photoUrl;
+};
+
+$("showAfter").onclick=()=>{
+  if(resultUrl)$("resultImage").src=resultUrl;
+};
+
+async function guestTask(task){
+  if(busy)return;
+
+  busy=true;
+  updateGuest();
+
+  try{
+    await task();
+  }catch(error){
+    say(error.message);
+  }finally{
+    busy=false;
+    updateGuest();
+  }
+}
+
+$("reframe").onclick=()=>guestTask(async()=>{
+  await refreshFinishedPhoto();
+
+  say("Souvenir updated. No AI credit used.");
+});
+
+$("share").onclick=async()=>{
+  if(!finishedPhoto)return;
+
+  const file=new File(
+    [finishedPhoto],
+    "star-studio."+extension(finishedPhoto),
+    {type:finishedPhoto.type}
+  );
+
+  try{
+    if(navigator.canShare?.({files:[file]})){
+
+      await navigator.share({
+        title:"My STAR STUDIO character",
+        files:[file]
+      });
+
+    }else{
+
+      downloadBlob(
+        finishedPhoto,file.name
+      );
+    }
+
+  }catch(error){
+    if(error.name!=="AbortError"){
+      say("Sharing unavailable. Download instead.");
+    }
+  }
+};
+
+$("printDownload").onclick=()=>
+  guestTask(async()=>{
+    downloadBlob(
+      await renderPhoto(true),
+      "star-studio-4x6.jpg"
+    );
+  });
+
+$("printButton").onclick=()=>
+  guestTask(async()=>{
+
+    const blob=await renderPhoto(true);
+
+    if(printUrl){
+      URL.revokeObjectURL(printUrl);
+    }
+
+    printUrl=URL.createObjectURL(blob);
+
+    $("printPageStyle").textContent=
+      $("orientation").value==="landscape"
+        ?"@page{size:6in 4in;margin:0}"
+        :"@page{size:4in 6in;margin:0}";
+
+    $("printImage").src=printUrl;
+
+    await $("printImage").decode();
+
+    window.print();
+  });
+
+$("newStyle").onclick=()=>{
+  if(busy)return;
+
+  $("captureScreen").hidden=false;
+  $("resultScreen").hidden=true;
+
+  say(
+    pass.credits>0
+      ?"Your selfie can be reused."
+      :"No credits remain. Activate another eligible guest pass."
+  );
+};
+
+$("reset").onclick=()=>{
+  if(busy)return;
+
+  stopCamera();
+  clearObjectUrls();
+
+  photo=rawResult=finishedPhoto=null;
+
+  [
+    "preview","resultImage","printImage"
+  ].forEach(id=>$(id).removeAttribute("src"));
+
+  $("preview").hidden=true;
+  $("welcome").hidden=false;
+
+  $("captureScreen").hidden=false;
+  $("resultScreen").hidden=true;
+
+  $("consent").checked=false;
+  $("group").checked=false;
+
+  $("souvenirName").value="";
+  $("awardText").value="";
+
+  $("layout").value="clean";
+  $("orientation").value="native";
+
+  say("");
+  updateGuest();
+};
+
+// ===================================
+// DEVICE GALLERY
+// ===================================
+
+let dbPromise=null;
+let galleryUrls=[];
+
+function openGallery(){
+  if(!dbPromise){
+    dbPromise=new Promise((resolve,reject)=>{
+
+      const request=indexedDB.open(
+        "minion-me-gallery",1
+      );
+
+      request.onupgradeneeded=()=>{
+
+        if(!request.result.objectStoreNames
+          .contains("photos")){
+
+          request.result.createObjectStore(
+            "photos",{keyPath:"id"}
+          );
+        }
+      };
+
+      request.onsuccess=()=>
+        resolve(request.result);
+
+      request.onerror=()=>
+        reject(request.error);
+    });
+  }
+
+  return dbPromise;
+}
+
+async function galleryRequest(mode,operation){
+  const db=await openGallery();
+
+  return new Promise((resolve,reject)=>{
+
+    const tx=db.transaction("photos",mode);
+
+    const request=operation(
+      tx.objectStore("photos")
+    );
+
+    let result;
+
+    request.onsuccess=()=>{
+      result=request.result;
+    };
+
+    tx.oncomplete=()=>resolve(result);
+
+    tx.onerror=()=>reject(tx.error);
+
+    tx.onabort=()=>reject(tx.error);
+  });
+}
+
+async function renderGallery(){
+  galleryUrls.forEach(
+    url=>URL.revokeObjectURL(url)
+  );
+
+  galleryUrls=[];
+
+  const container=$("gallery");
+
+  container.replaceChildren();
+
+  try{
+    const records=await galleryRequest(
+      "readonly",
+      store=>store.getAll()
+    );
+
+    records.sort((a,b)=>b.created-a.created);
+
+    if(!records.length){
+      container.textContent="No saved portraits.";
+      return;
+    }
+
+    records.forEach(record=>{
+
+      const item=document.createElement("div");
+
+      item.className="galleryItem";
+
+      const url=URL.createObjectURL(record.blob);
+
+      galleryUrls.push(url);
+
+      const img=document.createElement("img");
+
+      img.src=url;
+      img.alt="Saved portrait";
+
+      item.append(img);
+
+      addText(
+        item,"p",record.name||"STAR STUDIO",
+        "muted"
+      );
+
+      const download=document.createElement("a");
+
+      download.href=url;
+      download.download=
+        "star-studio."+extension(record.blob);
+
+      download.textContent="Download";
+      download.className="download";
+
+      item.append(download);
+
+      item.append(
+        mkButton("Delete",async()=>{
+          if(!confirm("Delete this portrait?"))return;
+
+          try{
+            await galleryRequest(
+              "readwrite",
+              store=>store.delete(record.id)
+            );
+
+            await renderGallery();
+          }catch{
+            say("Unable to delete portrait.");
+          }
+        })
+      );
+
+      container.append(item);
+    });
+
+  }catch{
+    container.textContent=
+      "Device gallery is unavailable.";
+  }
+}
+
+$("saveResult").onclick=()=>
+  guestTask(async()=>{
+
+    if(!finishedPhoto)return;
+
+    const records=await galleryRequest(
+      "readonly",
+      store=>store.getAll()
+    );
+
+    records.sort((a,b)=>a.created-b.created);
+
+    while(records.length>=20){
+
+      const oldest=records.shift();
+
+      await galleryRequest(
+        "readwrite",
+        store=>store.delete(oldest.id)
+      );
+    }
+
+    await galleryRequest(
+      "readwrite",
+
+      store=>store.put({
+        id:crypto.randomUUID(),
+        created:Date.now(),
+        event:currentEvent,
+        name:config.name,
+        blob:finishedPhoto
+      })
+    );
+
+    await renderGallery();
+
+    say("Portrait saved on this device.");
+  });
+
+$("clearGallery").onclick=()=>
+  guestTask(async()=>{
+
+    if(!confirm(
+      "Delete all portraits saved in this browser?"
+    ))return;
+
+    await galleryRequest(
+      "readwrite",
+      store=>store.clear()
+    );
+
+    await renderGallery();
+  });
+
+// ===================================
+// QR AND EVENT LINKS
+// ===================================
+
+function guestLink(id){
+  const url=new URL("/",location.origin);
+
+  if(id&&id!=="default"){
+    url.searchParams.set("event",id);
+  }
+
+  return url.href;
+}
+
+function passLink(id,code){
+  return guestLink(id)+"#pass="+code;
+}
+
+function makeQR(url){
+  if(typeof window.qrcode!=="function"){
+    throw new Error(
+      "QR encoder unavailable. Use the pass link instead."
+    );
+  }
+
+  const qr=window.qrcode(0,"M");
+
+  qr.addData(url,"Byte");
+  qr.make();
+
+  const img=document.createElement("img");
+
+  img.src=qr.createDataURL(6,24);
+  img.alt="Scan guest QR pass";
+
+  return img;
+}
+
+function openPublicQR(url){
+  try{
+    const img=makeQR(url);
+
+    const tab=window.open("","_blank");
+
+    if(!tab){
+      throw new Error("Pop-up blocked.");
+    }
+
+    tab.opener=null;
+
+    tab.document.title="STAR STUDIO Event QR";
+
+    tab.document.body.style.cssText=
+      "background:white;text-align:center;padding:30px";
+
+    img.style.maxWidth="90vw";
+
+    tab.document.body.append(img);
+
+  }catch(error){
+    say(error.message);
+  }
+}
+
+async function copyText(value,target){
+  try{
+    await navigator.clipboard.writeText(value);
+
+    target.textContent="Copied.";
+  }catch{
+    target.textContent=value;
+  }
+}
+
+$("copyLink").onclick=()=>
+  copyText(
+    guestLink(currentEvent),
+    $("status")
+  );
+
+$("qr").onclick=()=>
+  openPublicQR(
+    guestLink(currentEvent)
+  );
+
+// ===================================
+// ADMINISTRATOR FUNCTIONS
+// ===================================
+
+function readAdminId(){
+  const id=$("adminId").value
+    .trim().toLowerCase();
+
+  if(!/^[a-z0-9-]{1,50}$/.test(id)){
+    throw new Error("Enter a valid event ID.");
+  }
+
+  return id;
+}
+
+async function adminRequest(operation,extra={}){
+  const data=await requestJSON({
+    action:"admin",
+    operation,
+    adminCode:$("adminCode").value,
+    event:readAdminId(),
+    ...extra
+  });
+
+  if(data.version!==VERSION){
+    throw new Error(
+      "Administrator/backend version mismatch."
+    );
+  }
+
+  return data;
+}
+
+function updateUsage(data){
+  adminData=data;
+
+  $("used").textContent=data.used;
+  $("limit").textContent=data.limit;
+  $("remaining").textContent=data.remaining;
+
+  $("today").textContent=data.today;
+
+  $("eventUsed").textContent=data.eventUsed;
+
+  $("eventRemaining").textContent=
+    data.eventRemaining;
+
+  $("effectiveCap").textContent=
+    data.effectiveCap;
+
+  $("estimatedCost").textContent=
+    dollars(data.estimatedCostCents);
+
+  $("dailyRemaining").textContent=Math.min(
+    data.globalDailyRemaining,
+    data.eventDailyRemaining
+  );
+
+  $("usageProgress").max=
+    Math.max(1,data.effectiveCap);
+
+  $("usageProgress").value=
+    Math.min(
+      data.eventUsed,
+      Math.max(1,data.effectiveCap)
+    );
+
+  $("modelInfo").textContent=
+    "Model: "+data.model+
+    " · "+(data.enabled?"ONLINE":"OFFLINE")+
+    " · "+data.event.mode.toUpperCase()+
+    (
+      data.environmentEnabled
+        ?""
+        :" · BOOTH_ENABLED is false"
+    );
+
+  $("qaPlan").textContent=qaPlanText();
+}
+
+function buildChecks(id,selected=[]){
+  const container=$(id);
+
+  container.replaceChildren();
+
+  STYLES.forEach(style=>{
+
+    const label=document.createElement("label");
+
+    label.className="check";
+
+    const input=document.createElement("input");
+
+    input.type="checkbox";
+    input.value=style;
+
+    input.checked=selected.includes(style);
+
+    input.onchange=()=>{
+      $("qaPlan").textContent=qaPlanText();
+    };
+
+    const span=document.createElement("span");
+
+    span.textContent=style;
+
+    label.append(input,span);
+
+    container.append(label);
+  });
+}
+
+function checkedStyles(id){
+  return Array.from(
+    $(id).querySelectorAll("input:checked")
+  ).map(input=>input.value);
+}
+
+function updateBudgetEstimate(){
+  const budget=Number($("budget").value);
+
+  const price=Number($("costPerImage").value);
+
+  const cap=Number($("eventCap").value);
+
+  const perDevice=
+    Number($("devicePasses").value)*
+    Number($("creditsPerPass").value);
+
+  $("budgetEstimate").textContent=
+    budget>0&&price>0
+      ?"Effective event cap: "+
+        Math.min(cap,Math.floor(budget/price))+
+        " generation attempts · "+
+        perDevice+
+        " maximum attempts per recognized device."
+      :"Enter valid budget settings.";
+}
+
+[
+  "budget","costPerImage","eventCap",
+  "devicePasses","creditsPerPass"
+].forEach(id=>{
+  $(id).oninput=updateBudgetEstimate;
+});
+
+function showAdminPreview(){
+  const style=$("previewStyle").value;
+
+  pendingPreview="";
+
+  const image=$("adminStylePreview");
+
+  image.hidden=false;
+
+  image.onerror=()=>{
+    image.hidden=true;
+  };
+
+  image.src=
+    previews[style]||
+    staticPreview(style);
+
+  $("previewCount").textContent=
+    Object.keys(previews).length+
+    " published character thumbnails.";
+}
+
+function refreshPreviews(data){
+  previews=data.previews||{};
+
+  renderStyles();
+  showAdminPreview();
+}
+
+function displayAdmin(data){
+  adminLoaded=true;
+
+  $("adminDetails").hidden=false;
+
+  updateUsage(data);
+
+  const event=data.event;
+
+  $("renderMode").value=event.mode;
+
+  $("creditsPerPass").value=event.credits;
+
+  $("devicePasses").value=event.devicePasses;
+
+  $("eventCap").value=event.eventCap;
+
+  $("eventDailyCap").value=event.dailyCap;
+
+  $("globalDailyCap").value=data.guard.dailyCap;
+
+  $("budget").value=
+    (event.budgetCents/100).toFixed(2);
+
+  $("costPerImage").value=
+    (event.estimatedImageCents/100).toFixed(2);
+
+  $("eventPaused").checked=event.paused;
+
+  $("adminName").value=event.name;
+
+  $("adminStyle").value=event.style;
+
+  $("adminFrame").value=event.frame;
+
+  $("eventLink").value=guestLink(event.id);
+
+  adminLogoData=event.logo||"";
+
+  $("adminLogoPreview").hidden=!adminLogoData;
+
+  if(adminLogoData){
+    $("adminLogoPreview").src=adminLogoData;
+  }
+
+  buildChecks(
+    "activeStyles",event.activeStyles
+  );
+
+  if(event.id===currentEvent){
+
+    config={
+      ...config,
+      ...event
+    };
+
+    boothEnabled=data.enabled===true;
+
+    applyBranding();
+  }
+
+  refreshPreviews(data);
+
+  updateBudgetEstimate();
+}
+
+function updateAdminLocks(){
+  const locked=adminBusy||qaRunning;
+
+  $("admin").querySelectorAll(
+    "button,input,select"
+  ).forEach(el=>{
+    el.disabled=locked;
+  });
+
+  // Permit emergency shutdown during image QA.
+  $("emergencyStop").disabled=
+    !adminLoaded||adminBusy;
+
+  $("qaStop").disabled=
+    !qaRunning||qaStopRequested;
+
+  if(!locked){
+    $("qaStart").disabled=!adminLoaded;
+
+    $("exportPasses").disabled=
+      issuedPasses.length===0;
+
+    $("securityExport").disabled=
+      !securityReport;
+
+    $("emergencyStop").disabled=
+      !adminLoaded;
+  }
+
+  $("qaPlan").textContent=qaPlanText();
+}
+
+async function adminTask(task){
+  if(adminBusy||qaRunning)return;
+
+  adminBusy=true;
+  updateAdminLocks();
+
+  try{
+    await task();
+  }catch(error){
+    adminSay(error.message);
+  }finally{
+    adminBusy=false;
+    updateAdminLocks();
+  }
+}
+
+function clearQA(){
+  qaRecords.forEach(record=>{
+    if(record.url){
+      URL.revokeObjectURL(record.url);
+    }
+  });
+
+  qaRecords=[];
+  qaPlanned=0;
+
+  renderQAResults();
+}
+
+function clearQAReference(){
+  if(qaReferenceUrl){
+    URL.revokeObjectURL(qaReferenceUrl);
+  }
+
+  qaReferenceBlob=null;
+  qaReferenceUrl=null;
+
+  $("qaReference").hidden=true;
+  $("qaReference").removeAttribute("src");
+
+  $("qaFile").value="";
+  $("qaConsent").checked=false;
+}
+
+function invalidateAdmin(){
+  adminLoaded=false;
+  adminData=null;
+  pendingPreview="";
+
+  issuedPasses=[];
+  securityReport=null;
+
+  $("issuedPasses").replaceChildren();
+  $("securityResults").replaceChildren();
+
+  $("securityTotal").textContent="0";
+  $("securityPassed").textContent="0";
+  $("securityFailed").textContent="0";
+
+  $("securityStatus").textContent="";
+  $("passAdminStatus").textContent="";
+
+  clearQA();
+  clearQAReference();
+
+  $("adminDetails").hidden=true;
+}
+
+$("adminId").oninput=invalidateAdmin;
+
+$("adminCode").oninput=invalidateAdmin;
+
+$("adminLoad").onclick=()=>adminTask(async()=>{
+  try{
+    displayAdmin(
+      await adminRequest("status")
+    );
+
+    adminSay("Administrator dashboard loaded.");
+  }catch(error){
+    invalidateAdmin();
+    throw error;
+  }
+});
+
+$("refreshUsage").onclick=()=>adminTask(async()=>{
+
+  updateUsage(
+    await adminRequest("status")
+  );
+
+  adminSay("Usage refreshed.");
+});
+
+// ===================================
+// COST PROTECTION SETTINGS
+// ===================================
+
+$("saveCost").onclick=()=>adminTask(async()=>{
+
+  const budget=Math.round(
+    Number($("budget").value)*100
+  );
+
+  const price=Math.round(
+    Number($("costPerImage").value)*100
+  );
+
+  if(
+    !Number.isSafeInteger(budget)||
+    !Number.isSafeInteger(price)||
+    budget<1||price<1||
+    budget>10000000||
+    price>100000
+  ){
+    throw new Error(
+      "Enter valid budget and image cost amounts."
+    );
+  }
+
+  const data=await adminRequest("save",{
+    config:{
+      mode:$("renderMode").value,
+
+      credits:
+        readNumber("creditsPerPass",1,10),
+
+      devicePasses:
+        readNumber("devicePasses",1,10),
+
+      eventCap:
+        readNumber("eventCap",1,100000),
+
+      dailyCap:
+        readNumber("eventDailyCap",1,100000),
+
+      budgetCents:budget,
+
+      estimatedImageCents:price,
+
+      paused:$("eventPaused").checked
+    }
+  });
+
+  displayAdmin(data);
+
+  adminSay("Cost protection settings saved.");
+});
+
+$("saveGlobalDaily").onclick=()=>
+  adminTask(async()=>{
+
+    const data=await adminRequest(
+      "saveGuard",{
+        config:{
+          dailyCap:readNumber(
+            "globalDailyCap",1,100000
+          )
+        }
+      }
+    );
+
+    displayAdmin(data);
+
+    adminSay("Global daily cap saved.");
+  });
+
+$("emergencyStop").onclick=async()=>{
+  if(!adminLoaded)return;
+
+  if(!confirm(
+    "Pause all new AI generations across every event?"
+  ))return;
+
+  $("emergencyStop").disabled=true;
+
+  qaStopRequested=true;
+
+  try{
+    const data=await adminRequest(
+      "emergency",{paused:true}
+    );
+
+    updateUsage(data);
+
+    boothEnabled=false;
+
+    adminSay(
+      "Emergency stop active. New generations blocked."
+    );
+
+  }catch(error){
+    adminSay(error.message);
+  }finally{
+    updateAdminLocks();
+  }
+};
+
+$("emergencyResume").onclick=()=>
+  adminTask(async()=>{
+
+    if(!confirm(
+      "Resume new generations across all eligible events?"
+    ))return;
+
+    const data=await adminRequest(
+      "emergency",{paused:false}
+    );
+
+    displayAdmin(data);
+
+    adminSay("Global emergency pause removed.");
+  });
+
+$("saveCharacters").onclick=()=>
+  adminTask(async()=>{
+
+    const activeStyles=checkedStyles(
+      "activeStyles"
+    );
+
+    if(!activeStyles.length){
+      throw new Error(
+        "Enable at least one character."
+      );
+    }
+
+    const data=await adminRequest("save",{
+      config:{activeStyles}
+    });
+
+    displayAdmin(data);
+
+    adminSay("Character availability saved.");
+  });
+
+// ===================================
+// ADMINISTRATOR QR PASSES
+// ===================================
+
+function renderIssuedPasses(){
+  const container=$("issuedPasses");
+
+  container.replaceChildren();
+
+  issuedPasses.forEach((pass,index)=>{
+
+    const ticket=document.createElement("div");
+
+    ticket.className="ticket";
+
+    addText(
+      ticket,"h3",
+      "Guest pass "+(index+1)
+    );
+
+    try{
+      ticket.append(makeQR(pass.url));
+    }catch{
+      addText(
+        ticket,"p",
+        "QR unavailable. Copy the pass link.",
+        "muted"
+      );
+    }
+
+    const a=document.createElement("a");
+
+    a.href=pass.url;
+    a.target="_blank";
+    a.rel="noopener noreferrer";
+
+    a.textContent=pass.url;
+
+    ticket.append(a);
+
+    addText(
+      ticket,"p",pass.code,"muted"
+    );
+
+    ticket.append(
+      mkButton("Copy private pass link",()=>
+        copyText(
+          pass.url,
+          $("passAdminStatus")
+        )
+      )
+    );
+
+    ticket.append(
+      mkButton("Download QR image",()=>{
+        try{
+          const img=makeQR(pass.url);
+
+          const a=document.createElement("a");
+
+          a.href=img.src;
+
+          a.download=
+            "star-guest-pass-"+(index+1)+".gif";
+
+          a.click();
+        }catch(error){
+          adminSay(error.message);
+        }
+      })
+    );
+
+    container.append(ticket);
+  });
+
+  $("exportPasses").disabled=
+    !issuedPasses.length;
+}
+
+$("issuePasses").onclick=()=>
+  adminTask(async()=>{
+
+    const count=readNumber(
+      "passCount",1,100
+    );
+
+    if(issuedPasses.length){
+      if(!confirm(
+        "Create another batch? Save the existing private pass CSV first."
+      ))return;
+    }
+
+    const data=await adminRequest(
+      "issuePasses",{count}
+    );
+
+    issuedPasses=(data.passes||[])
+      .map(code=>({
+        code,
+        url:passLink(data.event.id,code)
+      }));
+
+    updateUsage(data);
+    renderIssuedPasses();
+
+    $("passAdminStatus").textContent=
+      issuedPasses.length+
+      " private guest passes created. Export them now.";
+  });
+
+$("exportPasses").onclick=()=>{
+
+  if(!issuedPasses.length)return;
+
+  exportCSV(
+    [
+      ["Guest pass","Private code","Private URL"],
+
+      ...issuedPasses.map(
+        (pass,index)=>[
+          index+1,
+          pass.code,
+          pass.url
+        ]
+      )
+    ],
+
+    "star-studio-private-guest-passes.csv"
+  );
+};
+
+// ===================================
+// SECURITY DRY QA
+// ===================================
+
+function renderSecurityQA(report){
+  securityReport=report;
+
+  $("securityTotal").textContent=report.total;
+
+  $("securityPassed").textContent=report.passed;
+
+  $("securityFailed").textContent=report.failed;
+
+  $("securityResults").replaceChildren();
+
+  report.results.forEach(result=>{
+
+    const row=document.createElement("div");
+
+    row.className="securityRow";
+
+    addText(
+      row,"strong",
+      (
+        result.passed?"PASS — ":"FAIL — "
+      )+result.name,
+
+      result.passed?"good":"bad"
+    );
+
+    addText(
+      row,"div",
+      "Expected: "+result.expected+
+      " | Actual: "+result.actual+
+      " | "+result.ms+" ms",
+      "muted"
+    );
+
+    if(result.countersCorrect===false){
+      addText(
+        row,"p",
+        "Unexpected test counter change.",
+        "bad"
+      );
+    }
+
+    $("securityResults").append(row);
+  });
+
+  $("securityStatus").textContent=
+    report.passed+" of "+report.total+
+    " tests passed. OpenAI image calls: "+
+    report.openAICalls+".";
+
+  $("securityExport").disabled=false;
+}
+
+$("securityRun").onclick=()=>
+  adminTask(async()=>{
+
+    $("securityStatus").textContent=
+      "Running isolated Redis security tests...";
+
+    try{
+      const data=await adminRequest(
+        "securityQA"
+      );
+
+      updateUsage(data);
+
+      renderSecurityQA(data.securityQA);
+
+      adminSay(
+        data.securityQA.failed===0
+          ?"Security script tests passed."
+          :"Security tests failed. Review before opening the booth."
+      );
+    }catch(error){
+
+      $("securityStatus").textContent=
+        error.message;
+
+      throw error;
+    }
+  });
+
+$("securityExport").onclick=()=>{
+
+  if(!securityReport)return;
+
+  exportCSV(
+    [
+      [
+        "Test","Expected","Actual",
+        "Passed","Counters correct","Duration ms"
+      ],
+
+      ...securityReport.results.map(r=>[
+        r.name,
+        r.expected,
+        r.actual,
+        r.passed,
+        r.countersCorrect,
+        r.ms
+      ])
+    ],
+
+    "star-studio-security-qa.csv"
+  );
+};
+
+// ===================================
+// CHARACTER QUALITY ASSURANCE
+// ===================================
+
+buildChecks("qaStyles");
+
+function qaJobs(){
+  const styles=checkedStyles("qaStyles");
+
+  const mode=$("qaMode").value;
+
+  const jobs=[];
+
+  styles.forEach(style=>{
+
+    if(mode==="comparison"){
+      jobs.push(
+        {style,quality:"medium"},
+        {style,quality:"high"}
+      );
+
+    }else if(mode==="economy"){
+
+      jobs.push({style,quality:"medium"});
+
+    }else if(mode==="premium"){
+
+      jobs.push({style,quality:"high"});
+
+    }else if(mode==="balanced"){
+
+      jobs.push({
+        style,
+        quality:HIGH_STYLES.has(style)
+          ?"high":"medium"
+      });
+
+    }else{
+
+      jobs.push({style});
+    }
+  });
+
+  return jobs;
+}
+
+function availableQA(data){
+  if(!data)return 0;
+
+  return Math.max(
+    0,
+    Math.min(
+      data.remaining,
+      data.eventRemaining,
+      data.globalDailyRemaining,
+      data.eventDailyRemaining
+    )
+  );
+}
+
+function qaPlanText(){
+  const count=qaJobs().length;
+
+  return count+
+    " planned generation attempts · "+
+    availableQA(adminData)+
+    " currently available under all limits.";
+}
+
+$("qaMode").onchange=()=>{
+  $("qaPlan").textContent=qaPlanText();
+};
+
+$("qaSelectAll").onclick=()=>{
+
+  $("qaStyles").querySelectorAll("input")
+    .forEach(input=>input.checked=true);
+
+  $("qaPlan").textContent=qaPlanText();
+};
+
+$("qaSelectNone").onclick=()=>{
+
+  $("qaStyles").querySelectorAll("input")
+    .forEach(input=>input.checked=false);
+
+  $("qaPlan").textContent=qaPlanText();
+};
+
+$("qaFile").onchange=e=>
+  adminTask(async()=>{
+
+    const file=e.target.files?.[0];
+
+    if(!file)return;
+
+    const next=await resizePhoto(file);
+
+    clearQA();
+    clearQAReference();
+
+    qaReferenceBlob=next;
+
+    qaReferenceUrl=URL.createObjectURL(next);
+
+    $("qaReference").src=qaReferenceUrl;
+
+    $("qaReference").hidden=false;
+
+    qaSay("QA reference ready.");
+
+    e.target.value="";
+  });
+
+// Approximate visual similarity.
+// Not face recognition or identity verification.
+
+function sampleImage(image,width,height){
+  const canvas=document.createElement("canvas");
+
+  canvas.width=width;
+  canvas.height=height;
+
+  const ctx=canvas.getContext(
+    "2d",{willReadFrequently:true}
+  );
+
+  ctx.fillStyle="#fff";
+
+  ctx.fillRect(0,0,width,height);
+
+  ctx.drawImage(
+    image,0,0,width,height
+  );
+
+  return ctx.getImageData(
+    0,0,width,height
+  ).data;
+}
+
+function luminance(data,index){
+  return .299*data[index]+
+    .587*data[index+1]+
+    .114*data[index+2];
+}
+
+function differenceHash(image){
+  const data=sampleImage(image,9,8);
+
+  const result=[];
+
+  for(let y=0;y<8;y++){
+    for(let x=0;x<8;x++){
+
+      const left=(y*9+x)*4;
+      const right=left+4;
+
+      result.push(
+        luminance(data,left)>
+        luminance(data,right)?1:0
+      );
+    }
+  }
+
+  return result;
+}
+
+async function compareImages(reference,output){
+  const [a,b]=await Promise.all([
+    decodeImage(reference),
+    decodeImage(output)
+  ]);
+
+  const ha=differenceHash(a);
+  const hb=differenceHash(b);
+
+  let different=0;
+
+  for(let i=0;i<ha.length;i++){
+    if(ha[i]!==hb[i])different++;
+  }
+
+  const structure=100*(1-different/64);
+
+  const pa=sampleImage(a,32,32);
+
+  const pb=sampleImage(b,32,32);
+
+  let total=0;
+
+  for(let i=0;i<pa.length;i+=4){
+
+    total+=
+      Math.abs(pa[i]-pb[i])+
+      Math.abs(pa[i+1]-pb[i+1])+
+      Math.abs(pa[i+2]-pb[i+2]);
+  }
+
+  const color=
+    100*(1-total/(32*32*3*255));
+
+  return {
+    similarity:
+      Math.round(.65*structure+.35*color),
+
+    structure:
+      Math.round(structure),
+
+    color:
+      Math.round(color),
+
+    nearOriginal:
+      structure>=90&&color>=86
+  };
+}
+
+function renderQAResults(){
+  const container=$("qaResults");
+
+  container.replaceChildren();
+
+  let approved=0;
+  let review=0;
+  let failed=0;
+
+  qaRecords.forEach(record=>{
+
+    const card=document.createElement("article");
+
+    card.className="testCard";
+
+    addText(card,"h3",record.style);
+
+    addText(
+      card,"p",
+      record.quality==="high"
+        ?"Ultra"
+        :record.quality==="medium"
+          ?"Medium"
+          :"Configured quality",
+      "muted"
+    );
+
+    let status;
+    let cls;
+
+    if(record.error){
+
+      failed++;
+      status="GENERATION FAILED";
+      cls="bad";
+
+    }else if(record.verdict==="approved"){
+
+      approved++;
+      status="APPROVED";
+      cls="good";
+
+    }else if(record.verdict==="rejected"){
+
+      failed++;
+      status="REJECTED";
+      cls="bad";
+
+    }else{
+
+      review++;
+
+      status=record.nearOriginal
+        ?"POSSIBLE ORIGINAL-LIKE RESULT"
+        :"AWAITING VISUAL REVIEW";
+
+      cls="warn";
+    }
+
+    addText(card,"strong",status,cls);
+
+    addText(
+      card,"p",
+      "End-to-end: "+
+      (record.elapsedMs/1000).toFixed(1)+
+      " seconds",
+      "muted"
+    );
+
+    if(Number.isFinite(record.aiMs)){
+      addText(
+        card,"p",
+        "AI time: "+
+        (record.aiMs/1000).toFixed(1)+
+        " seconds",
+        "muted"
+      );
+    }
+
+    if(record.error){
+
+      addText(
+        card,"pre",
+
+        JSON.stringify({
+          error:record.error,
+          httpStatus:record.httpStatus,
+          ...record.diagnostics
+        },null,2)
+      );
+
+      container.append(card);
+
+      return;
+    }
+
+    const pair=document.createElement("div");
+
+    pair.className="qaPair";
+
+    [
+      ["Original",qaReferenceUrl],
+      ["Generated",record.url]
+    ].forEach(([label,url])=>{
+
+      const col=document.createElement("div");
+
+      const img=document.createElement("img");
+
+      img.src=url;
+      img.alt=label;
+
+      col.append(img);
+
+      addText(col,"small",label,"muted");
+
+      pair.append(col);
+    });
+
+    card.append(pair);
+
+    addText(
+      card,"p",
+      "Background: "+record.background,
+      "muted"
+    );
+
+    addText(
+      card,"p",
+
+      "Approximate visual similarity: "+
+      (
+        record.similarity===null
+          ?"Unavailable"
+          :record.similarity+"/100"
+      ),
+
+      "muted"
+    );
+
+    const actions=document.createElement("div");
+
+    actions.className="two";
+
+    actions.append(
+
+      mkButton("Approve",()=>{
+
+        record.verdict="approved";
+
+        renderQAResults();
+        updateAdminLocks();
+      }),
+
+      mkButton("Reject",()=>{
+
+        record.verdict="rejected";
+
+        renderQAResults();
+        updateAdminLocks();
+      })
+    );
+
+    card.append(actions);
+
+    card.append(
+
+      mkButton("Download result",()=>{
+
+        downloadBlob(
+          record.blob,
+          slug(record.style)+"-"+
+          record.quality+"."+
+          extension(record.blob)
+        );
+      })
+    );
+
+    if(record.verdict==="approved"){
+
+      card.append(
+
+        mkButton(
+          "Publish as thumbnail",
+          ()=>adminTask(async()=>{
+
+            if(!confirm(
+              "Confirm permission to publish this example publicly."
+            ))return;
+
+            const preview=await smallImage(
+              record.blob,480,100000
+            );
+
+            const data=await adminRequest(
+              "savePreview",{
+                style:record.style,
+                preview
+              }
+            );
+
+            record.published=true;
+
+            updateUsage(data);
+            refreshPreviews(data);
+            renderQAResults();
+
+            qaSay("Thumbnail published.");
+
+          }),
+
+          false
+        )
+      );
+    }
+
+    if(record.published){
+
+      addText(
+        card,"p",
+        "Public thumbnail published.",
+        "good"
+      );
+    }
+
+    container.append(card);
+  });
+
+  $("qaPassed").textContent=approved;
+  $("qaReview").textContent=review;
+  $("qaFailed").textContent=failed;
+
+  $("qaProgress").max=Math.max(1,qaPlanned);
+
+  $("qaProgress").value=qaRecords.length;
+}
+
+function numericHeader(headers,key){
+  const value=headers.get(key);
+
+  if(value===null||value==="")return null;
+
+  const n=Number(value);
+
+  return Number.isFinite(n)?n:null;
+}
+
+$("qaStart").onclick=async()=>{
+
+  if(qaRunning||adminBusy||!adminLoaded)return;
+
+  const jobs=qaJobs();
+
+  if(!qaReferenceBlob){
+    qaSay("Upload a QA reference photo.");
+    return;
+  }
+
+  if(!$("qaConsent").checked){
+    qaSay("Confirm photo permission.");
+    return;
+  }
+
+  if(!jobs.length){
+    qaSay("Select at least one character.");
+    return;
+  }
+
+  if(!confirm(
+    "Run "+jobs.length+
+    " paid generation attempts? All attempts use the existing quota."
+  ))return;
+
+  qaRunning=true;
+  qaStopRequested=false;
+
+  updateAdminLocks();
+
+  try{
+    const current=await adminRequest("status");
+
+    updateUsage(current);
+
+    if(!current.enabled){
+      throw new Error("The studio is offline.");
+    }
+
+    if(availableQA(current)<jobs.length){
+      throw new Error(
+        "Insufficient quota for the selected batch."
+      );
+    }
+
+    const dataUrl=await asDataUrl(
+      qaReferenceBlob
+    );
+
+    const image=dataUrl.split(",")[1];
+
+    const password=$("adminCode").value;
+
+    const event=readAdminId();
+
+    const group=$("qaGroup").checked;
+
+    clearQA();
+
+    qaPlanned=jobs.length;
+
+    for(let i=0;i<jobs.length;i++){
+
+      if(qaStopRequested)break;
+
+      const job=jobs[i];
+
+      qaSay(
+        "Test "+(i+1)+" of "+jobs.length+
+        " · "+job.style
+      );
+
+      const start=performance.now();
+
+      const record={
+        style:job.style,
+        quality:job.quality||"configured",
+        model:current.model,
+
+        background:
+          styleBackgrounds[job.style]||"Auto",
+
+        elapsedMs:0,
+        aiMs:null,
+        serverMs:null,
+
+        similarity:null,
+        structure:null,
+        color:null,
+        nearOriginal:false,
+
+        verdict:"pending",
+        error:"",
+        diagnostics:{},
+        published:false
+      };
+
+      let mustStop=false;
+
+      try{
+        const result=await generateRequest({
+
+          action:"qa",
+          adminCode:password,
+
+          event,
+          requestId:crypto.randomUUID(),
+
+          image,
+          consent:true,
+          style:job.style,
+          group,
+
+          ...(job.quality
+            ?{quality:job.quality}
+            :{})
+        });
+
+        record.elapsedMs=Math.round(
+          performance.now()-start
+        );
+
+        await decodeImage(result.blob);
+
+        record.blob=result.blob;
+
+        record.url=URL.createObjectURL(
+          result.blob
+        );
+
+        record.quality=
+          result.headers.get(
+            "X-Studio-Quality"
+          )||record.quality;
+
+        record.model=
+          result.headers.get(
+            "X-Studio-Model"
+          )||record.model;
+
+        record.background=
+          result.headers.get(
+            "X-Studio-Background"
+          )||record.background;
+
+        record.aiMs=numericHeader(
+          result.headers,"X-Studio-AI-MS"
+        );
+
+        record.serverMs=numericHeader(
+          result.headers,"X-Studio-Server-MS"
+        );
+
+        const remaining=numericHeader(
+          result.headers,"X-Studio-Remaining"
+        );
+
+        if(remaining!==null){
+          $("remaining").textContent=remaining;
+        }
+
+        try{
+          Object.assign(
+            record,
+
+            await compareImages(
+              qaReferenceBlob,
+              result.blob
+            )
+          );
+        }catch{}
+
+        if(remaining===0&&i<jobs.length-1){
+          mustStop=true;
+        }
+
+      }catch(error){
+
+        record.elapsedMs=Math.round(
+          performance.now()-start
+        );
+
+        record.error=error.message;
+
+        record.httpStatus=error.status||null;
+
+        record.diagnostics=
+          error.diagnostics||{};
+
+        record.aiMs=
+          record.diagnostics.aiMs??null;
+
+        record.serverMs=
+          record.diagnostics.serverMs??null;
+
+        // Stop paid QA on any failure.
+        // Avoid spending on a broken configuration.
+
+        mustStop=true;
+      }
+
+      qaRecords.push(record);
+
+      renderQAResults();
+      updateAdminLocks();
+
+      if(mustStop){
+        qaStopRequested=true;
+        break;
+      }
+
+      if(i<jobs.length-1){
+        await sleep(400);
+      }
+    }
+
+    qaSay(
+      (
+        qaStopRequested
+          ?"Stopped. "
+          :"Batch completed. "
+      )+
+      qaRecords.length+" of "+
+      jobs.length+" tests processed."
+    );
+
+  }catch(error){
+
+    qaSay(error.message);
+
+  }finally{
+
+    try{
+      updateUsage(
+        await adminRequest("status")
+      );
+    }catch{
+      adminSay(
+        "Unable to reconcile quota. Refresh usage."
+      );
+    }
+
+    qaRunning=false;
+    qaStopRequested=false;
+
+    renderQAResults();
+    updateAdminLocks();
+  }
+};
+
+$("qaStop").onclick=()=>{
+
+  if(!qaRunning)return;
+
+  qaStopRequested=true;
+
+  $("qaStop").disabled=true;
+
+  qaSay("Stopping after the current request.");
+};
+
+$("qaClear").onclick=()=>{
+
+  if(qaRunning)return;
+
+  if(!confirm("Clear image QA results?"))return;
+
+  clearQA();
+  clearQAReference();
+
+  qaSay("QA results cleared.");
+};
+
+$("qaExport").onclick=()=>{
+
+  if(!qaRecords.length){
+    qaSay("No image QA results to export.");
+    return;
+  }
+
+  exportCSV(
+
+    [
+      [
+        "Style",
+        "Quality",
+        "Model",
+        "Background",
+        "Technical status",
+        "Visual verdict",
+        "Elapsed ms",
+        "AI ms",
+        "Server ms",
+        "Visual similarity",
+        "Structure",
+        "Color",
+        "Near-original warning",
+        "HTTP status",
+        "OpenAI status",
+        "Error code",
+        "Error parameter",
+        "Error message",
+        "Published"
+      ],
+
+      ...qaRecords.map(r=>[
+        r.style,
+        r.quality,
+        r.model,
+        r.background,
+        r.error?"Failed":"Success",
+        r.verdict,
+        r.elapsedMs,
+        r.aiMs,
+        r.serverMs,
+        r.similarity,
+        r.structure,
+        r.color,
+        r.nearOriginal,
+        r.httpStatus,
+        r.diagnostics.upstreamStatus,
+        r.diagnostics.errorCode,
+        r.diagnostics.errorParameter,
+        r.diagnostics.errorMessage||r.error,
+        r.published
+      ])
+    ],
+
+    "star-studio-image-qa.csv"
+  );
+};
+
+// ===================================
+// EVENT BRANDING
+// ===================================
+
+$("adminLogo").onchange=e=>
+  adminTask(async()=>{
+
+    const file=e.target.files?.[0];
+
+    if(!file)return;
+
+    adminLogoData=await smallImage(
+      file,400,180000,true
+    );
+
+    $("adminLogoPreview").src=adminLogoData;
+
+    $("adminLogoPreview").hidden=false;
+
+    e.target.value="";
+
+    adminSay("Logo ready. Save event branding.");
+  });
+
+$("removeLogo").onclick=()=>{
+
+  adminLogoData="";
+
+  $("adminLogoPreview").hidden=true;
+};
+
+$("adminSave").onclick=()=>
+  adminTask(async()=>{
+
+    const data=await adminRequest("save",{
+
+      config:{
+
+        name:$("adminName").value,
+
+        style:$("adminStyle").value,
+
+        frame:$("adminFrame").value,
+
+        logo:adminLogoData
+      }
+    });
+
+    displayAdmin(data);
+
+    adminSay("Event branding saved.");
+  });
+
+// ===================================
+// THUMBNAIL PUBLISHING
+// ===================================
+
+$("previewStyle").onchange=showAdminPreview;
+
+$("previewUpload").onchange=e=>
+  adminTask(async()=>{
+
+    const file=e.target.files?.[0];
+
+    if(!file)return;
+
+    pendingPreview=await smallImage(
+      file,480,100000
+    );
+
+    $("adminStylePreview").src=pendingPreview;
+
+    $("adminStylePreview").hidden=false;
+
+    e.target.value="";
+
+    adminSay("Thumbnail ready to publish.");
+  });
+
+$("savePreview").onclick=()=>
+  adminTask(async()=>{
+
+    if(!pendingPreview){
+      throw new Error("Upload a thumbnail first.");
+    }
+
+    if(!confirm(
+      "Confirm permission to publish this image publicly."
+    ))return;
+
+    const data=await adminRequest("savePreview",{
+
+      style:$("previewStyle").value,
+
+      preview:pendingPreview
+    });
+
+    updateUsage(data);
+
+    refreshPreviews(data);
+
+    adminSay("Public thumbnail published.");
+  });
+
+$("removePreview").onclick=()=>
+  adminTask(async()=>{
+
+    if(!confirm("Remove this public thumbnail?"))return;
+
+    const data=await adminRequest("removePreview",{
+
+      style:$("previewStyle").value
+    });
+
+    updateUsage(data);
+
+    refreshPreviews(data);
+
+    adminSay("Public thumbnail removed.");
+  });
+
+$("adminQR").onclick=()=>
+  openPublicQR($("eventLink").value);
+
+$("adminCopy").onclick=()=>
+  copyText(
+    $("eventLink").value,
+    $("adminStatus")
+  );
+
+$("openEvent").onclick=()=>{
+
+  if(!qaRunning&&!adminBusy){
+
+    location.href=$("eventLink").value;
+  }
+};
+
+// ===================================
+// PAGE ROUTING
+// ===================================
+
+function routePage(){
+  const admin=location.hash==="#admin";
+
+  if(!admin&&(qaRunning||adminBusy)){
+    location.hash="#admin";
+    return;
+  }
+
+  if(admin){
+
+    stopCamera();
+
+    if($("admin").hidden){
+
+      $("adminId").value=currentEvent;
+
+      $("adminCode").value="";
+
+      invalidateAdmin();
+    }
+
+  }else{
+
+    if(!$("admin").hidden){
+
+      $("adminCode").value="";
+
+      invalidateAdmin();
+    }
+
+    if(photoUrl){
+
+      $("preview").src=photoUrl;
+
+      $("preview").hidden=false;
+
+      $("welcome").hidden=true;
+    }
+  }
+
+  $("main").classList.toggle(
+    "adminMode",admin
+  );
+
+  $("guest").hidden=admin;
+
+  $("admin").hidden=!admin;
+
+  updateGuest();
+}
+
+$("returnGuest").onclick=e=>{
+
+  if(qaRunning||adminBusy){
+    e.preventDefault();
+  }
+};
+
+window.addEventListener(
+  "hashchange",routePage
+);
+
+window.addEventListener(
+  "beforeunload",e=>{
+
+    if(qaRunning||busy||adminBusy){
+
+      e.preventDefault();
+
+      e.returnValue="";
+    }
+  }
+);
+
+window.addEventListener(
+  "pagehide",()=>{
+
+    stopCamera();
+
+    qaStopRequested=true;
+  }
+);
+
+// ===================================
+// STARTUP
+// ===================================
+
+async function initialize(){
+  applyBranding();
+
+  routePage();
+
+  renderGallery();
+
+  updateAdminLocks();
+
+  busy=true;
+
+  updateGuest();
+
+  try{
+    await loadPublic();
+
+    if(pendingPass){
+
+      $("passInput").value=pendingPass;
+
+      try{
+        await redeemGuest(pendingPass);
+      }catch(error){
+        say(error.message);
+      }
+    }
+
+  }catch(error){
+
+    boothEnabled=false;
+
+    say(error.message);
+
+  }finally{
+
+    busy=false;
+
+    renderPass();
+
+    updateGuest();
+  }
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
