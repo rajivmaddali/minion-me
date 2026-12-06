@@ -4,170 +4,139 @@
 <meta charset="UTF-8">
 <meta name="viewport"
  content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101012">
-<title>MINION ME! | Premium Cinematic 4.2</title>
+<meta name="theme-color" content="#0b0b0d">
+<title>STAR STUDIO | Cinematic AI Portraits</title>
 
 <style>
 :root {
-  --bg:#f7d936;
-  --panel:#fff9da;
-  --ink:#173b80;
-  --muted:#586987;
-  --accent:#173b80;
-  --button:#173b80;
-  --buttonText:#fff;
-  --border:#173b8028;
-  --field:#fff;
-  --fieldInk:#17294b;
+  color-scheme:dark;
+  --bg:#0b0b0d;
+  --panel:#151519;
+  --field:#1d1d22;
+  --gold:#d9b879;
+  --light:#f6f3ec;
+  --muted:#a5a3aa;
+  --border:#303036;
 }
 
-body.hollywood {
-  --bg:#101012;
-  --panel:#1b1b20;
-  --ink:#f7edda;
-  --muted:#b4aa97;
-  --accent:#e5c16d;
-  --button:#e5c16d;
-  --buttonText:#15120b;
-  --border:#e5c16d40;
-  --field:#26262b;
-  --fieldInk:#f7edda;
-}
-
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
 
 body {
   margin:0;
-  color:var(--ink);
   background:var(--bg);
+  color:var(--light);
   font-family:-apple-system,BlinkMacSystemFont,
     "Segoe UI",Arial,sans-serif;
   -webkit-tap-highlight-color:transparent;
 }
 
-body.hollywood {
-  background-image:
-    radial-gradient(ellipse at top,
-      #3d301c66,transparent 600px);
-}
-
 main {
-  max-width:600px;
+  max-width:660px;
   margin:auto;
   padding:24px 18px 40px;
 }
 
 header {
+  padding:12px 0 24px;
   text-align:center;
-  margin-bottom:26px;
 }
 
-h1 {
-  margin:10px 0;
-  font-size:clamp(36px,9vw,62px);
-  letter-spacing:-2px;
-  line-height:1.05;
-}
-
-.hollywood h1 {
+.wordmark {
   font-family:Georgia,serif;
+  font-size:clamp(32px,8vw,49px);
   font-weight:normal;
-  color:var(--accent);
-  letter-spacing:1px;
+  letter-spacing:5px;
+  margin:10px 0;
+  color:var(--gold);
 }
+
+.eyebrow {
+  font-size:10px;
+  font-weight:650;
+  letter-spacing:2px;
+  color:var(--gold);
+}
+
+h1,h2,h3 {font-weight:600}
 
 h2 {
-  font-size:19px;
-  margin:0 0 15px;
+  font-size:20px;
+  letter-spacing:-.5px;
+  margin:0 0 14px;
 }
 
-h3 {
-  font-size:16px;
-  margin:0 0 12px;
-}
+h3 {font-size:15px}
 
-p { line-height:1.5; }
+p {line-height:1.6}
 
-.kicker {
-  font-size:10px;
-  letter-spacing:2.5px;
-  font-weight:700;
-  color:var(--accent);
+.hero {
+  font-family:Georgia,serif;
+  font-size:clamp(23px,6vw,32px);
+  font-weight:normal;
+  margin:23px 0 5px;
 }
 
 .muted {
+  font-size:12px;
   color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
-}
-
-#logo {
-  max-width:170px;
-  max-height:75px;
-  object-fit:contain;
-  margin:12px auto;
-  display:block;
+  line-height:1.6;
 }
 
 #eventName {
-  font-size:14px;
-  font-weight:500;
   color:var(--muted);
-  letter-spacing:1px;
+  font-size:12px;
+  letter-spacing:1.5px;
 }
 
-.section {
-  margin:22px 0;
+#logo {
+  max-width:165px;
+  max-height:75px;
+  object-fit:contain;
+  display:block;
+  margin:0 auto 16px;
 }
 
-.step {
-  color:var(--accent);
-  font-size:11px;
-  letter-spacing:1.8px;
-  font-weight:700;
-  margin-bottom:12px;
-}
+.section {margin:24px 0}
 
 .panel {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:18px;
   padding:17px;
   margin:16px 0;
+  border-radius:16px;
+  background:var(--panel);
+  border:1px solid var(--border);
 }
 
 button,.download {
-  display:block;
   width:100%;
+  display:block;
+  border:0;
+  border-radius:10px;
   padding:15px 12px;
   margin:8px 0;
   font:inherit;
   font-size:14px;
   font-weight:650;
-  border:0;
-  border-radius:12px;
-  background:var(--button);
-  color:var(--buttonText);
-  cursor:pointer;
   text-align:center;
   text-decoration:none;
+  background:var(--gold);
+  color:#13110e;
+  cursor:pointer;
 }
 
 button.secondary {
   background:transparent;
-  color:var(--ink);
+  color:var(--light);
   border:1px solid var(--border);
 }
 
 button.textButton {
   background:transparent;
-  color:var(--accent);
-  padding:10px;
-  margin:4px 0;
+  color:var(--gold);
+  margin:3px 0;
 }
 
 button.danger {
-  background:#a32c42;
+  background:#792d39;
   color:white;
 }
 
@@ -177,33 +146,10 @@ button:disabled {
 }
 
 button:focus-visible,
-summary:focus-visible,
-a:focus-visible {
-  outline:3px solid var(--accent);
+a:focus-visible,
+summary:focus-visible {
+  outline:2px solid var(--gold);
   outline-offset:3px;
-}
-
-label.field {
-  display:block;
-  font-size:12px;
-  font-weight:650;
-  margin:15px 0 7px;
-}
-
-input:not([type=checkbox]),select {
-  width:100%;
-  padding:13px;
-  background:var(--field);
-  color:var(--fieldInk);
-  border:1px solid var(--border);
-  border-radius:10px;
-  font:inherit;
-  font-size:16px;
-}
-
-select option {
-  background:var(--field);
-  color:var(--fieldInk);
 }
 
 .two {
@@ -212,106 +158,193 @@ select option {
   gap:10px;
 }
 
+label.field {
+  display:block;
+  font-size:12px;
+  font-weight:600;
+  margin:15px 0 7px;
+}
+
+input:not([type=checkbox]),
+select {
+  background:var(--field);
+  color:var(--light);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:13px;
+  width:100%;
+  font:inherit;
+  font-size:16px;
+}
+
 .tabs {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:5px;
+  padding:5px;
   background:var(--panel);
   border:1px solid var(--border);
-  border-radius:13px;
-  padding:5px;
+  border-radius:12px;
+  margin-bottom:14px;
 }
 
 .tabs button {
-  margin:0;
-  padding:12px 4px;
-  font-size:12px;
   background:transparent;
   color:var(--muted);
-  border-radius:9px;
+  font-size:12px;
+  margin:0;
+  padding:11px 3px;
+  border-radius:8px;
 }
 
 .tabs button.active {
-  background:var(--button);
-  color:var(--buttonText);
+  background:var(--gold);
+  color:#15110c;
 }
 
-.styles {
+.styleGrid {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-  margin-top:12px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
 }
 
 .styleCard {
+  position:relative;
+  overflow:hidden;
+  padding:0;
   margin:0;
-  padding:14px 4px 10px;
   background:var(--panel);
-  color:var(--ink);
+  color:var(--light);
   border:1px solid var(--border);
-  border-radius:13px;
-  min-height:91px;
+  border-radius:12px;
 }
 
 .styleCard.selected {
-  border:2px solid var(--accent);
-  box-shadow:0 0 0 1px var(--accent);
+  border-color:var(--gold);
+  box-shadow:0 0 0 1px var(--gold);
 }
 
-.styleIcon {
+.cardMedia {
   display:block;
-  font-size:29px;
-  margin-bottom:8px;
-  line-height:1.2;
-}
-
-.styleName {
-  display:block;
-  font-size:11px;
-  line-height:1.3;
-}
-
-.stage {
   position:relative;
-  min-height:235px;
-  display:grid;
-  place-items:center;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:20px;
+  aspect-ratio:4/3;
   overflow:hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      #69533355,transparent 70%
+    ),
+    #17171b;
+}
+
+.cardMedia img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 35%;
+}
+
+.cardPlaceholder {
+  display:flex;
+  width:100%;
+  height:100%;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+  gap:8px;
   text-align:center;
 }
 
-.stage img,.stage video {
+.cardPlaceholder strong {
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:25px;
+  font-weight:normal;
+  letter-spacing:2px;
+}
+
+.cardPlaceholder small {
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.cardLabel {
+  display:block;
+  padding:11px 5px;
+  font-size:12px;
+  line-height:1.4;
+}
+
+.selectedMark {
+  position:absolute;
+  top:8px;
+  right:8px;
+  background:var(--gold);
+  color:#111;
+  padding:5px 8px;
+  font-size:10px;
+  border-radius:20px;
+}
+
+.cameraStage {
+  min-height:220px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--panel);
+}
+
+.cameraStage img,
+.cameraStage video {
   display:block;
   width:100%;
-  max-height:550px;
+  max-height:520px;
   object-fit:contain;
 }
 
-#camera { transform:scaleX(-1); }
-
 .cameraPlaceholder {
-  padding:28px 20px;
+  text-align:center;
+  padding:25px 15px;
 }
 
 .cameraIcon {
-  color:var(--accent);
-  width:66px;
-  height:66px;
-  margin:0 auto 15px;
+  width:54px;
+  height:54px;
+  color:var(--gold);
 }
+
+#camera {transform:scaleX(-1)}
 
 #countdown {
   position:absolute;
   inset:0;
   display:grid;
   place-items:center;
+  background:#0008;
   color:white;
-  background:#0006;
-  font-size:110px;
-  font-weight:bold;
+  font-size:105px;
+  font-weight:700;
+}
+
+details {
+  margin:12px 0;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--panel);
+}
+
+summary {
+  cursor:pointer;
+  font-size:13px;
+  color:var(--gold);
+  font-weight:600;
 }
 
 .check {
@@ -319,162 +352,74 @@ select option {
   align-items:flex-start;
   gap:10px;
   font-size:12px;
-  line-height:1.5;
-  margin:15px 0;
+  color:var(--muted);
+  line-height:1.6;
+  margin:16px 0;
 }
 
 .check input {
   width:19px;
   height:19px;
   flex-shrink:0;
+  accent-color:var(--gold);
   margin:0;
-  accent-color:var(--accent);
-}
-
-details {
-  border:1px solid var(--border);
-  border-radius:13px;
-  margin:14px 0;
-  padding:14px;
-  background:var(--panel);
-}
-
-summary {
-  cursor:pointer;
-  color:var(--accent);
-  font-size:13px;
-  font-weight:650;
-}
-
-.enhancementNote {
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  margin:12px 0;
 }
 
 #status,#adminStatus {
   font-size:13px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-  color:var(--accent);
-  text-align:center;
-}
-
-footer {
-  text-align:center;
-  font-size:11px;
-  color:var(--muted);
   line-height:1.6;
-  padding-top:18px;
+  color:var(--gold);
+  overflow-wrap:anywhere;
 }
 
-a { color:var(--accent); }
+.resultImage {
+  display:block;
+  width:100%;
+  max-height:690px;
+  object-fit:contain;
+  border-radius:15px;
+  border:1px solid var(--border);
+  background:var(--panel);
+}
 
-[hidden] { display:none!important; }
-
-/* Full-screen generation experience */
+.compare button.active {
+  color:var(--gold);
+  border-color:var(--gold);
+}
 
 #loadingScreen {
   position:fixed;
   inset:0;
+  background:#0b0b0dfc;
+  color:var(--light);
   z-index:100;
-  background:#101012f7;
-  color:#f5e4bf;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  padding:32px;
   text-align:center;
+  padding:30px;
 }
 
 .orbit {
-  width:110px;
-  height:110px;
+  width:95px;
+  height:95px;
+  border:2px solid #d9b87925;
+  border-top-color:var(--gold);
   border-radius:50%;
-  border:1px solid #e5c16d44;
-  display:grid;
-  place-items:center;
-  position:relative;
-  margin-bottom:30px;
-}
-
-.orbit:before {
-  content:"";
-  position:absolute;
-  inset:-4px;
-  border-radius:50%;
-  border:3px solid transparent;
-  border-top-color:#e5c16d;
-  border-bottom-color:#e5c16d55;
-  animation:spin 2s linear infinite;
-}
-
-.orbit span {
-  font-size:44px;
-  color:#e5c16d;
-  animation:glow 2s ease-in-out infinite;
+  margin-bottom:28px;
+  animation:spin 1.5s linear infinite;
 }
 
 @keyframes spin {
-  to { transform:rotate(360deg); }
-}
-
-@keyframes glow {
-  50% { opacity:.4;transform:scale(.88); }
+  to {transform:rotate(360deg)}
 }
 
 #loadingScreen h2 {
   font-family:Georgia,serif;
   font-size:27px;
-  color:#e5c16d;
-}
-
-.loadingLine {
-  width:220px;
-  height:3px;
-  background:#ffffff15;
-  overflow:hidden;
-  border-radius:4px;
-  margin:20px 0;
-}
-
-.loadingLine:after {
-  content:"";
-  display:block;
-  width:40%;
-  height:100%;
-  background:#e5c16d;
-  animation:slide 1.8s infinite ease-in-out;
-}
-
-@keyframes slide {
-  from { transform:translateX(-100%); }
-  to { transform:translateX(350%); }
-}
-
-/* Results */
-
-.resultImage {
-  width:100%;
-  display:block;
-  max-height:680px;
-  object-fit:contain;
-  border:1px solid var(--border);
-  border-radius:15px;
-}
-
-.resultTabs {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:6px;
-  margin:12px 0;
-}
-
-.resultTabs button.active {
-  border-color:var(--accent);
-  color:var(--accent);
+  font-weight:normal;
+  color:var(--gold);
 }
 
 .gallery {
@@ -488,49 +433,67 @@ a { color:var(--accent); }
   border:1px solid var(--border);
   padding:7px;
   border-radius:10px;
-  overflow:hidden;
 }
 
 .galleryItem img {
   width:100%;
-  height:145px;
+  height:150px;
   object-fit:contain;
-  border-radius:7px;
 }
 
 .galleryItem button,
 .galleryItem a {
   font-size:11px;
-  padding:9px 4px;
+  padding:10px 5px;
 }
 
 .metrics {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:8px;
-  text-align:center;
-  margin:15px 0;
+  margin:18px 0;
 }
 
 .metric {
-  padding:15px 5px;
+  text-align:center;
   border:1px solid var(--border);
-  border-radius:12px;
+  border-radius:10px;
+  padding:14px 4px;
   font-size:11px;
 }
 
 .metric strong {
   display:block;
-  font-size:24px;
-  color:var(--accent);
+  color:var(--gold);
+  font-size:25px;
   margin-bottom:5px;
 }
 
-#printArea { display:none; }
+.adminImage {
+  width:100%;
+  max-height:190px;
+  object-fit:contain;
+  margin:12px 0;
+  border-radius:8px;
+}
 
-@media(max-width:360px) {
-  .styles {
-    grid-template-columns:repeat(3,1fr);
+footer {
+  color:var(--muted);
+  text-align:center;
+  font-size:11px;
+  line-height:1.6;
+  padding-top:25px;
+}
+
+a {color:var(--gold)}
+
+[hidden] {display:none!important}
+
+#printArea {display:none}
+
+@media(min-width:560px) {
+  .styleGrid {
+    grid-template-columns:repeat(4,minmax(0,1fr));
   }
 }
 
@@ -541,11 +504,11 @@ a { color:var(--accent); }
 }
 
 @media print {
-  body { margin:0;background:white!important; }
-  main,#loadingScreen { display:none!important; }
-  #printArea { display:block!important; }
-  #printImage { display:block;width:100%;height:auto; }
-  @page { margin:0; }
+  body {margin:0;background:white!important}
+  main,#loadingScreen {display:none!important}
+  #printArea {display:block!important}
+  #printImage {display:block;width:100%;height:auto}
+  @page {margin:0}
 }
 </style>
 
@@ -553,45 +516,52 @@ a { color:var(--accent); }
 </head>
 
 <body>
+
 <main>
 
-<!-- MAIN GUEST EXPERIENCE -->
+<!-- GUEST STUDIO -->
 
 <section id="guest">
 
 <header>
-  <div class="kicker" id="tag">
-    PREMIUM AI PORTRAIT EXPERIENCE
-  </div>
   <img id="logo" alt="Event logo" hidden>
-  <h1 id="brand">MINION ME!</h1>
-  <div id="eventName">AI PHOTO BOOTH</div>
-  <p id="tagline" class="muted">
-    Your selfie. Reimagined.
+
+  <div class="eyebrow">PREMIUM AI PORTRAITS</div>
+
+  <h1 class="wordmark">STAR STUDIO</h1>
+
+  <div id="eventName">MINION ME!</div>
+
+  <p class="hero">Become extraordinary.</p>
+
+  <p class="muted">
+    One selfie. A cinematic transformation.
   </p>
 </header>
 
 <div id="captureScreen">
 
   <section class="section">
-    <div class="step">01 / CHOOSE YOUR LOOK</div>
+
+    <h2>Choose your look</h2>
 
     <div id="collections" class="tabs">
-      <button data-collection="minions">Minions</button>
-      <button data-collection="hollywood">HollyAwards</button>
-      <button data-collection="creative">Creative</button>
+      <button data-category="hollywood">Hollywood</button>
+      <button data-category="minions">Minions</button>
+      <button data-category="creative">Creative</button>
     </div>
 
-    <div id="styleCards" class="styles"></div>
+    <div id="styleCards" class="styleGrid"></div>
 
-    <p id="selectedStyle"
-      class="muted" style="text-align:center"></p>
+    <p id="selectedStyle" class="muted"></p>
+
   </section>
 
   <section class="section">
-    <div class="step">02 / CAPTURE YOUR PORTRAIT</div>
 
-    <div class="stage">
+    <h2>Capture your portrait</h2>
+
+    <div class="cameraStage">
 
       <div id="welcome" class="cameraPlaceholder">
 
@@ -599,44 +569,37 @@ a { color:var(--accent); }
           viewBox="0 0 64 64"
           fill="none"
           stroke="currentColor"
-          stroke-width="2.2"
+          stroke-width="2"
           aria-hidden="true">
-
           <rect x="6" y="18" width="52"
             height="36" rx="7"/>
-
           <path d="M20 18L25 10H39L44 18"/>
-
           <circle cx="32" cy="35" r="11"/>
-
           <path d="M48 26H51"/>
-
-          <path d="M12 8V15M8.5 11.5H15.5"/>
-
         </svg>
 
         <h3>Your moment in the spotlight</h3>
 
         <p class="muted">
-          Good lighting. Face the camera.<br>
-          Let your personality shine.
+          Use a clear, well-lit photo.
         </p>
 
       </div>
 
       <video id="camera" autoplay
-        muted playsinline hidden></video>
+        playsinline muted hidden></video>
 
-      <img id="preview" alt="Your selected selfie" hidden>
+      <img id="preview"
+        alt="Selected selfie" hidden>
 
       <div id="countdown" hidden></div>
 
     </div>
 
-    <button id="start">Take a selfie</button>
+    <button id="start">Take a photo</button>
 
     <button id="capture" hidden>
-      Capture · 3 second timer
+      Capture · 3-second countdown
     </button>
 
     <button id="cancelCamera" class="secondary" hidden>
@@ -646,7 +609,7 @@ a { color:var(--accent); }
     <div class="two">
 
       <button id="upload" class="secondary">
-        Upload photo
+        Upload selfie
       </button>
 
       <button id="deviceCamera" class="secondary">
@@ -655,7 +618,8 @@ a { color:var(--accent); }
 
     </div>
 
-    <input id="file" type="file" accept="image/*" hidden>
+    <input id="file" type="file"
+      accept="image/*" hidden>
 
     <input id="mobile" type="file"
       accept="image/*" capture="user" hidden>
@@ -664,62 +628,61 @@ a { color:var(--accent); }
 
   <details id="advanced">
 
-    <summary>Customize portrait · Optional</summary>
+    <summary>Customize portrait</summary>
 
-    <label class="field" for="background">Background</label>
+    <label class="field" for="background">
+      Background
+    </label>
     <select id="background"></select>
 
     <label class="field" for="enhancement">
-      Portrait enhancement
+      Enhancement
     </label>
-
     <select id="enhancement">
-      <option value="Cinematic">Cinematic · Recommended</option>
-      <option value="Natural">Natural</option>
-      <option value="Studio">Professional Studio</option>
+      <option value="Cinematic">Cinematic</option>
       <option value="Glamour">Hollywood Glamour</option>
+      <option value="Studio">Professional Studio</option>
+      <option value="Natural">Natural</option>
     </select>
 
     <label class="field" for="wardrobe">Wardrobe</label>
-
     <select id="wardrobe">
       <option value="Style appropriate">
-        Style-appropriate costume
-      </option>
-      <option value="Original clothing">
-        Keep original clothing
+        Character-appropriate clothing
       </option>
       <option value="Modern formal">
         Modern formal attire
       </option>
+      <option value="Original clothing">
+        Keep original clothing
+      </option>
     </select>
 
-    <label class="field" for="quality">Render quality</label>
-
+    <label class="field" for="quality">
+      Rendering quality
+    </label>
     <select id="quality">
-      <option value="medium">Standard · Recommended</option>
-      <option value="high">Ultra · Higher cost and latency</option>
+      <option value="medium">Standard</option>
+      <option value="high">Ultra · Higher cost</option>
     </select>
 
     <p class="muted">
-      Ultra mode may take longer and cost more.
-      Availability depends on the current AI model.
+      Ultra quality may cost more and take longer.
+      Model compatibility must be tested.
     </p>
 
     <label class="check">
       <input id="group" type="checkbox">
-      <span>
-        Group portrait — enhance everyone in the photo.
-      </span>
+      <span>Group photo — transform everyone pictured.</span>
     </label>
 
   </details>
 
   <section class="section">
 
-    <div class="step">03 / CREATE YOUR PORTRAIT</div>
-
-    <label class="field" for="access">Event access code</label>
+    <label class="field" for="access">
+      Event access code
+    </label>
 
     <input id="access" type="password"
       autocomplete="off"
@@ -729,55 +692,51 @@ a { color:var(--accent); }
       <input id="consent" type="checkbox">
       <span>
         I have permission from everyone pictured,
-        including any required parent or guardian
-        consent, and agree to send this photo to an
-        AI service for transformation.
+        including required parent or guardian consent,
+        and agree to send this photo to an AI service
+        for transformation.
       </span>
     </label>
 
     <button id="generate" disabled>
-      Create my portrait ✦
+      Create my cinematic portrait
     </button>
 
-    <p id="requirements" class="muted"
-      style="text-align:center"></p>
-
-    <div class="enhancementNote">
-      ✦ Premium facial enhancement enabled
-    </div>
+    <p id="requirements" class="muted"></p>
 
   </section>
 
 </div>
 
-<!-- CLEAN RESULTS EXPERIENCE -->
+<!-- RESULTS -->
 
 <section id="resultScreen" hidden>
 
-  <div class="step">YOUR CINEMATIC PORTRAIT</div>
+  <div class="eyebrow">YOUR STAR MOMENT</div>
 
-  <h2 style="text-align:center">
-    Your star moment has arrived.
+  <h2 style="margin-top:12px">
+    Your cinematic portrait
   </h2>
 
-  <img id="resultImage" class="resultImage"
-    alt="Your finished AI portrait">
+  <img id="resultImage"
+    class="resultImage"
+    alt="Your AI portrait">
 
-  <div class="resultTabs">
+  <div class="two compare">
 
     <button id="showBefore" class="secondary">
       Original
     </button>
 
     <button id="showAfter" class="secondary active">
-      Enhanced
+      AI portrait
     </button>
 
   </div>
 
   <a id="download" class="download"
-    download="minion-me.jpg">
-    Download my portrait
+    download="star-studio.jpg">
+    Download portrait
   </a>
 
   <button id="share" class="secondary">
@@ -788,21 +747,25 @@ a { color:var(--accent); }
 
     <summary>Personalize your souvenir</summary>
 
-    <label class="field" for="guestName">Your name</label>
+    <label class="field" for="guestName">
+      Guest name
+    </label>
 
     <input id="guestName" maxlength="60"
-      placeholder="Optional guest name">
+      placeholder="Optional name">
 
-    <label class="field" for="award">Award category</label>
-
+    <label class="field" for="award">
+      Award category
+    </label>
     <select id="award"></select>
 
-    <label class="field" for="layout">Template</label>
-
+    <label class="field" for="layout">
+      Template
+    </label>
     <select id="layout">
-      <option value="clean">Clean portrait</option>
-      <option value="classic">Classic branded photo</option>
-      <option value="award">Award portrait</option>
+      <option value="clean">Clean AI portrait</option>
+      <option value="classic">Branded event portrait</option>
+      <option value="award">HollyAwards portrait</option>
       <option value="magazine">VIP magazine cover</option>
       <option value="certificate">Award certificate</option>
     </select>
@@ -810,8 +773,12 @@ a { color:var(--accent); }
     <div class="two">
 
       <div>
-        <label class="field" for="orientation">Format</label>
+        <label class="field" for="orientation">
+          Format
+        </label>
+
         <select id="orientation">
+          <option value="native">Original size</option>
           <option value="portrait">Portrait</option>
           <option value="square">Square</option>
           <option value="landscape">Landscape</option>
@@ -825,25 +792,28 @@ a { color:var(--accent); }
 
     </div>
 
-    <button id="reframe">Apply changes</button>
+    <button id="reframe">Apply souvenir changes</button>
 
     <p class="muted">
-      These changes do not use another AI generation.
+      No additional AI generation required.
     </p>
 
   </details>
 
   <details>
 
-    <summary>Print and save</summary>
+    <summary>Print and gallery</summary>
 
     <div class="two">
+
       <button id="printDownload" class="secondary">
         Save 4×6 JPEG
       </button>
+
       <button id="printButton" class="secondary">
         Print 4×6
       </button>
+
     </div>
 
     <button id="saveResult" class="secondary">
@@ -853,7 +823,7 @@ a { color:var(--accent); }
   </details>
 
   <button id="newStyle" class="secondary">
-    Try another style
+    Try another look
   </button>
 
   <button id="reset" class="textButton">
@@ -864,12 +834,13 @@ a { color:var(--accent); }
 
 <p id="status" role="status" aria-live="polite"></p>
 
-<details id="galleryDetails">
+<details>
+
   <summary>My device gallery</summary>
 
   <p class="muted">
     Saved portraits stay in this browser.
-    Other users of this device may see them.
+    Anyone sharing this device may see them.
   </p>
 
   <div id="gallery" class="gallery"></div>
@@ -877,68 +848,50 @@ a { color:var(--accent); }
   <button id="clearGallery" class="danger">
     Clear device gallery
   </button>
+
 </details>
 
 <details>
+
   <summary>Invite friends</summary>
+
   <button id="qr" class="secondary">
     Open event QR code
   </button>
+
   <button id="copyLink" class="secondary">
     Copy event link
   </button>
+
 </details>
 
 <footer>
   <p>
-    Your original photo is sent to the AI provider
-    only when you request a transformation.
-    This website does not intentionally store
-    original selfies on its server.
-    Provider data policies also apply.
+    Photos are transmitted to the AI provider
+    when you request transformation. This website
+    does not intentionally retain original selfies
+    on its server. Provider data policies apply.
   </p>
 
   <p>
-    Awards and celebrity portraits are fictional
+    Celebrity portraits and awards are fictional
     event souvenirs.
   </p>
 
-  <a href="#admin">Event administrator</a>
+  <a href="#admin">Event administration</a>
 
-  <p>MINION ME! · Premium Cinematic 4.2</p>
+  <p>STAR STUDIO 5.0 · Powered by MINION ME!</p>
 </footer>
 
 </section>
-
-<!-- FULL-SCREEN GENERATION -->
-
-<div id="loadingScreen" role="status"
-  aria-live="polite" hidden>
-
-  <div class="orbit"><span>✦</span></div>
-
-  <h2>Creating your masterpiece</h2>
-
-  <p id="loadingMessage">
-    Preparing your cinematic portrait
-  </p>
-
-  <div class="loadingLine"></div>
-
-  <p style="font-size:12px;color:#b7a98e">
-    Enhancing facial detail, lighting and styling.<br>
-    Please keep this page open.
-  </p>
-
-</div>
 
 <!-- ADMIN DASHBOARD -->
 
 <section id="admin" hidden>
 
 <header>
-  <div class="kicker">EVENT MANAGEMENT</div>
-  <h1>MINION ME!</h1>
+  <div class="eyebrow">EVENT MANAGEMENT</div>
+  <h1 class="wordmark">STAR STUDIO</h1>
   <p class="muted">Administrator dashboard</p>
 </header>
 
@@ -951,7 +904,9 @@ a { color:var(--accent); }
   <input id="adminCode" type="password"
     autocomplete="off">
 
-  <label class="field" for="adminId">Event ID</label>
+  <label class="field" for="adminId">
+    Event ID
+  </label>
 
   <input id="adminId" maxlength="50"
     placeholder="hollyawards">
@@ -992,45 +947,53 @@ a { color:var(--accent); }
     <h2>Event branding</h2>
 
     <label class="field" for="adminName">Event name</label>
-
     <input id="adminName" maxlength="80">
 
     <label class="field" for="adminTheme">
-      Website theme
+      Event branding type
     </label>
-
     <select id="adminTheme">
-      <option value="classic">Classic Minion Yellow</option>
-      <option value="hollywood">Hollywood Black &amp; Gold</option>
+      <option value="classic">STAR STUDIO</option>
+      <option value="hollywood">HollyAwards VIP</option>
     </select>
+
+    <p class="muted">
+      Both use the luxury dark interface.
+    </p>
 
     <label class="field" for="adminStyle">
       Default character
     </label>
-
     <select id="adminStyle"></select>
 
     <label class="field" for="adminBackground">
       Default background
     </label>
-
     <select id="adminBackground"></select>
 
     <label class="field" for="adminFrame">
-      Default frame
+      Default souvenir frame
     </label>
-
     <select id="adminFrame"></select>
 
-    <label class="field" for="adminLogo">Event logo</label>
+    <label class="field" for="adminQuality">
+      Default render quality
+    </label>
+    <select id="adminQuality">
+      <option value="medium">Standard</option>
+      <option value="high">Ultra · Higher cost</option>
+    </select>
+
+    <label class="field" for="adminLogo">
+      Event logo
+    </label>
 
     <input id="adminLogo" type="file"
       accept="image/png,image/jpeg,image/webp">
 
     <img id="adminLogoPreview"
-      alt="Event logo preview"
-      style="max-width:160px;max-height:100px;margin:10px 0"
-      hidden>
+      class="adminImage"
+      alt="Event logo" hidden>
 
     <button id="removeLogo" class="secondary">
       Remove logo
@@ -1042,40 +1005,97 @@ a { color:var(--accent); }
 
   <div class="panel">
 
-    <h2>Event link and QR</h2>
+    <h2>Style preview photographs</h2>
+
+    <p class="muted">
+      Upload a representative example image for each
+      character style. Only upload images you have
+      permission to publish.
+      These previews are visible to all guests.
+    </p>
+
+    <label class="field" for="previewStyle">
+      Character style
+    </label>
+    <select id="previewStyle"></select>
+
+    <img id="adminStylePreview"
+      class="adminImage"
+      alt="Style preview photograph" hidden>
+
+    <label class="field" for="previewUpload">
+      Upload preview photograph
+    </label>
+
+    <input id="previewUpload" type="file"
+      accept="image/png,image/jpeg,image/webp">
+
+    <button id="savePreview">
+      Publish style photograph
+    </button>
+
+    <button id="removePreview" class="secondary">
+      Remove uploaded preview
+    </button>
+
+    <p id="previewCount" class="muted"></p>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>Event QR code</h2>
 
     <input id="eventLink" readonly>
 
     <button id="adminQR">Generate QR code</button>
 
     <button id="adminCopy" class="secondary">
-      Copy guest link
+      Copy event link
     </button>
 
     <button id="openEvent" class="secondary">
-      Open guest booth
+      Open guest studio
     </button>
 
   </div>
 
   <p class="muted">
-    All events share the existing access code
-    and cumulative Redis generation quota.
-    Manage spending limits in Vercel.
+    All events share the existing generation quota
+    and guest access code. Update MAX_GENERATIONS
+    in Vercel to change the total allowance.
   </p>
 
 </div>
 
 <p id="adminStatus" role="status"></p>
 
-<a href="#guest">Return to photo booth</a>
+<a href="#guest">Return to studio</a>
 
 </section>
 
 </main>
 
+<!-- GENERATION OVERLAY -->
+
+<div id="loadingScreen" role="status"
+  aria-live="polite" hidden>
+
+  <div class="orbit"></div>
+
+  <h2>Creating your cinematic portrait</h2>
+
+  <p>
+    Reimagining your look with professional lighting,
+    styling and facial detail.
+  </p>
+
+  <p class="muted">Please keep this page open.</p>
+
+</div>
+
 <div id="printArea">
-  <img id="printImage" alt="Printable portrait">
+  <img id="printImage" alt="Printable souvenir">
 </div>
 
 <script>
@@ -1083,51 +1103,54 @@ a { color:var(--accent); }
 
 const $ = id => document.getElementById(id);
 
-// ==================================================
-// ALL 24 CHARACTER STYLES
-// ==================================================
+// ============================================
+// ALL 24 STYLES
+// ============================================
 
 const collections = {
-  minions: [
-    ["Party Minion","🎉","Party"],
-    ["VIP Minion","🎩","VIP"],
-    ["Superhero Minion","🦸","Hero"],
-    ["DJ Minion","🎧","DJ"],
-    ["Space Minion","🚀","Space"],
-    ["Vacation Minion","🌴","Vacation"],
-    ["Sports Minion","🏀","Sports"],
-    ["Royal Minion","👑","Royal"]
+  hollywood: [
+    "Hollywood Movie Star",
+    "Red Carpet Minion",
+    "Award Winner Minion",
+    "Animated Award Winner",
+    "Old Hollywood",
+    "Magazine Cover Star",
+    "Golden Trophy Avatar",
+    "Best Ensemble Cast"
   ],
 
-  hollywood: [
-    ["Award Winner Minion","🏆","Award Minion"],
-    ["Red Carpet Minion","✨","Red Carpet"],
-    ["Hollywood Movie Star","🎬","Movie Star"],
-    ["Animated Award Winner","🌟","Animated Star"],
-    ["Old Hollywood","🎞️","Vintage"],
-    ["Magazine Cover Star","📸","Cover Star"],
-    ["Golden Trophy Avatar","🥇","Gold Trophy"],
-    ["Best Ensemble Cast","👥","Ensemble"]
+  minions: [
+    "Party Minion",
+    "VIP Minion",
+    "Superhero Minion",
+    "DJ Minion",
+    "Space Minion",
+    "Vacation Minion",
+    "Sports Minion",
+    "Royal Minion"
   ],
 
   creative: [
-    ["3D Cartoon","🎨","3D Cartoon"],
-    ["Brick Toy","🧱","Brick Toy"],
-    ["Action Figure","🤖","Action Figure"],
-    ["Anime Avatar","🌸","Anime"],
-    ["Classic Cartoon","✏️","Cartoon"],
-    ["Caricature","🖌️","Caricature"],
-    ["Cyberpunk","⚡","Cyberpunk"],
-    ["Plush Toy","🧸","Plush Toy"]
+    "3D Cartoon",
+    "Brick Toy",
+    "Action Figure",
+    "Anime Avatar",
+    "Classic Cartoon",
+    "Caricature",
+    "Cyberpunk",
+    "Plush Toy"
   ]
 };
+
+const allStyles =
+  Object.values(collections).flat();
 
 const backgrounds = [
   "Confetti","Red Carpet","Neon Disco","Beach",
   "Outer Space","Sports Arena","Royal Palace",
-  "Studio","Garden","City Skyline",
-  "Awards Stage","Black and Gold","Paparazzi",
-  "Golden Curtain","Movie Premiere","Vintage Cinema"
+  "Studio","Garden","City Skyline","Awards Stage",
+  "Black and Gold","Paparazzi","Golden Curtain",
+  "Movie Premiere","Vintage Cinema"
 ];
 
 const awards = [
@@ -1151,39 +1174,17 @@ const frames = {
 function fillSelect(id,values) {
   $(id).replaceChildren();
 
-  for (const value of values) {
+  values.forEach(value => {
     const option = document.createElement("option");
     option.value = value;
     option.textContent = value;
     $(id).append(option);
-  }
+  });
 }
 
-function fillAdminStyles() {
-  $("adminStyle").replaceChildren();
-
-  const names = {
-    minions:"Minion Collection",
-    hollywood:"HollyAwards Collection",
-    creative:"Creative Avatar Collection"
-  };
-
-  for (const [key,items] of Object.entries(collections)) {
-    const group = document.createElement("optgroup");
-    group.label = names[key];
-
-    for (const [style] of items) {
-      const option = document.createElement("option");
-      option.value = style;
-      option.textContent = style;
-      group.append(option);
-    }
-
-    $("adminStyle").append(group);
-  }
-}
-
-fillAdminStyles();
+["adminStyle","previewStyle"].forEach(
+  id => fillSelect(id,allStyles)
+);
 
 ["background","adminBackground"].forEach(
   id => fillSelect(id,backgrounds)
@@ -1195,13 +1196,13 @@ fillAdminStyles();
 
 fillSelect("award",awards);
 
-// ==================================================
+// ============================================
 // EVENT CONFIGURATION
-// ==================================================
+// ============================================
 
 const requestedEvent = (
-  new URLSearchParams(location.search).get("event")
-    || "default"
+  new URLSearchParams(location.search)
+    .get("event") || "default"
 ).toLowerCase();
 
 const currentEvent =
@@ -1222,25 +1223,19 @@ function defaultConfig(id) {
     background:hollywood
       ? "Awards Stage"
       : "Confetti",
-    frame:hollywood
-      ? "Hollywood"
-      : "Gold",
-    theme:hollywood
-      ? "hollywood"
-      : "classic",
+    frame:hollywood ? "Hollywood" : "Gold",
+    theme:hollywood ? "hollywood" : "classic",
+    quality:"medium",
     logo:""
   };
 }
 
 let eventConfig = defaultConfig(currentEvent);
-
-let activeCollection =
-  currentEvent === "hollyawards"
-    ? "hollywood"
-    : "minions";
-
+let previews = {};
 let selectedStyle = eventConfig.style;
+let category = "hollywood";
 
+let stream = null;
 let photo = null;
 let rawResult = null;
 let finishedPhoto = null;
@@ -1249,36 +1244,68 @@ let photoUrl = null;
 let resultUrl = null;
 let printUrl = null;
 
-let stream = null;
-
 let busy = false;
-let counting = false;
-let cameraOpening = false;
 let boothEnabled = true;
+let counting = false;
+let openingCamera = false;
 let cameraToken = 0;
 let countToken = 0;
 
-let loadingTimer = null;
-
-function say(message) {
-  $("status").textContent = message;
+function say(text) {
+  $("status").textContent = text;
 }
 
-function cleanName(value) {
-  return String(value || "")
-    .replace(/[\u0000-\u001f\u007f]/g,"")
-    .trim()
-    .slice(0,60);
+function styleCategory(style) {
+  return Object.keys(collections).find(
+    key => collections[key].includes(style)
+  ) || "minions";
 }
 
-function findCollection(style) {
-  for (const [key,items] of Object.entries(collections)) {
-    if (items.some(item => item[0] === style)) {
-      return key;
-    }
-  }
+function slug(style) {
+  return style.toLowerCase()
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-|-$/g,"");
+}
 
-  return "minions";
+function staticPreview(style) {
+  return "/previews/" + slug(style) + ".jpg";
+}
+
+function makeStyleImage(style,container) {
+  const image = document.createElement("img");
+
+  image.alt = style + " example portrait";
+  image.loading = "lazy";
+
+  const uploaded = previews[style];
+
+  image.onerror = () => {
+    image.remove();
+
+    const placeholder =
+      document.createElement("div");
+
+    placeholder.className = "cardPlaceholder";
+
+    const mark = document.createElement("strong");
+
+    mark.textContent = style
+      .split(" ")
+      .slice(0,3)
+      .map(word => word[0])
+      .join("");
+
+    const text = document.createElement("small");
+
+    text.textContent = "STYLE PREVIEW";
+
+    placeholder.append(mark,text);
+    container.append(placeholder);
+  };
+
+  container.append(image);
+
+  image.src = uploaded || staticPreview(style);
 }
 
 function renderStyles() {
@@ -1287,42 +1314,49 @@ function renderStyles() {
   document.querySelectorAll(
     "#collections button"
   ).forEach(button => {
+
     const active =
-      button.dataset.collection === activeCollection;
+      button.dataset.category === category;
 
     button.classList.toggle("active",active);
     button.setAttribute("aria-pressed",String(active));
-    button.disabled = busy;
   });
 
-  for (const [style,icon,label] of collections[activeCollection]) {
+  collections[category].forEach(style => {
     const button = document.createElement("button");
 
     button.type = "button";
     button.className = "styleCard";
 
-    const selected = selectedStyle === style;
+    const selected = style === selectedStyle;
 
     button.classList.toggle("selected",selected);
     button.setAttribute("aria-pressed",String(selected));
-    button.setAttribute("aria-label",style);
-    button.disabled = busy;
 
-    const iconSpan = document.createElement("span");
+    const media = document.createElement("span");
 
-    iconSpan.className = "styleIcon";
-    iconSpan.textContent = icon;
-    iconSpan.setAttribute("aria-hidden","true");
+    media.className = "cardMedia";
 
-    const textSpan = document.createElement("span");
+    makeStyleImage(style,media);
 
-    textSpan.className = "styleName";
-    textSpan.textContent = label;
+    const label = document.createElement("span");
 
-    button.append(iconSpan,textSpan);
+    label.className = "cardLabel";
+    label.textContent = style;
+
+    button.append(media,label);
+
+    if (selected) {
+      const mark = document.createElement("span");
+
+      mark.className = "selectedMark";
+      mark.textContent = "Selected";
+
+      button.append(mark);
+    }
 
     button.onclick = () => {
-      if (busy) return;
+      if (busy || counting || openingCamera) return;
 
       selectedStyle = style;
 
@@ -1330,35 +1364,27 @@ function renderStyles() {
         $("group").checked = true;
       }
 
-      if (style === "Magazine Cover Star") {
-        $("layout").value = "magazine";
-      }
-
-      if (style === "Golden Trophy Avatar") {
-        $("layout").value = "award";
-      }
-
       renderStyles();
       update();
     };
 
     $("styleCards").append(button);
-  }
+  });
 
   $("selectedStyle").textContent =
-    "Selected: " + selectedStyle;
+    "Selected look: " + selectedStyle;
 }
 
 document.querySelectorAll(
   "#collections button"
 ).forEach(button => {
   button.onclick = () => {
-    if (busy) return;
+    if (busy || counting || openingCamera) return;
 
-    activeCollection = button.dataset.collection;
+    category = button.dataset.category;
 
-    if (findCollection(selectedStyle) !== activeCollection) {
-      selectedStyle = collections[activeCollection][0][0];
+    if (!collections[category].includes(selectedStyle)) {
+      selectedStyle = collections[category][0];
     }
 
     renderStyles();
@@ -1367,38 +1393,7 @@ document.querySelectorAll(
 });
 
 function applyBranding() {
-  const hollywood =
-    eventConfig.theme === "hollywood";
-
-  document.body.classList.toggle(
-    "hollywood",hollywood
-  );
-
-  $("brand").textContent =
-    hollywood ? "HOLLYAWARDS" : "MINION ME!";
-
-  $("tag").textContent =
-    hollywood
-      ? "EXCLUSIVE VIP PORTRAIT EXPERIENCE"
-      : "PREMIUM AI PORTRAIT EXPERIENCE";
-
-  $("tagline").textContent =
-    hollywood
-      ? "Your red carpet moment awaits."
-      : "Your selfie. Reimagined.";
-
   $("eventName").textContent = eventConfig.name;
-
-  $("background").value = eventConfig.background;
-  $("frame").value = eventConfig.frame;
-
-  $("layout").value =
-    hollywood ? "award" : "classic";
-
-  selectedStyle = eventConfig.style;
-
-  activeCollection = findCollection(selectedStyle);
-
   $("logo").hidden = !eventConfig.logo;
 
   if (eventConfig.logo) {
@@ -1407,25 +1402,47 @@ function applyBranding() {
     $("logo").removeAttribute("src");
   }
 
+  selectedStyle = allStyles.includes(eventConfig.style)
+    ? eventConfig.style : "Hollywood Movie Star";
+
+  category = styleCategory(selectedStyle);
+
+  $("background").value =
+    backgrounds.includes(eventConfig.background)
+      ? eventConfig.background : "Studio";
+
+  $("frame").value =
+    Object.prototype.hasOwnProperty.call(
+      frames,eventConfig.frame
+    ) ? eventConfig.frame : "Hollywood";
+
+  $("quality").value =
+    eventConfig.quality === "high"
+      ? "high" : "medium";
+
+  $("layout").value = "clean";
+  $("orientation").value = "native";
+
   renderStyles();
 }
 
 function update() {
   const missing = [];
 
-  if (!photo) missing.push("take or upload a photo");
+  if (!photo) missing.push("capture or upload a photo");
 
   if (!$("access").value.trim()) {
-    missing.push("enter the event code");
+    missing.push("enter your event code");
   }
 
   if (!$("consent").checked) {
-    missing.push("confirm photo consent");
+    missing.push("confirm consent");
   }
 
-  if (stream) missing.push("finish camera capture");
+  if (stream) missing.push("finish capturing");
 
-  const locked = busy || counting || cameraOpening;
+  const locked =
+    busy || counting || openingCamera;
 
   $("generate").disabled =
     locked ||
@@ -1434,19 +1451,20 @@ function update() {
 
   $("requirements").textContent =
     !boothEnabled
-      ? "The booth is currently offline."
+      ? "The studio is currently offline."
       : missing.length
         ? "To continue: " + missing.join(", ") + "."
-        : "Ready for your cinematic transformation.";
+        : "Ready to create your portrait.";
 
   [
     "start","capture","upload","deviceCamera",
-    "access","consent","background",
-    "enhancement","wardrobe","quality","group",
-    "guestName","award","layout","orientation",
-    "frame","reframe","share","saveResult",
-    "printDownload","printButton",
-    "newStyle","reset"
+    "access","consent","background","enhancement",
+    "wardrobe","quality","group",
+    "guestName","award","layout",
+    "orientation","frame","reframe",
+    "share","printDownload","printButton",
+    "saveResult","newStyle","reset",
+    "clearGallery"
   ].forEach(id => {
     $(id).disabled = locked;
   });
@@ -1465,7 +1483,7 @@ async function loadEvent() {
   try {
     const response = await fetch(
       "/api/transform?event=" +
-        encodeURIComponent(currentEvent),
+      encodeURIComponent(currentEvent),
       {
         cache:"no-store",
         signal:AbortSignal.timeout(15000)
@@ -1476,19 +1494,23 @@ async function loadEvent() {
 
     const data = await response.json();
 
-    if (!data.event) throw new Error();
+    if (data.version !== "5.0" || !data.event) {
+      throw new Error();
+    }
 
     eventConfig = data.event;
+    previews = data.previews || {};
     boothEnabled = data.enabled === true;
 
     say(
       boothEnabled
         ? ""
-        : "The booth is currently offline."
+        : "The studio is currently offline."
     );
 
   } catch {
-    say("Using default event branding. Check connectivity if generation fails.");
+    say("Studio configuration could not load. Check your deployment.");
+    boothEnabled = false;
   } finally {
     applyBranding();
     busy = false;
@@ -1496,65 +1518,9 @@ async function loadEvent() {
   }
 }
 
-// ==================================================
-// CAMERA AND SELFIE PROCESSING
-// ==================================================
-
-function stopCamera() {
-  cameraToken++;
-  countToken++;
-  counting = false;
-
-  if (stream) {
-    stream.getTracks().forEach(track => track.stop());
-    stream = null;
-  }
-
-  $("camera").srcObject = null;
-  $("camera").hidden = true;
-  $("capture").hidden = true;
-  $("cancelCamera").hidden = true;
-  $("countdown").hidden = true;
-
-  update();
-}
-
-function revokePhotoUrls() {
-  if (photoUrl) URL.revokeObjectURL(photoUrl);
-  if (resultUrl) URL.revokeObjectURL(resultUrl);
-  if (printUrl) URL.revokeObjectURL(printUrl);
-
-  photoUrl = null;
-  resultUrl = null;
-  printUrl = null;
-}
-
-function setPhoto(blob) {
-  if (!blob) throw new Error("Unable to read photo.");
-
-  stopCamera();
-  revokePhotoUrls();
-
-  photo = blob;
-  rawResult = null;
-  finishedPhoto = null;
-
-  photoUrl = URL.createObjectURL(blob);
-
-  $("preview").src = photoUrl;
-  $("preview").hidden = false;
-
-  $("welcome").hidden = true;
-  $("resultScreen").hidden = true;
-  $("captureScreen").hidden = false;
-
-  $("consent").checked = false;
-
-  $("download").removeAttribute("href");
-
-  say("Photo ready.");
-  update();
-}
+// ============================================
+// IMAGE PROCESSING AND CAMERA
+// ============================================
 
 function decodeImage(source) {
   return new Promise((resolve,reject) => {
@@ -1573,20 +1539,45 @@ function decodeImage(source) {
 
     image.onerror = () => {
       if (owned) URL.revokeObjectURL(url);
-      reject(new Error("Unsupported image."));
+      reject(new Error("Unable to decode image."));
     };
 
     image.src = url;
   });
 }
 
-function canvasBlob(canvas,type="image/jpeg",quality=.94) {
+function canvasBlob(canvas,quality=.95) {
   return new Promise((resolve,reject) => {
     canvas.toBlob(blob => {
       if (blob) resolve(blob);
       else reject(new Error("Image encoding failed."));
-    },type,quality);
+    },"image/jpeg",quality);
   });
+}
+
+function asDataUrl(blob) {
+  return new Promise((resolve,reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function compressPhoto(canvas) {
+  let blob = await canvasBlob(canvas,.92);
+
+  if (blob.size > 2000000) {
+    blob = await canvasBlob(canvas,.82);
+  }
+
+  if (blob.size > 2000000) {
+    throw new Error("Photo is too large.");
+  }
+
+  return blob;
 }
 
 async function resizePhoto(file) {
@@ -1596,9 +1587,6 @@ async function resizePhoto(file) {
   const h = image.naturalHeight;
 
   if (!w || !h) throw new Error("Invalid photo.");
-
-  // Retain more facial detail than the older
-  // 1200-pixel upload limit.
 
   const scale = Math.min(1,1600/Math.max(w,h));
 
@@ -1611,37 +1599,75 @@ async function resizePhoto(file) {
 
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
-
-  ctx.fillStyle = "#ffffff";
+  ctx.fillStyle = "#fff";
   ctx.fillRect(0,0,canvas.width,canvas.height);
 
   ctx.drawImage(
     image,0,0,canvas.width,canvas.height
   );
 
-  let blob = await canvasBlob(canvas,"image/jpeg",.92);
+  return compressPhoto(canvas);
+}
 
-  // Keep within the existing API upload limit.
+function stopCamera() {
+  cameraToken++;
+  countToken++;
+  counting = false;
 
-  if (blob.size > 2000000) {
-    blob = await canvasBlob(canvas,"image/jpeg",.82);
+  if (stream) {
+    stream.getTracks().forEach(t => t.stop());
+    stream = null;
   }
 
-  if (blob.size > 2000000) {
-    throw new Error("Photo is too large. Choose a smaller photo.");
-  }
+  $("camera").srcObject = null;
+  $("camera").hidden = true;
+  $("capture").hidden = true;
+  $("cancelCamera").hidden = true;
+  $("countdown").hidden = true;
 
-  return blob;
+  update();
+}
+
+function clearPhotoUrls() {
+  [photoUrl,resultUrl,printUrl].forEach(url => {
+    if (url) URL.revokeObjectURL(url);
+  });
+
+  photoUrl = null;
+  resultUrl = null;
+  printUrl = null;
+}
+
+function setPhoto(blob) {
+  stopCamera();
+  clearPhotoUrls();
+
+  photo = blob;
+  rawResult = null;
+  finishedPhoto = null;
+
+  photoUrl = URL.createObjectURL(blob);
+
+  $("preview").src = photoUrl;
+  $("preview").hidden = false;
+  $("welcome").hidden = true;
+  $("consent").checked = false;
+  $("resultScreen").hidden = true;
+  $("captureScreen").hidden = false;
+  $("download").removeAttribute("href");
+
+  say("Your photo is ready.");
+  update();
 }
 
 $("start").onclick = async () => {
-  if (busy || cameraOpening) return;
+  if (busy || openingCamera) return;
 
   stopCamera();
 
   const token = ++cameraToken;
 
-  cameraOpening = true;
+  openingCamera = true;
   update();
 
   try {
@@ -1656,7 +1682,7 @@ $("start").onclick = async () => {
       });
 
     if (token !== cameraToken) {
-      newStream.getTracks().forEach(track => track.stop());
+      newStream.getTracks().forEach(t => t.stop());
       return;
     }
 
@@ -1664,19 +1690,17 @@ $("start").onclick = async () => {
 
     $("camera").srcObject = stream;
     $("camera").hidden = false;
-
-    $("welcome").hidden = true;
     $("preview").hidden = true;
-
+    $("welcome").hidden = true;
     $("capture").hidden = false;
     $("cancelCamera").hidden = false;
 
-    say("Face the camera and smile.");
+    say("Ready when you are.");
 
   } catch {
-    say("Camera unavailable. Try Phone camera or Upload photo.");
+    say("Camera unavailable. Use Phone camera or Upload selfie.");
   } finally {
-    cameraOpening = false;
+    openingCamera = false;
     update();
   }
 };
@@ -1689,7 +1713,7 @@ $("capture").onclick = async () => {
 
   const video = $("camera");
 
-  if (!video.videoWidth) {
+  if (!video.videoWidth || !video.videoHeight) {
     say("Camera is still starting.");
     return;
   }
@@ -1698,7 +1722,6 @@ $("capture").onclick = async () => {
 
   counting = true;
   $("countdown").hidden = false;
-
   update();
 
   try {
@@ -1712,40 +1735,31 @@ $("capture").onclick = async () => {
 
     if (token !== countToken || !stream) return;
 
-    const canvas = document.createElement("canvas");
-
     const scale = Math.min(
-      1,1600/Math.max(
-        video.videoWidth,
-        video.videoHeight
+      1,
+      1600/Math.max(
+        video.videoWidth,video.videoHeight
       )
     );
+
+    const canvas = document.createElement("canvas");
 
     canvas.width = Math.round(video.videoWidth*scale);
     canvas.height = Math.round(video.videoHeight*scale);
 
     const ctx = canvas.getContext("2d");
 
-    ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
 
-    // Match the mirrored selfie preview.
+    // Capture the camera image without mirroring.
+    // Text and asymmetric facial features retain
+    // their actual orientation.
 
-    ctx.translate(canvas.width,0);
-    ctx.scale(-1,1);
+    ctx.drawImage(
+      video,0,0,canvas.width,canvas.height
+    );
 
-    ctx.drawImage(video,0,0,canvas.width,canvas.height);
-
-    let blob =
-      await canvasBlob(canvas,"image/jpeg",.92);
-
-    if (blob.size > 2000000) {
-      blob = await canvasBlob(canvas,"image/jpeg",.82);
-    }
-
-    if (blob.size > 2000000) {
-      throw new Error("Captured photo is too large.");
-    }
+    const blob = await compressPhoto(canvas);
 
     if (token === countToken) setPhoto(blob);
 
@@ -1763,22 +1777,18 @@ $("capture").onclick = async () => {
 $("cancelCamera").onclick = () => {
   stopCamera();
 
-  if (photoUrl) {
-    $("preview").src = photoUrl;
-    $("preview").hidden = false;
-    $("welcome").hidden = true;
-  } else {
-    $("preview").hidden = true;
-    $("welcome").hidden = false;
-  }
+  $("welcome").hidden = !!photoUrl;
+  $("preview").hidden = !photoUrl;
+
+  if (photoUrl) $("preview").src = photoUrl;
 };
 
 $("upload").onclick = () => $("file").click();
-
 $("deviceCamera").onclick = () => $("mobile").click();
 
 ["file","mobile"].forEach(id => {
   $(id).onchange = async event => {
+
     const file = event.target.files?.[0];
 
     if (!file || busy) return;
@@ -1794,10 +1804,10 @@ $("deviceCamera").onclick = () => $("mobile").click();
       setPhoto(await resizePhoto(file));
 
     } catch(error) {
-      say(error.message || "Unable to open photo.");
+      say(error.message || "Unsupported photo.");
     } finally {
-      busy = false;
       event.target.value = "";
+      busy = false;
       update();
     }
   };
@@ -1807,53 +1817,9 @@ $("access").oninput = update;
 $("access").onchange = update;
 $("consent").onchange = update;
 
-// ==================================================
-// CINEMATIC GENERATION
-// ==================================================
-
-function asDataUrl(blob) {
-  return new Promise((resolve,reject) => {
-    const reader = new FileReader();
-
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = reject;
-
-    reader.readAsDataURL(blob);
-  });
-}
-
-function startLoading() {
-  $("loadingScreen").hidden = false;
-
-  const messages = [
-    "Preparing your cinematic portrait",
-    "Enhancing expressive facial detail",
-    "Refining eyes, hair and textures",
-    "Applying your selected styling",
-    "Creating professional cinematic lighting",
-    "Waiting for your finished masterpiece"
-  ];
-
-  let index = 0;
-
-  $("loadingMessage").textContent = messages[0];
-
-  clearInterval(loadingTimer);
-
-  loadingTimer = setInterval(() => {
-    index = Math.min(index+1,messages.length-1);
-
-    $("loadingMessage").textContent =
-      messages[index];
-  },5000);
-}
-
-function stopLoading() {
-  clearInterval(loadingTimer);
-  loadingTimer = null;
-
-  $("loadingScreen").hidden = true;
-}
+// ============================================
+// AI GENERATION
+// ============================================
 
 $("generate").onclick = async () => {
   update();
@@ -1862,55 +1828,57 @@ $("generate").onclick = async () => {
 
   busy = true;
   update();
-  startLoading();
+
+  $("loadingScreen").hidden = false;
 
   try {
-
     const dataUrl = await asDataUrl(photo);
 
-    const response = await fetch("/api/transform",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-
-      body:JSON.stringify({
-        image:dataUrl.split(",")[1],
-        code:$("access").value.trim(),
-        consent:$("consent").checked,
-        event:currentEvent,
-
-        style:selectedStyle,
-        background:$("background").value,
-        enhancement:$("enhancement").value,
-        wardrobe:$("wardrobe").value,
-        quality:$("quality").value,
-        group:$("group").checked
-      })
-    });
+    const response = await fetch(
+      "/api/transform",
+      {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+          image:dataUrl.split(",")[1],
+          consent:$("consent").checked,
+          code:$("access").value.trim(),
+          event:currentEvent,
+          style:selectedStyle,
+          background:$("background").value,
+          enhancement:$("enhancement").value,
+          wardrobe:$("wardrobe").value,
+          quality:$("quality").value,
+          group:$("group").checked
+        })
+      }
+    );
 
     if (!response.ok) {
       const data = await response.json()
-        .catch(() => ({}));
+        .catch(()=>({}));
 
       throw new Error(
-        data.error || "AI generation failed."
+        data.error || "Generation failed."
       );
     }
 
     const blob = await response.blob();
 
     if (!/^image\/(png|jpeg)$/.test(blob.type)) {
-      throw new Error("Unexpected image response.");
+      throw new Error("Invalid AI photograph.");
     }
 
     await decodeImage(blob);
 
     rawResult = blob;
 
-    // Preserve all existing souvenir options.
+    // Always show the clean AI output first.
 
-    if (selectedStyle === "Magazine Cover Star") {
-      $("layout").value = "magazine";
-    }
+    $("layout").value = "clean";
+    $("orientation").value = "native";
 
     await refreshFinishedPhoto();
 
@@ -1922,27 +1890,25 @@ $("generate").onclick = async () => {
     window.scrollTo({top:0,behavior:"smooth"});
 
   } catch(error) {
-    say(error.message || "Transformation failed.");
+    say(error.message || "Generation failed.");
   } finally {
     busy = false;
-
-    stopLoading();
+    $("loadingScreen").hidden = true;
     update();
   }
 };
 
-// ==================================================
-// LOCAL PORTRAIT AND SOUVENIR RENDERING
-// ==================================================
+// ============================================
+// SOUVENIR AND PRINT RENDERING
+// ============================================
 
 function containImage(ctx,image,x,y,w,h) {
-  if (w <= 0 || h <= 0) return;
-
   const iw = image.naturalWidth || image.width;
   const ih = image.naturalHeight || image.height;
 
-  const scale = Math.min(w/iw,h/ih);
+  if (!iw || !ih || w<=0 || h<=0) return;
 
+  const scale = Math.min(w/iw,h/ih);
   const dw = iw*scale;
   const dh = ih*scale;
 
@@ -1955,12 +1921,12 @@ function containImage(ctx,image,x,y,w,h) {
 }
 
 function writeText(
-  ctx,text,x,y,maxWidth,startSize,
-  color,weight="bold",family="Arial"
+  ctx,text,x,y,maxWidth,size,color,
+  family="Arial",weight="bold"
 ) {
   text = String(text || "");
 
-  let size = Math.max(12,Math.round(startSize));
+  size = Math.max(12,Math.round(size));
 
   ctx.font = weight+" "+size+"px "+family;
 
@@ -1969,7 +1935,6 @@ function writeText(
     size > 12
   ) {
     size--;
-
     ctx.font = weight+" "+size+"px "+family;
   }
 
@@ -1980,10 +1945,9 @@ function writeText(
   ctx.fillText(text,x,y,maxWidth);
 }
 
-function line(ctx,x1,y1,x2,y2,color,width=2) {
+function line(ctx,x1,y1,x2,y2,color) {
   ctx.strokeStyle = color;
-  ctx.lineWidth = width;
-
+  ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(x1,y1);
   ctx.lineTo(x2,y2);
@@ -1995,7 +1959,6 @@ function star(ctx,x,y,r,color) {
 
   for (let i=0;i<10;i++) {
     const angle = -Math.PI/2+i*Math.PI/5;
-
     const radius = i%2 ? r*.42 : r;
 
     const px = x+Math.cos(angle)*radius;
@@ -2015,33 +1978,24 @@ async function renderPhoto(printMode=false) {
     throw new Error("Generate a portrait first.");
   }
 
-  const image = await decodeImage(rawResult);
-
+  const layout = $("layout").value;
   const orientation = $("orientation").value;
   const frame = $("frame").value;
-  const layout = $("layout").value;
-  const name = cleanName($("guestName").value);
-  const award = $("award").value;
+
+  // Preserve the raw AI file without recompression.
+  // This is the default download.
+
+  if (
+    !printMode &&
+    layout === "clean" &&
+    orientation === "native"
+  ) {
+    return rawResult;
+  }
+
+  const image = await decodeImage(rawResult);
 
   const canvas = document.createElement("canvas");
-
-  // Keep the original AI image at its native
-  // dimensions in clean portrait mode.
-
-  if (layout==="clean" && !printMode) {
-
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
-
-    const ctx = canvas.getContext("2d");
-
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-
-    ctx.drawImage(image,0,0);
-
-    return canvasBlob(canvas,"image/jpeg",.96);
-  }
 
   if (printMode) {
     canvas.width =
@@ -2051,73 +2005,69 @@ async function renderPhoto(printMode=false) {
       orientation==="landscape" ? 1200 : 1800;
 
   } else if (orientation==="landscape") {
-
     canvas.width = 1600;
     canvas.height = 1100;
 
   } else if (orientation==="square") {
-
     canvas.width = 1200;
     canvas.height = 1200;
 
   } else {
-
     canvas.width = 1200;
     canvas.height = 1600;
   }
 
   const w = canvas.width;
   const h = canvas.height;
+
   const ctx = canvas.getContext("2d");
 
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
 
-  const hollywood = frame === "Hollywood";
+  const color = frames[frame] || frames.Hollywood;
 
-  const color = frames[frame] || frames.Gold;
-
-  const ink =
-    ["White","Gold"].includes(frame)
-      ? "#173b80"
-      : hollywood
-        ? "#e5c16d"
-        : "#ffffff";
+  const ink = ["Gold","White"].includes(frame)
+    ? "#173b80"
+    : frame==="Hollywood"
+      ? "#d9b879" : "#ffffff";
 
   const brand =
     eventConfig.theme==="hollywood"
-      ? "HOLLYAWARDS"
-      : "MINION ME!";
+      ? "HOLLYAWARDS" : "STAR STUDIO";
 
-  const eventName = eventConfig.name || brand;
+  const name = $("guestName").value
+    .replace(/[\u0000-\u001f\u007f]/g,"")
+    .trim().slice(0,60);
+
+  const award = $("award").value;
 
   const p = Math.round(w*.045);
 
   ctx.fillStyle = color;
   ctx.fillRect(0,0,w,h);
 
+  // Clean portrait in alternate dimensions.
+
   if (layout==="clean") {
+    containImage(
+      ctx,image,p,p,w-2*p,h-2*p
+    );
 
-    containImage(ctx,image,p,p,w-2*p,h-2*p);
-
-    return canvasBlob(canvas,"image/jpeg",.96);
+    return canvasBlob(canvas,.96);
   }
 
-  if (hollywood) {
-
-    ctx.strokeStyle = "#c6a052";
+  if (frame==="Hollywood") {
+    ctx.strokeStyle = "#d9b879";
     ctx.lineWidth = 3;
 
-    ctx.strokeRect(p/2,p/2,w-p,h-p);
+    ctx.strokeRect(
+      p/2,p/2,w-p,h-p
+    );
 
     ctx.strokeRect(
       p*.7,p*.7,w-p*1.4,h-p*1.4
     );
-
-    star(ctx,p*1.5,p*1.5,p*.22,ink);
-    star(ctx,w-p*1.5,p*1.5,p*.22,ink);
-    star(ctx,p*1.5,h-p*1.5,p*.22,ink);
-    star(ctx,w-p*1.5,h-p*1.5,p*.22,ink);
   }
 
   let titleX = w/2;
@@ -2125,8 +2075,8 @@ async function renderPhoto(printMode=false) {
 
   if (eventConfig.logo) {
     try {
-
-      const logo = await decodeImage(eventConfig.logo);
+      const logo =
+        await decodeImage(eventConfig.logo);
 
       containImage(
         ctx,logo,p,h*.035,w*.18,h*.10
@@ -2134,33 +2084,33 @@ async function renderPhoto(printMode=false) {
 
       titleX = w*.60;
       titleWidth = w*.69;
-
     } catch {}
   }
 
   writeText(
-    ctx,brand,titleX,h*.065,titleWidth,
-    w*.06,ink,"bold",
-    hollywood?"Georgia":"Arial"
+    ctx,brand,titleX,h*.065,
+    titleWidth,w*.058,ink,"Georgia"
   );
 
   writeText(
-    ctx,eventName,titleX,h*.115,titleWidth,
-    w*.029,ink
+    ctx,eventConfig.name,titleX,h*.115,
+    titleWidth,w*.028,ink
   );
 
-  line(ctx,p,h*.145,w-p,h*.145,ink,2);
+  line(ctx,p,h*.145,w-p,h*.145,ink);
 
-  // Award certificate
+  // AWARD CERTIFICATE
 
   if (layout==="certificate") {
 
-    star(ctx,w/2,h*.19,Math.min(w,h)*.032,ink);
+    star(
+      ctx,w/2,h*.19,
+      Math.min(w,h)*.03,ink
+    );
 
     writeText(
       ctx,"CERTIFICATE OF ACHIEVEMENT",
-      w/2,h*.25,w-2*p,w*.035,
-      ink,"bold","Georgia"
+      w/2,h*.25,w-2*p,w*.035,ink,"Georgia"
     );
 
     writeText(
@@ -2170,8 +2120,7 @@ async function renderPhoto(printMode=false) {
 
     writeText(
       ctx,name||"OUR HONORED GUEST",
-      w/2,h*.375,w-2*p,w*.055,
-      ink,"bold","Georgia"
+      w/2,h*.375,w-2*p,w*.055,ink,"Georgia"
     );
 
     line(ctx,w*.2,h*.415,w*.8,h*.415,ink);
@@ -2200,14 +2149,13 @@ async function renderPhoto(printMode=false) {
       w/2,h*.945,w-2*p,w*.02,ink
     );
 
-  // Magazine cover
+  // MAGAZINE COVER
 
   } else if (layout==="magazine") {
 
     writeText(
       ctx,"VIP MAGAZINE",
-      w/2,h*.19,w-2*p,w*.058,
-      ink,"bold","Georgia"
+      w/2,h*.19,w-2*p,w*.058,ink,"Georgia"
     );
 
     writeText(
@@ -2219,7 +2167,7 @@ async function renderPhoto(printMode=false) {
       ctx,image,p,h*.27,w-2*p,h*.48
     );
 
-    line(ctx,p,h*.775,w-p,h*.775,ink,2);
+    line(ctx,p,h*.775,w-p,h*.775,ink);
 
     writeText(
       ctx,(name||"THE STAR").toUpperCase(),
@@ -2236,7 +2184,7 @@ async function renderPhoto(printMode=false) {
       w/2,h*.93,w-2*p,w*.023,ink
     );
 
-  // Award portrait
+  // HOLLYAWARDS PORTRAIT
 
   } else if (layout==="award") {
 
@@ -2244,7 +2192,7 @@ async function renderPhoto(printMode=false) {
       ctx,image,p,h*.175,w-2*p,h*.56
     );
 
-    line(ctx,p,h*.765,w-p,h*.765,ink,2);
+    line(ctx,p,h*.765,w-p,h*.765,ink);
 
     writeText(
       ctx,"AND THE AWARD GOES TO...",
@@ -2253,8 +2201,7 @@ async function renderPhoto(printMode=false) {
 
     writeText(
       ctx,name||"OUR STAR",
-      w/2,h*.85,w-2*p,w*.052,
-      ink,"bold","Georgia"
+      w/2,h*.85,w-2*p,w*.052,ink,"Georgia"
     );
 
     writeText(
@@ -2267,53 +2214,48 @@ async function renderPhoto(printMode=false) {
       w/2,h*.95,w-2*p,w*.021,ink
     );
 
-  // Classic branded photo
+  // CLASSIC EVENT PORTRAIT
 
   } else {
 
-    ctx.fillStyle = "#ffffff";
-
-    ctx.fillRect(
-      p,h*.17,w-2*p,h*.67
-    );
-
     containImage(
-      ctx,image,p+8,h*.17+8,
-      w-2*p-16,h*.67-16
+      ctx,image,p,h*.17,w-2*p,h*.67
     );
 
     writeText(
-      ctx,name||"YOUR AI PARTY SOUVENIR",
+      ctx,name||"YOUR CINEMATIC SOUVENIR",
       w/2,h*.885,w-2*p,w*.036,ink
     );
 
     writeText(
-      ctx,"PREMIUM AI PORTRAIT EXPERIENCE",
+      ctx,"STAR STUDIO • AI PORTRAIT EXPERIENCE",
       w/2,h*.945,w-2*p,w*.021,ink
     );
   }
 
-  return canvasBlob(canvas,"image/jpeg",.96);
+  return canvasBlob(canvas,.96);
+}
+
+function extension(blob) {
+  return blob.type==="image/png"
+    ? "png" : "jpg";
 }
 
 async function refreshFinishedPhoto() {
-
-  const nextPhoto = await renderPhoto(false);
+  const next = await renderPhoto(false);
 
   if (resultUrl) URL.revokeObjectURL(resultUrl);
 
-  finishedPhoto = nextPhoto;
-
-  resultUrl = URL.createObjectURL(finishedPhoto);
+  finishedPhoto = next;
+  resultUrl = URL.createObjectURL(next);
 
   $("download").href = resultUrl;
 
+  $("download").download =
+    "star-studio."+extension(next);
+
   showAfter();
 }
-
-// ==================================================
-// BEFORE AND AFTER COMPARISON
-// ==================================================
 
 function showAfter() {
   if (!resultUrl) return;
@@ -2340,7 +2282,6 @@ function showBefore() {
 }
 
 $("showBefore").onclick = showBefore;
-
 $("showAfter").onclick = showAfter;
 
 $("reframe").onclick = async () => {
@@ -2351,20 +2292,18 @@ $("reframe").onclick = async () => {
 
   try {
     await refreshFinishedPhoto();
-
-    say("Portrait updated. No AI generation used.");
-
+    say("Souvenir updated. No AI generation used.");
   } catch(error) {
-    say(error.message || "Could not update portrait.");
+    say(error.message);
   } finally {
     busy = false;
     update();
   }
 };
 
-// ==================================================
+// ============================================
 // DOWNLOAD, SHARE AND PRINT
-// ==================================================
+// ============================================
 
 function downloadBlob(blob,filename) {
   const url = URL.createObjectURL(blob);
@@ -2378,36 +2317,33 @@ function downloadBlob(blob,filename) {
   link.click();
   link.remove();
 
-  setTimeout(
-    () => URL.revokeObjectURL(url),
-    30000
-  );
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 
 $("share").onclick = async () => {
   if (!finishedPhoto) return;
 
+  const filename =
+    "star-studio."+extension(finishedPhoto);
+
   const file = new File(
-    [finishedPhoto],
-    "minion-me.jpg",
-    {type:"image/jpeg"}
+    [finishedPhoto],filename,
+    {type:finishedPhoto.type}
   );
 
   try {
     if (navigator.canShare?.({files:[file]})) {
       await navigator.share({
-        title:"My cinematic AI portrait",
+        title:"My STAR STUDIO portrait",
         files:[file]
       });
-
     } else {
-      downloadBlob(finishedPhoto,"minion-me.jpg");
-
+      downloadBlob(finishedPhoto,filename);
       say("Download your portrait to share it.");
     }
   } catch(error) {
-    if (error.name !== "AbortError") {
-      say("Sharing is unavailable. Download the photo instead.");
+    if (error.name!=="AbortError") {
+      say("Sharing is unavailable. Download instead.");
     }
   }
 };
@@ -2419,12 +2355,12 @@ $("printDownload").onclick = async () => {
   update();
 
   try {
-    const blob = await renderPhoto(true);
+    downloadBlob(
+      await renderPhoto(true),
+      "star-studio-4x6.jpg"
+    );
 
-    downloadBlob(blob,"minion-me-4x6.jpg");
-
-    say("Your 4×6 print is ready.");
-
+    say("Your 4×6 photo is ready.");
   } catch(error) {
     say(error.message);
   } finally {
@@ -2458,7 +2394,7 @@ $("printButton").onclick = async () => {
     window.print();
 
   } catch {
-    say("Print unavailable. Save the 4×6 JPEG instead.");
+    say("Printing unavailable. Save the JPEG instead.");
   } finally {
     busy = false;
     update();
@@ -2468,13 +2404,12 @@ $("printButton").onclick = async () => {
 $("newStyle").onclick = () => {
   if (busy) return;
 
-  $("resultScreen").hidden = true;
   $("captureScreen").hidden = false;
+  $("resultScreen").hidden = true;
 
-  say("Choose another style. A new AI generation will be used.");
+  say("Choose another look. This uses a new generation.");
 
   window.scrollTo({top:0,behavior:"smooth"});
-
   update();
 };
 
@@ -2482,43 +2417,43 @@ $("reset").onclick = () => {
   if (busy) return;
 
   stopCamera();
-  revokePhotoUrls();
+  clearPhotoUrls();
 
   photo = null;
   rawResult = null;
   finishedPhoto = null;
 
-  $("preview").removeAttribute("src");
-  $("resultImage").removeAttribute("src");
-  $("printImage").removeAttribute("src");
+  ["preview","resultImage","printImage"].forEach(
+    id => $(id).removeAttribute("src")
+  );
+
   $("download").removeAttribute("href");
 
   $("preview").hidden = true;
   $("welcome").hidden = false;
-  $("resultScreen").hidden = true;
   $("captureScreen").hidden = false;
+  $("resultScreen").hidden = true;
 
   $("guestName").value = "";
   $("consent").checked = false;
   $("group").checked = false;
-  $("quality").value = "medium";
   $("wardrobe").value = "Style appropriate";
   $("enhancement").value = "Cinematic";
+  $("quality").value =
+    eventConfig.quality==="high" ? "high" : "medium";
 
   $("advanced").open = false;
   $("souvenirSettings").open = false;
 
-  say("Ready for your next portrait.");
+  say("");
 
   window.scrollTo({top:0,behavior:"smooth"});
-
   update();
 };
 
-// ==================================================
-// DEVICE-LOCAL GALLERY
-// Compatible with previous versions.
-// ==================================================
+// ============================================
+// EXISTING DEVICE GALLERY
+// ============================================
 
 let dbPromise = null;
 let galleryUrls = [];
@@ -2527,18 +2462,14 @@ function openGallery() {
   if (!dbPromise) {
     dbPromise = new Promise((resolve,reject) => {
 
-      const request =
-        indexedDB.open("minion-me-gallery",1);
+      const request = indexedDB.open(
+        "minion-me-gallery",1
+      );
 
       request.onupgradeneeded = () => {
-
-        if (
-          !request.result.objectStoreNames
-            .contains("photos")
-        ) {
+        if (!request.result.objectStoreNames.contains("photos")) {
           request.result.createObjectStore(
-            "photos",
-            {keyPath:"id"}
+            "photos",{keyPath:"id"}
           );
         }
       };
@@ -2555,68 +2486,24 @@ function openGallery() {
 }
 
 async function galleryRequest(mode,operation) {
-
   const db = await openGallery();
 
   return new Promise((resolve,reject) => {
-
     const tx = db.transaction("photos",mode);
-
-    const store = tx.objectStore("photos");
+    const request = operation(tx.objectStore("photos"));
 
     let result;
 
-    const request = operation(store);
-
-    request.onsuccess = () => {
-      result = request.result;
-    };
+    request.onsuccess =
+      () => {result=request.result};
 
     tx.oncomplete = () => resolve(result);
-
     tx.onerror = () => reject(tx.error);
-
     tx.onabort = () => reject(tx.error);
   });
 }
 
-async function saveToGallery(blob) {
-  if (!blob) return;
-
-  const existing = await galleryRequest(
-    "readonly",store => store.getAll()
-  );
-
-  existing.sort((a,b) => a.created-b.created);
-
-  // Keep the gallery compact.
-
-  while (existing.length >= 20) {
-    const oldest = existing.shift();
-
-    await galleryRequest(
-      "readwrite",
-      store => store.delete(oldest.id)
-    );
-  }
-
-  await galleryRequest(
-    "readwrite",
-
-    store => store.put({
-      id:crypto.randomUUID(),
-      created:Date.now(),
-      event:currentEvent,
-      name:eventConfig.name,
-      blob
-    })
-  );
-
-  await renderGallery();
-}
-
 async function renderGallery() {
-
   galleryUrls.forEach(
     url => URL.revokeObjectURL(url)
   );
@@ -2624,74 +2511,65 @@ async function renderGallery() {
   galleryUrls = [];
 
   const container = $("gallery");
-
   container.replaceChildren();
 
   try {
-
     const records = await galleryRequest(
-      "readonly",
-      store => store.getAll()
+      "readonly",store=>store.getAll()
     );
 
-    records.sort((a,b) => b.created-a.created);
+    records.sort((a,b)=>b.created-a.created);
 
     if (!records.length) {
       container.textContent = "No saved portraits.";
       return;
     }
 
-    for (const record of records) {
+    records.forEach(record => {
 
       const item = document.createElement("div");
-
       item.className = "galleryItem";
 
       const url = URL.createObjectURL(record.blob);
-
       galleryUrls.push(url);
 
-      const img = document.createElement("img");
-
-      img.src = url;
-      img.alt = "Saved AI portrait";
+      const image = document.createElement("img");
+      image.src = url;
+      image.alt = "Saved portrait";
 
       const label = document.createElement("p");
-
       label.className = "muted";
       label.textContent = record.name;
 
       const download = document.createElement("a");
-
-      download.href = url;
-      download.download = "minion-me.jpg";
       download.className = "download";
+      download.href = url;
+
+      download.download =
+        "star-studio."+extension(record.blob);
+
       download.textContent = "Download";
 
       const remove = document.createElement("button");
-
       remove.className = "secondary";
       remove.textContent = "Delete";
 
       remove.onclick = async () => {
         try {
-
           await galleryRequest(
             "readwrite",
-            store => store.delete(record.id)
+            store=>store.delete(record.id)
           );
 
           await renderGallery();
-
         } catch {
-          say("Unable to delete saved photo.");
+          say("Unable to delete portrait.");
         }
       };
 
-      item.append(img,label,download,remove);
-
+      item.append(image,label,download,remove);
       container.append(item);
-    }
+    });
 
   } catch {
     container.textContent =
@@ -2706,8 +2584,32 @@ $("saveResult").onclick = async () => {
   update();
 
   try {
+    const records = await galleryRequest(
+      "readonly",store=>store.getAll()
+    );
 
-    await saveToGallery(finishedPhoto);
+    records.sort((a,b)=>a.created-b.created);
+
+    while (records.length>=20) {
+      const oldest = records.shift();
+
+      await galleryRequest(
+        "readwrite",store=>store.delete(oldest.id)
+      );
+    }
+
+    await galleryRequest(
+      "readwrite",
+      store=>store.put({
+        id:crypto.randomUUID(),
+        created:Date.now(),
+        event:currentEvent,
+        name:eventConfig.name,
+        blob:finishedPhoto
+      })
+    );
+
+    await renderGallery();
 
     say("Saved to your device gallery.");
 
@@ -2720,34 +2622,29 @@ $("saveResult").onclick = async () => {
 };
 
 $("clearGallery").onclick = async () => {
-  if (busy) return;
-
-  if (!confirm("Delete every saved portrait on this device?")) {
+  if (!confirm("Delete all saved portraits on this device?")) {
     return;
   }
 
   try {
-
     await galleryRequest(
-      "readwrite",
-      store => store.clear()
+      "readwrite",store=>store.clear()
     );
 
     await renderGallery();
-
   } catch {
     say("Unable to clear gallery.");
   }
 };
 
-// ==================================================
-// EVENT LINKS AND QR CODES
-// ==================================================
+// ============================================
+// QR AND EVENT LINKS
+// ============================================
 
 function guestLink(id) {
   const url = new URL("/",location.origin);
 
-  if (id && id !== "default") {
+  if (id && id!=="default") {
     url.searchParams.set("event",id);
   }
 
@@ -2766,9 +2663,7 @@ function openQR(url) {
 async function copyText(text,target) {
   try {
     await navigator.clipboard.writeText(text);
-
     target.textContent = "Link copied.";
-
   } catch {
     target.textContent = text;
   }
@@ -2780,22 +2675,22 @@ $("qr").onclick = () =>
 $("copyLink").onclick = () =>
   copyText(guestLink(currentEvent),$("status"));
 
-// ==================================================
+// ============================================
 // ADMINISTRATOR DASHBOARD
-// ==================================================
+// ============================================
 
-let adminLogoData = "";
-let adminLoaded = false;
 let adminBusy = false;
+let adminLoaded = false;
+let adminLogoData = "";
+let pendingPreview = "";
 
 function adminMessage(text) {
   $("adminStatus").textContent = text;
 }
 
 function readAdminId() {
-
-  const id =
-    $("adminId").value.trim().toLowerCase();
+  const id = $("adminId").value
+    .trim().toLowerCase();
 
   if (!/^[a-z0-9-]{1,50}$/.test(id)) {
     throw new Error("Enter a valid event ID.");
@@ -2804,25 +2699,26 @@ function readAdminId() {
   return id;
 }
 
-async function adminRequest(operation,config) {
-
-  const response = await fetch("/api/transform",{
-
-    method:"POST",
-
-    headers:{"Content-Type":"application/json"},
-
-    body:JSON.stringify({
-      action:"admin",
-      operation,
-      event:readAdminId(),
-      adminCode:$("adminCode").value,
-      config
-    })
-  });
+async function adminRequest(operation,extra={}) {
+  const response = await fetch(
+    "/api/transform",
+    {
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({
+        action:"admin",
+        operation,
+        event:readAdminId(),
+        adminCode:$("adminCode").value,
+        ...extra
+      })
+    }
+  );
 
   const data = await response.json()
-    .catch(() => ({}));
+    .catch(()=>({}));
 
   if (!response.ok) {
     throw new Error(
@@ -2833,8 +2729,43 @@ async function adminRequest(operation,config) {
   return data;
 }
 
-function displayAdmin(data) {
+function setAdminBusy(value) {
+  adminBusy = value;
 
+  $("admin").querySelectorAll(
+    "button,input,select"
+  ).forEach(element => {
+    element.disabled = value;
+  });
+}
+
+function invalidateAdmin() {
+  adminLoaded = false;
+  pendingPreview = "";
+  $("adminDetails").hidden = true;
+}
+
+function showAdminPreview() {
+  const style = $("previewStyle").value;
+  const image = $("adminStylePreview");
+
+  pendingPreview = "";
+
+  image.hidden = false;
+
+  image.onerror = () => {
+    image.hidden = true;
+  };
+
+  image.src = previews[style] ||
+    staticPreview(style);
+
+  $("previewCount").textContent =
+    Object.keys(previews).length +
+    " uploaded style photos out of 24.";
+}
+
+function displayAdmin(data) {
   $("adminDetails").hidden = false;
 
   $("used").textContent = data.used;
@@ -2843,7 +2774,7 @@ function displayAdmin(data) {
 
   $("modelInfo").textContent =
     "Model: "+data.model+
-    " | Booth: "+
+    " | Studio: "+
     (data.enabled?"ONLINE":"OFFLINE");
 
   $("adminName").value = data.event.name;
@@ -2851,6 +2782,8 @@ function displayAdmin(data) {
   $("adminStyle").value = data.event.style;
   $("adminBackground").value = data.event.background;
   $("adminFrame").value = data.event.frame;
+  $("adminQuality").value =
+    data.event.quality==="high" ? "high" : "medium";
 
   adminLogoData = data.event.logo || "";
 
@@ -2862,60 +2795,107 @@ function displayAdmin(data) {
     $("adminLogoPreview").removeAttribute("src");
   }
 
+  previews = data.previews || {};
+
   $("eventLink").value =
     guestLink(data.event.id);
+
+  if (data.event.id === currentEvent) {
+    eventConfig = data.event;
+    boothEnabled = data.enabled === true;
+
+    if (!photo) applyBranding();
+  }
+
+  renderStyles();
+  showAdminPreview();
 
   adminLoaded = true;
 }
 
-function setAdminBusy(value) {
-
-  adminBusy = value;
-
-  [
-    "adminLoad","adminSave","adminId",
-    "adminCode","adminName","adminTheme",
-    "adminStyle","adminBackground",
-    "adminFrame","adminLogo","removeLogo"
-  ].forEach(id => {
-    $(id).disabled = value;
-  });
-}
-
-function invalidateAdmin() {
-  adminLoaded = false;
-  $("adminDetails").hidden = true;
-}
-
-$("adminId").oninput = invalidateAdmin;
-
 $("adminCode").oninput = invalidateAdmin;
+$("adminId").oninput = invalidateAdmin;
 
 $("adminLoad").onclick = async () => {
   if (adminBusy) return;
 
   setAdminBusy(true);
 
-  adminMessage("Loading event...");
-
   try {
-
     displayAdmin(await adminRequest("status"));
-
     adminMessage("Event loaded.");
-
   } catch(error) {
-
     invalidateAdmin();
     adminMessage(error.message);
-
   } finally {
     setAdminBusy(false);
   }
 };
 
-$("adminLogo").onchange = async event => {
+async function smallImage(
+  file,maxSize,maxLength,preserveAlpha=false
+) {
+  if (file.size > 10*1024*1024) {
+    throw new Error("Choose an image under 10 MB.");
+  }
 
+  const image = await decodeImage(file);
+
+  const scale = Math.min(
+    1,maxSize/Math.max(
+      image.naturalWidth,image.naturalHeight
+    )
+  );
+
+  const canvas = document.createElement("canvas");
+
+  canvas.width = Math.max(
+    1,Math.round(image.naturalWidth*scale)
+  );
+
+  canvas.height = Math.max(
+    1,Math.round(image.naturalHeight*scale)
+  );
+
+  const ctx = canvas.getContext("2d");
+
+  if (!preserveAlpha) {
+    ctx.fillStyle = "#141416";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+  }
+
+  ctx.drawImage(
+    image,0,0,canvas.width,canvas.height
+  );
+
+  let data = preserveAlpha
+    ? canvas.toDataURL("image/png")
+    : canvas.toDataURL("image/jpeg",.82);
+
+  if (data.length>maxLength) {
+    ctx.globalCompositeOperation = "destination-over";
+
+    ctx.fillStyle = "#ffffff";
+
+    ctx.fillRect(
+      0,0,canvas.width,canvas.height
+    );
+
+    data = canvas.toDataURL("image/jpeg",.65);
+  }
+
+  if (data.length>maxLength) {
+    data = canvas.toDataURL("image/jpeg",.45);
+  }
+
+  if (data.length>maxLength) {
+    throw new Error("Image is too large. Choose a smaller image.");
+  }
+
+  return data;
+}
+
+$("adminLogo").onchange = async event => {
   const file = event.target.files?.[0];
 
   if (!file || adminBusy) return;
@@ -2923,59 +2903,11 @@ $("adminLogo").onchange = async event => {
   setAdminBusy(true);
 
   try {
-
-    if (file.size > 10*1024*1024) {
-      throw new Error("Choose a logo under 10 MB.");
-    }
-
-    const image = await decodeImage(file);
-
-    const scale = Math.min(
-      1,400/Math.max(
-        image.naturalWidth,
-        image.naturalHeight
-      )
+    adminLogoData = await smallImage(
+      file,400,180000,true
     );
 
-    const canvas = document.createElement("canvas");
-
-    canvas.width = Math.max(
-      1,Math.round(image.naturalWidth*scale)
-    );
-
-    canvas.height = Math.max(
-      1,Math.round(image.naturalHeight*scale)
-    );
-
-    const ctx = canvas.getContext("2d");
-
-    ctx.drawImage(
-      image,0,0,canvas.width,canvas.height
-    );
-
-    let data = canvas.toDataURL("image/png");
-
-    if (data.length > 180000) {
-
-      ctx.globalCompositeOperation =
-        "destination-over";
-
-      ctx.fillStyle = "#ffffff";
-
-      ctx.fillRect(
-        0,0,canvas.width,canvas.height
-      );
-
-      data = canvas.toDataURL("image/jpeg",.8);
-    }
-
-    if (data.length > 180000) {
-      throw new Error("Logo is too large.");
-    }
-
-    adminLogoData = data;
-
-    $("adminLogoPreview").src = data;
+    $("adminLogoPreview").src = adminLogoData;
     $("adminLogoPreview").hidden = false;
 
     adminMessage("Logo ready. Save event branding.");
@@ -2998,22 +2930,99 @@ $("adminSave").onclick = async () => {
 
   setAdminBusy(true);
 
-  adminMessage("Saving branding...");
-
   try {
-
     const data = await adminRequest("save",{
-      name:$("adminName").value,
-      theme:$("adminTheme").value,
-      style:$("adminStyle").value,
-      background:$("adminBackground").value,
-      frame:$("adminFrame").value,
-      logo:adminLogoData
+      config:{
+        name:$("adminName").value,
+        theme:$("adminTheme").value,
+        style:$("adminStyle").value,
+        background:$("adminBackground").value,
+        frame:$("adminFrame").value,
+        quality:$("adminQuality").value,
+        logo:adminLogoData
+      }
     });
 
     displayAdmin(data);
-
     adminMessage("Event branding saved.");
+
+  } catch(error) {
+    adminMessage(error.message);
+  } finally {
+    setAdminBusy(false);
+  }
+};
+
+// Actual style photograph management.
+// These are global public style references.
+
+$("previewStyle").onchange = showAdminPreview;
+
+$("previewUpload").onchange = async event => {
+  const file = event.target.files?.[0];
+
+  if (!file || adminBusy) return;
+
+  setAdminBusy(true);
+
+  try {
+    pendingPreview = await smallImage(
+      file,480,100000
+    );
+
+    $("adminStylePreview").src = pendingPreview;
+    $("adminStylePreview").hidden = false;
+
+    adminMessage(
+      "Preview ready. Publish to make it visible to guests."
+    );
+
+  } catch(error) {
+    adminMessage(error.message);
+  } finally {
+    event.target.value = "";
+    setAdminBusy(false);
+  }
+};
+
+$("savePreview").onclick = async () => {
+  if (!adminLoaded || adminBusy) return;
+
+  if (!pendingPreview) {
+    adminMessage("Upload a preview photograph first.");
+    return;
+  }
+
+  setAdminBusy(true);
+
+  try {
+    const data = await adminRequest("savePreview",{
+      style:$("previewStyle").value,
+      preview:pendingPreview
+    });
+
+    displayAdmin(data);
+    adminMessage("Style photograph published.");
+
+  } catch(error) {
+    adminMessage(error.message);
+  } finally {
+    setAdminBusy(false);
+  }
+};
+
+$("removePreview").onclick = async () => {
+  if (!adminLoaded || adminBusy) return;
+
+  setAdminBusy(true);
+
+  try {
+    const data = await adminRequest("removePreview",{
+      style:$("previewStyle").value
+    });
+
+    displayAdmin(data);
+    adminMessage("Uploaded style photograph removed.");
 
   } catch(error) {
     adminMessage(error.message);
@@ -3033,49 +3042,42 @@ $("openEvent").onclick = () => {
 };
 
 function routePage() {
-
-  const admin = location.hash === "#admin";
+  const admin = location.hash==="#admin";
 
   if (admin) {
-
     stopCamera();
 
     $("adminId").value = currentEvent;
     $("adminCode").value = "";
 
     invalidateAdmin();
-
   } else {
-
     $("adminCode").value = "";
 
     if (photoUrl) {
-
       $("preview").src = photoUrl;
       $("preview").hidden = false;
       $("welcome").hidden = true;
+    } else {
+      $("welcome").hidden = false;
     }
   }
 
-  $("admin").hidden = !admin;
   $("guest").hidden = admin;
+  $("admin").hidden = !admin;
+
+  update();
 }
 
-window.addEventListener(
-  "hashchange",routePage
-);
+window.addEventListener("hashchange",routePage);
 
-window.addEventListener("pagehide",() => {
-  stopCamera();
-});
+window.addEventListener("pagehide",stopCamera);
 
 window.addEventListener("pageshow",event => {
   if (event.persisted) update();
 });
 
-// ==================================================
-// INITIALIZE PREMIUM EXPERIENCE
-// ==================================================
+// INITIALIZE
 
 applyBranding();
 routePage();
