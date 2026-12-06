@@ -46,6 +46,7 @@ before(async()=>{
    if(url==='https://api.openai.com/v1/images/edits'){
      paid++;assert.equal(options.body.get('quality'),'medium');assert.equal(options.body.get('n'),'1');
      if(paidMode==='timeout')throw new DOMException('Simulated timeout','TimeoutError');
+     if(paidMode==='model404')return new Response(JSON.stringify({error:{code:'model_not_found',message:'secret-sk-should-never-be-stored'}}),{status:404,headers:{'x-request-id':'req_abc123'}});
      return new Response(JSON.stringify({data:[{b64_json:generated.toString('base64')}]}));
    }
    throw Error('NETWORK BLOCKED: unexpected destination');
@@ -163,4 +164,26 @@ test('an expired owner and emergency stop cannot cross the paid boundary',async(
  await redis('SET',root+'guard:global',JSON.stringify({paused:false,revision:''}));
  await redis('HSET',j.job,'leaseUntil',time()-1);await redis('ZADD',j.keys[12],time()-1,j.job);
  await T.reconcile(e);await deliver('worker',{kind:'work',wakeId:crypto.randomUUID()});
+});
+
+test('provider rejection is observable in diagnostics, fails once, never retries and leaks nothing',async()=>{
+ const j=await seed('model-404');const before=paid;paidMode='model404';
+ try{
+   const r=await deliver('worker',{kind:'work',wakeId:crypto.randomUUID()});
+   assert.equal(r.status,200);
+ }finally{paidMode='success';}
+ assert.equal(paid-before,1,'exactly one provider request');
+ assert.equal(await redis('HGET',j.job,'status'),'failed');
+ const seen=await redis('HGETALL',root+'q68:delivery:'+scope+':openai');
+ const o={};for(let i=0;i<seen.length;i+=2)o[seen[i]]=seen[i+1];
+ assert.equal(o.outcome,'error');assert.equal(o.status,'404');assert.equal(o.code,'model_not_found');assert.equal(o.requestId,'req_abc123');
+ assert.ok(!JSON.stringify(o).includes('secret-sk'),'provider message body is never stored');
+ // A later watchdog wake must not replay the failed paid request.
+ const again=paid;await deliver('worker',{kind:'work',wakeId:crypto.randomUUID()});
+ assert.equal(paid,again);
+});
+test('successful provider call is recorded without stored credentials',async()=>{
+ const j=await seed('model-ok');await deliver('worker',{kind:'work',wakeId:crypto.randomUUID()});
+ assert.equal(await redis('HGET',j.job,'status'),'success');
+ assert.equal(await redis('HGET',root+'q68:delivery:'+scope+':openai','outcome'),'ok');
 });

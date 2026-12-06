@@ -1393,6 +1393,8 @@ async function runWorker(context={}){
         aiMs:Date.now()-started
       });
 
+      try{await delivery.openai({source:"worker",outcome:"error",model:process.env.IMAGE_MODEL||"gpt-image-2",status:res.status,code,requestId:res.headers.get("x-request-id")});}catch{}
+
       const message=code==="moderation_blocked"
         ?"The image request was rejected by the safety system."
         :res.status===429
@@ -1405,6 +1407,8 @@ async function runWorker(context={}){
 
       return {claimed:true,state:terminal};
     }
+
+    try{await delivery.openai({source:"worker",outcome:"ok",model:process.env.IMAGE_MODEL||"gpt-image-2",status:res.status,requestId:res.headers.get("x-request-id")});}catch{}
 
     const data=await res.json();
     const encoded=data.data?.[0]?.b64_json;
@@ -2457,9 +2461,25 @@ module.exports=async function handler(req,res){
 
       }else if(body.operation==="connectivityProbe"){
         const probe=await delivery.probe();
-        return res.status(200).json({version:VERSION,probe,reliability:await delivery.diagnostics()});
+        return res.status(200).json({version:VERSION,model:process.env.IMAGE_MODEL||"gpt-image-2",probe,reliability:await delivery.diagnostics()});
+      }else if(body.operation==="modelCheck"){
+        // Free metadata lookup: proves the configured model exists for this key. Generates no image.
+        const model=process.env.IMAGE_MODEL||"gpt-image-2";
+        if(!process.env.OPENAI_API_KEY)return fail(400,"OPENAI_API_KEY is not configured.");
+        let status=0,code="network_error";
+        try{
+          const r=await fetch("https://api.openai.com/v1/models/"+encodeURIComponent(model),{
+            headers:{Authorization:"Bearer "+process.env.OPENAI_API_KEY},
+            signal:AbortSignal.timeout(10000)
+          });
+          status=r.status;
+          const d=await r.json().catch(()=>({}));
+          code=r.ok?"model_available":(clean(d.error?.code,80)||(r.status===404?"model_not_found":r.status===401?"invalid_api_key":"http_"+r.status));
+        }catch(error){code=["TimeoutError","AbortError"].includes(error.name)?"timeout":"network_error";}
+        await delivery.openai({source:"modelCheck",outcome:status===200?"ok":"error",model,status,code});
+        return res.status(200).json({version:VERSION,model,modelCheck:{status,code},reliability:await delivery.diagnostics()});
       }else if(body.operation==="deliveryStatus"){
-        return res.status(200).json({version:VERSION,reliability:await delivery.diagnostics()});
+        return res.status(200).json({version:VERSION,model:process.env.IMAGE_MODEL||"gpt-image-2",reliability:await delivery.diagnostics()});
       }else if(body.operation==="dispatch"){
         const result=await dispatch();
         notice="Worker messages published: "+result.published;
