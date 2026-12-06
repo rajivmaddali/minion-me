@@ -1064,6 +1064,7 @@ hr{
   <p class="muted">Configuration is not proof of delivery. Connectivity probes never claim guest jobs or call OpenAI.</p>
   <button id="connectivityProbe" class="secondary">Test delivery · zero OpenAI cost</button>
   <button id="deliveryRefresh" class="secondary">Refresh delivery diagnostics</button>
+  <button id="modelCheck" class="secondary">Check image model · no image charge</button>
   <pre id="deliveryState" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:.875rem;line-height:1.6;max-height:28rem;overflow:auto" aria-live="polite"></pre>
   <details><summary>Recent delivery and job history</summary><pre id="deliveryHistory" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:.875rem;line-height:1.6;max-height:28rem;overflow:auto"></pre></details>
 
@@ -2945,6 +2946,8 @@ function showDelivery(data){
     "Worker heartbeat: "+when(s.lastworkerReceived),
     "Worker completed: "+when(s.lastworkerCompleted),
     "Watchdog heartbeat: "+when(s.lastdispatchReceived),
+    "Image model: "+(data.model||"unknown"),
+    "Last OpenAI observation: "+(data.openai&&data.openai.at?when(data.openai.at)+" · "+(data.openai.source||"")+" · "+(data.openai.outcome||"")+" · HTTP "+(data.openai.status||"—")+" · "+(data.openai.code||"no error code")+(data.openai.model?" · model "+data.openai.model:""):"Not observed yet"),
     "Latest probe: "+(s.lastProbeId||"None"),
     "Probe worker: "+when(p?.workerReceived),
     "Probe dispatch: "+when(p?.dispatchReceived),
@@ -2955,10 +2958,14 @@ function showDelivery(data){
   ).join("\n")||"No delivery history yet.";
 }
 $("connectivityProbe").onclick=()=>adminTask(async()=>{
-  const data=await adminRequest("connectivityProbe");showDelivery(data.reliability);
+  const data=await adminRequest("connectivityProbe");data.reliability.model=data.model;showDelivery(data.reliability);
   adminSay("Connectivity messages submitted. Refresh delivery diagnostics to verify both receipts. No OpenAI calls.");
 });
-$("deliveryRefresh").onclick=()=>adminTask(async()=>showDelivery((await adminRequest("deliveryStatus")).reliability));
+$("modelCheck").onclick=()=>adminTask(async()=>{
+  const data=await adminRequest("modelCheck");data.reliability.model=data.model;showDelivery(data.reliability);
+  adminSay(data.modelCheck.code==="model_available"?"Model "+data.model+" is available to this API key.":"Model check failed: "+data.modelCheck.code+" (HTTP "+data.modelCheck.status+"). Fix IMAGE_MODEL in Vercel.");
+});
+$("deliveryRefresh").onclick=()=>adminTask(async()=>{const d=await adminRequest("deliveryStatus");d.reliability.model=d.model;showDelivery(d.reliability);});
 function showAdmin(data,full=true){
   if(data.version!==VERSION)
     throw new Error("Administrator version mismatch.");
