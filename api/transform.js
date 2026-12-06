@@ -2,7 +2,9 @@ const crypto = require("node:crypto");
 const sharp = require("sharp");
 
 const VERSION = "6.8";
-const { configuration, authenticate, createDelivery } = require("../lib/delivery");
+const { executionMode, configuration, authenticate, createDelivery } = require("../lib/delivery");
+let waitUntil=()=>{};
+try{ ({waitUntil}=require("@vercel/functions")); }catch{}
 const ROOT = "minion-me:";
 const GLOBAL = ROOT + "total-generations";
 const GUARD = ROOT + "guard:global";
@@ -1236,7 +1238,36 @@ async function reconcile(e){
 
 function workerConfigured(){ return configuration().ready; }
 const delivery = createDelivery(redis, ROOT+"q68:delivery:"+EVENT);
-async function kick(){ return (await delivery.publish("worker")).ok; }
+const direct=()=>executionMode()==="direct";
+// Direct mode: run the worker inside this function after the response is sent.
+// waitUntil work shares the function timeout (300 s max on Hobby with fluid compute).
+const DIRECT_BUDGET_MS=Number(process.env.DIRECT_BUDGET_MS)||120000; // never START another job after this
+const DIRECT_MAX_JOBS=6;
+const pendingWork=new Set();
+function background(promise){
+  const p=promise.catch(safeLog).finally(()=>pendingWork.delete(p));
+  pendingWork.add(p);
+  try{ waitUntil(p); }catch{}
+  return p;
+}
+async function runDirect(){
+  const t0=Date.now();
+  for(let i=0;i<DIRECT_MAX_JOBS;i++){
+    const r=await runWorker({direct:true});
+    if(!r.claimed||Date.now()-t0>DIRECT_BUDGET_MS)return;
+  }
+}
+async function kick(){
+  if(!direct())return (await delivery.publish("worker")).ok;
+  background(runDirect());
+  return true;
+}
+// Guests polling for status also wake stalled work (throttled), replacing the external watchdog.
+async function wake(e){
+  if(!direct())return;
+  if(await redis(["SET",ROOT+"q68:wake-throttle:"+EVENT,"1","NX","EX","5"])!=="OK")return;
+  try{ await dispatch(); }catch(error){ safeLog(error); }
+}
 
 async function dispatch(){
   const lock=ROOT+"q68:dispatch-lock:"+EVENT;
@@ -1475,7 +1506,7 @@ async function runWorker(context={}){
     try{
       if(Number(await redis([
         "ZCARD",queueKey(e)
-      ]))>0)await kick();
+      ]))>0&&!context.direct)await kick();
     }catch{}
   }
 }
@@ -2247,7 +2278,12 @@ module.exports=async function handler(req,res){
           return fail(400,"Invalid request ID");
 
         if(action==="job"){
-          const status=await jobStatus(e,actor,id);
+          let status=await jobStatus(e,actor,id);
+
+          if(status&&["queued","processing"].includes(status.state)&&direct()){
+            await wake(e);
+            status=await jobStatus(e,actor,id)||status;
+          }
 
           return status
             ?res.status(200).json(status)
@@ -2460,7 +2496,9 @@ module.exports=async function handler(req,res){
         await redis(["DEL",previewKey(body.style)]);
 
       }else if(body.operation==="connectivityProbe"){
-        const probe=await delivery.probe();
+        const probe=direct()
+          ?{probeId:"direct-mode",results:[],openAICalls:0,note:"Direct mode: no external delivery to test."}
+          :await delivery.probe();
         return res.status(200).json({version:VERSION,model:process.env.IMAGE_MODEL||"gpt-image-2",probe,reliability:await delivery.diagnostics()});
       }else if(body.operation==="modelCheck"){
         // Free metadata lookup: proves the configured model exists for this key. Generates no image.
@@ -2672,5 +2710,6 @@ async function deliveryHandler(req,res,kind,legacy=false){
   }
 }
 module.exports.deliveryHandler=deliveryHandler;
+module.exports.idle=()=>Promise.all([...pendingWork]);
 // Local tests exercise the real Lua and worker implementation, never a paid HTTP endpoint.
 module.exports.testing={ENQUEUE,CLAIM,FINISH,REQUEUE_SAFE,BEGIN_PAID,loadQA,runWorker,dispatch,reconcile,delivery,cleanEvent,cleanGuard,normalizeImage};
