@@ -1,0 +1,166 @@
+const {test,before,after}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const os=require('node:os');const path=require('node:path');const http=require('node:http');
+const {spawn}=require('node:child_process');const crypto=require('node:crypto');
+const {createClient}=require('redis');const sharp=require('sharp');
+// Every setting is replaced before importing the application. Never use a user's .env.
+Object.assign(process.env,{PUBLIC_EVENT_ID:'integration',APP_BASE_URL:'https://studio.example',UPSTASH_REDIS_REST_URL:'https://redis.invalid',UPSTASH_REDIS_REST_TOKEN:'test-redis',QSTASH_TOKEN:'test-qstash',QSTASH_CURRENT_SIGNING_KEY:'current',QSTASH_NEXT_SIGNING_KEY:'next',WORKER_SECRET:'test-worker',OPENAI_API_KEY:'test-only-not-real',DEVICE_SIGNING_SECRET:'test-cookie',ADMIN_ACCESS_CODE:'test-admin',MAX_GENERATIONS:'10000',BOOTH_ENABLED:'true'});
+delete process.env.QSTASH_URL;delete process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+const studio=require('../api/transform');const T=studio.testing;
+const originalFetch=global.fetch;
+let client,server,child,temp,base,original,generated,paid=0,published=[],publishStatus=200,paidMode='success';
+const e=T.cleanEvent(),root='minion-me:',scope='integration';
+const jobPrefix=root+'q66:job:'+scope+':';
+const time=()=>Math.floor(Date.now()/1000);
+function sign(body,url,key='current'){
+ const enc=o=>Buffer.from(JSON.stringify(o)).toString('base64url');const t=time();
+ const h=enc({alg:'HS256'}),p=enc({iss:'Upstash',sub:url,iat:t,nbf:t-1,exp:t+60,body:crypto.createHash('sha256').update(body).digest('base64url')});
+ return h+'.'+p+'.'+crypto.createHmac('sha256',key).update(h+'.'+p).digest('base64url');
+}
+const redis=(...args)=>client.sendCommand(args.map(String));
+async function deliver(kind,body,signature){
+ const raw=typeof body==='string'?body:JSON.stringify(body);
+ const res=await originalFetch(base+'/api/'+kind,{method:'POST',headers:{'content-type':'application/json','upstash-signature':signature||sign(raw,'https://studio.example/api/'+kind)},body:raw});
+ return {status:res.status,body:await res.json()};
+}
+async function seed(label){
+ const id=crypto.randomUUID(),device=root+'guard:device:'+scope+':'+label,current=root+'q66:current:'+scope+':'+label,job=jobPrefix+label+':'+id;
+ const keys=[root+'total-generations',root+'guard:day:test',root+'guard:event:'+scope+':used',root+'guard:event:'+scope+':day:test',root+'event:'+scope,root+'guard:global',device,current,job,job+':duplicate',root+'reliable:metrics:'+scope,root+'q66:queue:'+scope,root+'q66:active:'+scope,job+':recent',job+':legacy'];
+ const result=await redis('EVAL',T.ENQUEUE,15,...keys,'','','0',10000,400,400,400,200,time(),id,'3D Cartoon','0','0',original.toString('base64'),2,4);
+ assert.equal(result[0],'ok');return {id,job,keys};
+}
+before(async()=>{
+ temp=await fs.mkdtemp(path.join(os.tmpdir(),'star-redis-test-'));
+ child=spawn(process.env.REDIS_SERVER||'redis-server',['--port','0','--unixsocket',path.join(temp,'redis.sock'),'--save','','--appendonly','no'],{stdio:['ignore','pipe','pipe']});
+ await new Promise((resolve,reject)=>{child.once('error',reject);let log='';child.stdout.on('data',b=>{log+=b;if(log.includes('ready to accept connections')||log.includes('Ready to accept connections'))resolve();});child.once('exit',code=>reject(Error('Isolated Redis exited '+code)));});
+ client=createClient({socket:{path:path.join(temp,'redis.sock')}});client.on('error',()=>{});await client.connect();
+ original=await sharp({create:{width:100,height:100,channels:3,background:'#abcabc'}}).jpeg().toBuffer();
+ generated=await sharp({create:{width:100,height:100,channels:3,background:'#fe2134'}}).jpeg().toBuffer();
+ global.fetch=async(url,options)=>{
+   if(url==='https://redis.invalid')return new Response(JSON.stringify({result:await client.sendCommand(JSON.parse(options.body).map(String))}));
+   if(String(url).startsWith('https://qstash.upstash.io/v2/publish/')){
+     published.push({url,body:JSON.parse(options.body),headers:options.headers});
+     return new Response(JSON.stringify({messageId:crypto.randomUUID()}),{status:publishStatus});
+   }
+   if(url==='https://api.openai.com/v1/images/edits'){
+     paid++;assert.equal(options.body.get('quality'),'medium');assert.equal(options.body.get('n'),'1');
+     if(paidMode==='timeout')throw new DOMException('Simulated timeout','TimeoutError');
+     return new Response(JSON.stringify({data:[{b64_json:generated.toString('base64')}]}));
+   }
+   throw Error('NETWORK BLOCKED: unexpected destination');
+ };
+ server=http.createServer(async(req,res)=>{
+   res.status=function(code){this.statusCode=code;return this;};res.json=function(value){this.setHeader('Content-Type','application/json');this.end(JSON.stringify(value));};res.send=function(value){this.end(value);};
+   const url=new URL(req.url,'http://localhost');req.query=Object.fromEntries(url.searchParams);
+   const route=url.pathname.split('/').pop();
+   if(route==='transform'){
+     if(req.method==='POST'){const chunks=[];for await(const c of req)chunks.push(c);req.body=JSON.parse(Buffer.concat(chunks).toString()||'{}');}
+     await studio(req,res);
+   }else await studio.deliveryHandler(req,res,route);
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));base='http://127.0.0.1:'+server.address().port;
+});
+after(async()=>{
+ global.fetch=originalFetch;
+ if(server)await new Promise(resolve=>server.close(resolve));
+ if(client?.isOpen)await client.quit();
+ if(child&&!child.killed){child.kill('SIGTERM');await new Promise(resolve=>child.once('exit',resolve));}
+ if(temp)await fs.rm(temp,{recursive:true,force:true});
+});
+test('existing 26-case QA: 200 admissions, 20 claims, accounting and device controls',async()=>{
+ const report=await T.loadQA(20);assert.equal(report.failed,0,JSON.stringify(report.tests.filter(x=>!x.passed)));
+ assert.equal(report.accepted,200);assert.equal(report.maxActive,20);assert.equal(report.openAICalls,0);assert.equal(paid,0);
+ console.log('Baseline load QA:',report.passed,'/',report.total,'accepted',report.accepted,'maxActive',report.maxActive);
+});
+test('HTTP signed worker executes exactly one mocked image call across duplicate deliveries',async()=>{
+ const j=await seed('success');const body={kind:'work',wakeId:crypto.randomUUID()};
+ const first=await deliver('worker',body);assert.equal(first.status,200);assert.equal(first.body.state,'success');
+ const again=await deliver('worker',body);assert.equal(again.body.duplicate,true);assert.equal(paid,1);
+ assert.equal(await redis('HGET',j.job,'paidOutcome'),'success');
+ assert.equal(await redis('GET',root+'total-generations'),'1');
+});
+test('zero-cost probes execute worker and dispatch routes with real guest work pending',async()=>{
+ const j=await seed('probe-pending');const before=paid;
+ const probe=await T.delivery.probe();assert.equal(probe.results.length,2);
+ for(const kind of ['worker','dispatch'])assert.equal((await deliver(kind,{kind:'probe',probeId:probe.probeId})).body.openAICalls,0);
+ const diagnostics=await T.delivery.diagnostics();assert.ok(diagnostics.probe.workerReceived);assert.ok(diagnostics.probe.dispatchReceived);
+ assert.equal(await redis('HGET',j.job,'status'),'queued');assert.equal(paid,before);
+ // Process this fixture via the normal mock worker to leave the queue empty.
+ await deliver('worker',{kind:'work',wakeId:crypto.randomUUID()});
+});
+test('paid timeout stays terminal and watchdog never replays it',async()=>{
+ const j=await seed('uncertain');paidMode='timeout';const before=paid;
+ await deliver('worker',{kind:'work',wakeId:crypto.randomUUID()});paidMode='success';
+ assert.equal(await redis('HGET',j.job,'status'),'failed');assert.equal(await redis('HGET',j.job,'paidOutcome'),'uncertain');
+ assert.equal(await redis('GET',j.keys[9]),j.job,'uncertain request retains duplicate guard');
+ await T.reconcile(e);await deliver('worker',{kind:'work',wakeId:crypto.randomUUID()});assert.equal(paid,before+1);
+});
+test('watchdog recovers only expired 6.8 claims before paid-start, not legacy or paid claims',async()=>{
+ for(const mode of ['prepaid','paid','legacy']){
+  const j=await seed('recovery-'+mode);
+  await redis('ZREM',j.keys[11],j.job);await redis('ZADD',j.keys[12],time()-1,j.job);
+  await redis('HSET',j.job,'status','processing','workerToken','old','leaseUntil',time()-1);
+  if(mode!=='legacy')await redis('HSET',j.job,'workerVersion','6.8');
+  if(mode==='paid')await redis('HSET',j.job,'paidStarted',time()-100);
+  const lifetime=await redis('GET',root+'total-generations');
+  await T.reconcile(e);
+  assert.equal(await redis('HGET',j.job,'status'),mode==='prepaid'?'queued':'failed');
+  assert.equal(await redis('GET',root+'total-generations'),lifetime);
+  // A stale worker cannot start a paid call after lease recovery.
+  assert.equal(await redis('EVAL',T.BEGIN_PAID,3,j.job,root+'event:'+scope,root+'guard:global','old',time(),'',''),0);
+  if(mode==='prepaid')await deliver('worker',{kind:'work',wakeId:crypto.randomUUID()});
+ }
+});
+test('failed publish is observable and a later signed dispatch wakes the queued request',async()=>{
+ const j=await seed('publish-fail');publishStatus=401;
+ assert.equal((await T.delivery.publish()).ok,false);publishStatus=200;
+ assert.equal((await T.delivery.diagnostics()).state.lastPublishCode,'publish_http_error');
+ const count=published.length;
+ const result=await deliver('dispatch',{kind:'work',wakeId:crypto.randomUUID()});assert.equal(result.status,200);assert.equal(result.body.published,1);
+ const message=published[count];assert.match(message.url,/\/api\/worker$/);
+ await deliver('worker',message.body);assert.equal(await redis('HGET',j.job,'status'),'success');
+});
+test('signature failure and failure callback are visible without raw payload leakage',async()=>{
+ const denied=await deliver('worker',{},'invalid');assert.equal(denied.status,403);
+ await deliver('delivery',{sourceMessageId:'message-failed',status:403,body:'private-photo',header:{authorization:'secret'}});
+ const d=await T.delivery.diagnostics();assert.ok(d.history.some(x=>x.type==='authentication_failed'));
+ assert.ok(d.history.some(x=>x.type==='delivery_failed'&&x.status==='403'));
+ assert.doesNotMatch(JSON.stringify(d),/private-photo|authorization|test-only-not-real/);
+});
+test('native HTTP guest admission, signed dispatch, private status and recovery remain working',async()=>{
+ const init=await originalFetch(base+'/api/transform');assert.equal(init.status,200);
+ const cookie=init.headers.get('set-cookie').split(';')[0];const id=crypto.randomUUID();
+ const r=await originalFetch(base+'/api/transform',{method:'POST',headers:{cookie,'content-type':'application/json'},body:JSON.stringify({action:'generate',requestId:id,style:'3D Cartoon',consent:true,image:original.toString('base64')})});
+ assert.equal(r.status,202,await r.text());
+ await deliver('worker',published.at(-1).body);
+ const status=await originalFetch(base+'/api/transform?action=job&requestId='+id,{headers:{cookie}});assert.equal((await status.json()).state,'success');
+ const recovery=await originalFetch(base+'/api/transform?action=recover&requestId='+id,{headers:{cookie}});assert.equal(recovery.status,200);assert.equal(recovery.headers.get('content-type'),'image/jpeg');
+ const denied=await originalFetch(base+'/api/transform?action=recover&requestId='+id);assert.equal(denied.status,403);
+});
+test('200 queued guests drain through signed HTTP delivery in batches of 20 without duplicate paid calls',async()=>{
+ const fixtures=[];for(let i=0;i<200;i++)fixtures.push(await seed('transport-load-'+i));
+ const before=paid;
+ for(let i=0;i<200;i+=20){
+   const messages=Array.from({length:20},()=>({kind:'work',wakeId:crypto.randomUUID()}));
+   const results=await Promise.all(messages.map(body=>deliver('worker',body)));
+   assert.ok(results.every(x=>x.status===200&&x.body.state==='success'));
+   const repeats=await Promise.all(messages.map(body=>deliver('worker',body)));
+   assert.ok(repeats.every(x=>x.body.duplicate===true));
+ }
+ assert.equal(paid-before,200);
+ assert.equal(Number(await redis('ZCARD',root+'q66:queue:'+scope)),0);
+ assert.equal(Number(await redis('ZCARD',root+'q66:active:'+scope)),0);
+ for(const j of fixtures)assert.equal(await redis('HGET',j.job,'status'),'success');
+});
+test('an expired owner and emergency stop cannot cross the paid boundary',async()=>{
+ const j=await seed('atomic-stop');
+ await redis('ZREM',j.keys[11],j.job);await redis('ZADD',j.keys[12],time()+180,j.job);
+ await redis('HSET',j.job,'status','processing','workerVersion','6.8','workerToken','owner','leaseUntil',time()+180);
+ await redis('SET',root+'guard:global',JSON.stringify({paused:true,revision:''}));
+ assert.equal(await redis('EVAL',T.BEGIN_PAID,3,j.job,root+'event:'+scope,root+'guard:global','owner',time(),'',''),0);
+ assert.equal(await redis('HEXISTS',j.job,'paidStarted'),0);
+ await redis('SET',root+'guard:global',JSON.stringify({paused:false,revision:''}));
+ await redis('HSET',j.job,'leaseUntil',time()-1);await redis('ZADD',j.keys[12],time()-1,j.job);
+ await T.reconcile(e);await deliver('worker',{kind:'work',wakeId:crypto.randomUUID()});
+});

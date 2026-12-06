@@ -493,7 +493,7 @@ hr{
 
 <div class="topbar">
   <span>◈ IT OPERATIONS</span>
-  <span>STAR STUDIO / 6.7</span>
+  <span>STAR STUDIO / 6.8 Reliability Edition</span>
 </div>
 
 <!-- GUEST -->
@@ -873,7 +873,7 @@ hr{
 
   <p class="eyebrow">POWERED BY IT OPERATIONS</p>
 
-  <p class="muted">STAR STUDIO 6.7</p>
+  <p class="muted">STAR STUDIO 6.8</p>
 
   <a href="#admin">Administrator dashboard</a>
   &nbsp;·&nbsp;
@@ -1059,6 +1059,13 @@ hr{
   <button id="refreshAdmin" class="secondary">
     Refresh dashboard
   </button>
+
+  <h3>Worker delivery diagnostics</h3>
+  <p class="muted">Configuration is not proof of delivery. Connectivity probes never claim guest jobs or call OpenAI.</p>
+  <button id="connectivityProbe" class="secondary">Test delivery · zero OpenAI cost</button>
+  <button id="deliveryRefresh" class="secondary">Refresh delivery diagnostics</button>
+  <pre id="deliveryState" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:.875rem;line-height:1.6;max-height:28rem;overflow:auto" aria-live="polite"></pre>
+  <details><summary>Recent delivery and job history</summary><pre id="deliveryHistory" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:.875rem;line-height:1.6;max-height:28rem;overflow:auto"></pre></details>
 
   <button id="dispatch" class="secondary">
     Wake queue workers
@@ -1387,7 +1394,7 @@ hr{
 <script>
 "use strict";
 
-const VERSION="6.7";
+const VERSION="6.8";
 const $=id=>document.getElementById(id);
 
 const STYLES=[
@@ -1838,7 +1845,7 @@ async function loadPublic(){
   const data=await publicRequest();
 
   if(data.version!==VERSION)
-    throw new Error("Deploy matching 6.7 frontend and backend.");
+    throw new Error("Deploy matching 6.8 frontend and backend.");
 
   const first=!loaded;
 
@@ -2926,6 +2933,32 @@ $("fullscreen").onclick=async()=>{
 // ADMINISTRATOR DASHBOARD
 // ========================================
 
+function showDelivery(data){
+  if(!data)return;
+  const c=data.configuration,s=data.state,p=data.probe;
+  const when=v=>v?new Date(Number(v)*1000).toLocaleString():"Not observed";
+  $("deliveryState").textContent=[
+    "Configuration: "+(c.ready?"Ready (delivery still needs verification)":c.missing.join(", ")),
+    "Destination: "+(c.destination||"Invalid"),
+    "Last publish: "+when(s.lastPublish)+" · "+(s.lastPublishOK==="1"?"Accepted":s.lastPublishCode||"Not observed"),
+    "Last message ID: "+(s.lastMessageId||"—"),
+    "Worker heartbeat: "+when(s.lastworkerReceived),
+    "Worker completed: "+when(s.lastworkerCompleted),
+    "Watchdog heartbeat: "+when(s.lastdispatchReceived),
+    "Latest probe: "+(s.lastProbeId||"None"),
+    "Probe worker: "+when(p?.workerReceived),
+    "Probe dispatch: "+when(p?.dispatchReceived),
+    "Refresh after testing. Both probe receipts must appear; publication alone is not delivery."
+  ].join("\n");
+  $("deliveryHistory").textContent=(data.history||[]).map(x=>
+    when(x.at)+" · "+x.type+" · "+Object.entries(x).filter(([k])=>!["at","type"].includes(k)).map(([k,v])=>k+"="+v).join(" ")
+  ).join("\n")||"No delivery history yet.";
+}
+$("connectivityProbe").onclick=()=>adminTask(async()=>{
+  const data=await adminRequest("connectivityProbe");showDelivery(data.reliability);
+  adminSay("Connectivity messages submitted. Refresh delivery diagnostics to verify both receipts. No OpenAI calls.");
+});
+$("deliveryRefresh").onclick=()=>adminTask(async()=>showDelivery((await adminRequest("deliveryStatus")).reliability));
 function showAdmin(data,full=true){
   if(data.version!==VERSION)
     throw new Error("Administrator version mismatch.");
@@ -2959,8 +2992,9 @@ function showAdmin(data,full=true){
     data.model+" · Medium quality · "+
     (data.enabled?"ONLINE":"PAUSED")+
     " · QStash: "+
-    (data.workerConfigured?"Configured":"MISSING");
+    (data.workerConfigured?"Settings ready · verify delivery below":"MISSING/INVALID");
 
+  showDelivery(data.reliability);
   if(data.notice)adminSay(data.notice);
 
   previews=data.previews||{};
