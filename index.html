@@ -485,7 +485,6 @@ hr{
 }
 </style>
 
-<style id="printStyle"></style>
 </head>
 
 <body>
@@ -772,70 +771,6 @@ hr{
   <p id="shareHint" class="muted" aria-live="polite">
     Opens your phone's share menu. Choose "Save Image" to keep it in Photos.
   </p>
-
-  <details>
-
-    <summary>Personalize your souvenir</summary>
-
-    <label class="field">Guest name</label>
-
-    <input id="guestName" maxlength="60"
-      placeholder="Optional name">
-
-    <label class="field">Award or caption</label>
-
-    <input id="awardText" maxlength="60"
-      placeholder="Star of the Day">
-
-    <label class="field">Template</label>
-
-    <select id="layout">
-
-      <option value="clean">Clean portrait</option>
-      <option value="classic">Branded portrait</option>
-      <option value="award">Award card</option>
-      <option value="magazine">Magazine cover</option>
-      <option value="certificate">Certificate</option>
-
-    </select>
-
-    <div class="two">
-
-      <div>
-        <label class="field">Orientation</label>
-
-        <select id="orientation">
-          <option value="native">Original</option>
-          <option value="portrait">Portrait</option>
-          <option value="square">Square</option>
-          <option value="landscape">Landscape</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="field">Frame</label>
-        <select id="frame"></select>
-      </div>
-
-    </div>
-
-    <button id="applyLayout">
-      Apply souvenir layout
-    </button>
-
-    <div class="two">
-
-      <button id="download46" class="secondary">
-        Save 4×6
-      </button>
-
-      <button id="print46" class="secondary">
-        Print 4×6
-      </button>
-
-    </div>
-
-  </details>
 
   <button id="reuse" class="secondary">
     Choose another character
@@ -1389,7 +1324,6 @@ hr{
 </main>
 
 <div id="printArea">
-  <img id="printImage" alt="Printable portrait">
 </div>
 
 <script
@@ -1471,7 +1405,7 @@ let counting=false,opening=false;
 
 let selfie=null,selfieUrl="";
 let result=null,resultStyle="";
-let finished=null,resultUrl="",printUrl="";
+let finished=null,resultUrl="";
 
 let adminData=null,foundDevice=null;
 let adjustment=null;
@@ -1545,7 +1479,6 @@ function fill(id,values){
   });
 }
 
-fill("frame",Object.keys(FRAMES));
 fill("cfgFrame",Object.keys(FRAMES));
 fill("cfgStyle",STYLES);
 fill("qaStyle",STYLES);
@@ -1830,7 +1763,7 @@ function updateGuest(){
 
   [
     "startCamera","capture","upload",
-    "phoneCamera","checkJob","applyLayout",
+    "phoneCamera","checkJob",
     "share","refreshAllowance"
   ].forEach(id=>$(id).disabled=locked);
 
@@ -1867,7 +1800,6 @@ async function loadPublic(){
 
   if(first){
     selected=config.style;
-    $("frame").value=config.frame;
   }
 
   $("eventName").textContent=config.name;
@@ -2426,8 +2358,6 @@ async function presentResult(blob,style){
   resultStyle=style;
 
   $("resultTitle").textContent=style;
-  $("layout").value="clean";
-  $("orientation").value="native";
 
   await applyLayout();
 
@@ -2483,113 +2413,9 @@ function drawStar(ctx,x,y,r,color){
   ctx.fill();
 }
 
-async function souvenir(print=false){
-  if(!result)throw new Error("No portrait available.");
-
-  const layout=$("layout").value;
-  const orientation=$("orientation").value;
-  const frame=$("frame").value;
-
-  if(!print&&layout==="clean"&&orientation==="native")
-    return result;
-
-  const img=await decode(result);
-  const c=document.createElement("canvas");
-
-  if(print){
-    c.width=orientation==="landscape"?1800:1200;
-    c.height=orientation==="landscape"?1200:1800;
-  }else if(orientation==="landscape"){
-    c.width=1600;c.height=1100;
-  }else if(orientation==="square"){
-    c.width=1200;c.height=1200;
-  }else{
-    c.width=1200;c.height=1600;
-  }
-
-  const w=c.width,h=c.height;
-  const ctx=c.getContext("2d");
-
-  ctx.fillStyle=FRAMES[frame]||FRAMES.Hollywood;
-  ctx.fillRect(0,0,w,h);
-
-  const ink=["White","Gold"].includes(frame)
-    ?"#171717"
-    :frame==="Hollywood"?"#d7b67b":"#ffffff";
-
-  const p=w*.045;
-
-  if(layout==="clean"){
-    fit(ctx,img,p,p,w-p*2,h-p*2);
-    return canvasBlob(c);
-  }
-
-  ctx.strokeStyle=ink;
-  ctx.lineWidth=3;
-  ctx.strokeRect(p/2,p/2,w-p,h-p);
-
-  const T=(v,y,size,font="Arial")=>
-    drawText(
-      ctx,v,w/2,h*y,w-2*p,
-      Math.round(w*size),ink,font
-    );
-
-  let hx=w/2,hw=w-p*2;
-
-  if(config.logo){
-    try{
-      fit(ctx,await decode(config.logo),p,h*.03,w*.17,h*.10);
-      hx=w*.60;
-      hw=w*.68;
-    }catch{}
-  }
-
-  drawText(
-    ctx,"STAR STUDIO",hx,h*.065,
-    hw,Math.round(w*.058),ink,"Georgia"
-  );
-
-  drawText(
-    ctx,config.name,hx,h*.115,
-    hw,Math.round(w*.026),ink,"Arial"
-  );
-
-  const name=$("guestName").value.trim()||"STAR GUEST";
-  const award=$("awardText").value.trim()||"STAR OF THE DAY";
-
-  if(layout==="certificate"){
-    drawStar(ctx,w/2,h*.19,w*.025,ink);
-    T("CERTIFICATE OF RECOGNITION",.25,.035,"Georgia");
-    T("PRESENTED TO",.31,.024);
-    T(name,.375,.055,"Georgia");
-    T(award,.47,.032);
-    fit(ctx,img,w*.20,h*.54,w*.60,h*.31);
-    T("COMMEMORATIVE EVENT SOUVENIR",.92,.022);
-
-  }else if(layout==="magazine"){
-    T("STAR MAGAZINE",.19,.058,"Georgia");
-    T("SPECIAL EDITION",.235,.022);
-    fit(ctx,img,p,h*.27,w-2*p,h*.48);
-    T(name,.83,.046);
-    T(award,.89,.026);
-
-  }else if(layout==="award"){
-    fit(ctx,img,p,h*.175,w-2*p,h*.55);
-    T("AND THE AWARD GOES TO...",.81,.025);
-    T(name,.86,.05,"Georgia");
-    T(award,.925,.032);
-
-  }else{
-    fit(ctx,img,p,h*.17,w-2*p,h*.65);
-    T(name,.87,.045,"Georgia");
-    T(award,.935,.025);
-  }
-
-  return canvasBlob(c);
-}
-
 async function applyLayout(){
-  finished=await souvenir();
+  // The shared picture is the plain AI portrait (no template, caption or frame).
+  finished=result;
 
   revoke(resultUrl);
 
@@ -2604,15 +2430,6 @@ $("before").onclick=()=>{
 
 $("after").onclick=()=>{
   if(resultUrl)$("resultImage").src=resultUrl;
-};
-
-$("applyLayout").onclick=async()=>{
-  try{
-    await applyLayout();
-    say("Souvenir updated. No AI attempt used.","good");
-  }catch(error){
-    say(error.message);
-  }
 };
 
 async function keepInGallery(){
@@ -2669,35 +2486,6 @@ $("share").onclick=async()=>{
   if(delivered)await keepInGallery();
 };
 
-$("download46").onclick=async()=>{
-  try{
-    download(await souvenir(true),"star-studio-4x6.jpg");
-  }catch(error){say(error.message)}
-};
-
-$("print46").onclick=async()=>{
-  try{
-    revoke(printUrl);
-
-    printUrl=URL.createObjectURL(await souvenir(true));
-
-    $("printImage").src=printUrl;
-
-    $("printStyle").textContent=
-
-      $("orientation").value==="landscape"
-
-        ?"@page{size:6in 4in;margin:0}"
-
-        :"@page{size:4in 6in;margin:0}";
-
-    await $("printImage").decode();
-
-    window.print();
-
-  }catch(error){say(error.message)}
-};
-
 $("reuse").onclick=async()=>{
   await safeRefresh();
 
@@ -2730,9 +2518,6 @@ $("newSelfie").onclick=()=>{
   $("welcome").hidden=false;
   $("consent").checked=false;
   $("group").checked=false;
-
-  $("guestName").value="";
-  $("awardText").value="";
 
   updateGuest();
 };
@@ -3856,7 +3641,6 @@ document.addEventListener(
 );
 
 async function boot(){
-  $("frame").value=config.frame;
 
   const admin=location.hash==="#admin";
   const qr=location.hash==="#qr";
