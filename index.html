@@ -1,14 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport"
   content="width=device-width,initial-scale=1">
-
 <meta name="theme-color" content="#090d14">
-
 <meta name="referrer" content="no-referrer">
 
 <title>STAR STUDIO | IT Operations</title>
@@ -17,13 +13,11 @@
 :root{
   color-scheme:dark;
   --bg:#090d14;
-  --panel:#121a26;
-  --field:#0c131e;
-  --line:#2b384c;
+  --panel:#151e2c;
+  --field:#0d1520;
+  --line:#344253;
   --gold:#d7b67b;
-  --lightgold:#f1dbaf;
-  --blue:#78a2cd;
-  --ink:#f4f7fb;
+  --light:#f4dfb3;
   --muted:#a3b0c2;
   --green:#80c79d;
   --red:#ef858a;
@@ -33,76 +27,64 @@
 
 body{
   margin:0;
+  color:#f7f7f8;
   font-family:-apple-system,BlinkMacSystemFont,
     "Segoe UI",Arial,sans-serif;
   background:
     radial-gradient(
-      ellipse at top,#1e30485c,transparent 550px
+      ellipse at top,#26395188,transparent 550px
     ),
     var(--bg);
-  color:var(--ink);
 }
 
 main{
   max-width:780px;
-  padding:16px 16px 48px;
   margin:auto;
+  padding:16px 16px 45px;
 }
 
-main.adminMode{max-width:1120px}
+main.adminMode{max-width:1150px}
 
 h1{
   font-family:Georgia,serif;
-  letter-spacing:4px;
+  font-size:clamp(34px,8vw,58px);
   font-weight:400;
-  font-size:clamp(32px,8vw,56px);
-  color:var(--lightgold);
+  letter-spacing:4px;
+  color:var(--light);
   margin:12px 0;
 }
 
-h2{font-size:21px;margin:0 0 14px}
-h3{font-size:16px;margin:8px 0}
+h2{font-size:21px;margin:8px 0 14px}
+h3{font-size:16px;margin:12px 0}
 p{line-height:1.55}
 a{color:var(--gold)}
 
 .topbar{
   display:flex;
   justify-content:space-between;
-  gap:10px;
+  gap:8px;
   padding:12px 0;
   border-bottom:1px solid var(--line);
   font-size:10px;
   letter-spacing:1.5px;
-  color:var(--muted);
+  color:var(--gold);
 }
 
-.brand{color:var(--gold);font-weight:700}
-
-.hero{text-align:center;padding:25px 0}
+.hero{
+  text-align:center;
+  padding:24px 0;
+}
 
 .eyebrow{
   font-size:10px;
-  letter-spacing:2px;
   color:var(--gold);
-  font-weight:700;
-}
-
-.subtitle{
-  font-size:12px;
-  letter-spacing:1.5px;
-  color:var(--blue);
-}
-
-.circuit{
-  width:min(100%,430px);
-  height:96px;
-  display:block;
-  margin:auto;
+  letter-spacing:2px;
+  font-weight:bold;
 }
 
 .muted{
-  font-size:12px;
   color:var(--muted);
+  font-size:12px;
   line-height:1.6;
 }
 
@@ -111,17 +93,17 @@ a{color:var(--gold)}
 
 .panel,details{
   border:1px solid var(--line);
-  border-radius:16px;
+  border-radius:17px;
   background:linear-gradient(
-    145deg,#172231,var(--panel)
+    145deg,#1a2535,var(--panel)
   );
-  margin:15px 0;
   padding:16px;
+  margin:15px 0;
 }
 
 summary{
-  color:var(--lightgold);
   font-weight:600;
+  color:var(--light);
   cursor:pointer;
   font-size:14px;
 }
@@ -136,32 +118,34 @@ button,.download{
   border:1px solid transparent;
   border-radius:11px;
   background:linear-gradient(
-    135deg,#f0d9ad,#c7a367
+    135deg,#f1dfb7,#c8a365
   );
-  color:#17130d;
+  color:#18140d;
   font:inherit;
-  font-weight:700;
+  font-weight:bold;
+  cursor:pointer;
   text-decoration:none;
   text-align:center;
-  cursor:pointer;
 }
 
 button.secondary{
   background:#101722;
-  color:var(--ink);
+  color:white;
   border-color:var(--line);
 }
 
 button.danger{
-  background:#702d3b;
+  background:#742e3c;
   color:white;
   border-color:#a05261;
 }
 
-button:disabled{opacity:.45;cursor:default}
+button:disabled{
+  opacity:.45;
+  cursor:default;
+}
 
-button:focus-visible,
-input:focus-visible,
+button:focus-visible,input:focus-visible,
 select:focus-visible{
   outline:2px solid var(--gold);
   outline-offset:3px;
@@ -171,10 +155,10 @@ input:not([type=checkbox]),select{
   display:block;
   width:100%;
   padding:12px;
+  background:var(--field);
+  color:white;
   border:1px solid var(--line);
   border-radius:10px;
-  background:var(--field);
-  color:var(--ink);
   font:inherit;
   font-size:16px;
 }
@@ -183,18 +167,18 @@ input[type=file]{font-size:12px}
 
 label.field{
   display:block;
-  font-size:12px;
   margin:14px 0 7px;
+  font-size:12px;
   font-weight:600;
 }
 
 .check{
   display:flex;
-  align-items:flex-start;
   gap:10px;
-  font-size:13px;
-  margin:13px 0;
+  align-items:flex-start;
+  margin:12px 0;
   color:var(--muted);
+  font-size:13px;
 }
 
 .check input{
@@ -211,17 +195,17 @@ label.field{
   gap:10px;
 }
 
-.tiles{gap:13px}
+.tiles{gap:12px}
 
 .tile{
   margin:0;
   padding:0;
-  background:#101722;
-  color:var(--ink);
   border:1px solid var(--line);
   border-radius:14px;
-  position:relative;
+  background:#101722;
+  color:white;
   overflow:hidden;
+  position:relative;
 }
 
 .tile.selected{
@@ -230,83 +214,107 @@ label.field{
 }
 
 .tile img{
-  display:block;
   width:100%;
   aspect-ratio:1/1;
+  display:block;
   object-fit:cover;
-  background:#192334;
+  background:#172231;
 }
 
 .tileName{
   display:block;
+  padding:12px 5px;
   font-size:12px;
-  padding:13px 6px;
 }
 
 .mark{
   position:absolute;
   right:8px;
   top:8px;
+  padding:5px 8px;
   border-radius:50%;
   background:var(--gold);
-  color:#17130d;
-  padding:6px 9px;
-  font-size:12px;
+  color:#17130c;
 }
 
-.missingTile{
+.fallback{
+  width:100%;
   aspect-ratio:1/1;
   display:grid;
   place-items:center;
-  padding:15px;
+  font-size:60px;
   background:linear-gradient(
-    135deg,#24364e,#101722
+    145deg,#35465f,#111a28
   );
-  font-size:12px;
-  color:var(--muted);
-  text-align:center;
 }
 
 .creditPanel{
   background:linear-gradient(
-    135deg,#29241b,#142131
+    135deg,#2b251a,#152030
   );
-  border:1px solid #746344;
+  border-color:#786544;
 }
 
 .creditTop{
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  gap:12px;
+  justify-content:space-between;
+  gap:10px;
 }
 
 .creditNumber{
-  font-size:48px;
   font-family:Georgia,serif;
-  color:var(--lightgold);
+  font-size:48px;
+  color:var(--light);
 }
 
-.bars{display:flex;gap:6px;margin-top:12px}
+.bars{display:flex;gap:5px}
 
 .bars span{
-  background:#344253;
   height:6px;
   flex:1;
-  border-radius:5px;
+  border-radius:8px;
+  background:#344253;
 }
 
 .bars span.on{background:var(--gold)}
+
+.studioId{
+  color:var(--light);
+  font-family:monospace;
+  font-size:clamp(15px,4vw,21px);
+  letter-spacing:1px;
+  overflow-wrap:anywhere;
+}
+
+.idBox{
+  border-top:1px solid #78654466;
+  padding-top:12px;
+  margin-top:14px;
+}
+
+.inline{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.inline button{
+  width:auto;
+  font-size:12px;
+  padding:8px 12px;
+}
 
 .stage{
   position:relative;
   display:grid;
   place-items:center;
-  min-height:240px;
-  background:#0d1520;
-  border:1px solid var(--line);
-  border-radius:16px;
+  min-height:230px;
   overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--field);
 }
 
 .stage img,.stage video{
@@ -320,7 +328,7 @@ label.field{
 
 #welcome{
   text-align:center;
-  padding:36px 16px;
+  padding:30px 14px;
 }
 
 #countdown{
@@ -328,10 +336,10 @@ label.field{
   inset:0;
   display:grid;
   place-items:center;
-  background:#0009;
-  font-size:96px;
-  font-weight:800;
-  color:white;
+  background:#000b;
+  font-size:100px;
+  color:var(--light);
+  font-weight:bold;
 }
 
 .result{
@@ -345,38 +353,38 @@ label.field{
 
 .metrics{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:8px;
   margin:12px 0;
 }
 
 .metric{
-  padding:13px 7px;
-  text-align:center;
+  padding:14px 8px;
   border:1px solid var(--line);
+  border-radius:11px;
   background:var(--field);
-  border-radius:12px;
-  color:var(--muted);
+  text-align:center;
   font-size:11px;
+  color:var(--muted);
 }
 
 .metric strong{
   display:block;
-  color:var(--lightgold);
-  font-size:24px;
-  margin-bottom:6px;
+  font-size:25px;
+  color:var(--light);
+  margin-bottom:5px;
   overflow-wrap:anywhere;
 }
 
 .status{
   padding:12px;
-  background:#182332;
+  border-radius:10px;
   border:1px solid var(--line);
-  border-radius:11px;
+  background:#182332;
   font-size:13px;
+  color:var(--gold);
   line-height:1.55;
   overflow-wrap:anywhere;
-  color:var(--gold);
 }
 
 .status:empty{display:none}
@@ -384,7 +392,7 @@ label.field{
 .galleryItem{
   padding:10px;
   border:1px solid var(--line);
-  border-radius:12px;
+  border-radius:10px;
   background:var(--field);
 }
 
@@ -394,48 +402,64 @@ label.field{
   object-fit:contain;
 }
 
-#logo,#adminLogoPreview{
-  max-width:170px;
-  max-height:90px;
-  object-fit:contain;
+#logo,#adminLogo{
   display:block;
-  margin:12px auto;
+  max-width:180px;
+  max-height:90px;
+  margin:10px auto;
+  object-fit:contain;
 }
 
-#qaImage,#referencePreview{
+#qaImage,#previewImage{
   width:100%;
   max-height:350px;
   object-fit:contain;
-  border-radius:12px;
-  background:var(--field);
+  border-radius:10px;
 }
 
-#qrBox{text-align:center}
+#qrBox,#largeQR{ text-align:center }
 
-#qrBox img{
+#qrBox img,#largeQR img{
   display:block;
-  width:100%;
-  max-width:270px;
-  margin:12px auto;
-  padding:8px;
+  width:min(100%,300px);
+  margin:15px auto;
   background:white;
+  padding:8px;
   border-radius:8px;
 }
 
+#largeQR img{
+  width:min(90vw,52vh,580px);
+}
+
+.auditEntry{
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+  overflow-wrap:anywhere;
+  font-size:12px;
+  line-height:1.6;
+}
+
 pre{
-  font-size:11px;
   background:#090d14;
-  border-radius:9px;
+  border-radius:10px;
   padding:12px;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
+  font-size:11px;
 }
 
 footer{
+  margin-top:28px;
+  padding-top:18px;
   border-top:1px solid var(--line);
-  padding-top:20px;
-  margin-top:30px;
   text-align:center;
+}
+
+hr{
+  border:0;
+  border-top:1px solid var(--line);
+  margin:18px 0;
 }
 
 [hidden]{display:none!important}
@@ -462,46 +486,40 @@ footer{
 </style>
 
 <style id="printStyle"></style>
-
 </head>
 
 <body>
-
 <main id="main">
 
 <div class="topbar">
-  <span class="brand">◈ IT OPERATIONS</span>
-  <span>STAR STUDIO / 6.6</span>
+  <span>◈ IT OPERATIONS</span>
+  <span>STAR STUDIO / 6.7</span>
 </div>
+
+<!-- GUEST -->
 
 <section id="guest">
 
 <header class="hero">
 
-  <svg class="circuit" viewBox="0 0 440 100">
+  <svg width="100%" height="95"
+    viewBox="0 0 400 100"
+    aria-hidden="true">
 
-    <g fill="none" stroke="#7896b6" opacity=".6">
-
-      <path d="M5 80H50V30H135L176 50"/>
-      <path d="M15 95H80V65H145L176 50"/>
-      <path d="M35 15H110V42H172"/>
-
-      <path d="M435 80H390V30H305L264 50"/>
-      <path d="M425 95H360V65H295L264 50"/>
-      <path d="M405 15H330V42H268"/>
-
-      <circle cx="5" cy="80" r="3"/>
-      <circle cx="435" cy="80" r="3"/>
-
+    <g stroke="#7896b6" fill="none" opacity=".5">
+      <path d="M5 80H50V30H125L155 50"/>
+      <path d="M20 95H85V65H135L155 50"/>
+      <path d="M395 80H350V30H275L245 50"/>
+      <path d="M380 95H315V65H265L245 50"/>
     </g>
 
-    <circle cx="220" cy="50" r="46"
-      fill="#111822" stroke="#d7b67b"
+    <circle cx="200" cy="50" r="46"
+      fill="#152030" stroke="#d7b67b"
       stroke-dasharray="3 5"/>
 
-    <path d="M220 13L231 37L258 40
-      L238 59L243 85L220 72L197 85
-      L202 59L182 40L209 37Z"
+    <path d="M200 10L212 37L241 40
+      L220 60L225 88L200 74L175 88
+      L180 60L159 40L188 37Z"
       fill="#d7b67b"/>
 
   </svg>
@@ -509,20 +527,14 @@ footer{
   <img id="logo" alt="Event logo" hidden>
 
   <div class="eyebrow">
-    PREMIUM CHARACTER EXPERIENCE
+    IT OPERATIONS PRESENTS
   </div>
 
   <h1>STAR STUDIO</h1>
 
   <h3 id="eventName">HOLLYAWARDS LUNCHEON</h3>
 
-  <div class="subtitle">
-    IT OPERATIONS · CELEBRATING OUR TEAM
-  </div>
-
-  <p class="muted">
-    Scan. Snap. Transform.
-  </p>
+  <p class="muted">Scan. Snap. Transform.</p>
 
 </header>
 
@@ -531,15 +543,13 @@ footer{
   <div class="creditTop">
 
     <div>
-
       <div class="eyebrow">
         COMPLIMENTARY CREATIONS
       </div>
 
       <p id="creditText" class="muted">
-        Connecting to the studio...
+        Checking your allowance...
       </p>
-
     </div>
 
     <div id="creditCount"
@@ -551,6 +561,33 @@ footer{
 
   <p id="availability" class="muted"></p>
 
+  <div class="idBox">
+
+    <div class="eyebrow">YOUR STUDIO ID</div>
+
+    <div class="inline">
+
+      <strong id="studioId"
+        class="studioId">Connecting...</strong>
+
+      <button id="copyStudioId"
+        class="secondary" disabled>
+        Copy ID
+      </button>
+
+    </div>
+
+    <p class="muted">
+      Show this ID to the event administrator
+      if you need additional creation allowance.
+    </p>
+
+    <button id="refreshAllowance" class="secondary">
+      Refresh my allowance
+    </button>
+
+  </div>
+
 </section>
 
 <p id="status" class="status"
@@ -560,38 +597,19 @@ footer{
 
   <div class="eyebrow">YOUR GENERATION</div>
 
-  <h2 id="jobTitle">You're in the queue!</h2>
+  <h2 id="jobTitle">Checking your request</h2>
 
-  <div class="metrics">
+  <div id="queueMetrics" class="metrics"></div>
 
-    <div class="metric">
-      <strong id="queuePosition">—</strong>
-      Queue position
-    </div>
-
-    <div class="metric">
-      <strong id="queueActive">—</strong>
-      Active jobs
-    </div>
-
-    <div class="metric">
-      <strong id="queueSlots">—</strong>
-      Processing slots
-    </div>
-
-  </div>
-
-  <p id="jobMessage" class="muted">
-    No successful creation credit has been deducted.
-  </p>
+  <p id="jobMessage" class="muted"></p>
 
   <button id="checkJob" class="secondary">
-    Check generation status
+    Check status
   </button>
 
   <p class="muted">
-    You can return to this link in the same browser
-    to recover your completed portrait.
+    You can return to the same browser
+    to recover your completed image.
   </p>
 
 </section>
@@ -603,8 +621,8 @@ footer{
   <h3>Recently completed portraits</h3>
 
   <p class="muted">
-    Recover images within 60 minutes.
-    No additional AI attempt is required.
+    Recovery is available for 60 minutes.
+    No additional AI attempt is used.
   </p>
 
   <div id="recoveryList"></div>
@@ -616,31 +634,24 @@ footer{
 <section class="panel">
 
   <div class="eyebrow">STEP 01</div>
-
   <h2>Choose your character</h2>
 
   <div id="tiles" class="tiles"></div>
 
   <p id="selectedText" class="muted"></p>
 
-  <p class="muted">
-    Images are style examples.
-    Your result will be personalized.
-  </p>
-
 </section>
 
 <section class="panel">
 
   <div class="eyebrow">STEP 02</div>
-
-  <h2>Capture your selfie</h2>
+  <h2>Take your selfie</h2>
 
   <div class="stage">
 
     <div id="welcome">
 
-      <svg width="68" height="68"
+      <svg width="72" height="72"
         viewBox="0 0 64 64"
         fill="none" stroke="#d7b67b"
         stroke-width="2">
@@ -666,27 +677,26 @@ footer{
     <video id="camera"
       autoplay playsinline muted hidden></video>
 
-    <img id="selfiePreview" alt="Selfie" hidden>
+    <img id="selfiePreview" alt="Your selfie" hidden>
 
     <div id="countdown" hidden></div>
 
   </div>
 
-  <button id="startCamera">Take a photo</button>
+  <button id="startCamera">Open selfie camera</button>
 
   <button id="capture" hidden>
-    Capture · 3-second countdown
+    Take selfie · 3 seconds
   </button>
 
-  <button id="cancelCamera"
-    class="secondary" hidden>
+  <button id="cancelCamera" class="secondary" hidden>
     Cancel camera
   </button>
 
   <div class="two">
 
     <button id="upload" class="secondary">
-      Upload selfie
+      Upload photo
     </button>
 
     <button id="phoneCamera" class="secondary">
@@ -695,37 +705,31 @@ footer{
 
   </div>
 
-  <input id="file"
-    type="file" accept="image/*" hidden>
+  <input id="file" type="file"
+    accept="image/*" hidden>
 
-  <input id="mobile"
-    type="file" accept="image/*"
-    capture="user" hidden>
+  <input id="mobile" type="file"
+    accept="image/*" capture="user" hidden>
 
 </section>
 
 <section class="panel">
 
   <div class="eyebrow">STEP 03</div>
-
-  <h2>Create your character</h2>
+  <h2>Become a star</h2>
 
   <label class="check">
-
     <input id="group" type="checkbox">
-
-    <span>Group photo — transform everyone pictured.</span>
-
+    <span>Group selfie — transform everyone pictured.</span>
   </label>
 
   <label class="check">
-
     <input id="consent" type="checkbox">
 
     <span>
       I have permission from everyone pictured.
-      I agree to send this photo to an AI service
-      and temporarily store it for queued processing
+      I agree to send this photo to the AI service
+      and temporarily store it for processing
       and private recovery.
     </span>
 
@@ -752,9 +756,13 @@ footer{
 
   <div class="two">
 
-    <button id="before" class="secondary">Original</button>
+    <button id="before" class="secondary">
+      Original
+    </button>
 
-    <button id="after" class="secondary">Character</button>
+    <button id="after" class="secondary">
+      Character
+    </button>
 
   </div>
 
@@ -768,7 +776,7 @@ footer{
 
   <details>
 
-    <summary>Souvenir templates</summary>
+    <summary>Personalize your souvenir</summary>
 
     <label class="field">Guest name</label>
 
@@ -795,26 +803,19 @@ footer{
     <div class="two">
 
       <div>
-
         <label class="field">Orientation</label>
 
         <select id="orientation">
-
           <option value="native">Original</option>
           <option value="portrait">Portrait</option>
           <option value="square">Square</option>
           <option value="landscape">Landscape</option>
-
         </select>
-
       </div>
 
       <div>
-
         <label class="field">Frame</label>
-
         <select id="frame"></select>
-
       </div>
 
     </div>
@@ -826,7 +827,7 @@ footer{
     <div class="two">
 
       <button id="download46" class="secondary">
-        Save 4×6 JPEG
+        Save 4×6
       </button>
 
       <button id="print46" class="secondary">
@@ -863,35 +864,20 @@ footer{
 
 </details>
 
-<details>
-
-  <summary>Share the studio</summary>
-
-  <button id="copyLink" class="secondary">
-    Copy common event link
-  </button>
-
-  <button id="guestQR" class="secondary">
-    View event QR
-  </button>
-
-</details>
-
 <footer>
 
   <p class="muted">
-    Failed generations preserve successful-image
-    credits. Attempt limits still apply.
-    Download images to keep them permanently.
+    Failed generations preserve your successful
+    creation credit. Attempt limits still apply.
   </p>
 
   <p class="eyebrow">POWERED BY IT OPERATIONS</p>
 
-  <p class="muted">
-    STAR STUDIO 6.6 · High Capacity Hobby Edition
-  </p>
+  <p class="muted">STAR STUDIO 6.7</p>
 
   <a href="#admin">Administrator dashboard</a>
+  &nbsp;·&nbsp;
+  <a href="#qr">Event QR</a>
 
 </footer>
 
@@ -909,8 +895,8 @@ footer{
 
   <h1>STAR STUDIO</h1>
 
-  <p class="subtitle">
-    QUEUE · RELIABILITY · RESOURCE MANAGEMENT
+  <p class="muted">
+    Guest Assistance · Queue · Cost Protection
   </p>
 
 </header>
@@ -922,7 +908,9 @@ footer{
   <input id="adminCode"
     type="password" autocomplete="off">
 
-  <button id="adminLoad">Load dashboard</button>
+  <button id="adminLoad">
+    Load administrator dashboard
+  </button>
 
   <p id="adminStatus" class="status"></p>
 
@@ -930,10 +918,108 @@ footer{
 
 <div id="adminWrap" hidden>
 
+<!-- NEW DEVICE MANAGEMENT -->
+
+<section class="panel">
+
+  <div class="eyebrow">GUEST ASSISTANCE</div>
+
+  <h2>Individual device management</h2>
+
+  <p class="muted">
+    Enter the Studio ID displayed on the guest's phone.
+    Adjusting this browser does not change the overall
+    event, daily or lifetime allowance.
+  </p>
+
+  <label class="field">Guest Studio ID</label>
+
+  <input id="lookupId"
+    maxlength="17"
+    placeholder="STAR-XXXXXXXXXXXX"
+    autocomplete="off"
+    autocapitalize="characters"
+    spellcheck="false">
+
+  <button id="lookupDevice">Find device</button>
+
+  <p id="deviceStatus" class="status"></p>
+
+  <div id="deviceFound" hidden>
+
+    <strong id="foundId" class="studioId"></strong>
+
+    <div id="deviceMetrics" class="metrics"></div>
+
+    <p id="deviceWarning" class="muted"></p>
+
+    <label class="field">Adjustment reason</label>
+
+    <select id="adjustReason">
+
+      <option value="">Choose reason</option>
+      <option>Guest assistance</option>
+      <option>Technical issue</option>
+      <option>Unsuccessful prior attempts</option>
+      <option>Special event authorization</option>
+      <option>Other</option>
+
+    </select>
+
+    <label class="field">Additional notes (optional)</label>
+
+    <input id="adjustNote"
+      maxlength="100"
+      placeholder="Do not enter private information">
+
+    <button id="grantOne">
+      Grant +1 creation and +1 attempt
+    </button>
+
+    <button id="resetAttempts" class="secondary">
+      Restore attempt allowance
+    </button>
+
+    <button id="resetDevice" class="danger">
+      Reset this device completely
+    </button>
+
+    <p class="muted">
+      A complete reset restores the standard allowance.
+      It does not erase historical usage and may replace
+      any previous bonus allowance.
+    </p>
+
+    <button id="retryAdjustment"
+      class="secondary" hidden>
+      Confirm previous adjustment
+    </button>
+
+    <h3>Recent device adjustments</h3>
+
+    <div id="deviceAudit"></div>
+
+  </div>
+
+  <hr>
+
+  <button id="loadAudit" class="secondary">
+    View recent event device audit
+  </button>
+
+  <button id="downloadAudit" class="secondary">
+    Download displayed audit report
+  </button>
+
+  <div id="eventAudit"></div>
+
+</section>
+
+<!-- QR DISPLAY -->
+
 <section class="panel">
 
   <div class="eyebrow">ONE COMMON QR</div>
-
   <h2>Guest access</h2>
 
   <div id="qrBox"></div>
@@ -946,17 +1032,19 @@ footer{
 
   <div class="two">
 
-    <button id="adminCopy" class="secondary">
-      Copy link
+    <button id="copyLink" class="secondary">
+      Copy event link
     </button>
 
-    <button id="adminQR" class="secondary">
-      Display large QR
+    <button id="openQR" class="secondary">
+      Open fullscreen QR
     </button>
 
   </div>
 
 </section>
+
+<!-- LIVE USAGE -->
 
 <section class="panel">
 
@@ -985,18 +1073,20 @@ footer{
   </button>
 
   <p class="muted">
-    Emergency stop prevents new jobs and worker
-    claims. Already submitted AI requests may finish.
+    Emergency stop prevents new admissions and
+    worker claims. Already submitted upstream
+    AI requests may still finish.
   </p>
 
 </section>
 
-<details open>
+<!-- SETTINGS -->
+
+<details>
 
   <summary>Event and cost settings</summary>
 
   <label class="field">Event name</label>
-
   <input id="cfgName" maxlength="80">
 
   <div class="two">
@@ -1012,25 +1102,25 @@ footer{
     </div>
 
     <div>
-      <label class="field">Parallel AI slots</label>
+      <label class="field">Processing slots</label>
       <input id="cfgSlots"
         type="number" min="1" max="20">
     </div>
 
     <div>
-      <label class="field">Outstanding request cap</label>
+      <label class="field">Outstanding requests</label>
       <input id="cfgQueue"
         type="number" min="1" max="200">
     </div>
 
     <div>
-      <label class="field">Event attempt cap</label>
+      <label class="field">Event attempt limit</label>
       <input id="cfgEvent"
         type="number" min="1" max="400">
     </div>
 
     <div>
-      <label class="field">Event daily cap</label>
+      <label class="field">Event daily limit</label>
       <input id="cfgDaily"
         type="number" min="1" max="400">
     </div>
@@ -1049,26 +1139,15 @@ footer{
 
   </div>
 
-  <p class="muted">
-    Quality is fixed to Medium.
-    Two successful images and four attempts per device.
-    Budget calculations are estimates, not billing data.
-  </p>
-
   <label class="check">
-
     <input id="cfgPaused" type="checkbox">
-
-    <span>Pause this event</span>
-
+    <span>Pause event</span>
   </label>
 
   <label class="field">Event logo</label>
+  <input id="logoUpload" type="file" accept="image/*">
 
-  <input id="logoUpload"
-    type="file" accept="image/*">
-
-  <img id="adminLogoPreview" alt="Logo" hidden>
+  <img id="adminLogo" alt="Logo" hidden>
 
   <button id="removeLogo" class="secondary">
     Remove logo
@@ -1082,62 +1161,63 @@ footer{
     Save event settings
   </button>
 
-  <label class="field">Global daily cap</label>
+  <label class="field">Global daily limit</label>
 
   <input id="globalDaily"
     type="number" min="1" max="400">
 
   <button id="saveGlobalDaily" class="secondary">
-    Save global daily cap
+    Save global daily limit
   </button>
 
 </details>
 
+<!-- RESET AND MIGRATION -->
+
 <details>
 
-  <summary>Event reset and migration</summary>
+  <summary>Entire event reset and migration</summary>
 
   <button id="pauseEvent" class="secondary">
     Pause event
   </button>
 
-  <p class="muted">
-    Pause the booth before canceling outstanding
-    queued requests or resetting the event.
-    Wait for active processing to finish.
-  </p>
-
   <button id="cancelQueued" class="danger">
-    Cancel queued requests
+    Cancel outstanding queued requests
   </button>
 
-  <label class="field">Reset confirmation</label>
+  <p class="muted">
+    Pause the event and allow active requests to finish
+    before resetting the entire event.
+  </p>
+
+  <label class="field">Event reset confirmation</label>
 
   <input id="resetConfirm"
     placeholder="RESET hollyawards">
 
   <button id="resetEvent" class="danger">
-    Reset event allowance
+    Reset entire event
   </button>
 
   <p class="muted">
-    Reset creates a fresh event namespace.
-    Lifetime and global daily attempts remain.
-    Previous recovery links become unavailable.
+    Event reset creates a new event namespace.
+    Lifetime and global daily usage remain unchanged.
+    Previous recovery links and device adjustments
+    no longer apply to the new event.
   </p>
 
   <button id="resumeEvent" class="secondary">
     Reopen event
   </button>
 
-  <hr style="border:0;border-top:1px solid #344253">
+  <hr>
 
-  <h3>Import previous 6.5 counters</h3>
+  <h3>Previous 6.5 usage migration</h3>
 
   <p class="muted">
-    Run only once, after disabling and draining
-    the old 6.5 deployment. This adds separate
-    6.5 usage to the original lifetime counters.
+    Only use this if separate 6.5 usage has not
+    already been imported and old processing has stopped.
   </p>
 
   <input id="migrationConfirm"
@@ -1149,52 +1229,49 @@ footer{
 
 </details>
 
-<details open>
+<!-- SECURITY QA -->
+
+<details>
 
   <summary>Security and 200-request load QA</summary>
 
   <p class="muted">
-    Runs isolated Redis admission, concurrency,
-    accounting and validation checks.
-    No OpenAI image-generation calls are made.
+    Runs isolated queue, device reset, allowance,
+    audit and quota tests without paid AI calls.
   </p>
 
   <button id="loadQA">
-    Run simulated 200-request load test
+    Run simulated 200-request test
   </button>
 
-  <pre id="qaReport">No test run.</pre>
+  <pre id="qaReport">No test run yet.</pre>
 
   <button id="exportQA" class="secondary">
-    Download load QA report
+    Download QA report
   </button>
 
 </details>
 
+<!-- CHARACTER QA -->
+
 <details>
 
-  <summary>Character QA and reference publishing</summary>
+  <summary>Paid character QA</summary>
 
-  <p class="muted">
-    Test one character using Medium quality.
-    Each submitted test reserves an event attempt.
-  </p>
-
-  <label class="field">QA reference photo</label>
-
-  <input id="qaFile"
-    type="file" accept="image/*">
+  <label class="field">Reference photo</label>
+  <input id="qaFile" type="file" accept="image/*">
 
   <label class="field">Character</label>
-
   <select id="qaStyle"></select>
 
   <label class="check">
+    <input id="qaGroup" type="checkbox">
+    <span>Group photograph</span>
+  </label>
 
+  <label class="check">
     <input id="qaConsent" type="checkbox">
-
-    <span>I have permission to use this photograph.</span>
-
+    <span>I have permission to use this photo.</span>
   </label>
 
   <button id="qaRun">
@@ -1207,28 +1284,28 @@ footer{
 
   <p id="qaStatus" class="status"></p>
 
-  <img id="qaImage" alt="QA output" hidden>
+  <img id="qaImage" alt="QA image" hidden>
 
   <button id="qaDownload" class="secondary">
-    Download QA result
+    Download QA image
   </button>
 
   <button id="qaPublish" class="secondary">
-    Approve and publish as character tile
+    Approve and publish as tile
   </button>
 
 </details>
 
+<!-- PHOTOGRAPHIC TILES -->
+
 <details>
 
-  <summary>Photographic tile management</summary>
+  <summary>Character picture management</summary>
 
   <label class="field">Character</label>
-
   <select id="previewStyle"></select>
 
-  <img id="referencePreview"
-    alt="Character reference image">
+  <img id="previewImage" alt="Character tile">
 
   <p id="previewSource" class="muted"></p>
 
@@ -1236,18 +1313,63 @@ footer{
     type="file" accept="image/*">
 
   <button id="savePreview">
-    Publish uploaded tile
+    Publish character picture
   </button>
 
   <button id="removePreview" class="secondary">
-    Remove published tile
+    Remove published picture
   </button>
+
+  <p class="muted">
+    Published images override the corresponding
+    JPG files in the previews folder.
+  </p>
 
 </details>
 
 </div>
 
 <p><a href="#guest">Return to guest studio</a></p>
+
+</section>
+
+<!-- DEDICATED EVENT QR -->
+
+<section id="qrScreen" hidden>
+
+<header class="hero">
+
+  <div class="eyebrow">IT OPERATIONS PRESENTS</div>
+
+  <h1>STAR STUDIO</h1>
+
+  <h2 id="qrEventName">HOLLYAWARDS LUNCHEON</h2>
+
+  <p>Scan. Snap. Transform.</p>
+
+</header>
+
+<div class="panel" style="text-align:center">
+
+  <h2>SCAN TO BECOME A STAR</h2>
+
+  <div id="largeQR"></div>
+
+  <p id="largeQRLink" class="muted"></p>
+
+  <p>8 characters · 3-second selfie countdown</p>
+
+  <button id="fullscreen">Fullscreen display</button>
+
+  <button id="downloadLargeQR" class="secondary">
+    Download QR picture
+  </button>
+
+</div>
+
+<p style="text-align:center">
+  <a href="#guest">Return to studio</a>
+</p>
 
 </section>
 
@@ -1265,8 +1387,7 @@ footer{
 <script>
 "use strict";
 
-const VERSION="6.6";
-
+const VERSION="6.7";
 const $=id=>document.getElementById(id);
 
 const STYLES=[
@@ -1279,6 +1400,8 @@ const STYLES=[
   "Plush Toy",
   "Battle Anime Hero"
 ];
+
+const SYMBOLS=["🏆","🎬","🦸","✨","🎨","🤖","🧸","⚡"];
 
 const FRAMES={
   Hollywood:"#101012",
@@ -1294,140 +1417,118 @@ const EVENT=(
     .get("event")||"hollyawards"
 ).toLowerCase();
 
-const slug=s=>s.toLowerCase()
+const slug=s=>String(s).toLowerCase()
   .replace(/[^a-z0-9]+/g,"-")
   .replace(/^-|-$/g,"");
 
-const sleep=ms=>new Promise(
-  resolve=>setTimeout(resolve,ms)
-);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
-const pendingKey=
-  "star-studio-66-pending:"+EVENT;
-
-const qaKey=
-  "star-studio-66-qa:"+EVENT;
+// Preserve 6.6 pending request records.
+const pendingKey="star-studio-66-pending:"+EVENT;
+const qaKey="star-studio-66-qa:"+EVENT;
 
 let config={
   id:EVENT,
   name:"HOLLYAWARDS LUNCHEON",
   style:STYLES[0],
   frame:"Hollywood",
-  logo:"",
-  activeStyles:[...STYLES]
+  activeStyles:[...STYLES],
+  logo:""
 };
 
 let device={
-  remaining:0,
-  attemptsRemaining:0
+  studioId:"",
+  successful:0,attempts:0,
+  limit:2,attemptLimit:4,
+  remaining:0,attemptsRemaining:0
 };
 
-let previews={};
-let recent=[];
-let available=0;
-let enabled=false;
-let loaded=false;
-
+let enabled=false,loaded=false,available=0;
+let previews={},recent=[];
 let selected=STYLES[0];
 
-let busy=false;
-let checking=false;
-let adminBusy=false;
+let busy=false,checking=false,adminBusy=false;
+let refreshing=false;
 
 let pending=readLocal(pendingKey);
-
 let qaPending=readLocal(qaKey);
 
-let stream=null;
-let cameraToken=0;
-let counting=false;
-let openingCamera=false;
+let stream=null,cameraToken=0;
+let counting=false,opening=false;
 
-let selfie=null;
-let selfieUrl="";
+let selfie=null,selfieUrl="";
+let result=null,resultStyle="";
+let finished=null,resultUrl="",printUrl="";
 
-let result=null;
-let resultStyle="";
-let finished=null;
-let resultUrl="";
-let printUrl="";
+let adminData=null,foundDevice=null;
+let adjustment=null;
+let auditRows=[],qaReport=null;
 
-let qaBlob=null;
-let qaOutput=null;
-let qaOutputStyle="";
-let qaUrl="";
+let qaBlob=null,qaOutput=null;
+let qaOutputStyle="",qaUrl="";
 
-let report=null;
-let adminData=null;
-let logoData="";
-let previewData="";
+let logoData="",previewData="";
 let previewDataStyle="";
 
-let galleryDB=null;
-let galleryUrls=[];
+let galleryDB=null,galleryUrls=[];
 
-function readLocal(key) {
-
-  try {
-    return JSON.parse(
-      localStorage.getItem(key)||"null"
-    );
-  } catch {
-    return null;
-  }
+function readLocal(key){
+  try{return JSON.parse(localStorage.getItem(key)||"null")}
+  catch{return null}
 }
 
-function writeLocal(key,value) {
-
-  try {
-
-    if(value) {
-      localStorage.setItem(
-        key,JSON.stringify(value)
-      );
-    } else {
-      localStorage.removeItem(key);
-    }
-
-  } catch {}
+function writeLocal(key,value){
+  try{
+    if(value)localStorage.setItem(key,JSON.stringify(value));
+    else localStorage.removeItem(key);
+  }catch{}
 }
 
-function remember(value) {
-
+function remember(value){
   pending=value;
-
   writeLocal(pendingKey,value);
-
-  $("queuePanel").hidden=!pending;
-
+  $("queuePanel").hidden=!value;
   updateGuest();
 }
 
-function say(message,type="") {
-
-  $("status").textContent=message;
-
+function say(message,type=""){
+  $("status").textContent=message||"";
   $("status").className="status "+type;
 }
 
-function adminSay(message,type="") {
-
-  $("adminStatus").textContent=message;
-
+function adminSay(message,type=""){
+  $("adminStatus").textContent=message||"";
   $("adminStatus").className="status "+type;
 }
 
-function fill(id,values) {
+function deviceSay(message,type=""){
+  $("deviceStatus").textContent=message||"";
+  $("deviceStatus").className="status "+type;
+}
 
+function add(parent,tag,value,cls=""){
+  const el=document.createElement(tag);
+  el.textContent=value;
+  el.className=cls;
+  parent.append(el);
+  return el;
+}
+
+function button(label,fn){
+  const b=document.createElement("button");
+  b.type="button";
+  b.className="secondary";
+  b.textContent=label;
+  b.onclick=fn;
+  return b;
+}
+
+function fill(id,values){
   $(id).replaceChildren();
-
-  values.forEach(value=>{
-
-    const option=document.createElement("option");
-
-    option.value=option.textContent=value;
-
-    $(id).append(option);
+  values.forEach(v=>{
+    const o=document.createElement("option");
+    o.value=o.textContent=v;
+    $(id).append(o);
   });
 }
 
@@ -1437,39 +1538,25 @@ fill("cfgStyle",STYLES);
 fill("qaStyle",STYLES);
 fill("previewStyle",STYLES);
 
-function button(label,fn) {
+function metricGrid(id,items){
+  const root=$(id);
+  root.replaceChildren();
 
-  const b=document.createElement("button");
-
-  b.type="button";
-  b.className="secondary";
-  b.textContent=label;
-  b.onclick=fn;
-
-  return b;
+  items.forEach(([label,value])=>{
+    const c=document.createElement("div");
+    c.className="metric";
+    add(c,"strong",String(value??"—"));
+    add(c,"span",label);
+    root.append(c);
+  });
 }
 
-function add(parent,tag,value,cls="") {
-
-  const el=document.createElement(tag);
-
-  el.textContent=value;
-  el.className=cls;
-
-  parent.append(el);
-
-  return el;
+function revoke(url){
+  if(url)URL.revokeObjectURL(url);
 }
 
-function revoke(url) {
-
-  if(url) URL.revokeObjectURL(url);
-}
-
-function download(blob,name) {
-
+function download(blob,name){
   const url=URL.createObjectURL(blob);
-
   const a=document.createElement("a");
 
   a.href=url;
@@ -1482,107 +1569,79 @@ function download(blob,name) {
   setTimeout(()=>revoke(url),30000);
 }
 
+async function copyText(text,target){
+  try{
+    await navigator.clipboard.writeText(text);
+    target("Copied successfully.","good");
+  }catch{
+    target(text);
+  }
+}
+
 // ========================================
-// NETWORK REQUESTS
+// NETWORK
 // ========================================
 
-async function request(url,options={},timeout=30000) {
-
+async function request(url,options={},timeout=30000){
   const controller=new AbortController();
 
   const timer=setTimeout(
     ()=>controller.abort(),timeout
   );
 
-  try {
-
+  try{
     const response=await fetch(url,{
-
       ...options,
-
       credentials:"same-origin",
-
       cache:"no-store",
-
       signal:controller.signal
     });
 
-    const type=response.headers.get(
-      "content-type"
-    )||"";
+    const type=response.headers.get("content-type")||"";
 
     const data=type.startsWith("image/")
       ?await response.blob()
       :await response.json().catch(()=>({}));
 
-    if(!response.ok) {
-
-      const error=new Error(
-        data.error||"Request unsuccessful."
-      );
-
-      error.status=response.status;
-      error.data=data;
-
-      throw error;
+    if(!response.ok){
+      const err=new Error(data.error||"Request failed.");
+      err.status=response.status;
+      err.data=data;
+      throw err;
     }
 
     return data;
 
-  } finally {
-
+  }finally{
     clearTimeout(timer);
   }
 }
 
-function post(payload,timeout=30000) {
-
-  return request(
-
-    "/api/transform",
-
-    {
-      method:"POST",
-
-      headers:{
-        "Content-Type":"application/json"
-      },
-
-      body:JSON.stringify({
-        event:EVENT,...payload
-      })
-    },
-
-    timeout
-  );
+function post(body,timeout=30000){
+  return request("/api/transform",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({event:EVENT,...body})
+  },timeout);
 }
 
-function publicRequest(action="",id="") {
-
-  const url=new URL(
-    "/api/transform",location.origin
-  );
+function publicRequest(action="",id=""){
+  const url=new URL("/api/transform",location.origin);
 
   url.searchParams.set("event",EVENT);
 
-  if(action) url.searchParams.set("action",action);
-
-  if(id) url.searchParams.set("requestId",id);
+  if(action)url.searchParams.set("action",action);
+  if(id)url.searchParams.set("requestId",id);
 
   return request(url.href);
 }
 
-function adminRequest(operation,extra={},timeout=30000) {
-
+function adminRequest(operation,extra={},timeout=30000){
   return post({
-
     action:"admin",
     operation,
-
     adminCode:$("adminCode").value,
-
     ...extra
-
   },timeout);
 }
 
@@ -1590,9 +1649,8 @@ function adminRequest(operation,extra={},timeout=30000) {
 // PHOTOGRAPHIC TILES
 // ========================================
 
-function tileImage(container,style) {
-
-  container.replaceChildren();
+function tileMedia(root,style){
+  root.replaceChildren();
 
   const img=document.createElement("img");
 
@@ -1604,154 +1662,134 @@ function tileImage(container,style) {
     "/previews/"+slug(style)+".jpg"
   ];
 
-  let index=0;
+  let i=0;
 
   img.onerror=()=>{
+    i++;
 
-    index++;
-
-    if(index<sources.length) {
-
-      img.src=sources[index];
-
-    } else {
-
-      container.replaceChildren();
+    if(i<sources.length){
+      img.src=sources[i];
+    }else{
+      root.replaceChildren();
 
       add(
-        container,"div",
-        "Reference photograph not yet published",
-        "missingTile"
+        root,"div",
+        SYMBOLS[STYLES.indexOf(style)],
+        "fallback"
       );
     }
   };
 
   img.src=sources[0];
-
-  container.append(img);
+  root.append(img);
 }
 
-function renderTiles() {
-
+function renderTiles(){
   const allowed=config.activeStyles||STYLES;
 
-  if(!allowed.includes(selected)) {
-
+  if(!allowed.includes(selected))
     selected=allowed.includes(config.style)
       ?config.style:allowed[0];
-  }
 
   const grid=$("tiles");
 
   grid.replaceChildren();
 
-  STYLES.filter(
-    style=>allowed.includes(style)
-  ).forEach(style=>{
-
+  STYLES.filter(s=>allowed.includes(s)).forEach(style=>{
     const card=document.createElement("button");
-
-    card.className="tile"+
-      (style===selected?" selected":"");
 
     card.type="button";
 
+    card.className="tile"+
+      (selected===style?" selected":"");
+
     card.setAttribute(
-      "aria-pressed",String(style===selected)
+      "aria-pressed",String(selected===style)
     );
 
     const media=document.createElement("div");
-
-    tileImage(media,style);
+    tileMedia(media,style);
 
     card.append(media);
-
     add(card,"span",style,"tileName");
 
-    if(style===selected) {
-      add(card,"span","✓","mark");
-    }
+    if(selected===style)add(card,"span","✓","mark");
 
     card.onclick=()=>{
-
-      if(busy||pending) return;
-
+      if(busy||pending)return;
       selected=style;
-
       renderTiles();
-
       updateGuest();
     };
 
     grid.append(card);
   });
 
-  $("selectedText").textContent=
-    "Selected: "+selected;
+  $("selectedText").textContent="Selected: "+selected;
 }
 
 // ========================================
-// CREDIT DISPLAY
+// GUEST ALLOWANCES AND STUDIO ID
 // ========================================
 
-function renderCredits() {
+function renderCredits(){
+  const remaining=Math.max(0,device.remaining||0);
 
-  const remaining=device.remaining||0;
+  $("creditCount").textContent=loaded
+    ?String(remaining).padStart(2,"0"):"—";
 
-  $("creditCount").textContent=
-    loaded?String(remaining).padStart(2,"0"):"—";
+  $("creditText").textContent=loaded
+    ?remaining+" successful creations available"
+    :"Checking your allowance...";
 
-  $("creditText").textContent=
-    loaded
+  $("studioId").textContent=
+    device.studioId||"Connecting...";
 
-      ?remaining+" of 2 successful creations remaining"
-
-      :"Checking your allowance...";
+  $("copyStudioId").disabled=!device.studioId;
 
   $("creditBars").replaceChildren();
 
-  for(let i=0;i<2;i++) {
+  const bars=Math.min(10,Math.max(
+    2,remaining
+  ));
 
+  for(let i=0;i<bars;i++){
     const bar=document.createElement("span");
 
-    if(i<remaining) bar.className="on";
+    if(i<remaining)bar.className="on";
 
     $("creditBars").append(bar);
   }
 
   $("availability").textContent=
 
-    !loaded?"Connecting to studio.":
+    !loaded?"Connecting to the studio.":
 
-    pending?"Your request is being processed.":
+    pending?"Your generation is outstanding.":
 
-    !enabled?"The studio is temporarily unavailable.":
+    device.pending?"A generation is outstanding.":
 
-    available<=0?"The event allowance has been reached.":
+    !enabled?"Studio temporarily unavailable.":
 
-    remaining<=0?"Your complimentary creations are complete.":
+    available<=0?"Event allowance has been reached.":
+
+    remaining<=0?"Creation allowance exhausted.":
 
     device.attemptsRemaining<=0
-      ?"Your maximum attempts have been reached."
+      ?"Attempt allowance exhausted."
 
       :device.attemptsRemaining+
-        " generation attempts available. No guest password required.";
+        " attempts available. No guest registration.";
 }
 
-function canGenerate() {
-
+function canGenerate(){
   return loaded&&enabled&&available>0&&
-
-    device.remaining>0&&
-
-    device.attemptsRemaining>0&&
-
-    !device.currentRequest&&!pending;
+    device.remaining>0&&device.attemptsRemaining>0&&
+    !device.pending&&!pending;
 }
 
-function updateGuest() {
-
-  const locked=busy||counting||openingCamera;
+function updateGuest(){
+  const locked=busy||opening||counting;
 
   $("generate").disabled=
     locked||!canGenerate()||
@@ -1759,13 +1797,14 @@ function updateGuest() {
 
   $("requirements").textContent=
 
-    pending?"Your request is already queued.":
+    pending?"Your request is outstanding.":
 
     !loaded?"Waiting for studio status.":
 
     !enabled?"The studio is paused.":
 
-    !canGenerate()?"Generation allowance unavailable.":
+    !canGenerate()
+      ?"Check your allowance or contact the event administrator.":
 
     !selfie?"Capture or upload a selfie.":
 
@@ -1773,242 +1812,193 @@ function updateGuest() {
 
     !$("consent").checked?"Confirm photo consent.":
 
-    "Ready. Only a successful image consumes a creation credit.";
+    "Ready to create your character.";
 
   [
     "startCamera","capture","upload",
-    "phoneCamera","newSelfie","reuse",
-    "checkJob","share","applyLayout"
+    "phoneCamera","checkJob","applyLayout",
+    "share","refreshAllowance"
   ].forEach(id=>$(id).disabled=locked);
 
   $("reuse").disabled=locked||!canGenerate();
-
   $("newSelfie").disabled=locked||!!pending;
-
   $("before").disabled=!selfieUrl;
 
   $("captureScreen").hidden=
     !!pending||!$("resultPanel").hidden;
 
-  document.querySelectorAll(
-    "#tiles button"
-  ).forEach(b=>b.disabled=locked||!!pending);
+  $("tiles").querySelectorAll("button").forEach(b=>{
+    b.disabled=locked||!!pending;
+  });
 
   renderCredits();
 }
 
-async function loadPublic() {
-
+async function loadPublic(){
   const data=await publicRequest();
 
-  if(data.version!==VERSION) {
-
-    throw new Error(
-      "Version mismatch. Deploy frontend and backend together."
-    );
-  }
+  if(data.version!==VERSION)
+    throw new Error("Deploy matching 6.7 frontend and backend.");
 
   const first=!loaded;
 
   config=data.event;
-
   device=data.device;
-
   previews=data.previews||{};
-
   recent=data.recent||[];
 
   available=Number(data.usage?.available)||0;
-
   enabled=data.enabled===true;
-
   loaded=true;
 
-  if(first) {
-
+  if(first){
     selected=config.style;
-
     $("frame").value=config.frame;
   }
 
   $("eventName").textContent=config.name;
+  $("qrEventName").textContent=config.name;
 
   $("logo").hidden=!config.logo;
+  if(config.logo)$("logo").src=config.logo;
 
-  if(config.logo) $("logo").src=config.logo;
-
-  if(device.currentRequest&&!pending) {
-
+  if(device.currentRequest&&
+     (!pending||pending.id!==device.currentRequest)){
     remember({
-
       id:device.currentRequest,
-
       style:selected,
-
       created:Date.now()
     });
   }
 
   renderTiles();
-
   renderRecovery();
-
   updateGuest();
 }
 
-async function safeRefresh() {
+async function safeRefresh(){
+  if(refreshing)return false;
 
-  try {
+  refreshing=true;
 
+  try{
     await loadPublic();
-
     return true;
 
-  } catch(error) {
-
+  }catch(error){
     loaded=false;
     enabled=false;
 
     updateGuest();
 
-    say(
-      "Unable to confirm studio status. "+
-      error.message
-    );
+    say(error.message,"bad");
 
     return false;
+
+  }finally{
+    refreshing=false;
   }
 }
 
+$("copyStudioId").onclick=()=>{
+  if(device.studioId)
+    copyText(device.studioId,say);
+};
+
+$("refreshAllowance").onclick=async()=>{
+  if(await safeRefresh())
+    say("Your allowance is up to date.","good");
+};
+
 // ========================================
-// PHOTO PROCESSING
+// PHOTO PREPARATION
 // ========================================
 
-function decode(source) {
-
+function decode(source){
   return new Promise((resolve,reject)=>{
-
-    const image=new Image();
-
+    const img=new Image();
     const owned=source instanceof Blob;
+    const url=owned?URL.createObjectURL(source):source;
 
-    const url=owned
-      ?URL.createObjectURL(source):source;
-
-    image.onload=()=>{
-
-      if(owned) revoke(url);
-
-      resolve(image);
+    img.onload=()=>{
+      if(owned)revoke(url);
+      resolve(img);
     };
 
-    image.onerror=()=>{
-
-      if(owned) revoke(url);
-
+    img.onerror=()=>{
+      if(owned)revoke(url);
       reject(new Error("Image could not be decoded."));
     };
 
-    image.src=url;
+    img.src=url;
   });
 }
 
-function canvasBlob(canvas,quality=.92) {
-
+function canvasBlob(canvas,quality=.92){
   return new Promise((resolve,reject)=>{
-
     canvas.toBlob(
-
-      blob=>blob
-        ?resolve(blob)
-        :reject(new Error("Image encoding failed.")),
-
+      b=>b?resolve(b):reject(new Error("Image encoding failed.")),
       "image/jpeg",quality
     );
   });
 }
 
-async function resize(source,max=1280,limit=520000) {
+async function resize(source,max=1280,limit=520000){
+  if(source instanceof Blob&&source.size>20*1024*1024)
+    throw new Error("Choose a photograph under 20 MB.");
 
-  if(source instanceof Blob&&
-     source.size>20*1024*1024) {
-
-    throw new Error("Choose a photo under 20 MB.");
-  }
-
-  const image=await decode(source);
+  const img=await decode(source);
 
   const scale=Math.min(
-
-    1,max/Math.max(
-      image.naturalWidth,image.naturalHeight
-    )
+    1,max/Math.max(img.naturalWidth,img.naturalHeight)
   );
 
-  const canvas=document.createElement("canvas");
+  const c=document.createElement("canvas");
 
-  canvas.width=Math.max(
-    1,Math.round(image.naturalWidth*scale)
-  );
+  c.width=Math.max(1,Math.round(img.naturalWidth*scale));
+  c.height=Math.max(1,Math.round(img.naturalHeight*scale));
 
-  canvas.height=Math.max(
-    1,Math.round(image.naturalHeight*scale)
-  );
-
-  const ctx=canvas.getContext("2d");
+  const ctx=c.getContext("2d");
 
   ctx.fillStyle="white";
+  ctx.fillRect(0,0,c.width,c.height);
 
-  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(img,0,0,c.width,c.height);
 
-  ctx.drawImage(
-    image,0,0,canvas.width,canvas.height
-  );
+  for(const quality of [.90,.80,.68,.55]){
+    const blob=await canvasBlob(c,quality);
 
-  for(const quality of [.90,.80,.68,.55]) {
-
-    const blob=await canvasBlob(canvas,quality);
-
-    if(blob.size<=limit) return blob;
+    if(blob.size<=limit)return blob;
   }
 
-  throw new Error("Photograph is too large.");
+  throw new Error("Photograph remains too large.");
 }
 
-function dataURL(blob) {
-
+function dataURL(blob){
   return new Promise((resolve,reject)=>{
-
     const reader=new FileReader();
 
     reader.onload=()=>resolve(reader.result);
-
-    reader.onerror=()=>reject(
-      new Error("Image reading failed.")
-    );
+    reader.onerror=()=>reject(new Error("Image reading failed."));
 
     reader.readAsDataURL(blob);
   });
 }
 
 // ========================================
-// CAMERA
+// FIXED 3-SECOND CAMERA
 // ========================================
 
-function stopCamera() {
-
+function stopCamera(){
   cameraToken++;
   counting=false;
 
-  if(stream) {
-
+  if(stream){
     stream.getTracks().forEach(t=>t.stop());
-
     stream=null;
   }
 
   $("camera").srcObject=null;
-
   $("camera").hidden=true;
   $("capture").hidden=true;
   $("cancelCamera").hidden=true;
@@ -2017,105 +2007,79 @@ function stopCamera() {
   updateGuest();
 }
 
-function setSelfie(blob) {
-
+function setSelfie(blob){
   stopCamera();
 
   revoke(selfieUrl);
 
   selfie=blob;
-
   selfieUrl=URL.createObjectURL(blob);
 
   $("selfiePreview").src=selfieUrl;
-
   $("selfiePreview").hidden=false;
-
   $("welcome").hidden=true;
-
   $("resultPanel").hidden=true;
-
   $("consent").checked=false;
 
   say("Selfie ready.","good");
-
   updateGuest();
 }
 
 $("startCamera").onclick=async()=>{
-
-  if(busy||openingCamera||pending) return;
+  if(busy||opening||pending)return;
 
   stopCamera();
 
   const token=++cameraToken;
-
-  openingCamera=true;
+  opening=true;
 
   updateGuest();
 
-  try {
+  try{
+    const next=await navigator.mediaDevices.getUserMedia({
+      video:{
+        facingMode:"user",
+        width:{ideal:1280}
+      },
+      audio:false
+    });
 
-    const next=await navigator.mediaDevices
-      .getUserMedia({
-
-        video:{
-          facingMode:"user",
-          width:{ideal:1280}
-        },
-
-        audio:false
-      });
-
-    if(token!==cameraToken) {
-
+    if(token!==cameraToken){
       next.getTracks().forEach(t=>t.stop());
-
       return;
     }
 
     stream=next;
 
     $("camera").srcObject=stream;
-
     $("camera").hidden=false;
-
     $("welcome").hidden=true;
-
     $("selfiePreview").hidden=true;
-
     $("capture").hidden=false;
-
     $("cancelCamera").hidden=false;
 
-  } catch {
+  }catch{
+    say("Camera unavailable. Use the upload option.");
 
-    say("Camera unavailable. Use upload instead.");
-
-  } finally {
-
-    openingCamera=false;
-
+  }finally{
+    opening=false;
     updateGuest();
   }
 };
 
 $("cancelCamera").onclick=()=>{
-
   stopCamera();
 
   $("welcome").hidden=!!selfie;
-
   $("selfiePreview").hidden=!selfie;
 };
 
 $("capture").onclick=async()=>{
-
-  if(!stream||counting) return;
+  if(!stream||counting)return;
 
   const video=$("camera");
 
-  if(!video.videoWidth) {
+  if(!video.videoWidth){
     say("Camera is still starting.");
     return;
   }
@@ -2123,90 +2087,65 @@ $("capture").onclick=async()=>{
   const token=cameraToken;
 
   counting=true;
-
   $("countdown").hidden=false;
 
   updateGuest();
 
-  try {
-
-    for(let i=3;i>0;i--) {
-
-      if(token!==cameraToken) return;
-
+  try{
+    for(let i=3;i>0;i--){
+      if(token!==cameraToken)return;
       $("countdown").textContent=i;
-
       await sleep(1000);
     }
 
-    if(token!==cameraToken||!stream) return;
+    if(token!==cameraToken||!stream)return;
 
     const c=document.createElement("canvas");
 
     const scale=Math.min(
-      1,1280/Math.max(
-        video.videoWidth,video.videoHeight
-      )
+      1,1280/Math.max(video.videoWidth,video.videoHeight)
     );
 
     c.width=Math.round(video.videoWidth*scale);
-
     c.height=Math.round(video.videoHeight*scale);
 
     c.getContext("2d").drawImage(
       video,0,0,c.width,c.height
     );
 
-    const blob=await resize(
-      await canvasBlob(c)
-    );
+    const blob=await resize(await canvasBlob(c));
 
-    if(token===cameraToken) setSelfie(blob);
+    if(token===cameraToken)setSelfie(blob);
 
-  } catch(error) {
+  }catch(error){
+    say(error.message,"bad");
 
-    say(error.message);
-
-  } finally {
-
+  }finally{
     counting=false;
-
     $("countdown").hidden=true;
-
     updateGuest();
   }
 };
 
 $("upload").onclick=()=>$("file").click();
-
 $("phoneCamera").onclick=()=>$("mobile").click();
 
 ["file","mobile"].forEach(id=>{
-
   $(id).onchange=async event=>{
-
     const file=event.target.files?.[0];
 
-    if(!file||busy||pending) return;
+    if(!file||busy||pending)return;
 
     busy=true;
-
     updateGuest();
 
-    try {
-
+    try{
       setSelfie(await resize(file));
-
-    } catch(error) {
-
+    }catch(error){
       say(error.message,"bad");
-
-    } finally {
-
+    }finally{
       event.target.value="";
-
       busy=false;
-
       updateGuest();
     }
   };
@@ -2215,366 +2154,265 @@ $("phoneCamera").onclick=()=>$("mobile").click();
 $("consent").onchange=updateGuest;
 
 // ========================================
-// QUEUE AND RECOVERY
+// QUEUE AND PRIVATE RECOVERY
 // ========================================
 
-function renderJob(data) {
-
+function renderJob(data){
   $("queuePanel").hidden=false;
-
-  $("queuePosition").textContent=
-    data.position??"—";
-
-  $("queueActive").textContent=
-    data.active??"—";
-
-  $("queueSlots").textContent=
-    data.slots??"—";
 
   $("jobTitle").textContent=
 
-    data.state==="queued"
-      ?"You're in the queue!"
+    data.state==="queued"?"You're in the queue!":
 
-      :data.state==="processing"
-        ?"Creating your character"
+    data.state==="processing"?"Creating your character":
 
-        :data.state==="success"
-          ?"Your character is ready"
+    data.state==="success"?"Your portrait is ready":
 
-          :"Checking your request";
+    data.state==="failed"?"Generation unsuccessful":
+
+    "Checking your request";
+
+  metricGrid("queueMetrics",[
+    ["Queue position",data.position],
+    ["Active generations",data.active],
+    ["Processing slots",data.slots]
+  ]);
 
   $("jobMessage").textContent=
 
-    data.state==="processing"
+    data.state==="failed"
+      ?data.error||"The generation was unsuccessful."
 
-      ?"Your portrait is being generated. No successful creation credit has been finalized yet."
+      :data.state==="processing"
+        ?"Your portrait is being generated."
 
-      :"Your request is stored securely. You can return to this browser later.";
+        :"Your request is stored for processing.";
 }
 
-async function recover(id,style) {
+async function recover(id,style){
+  const blob=await publicRequest("recover",id);
 
-  const blob=await publicRequest(
-    "recover",id
-  );
-
-  if(!(blob instanceof Blob)) {
-
+  if(!(blob instanceof Blob))
     throw new Error("Recovery did not return an image.");
-  }
 
   await presentResult(blob,style);
 
-  if(pending?.id===id) remember(null);
+  if(pending?.id===id)remember(null);
 
-  say(
-    "Your character is ready. Recovery used no new AI attempt.",
-    "good"
-  );
+  say("Your character is ready.","good");
 }
 
-async function checkPending() {
-
-  if(checking||!pending) return;
+async function checkPending(){
+  if(checking||!pending)return;
 
   checking=true;
 
   const saved={...pending};
 
-  try {
-
-    const data=await publicRequest(
-      "job",saved.id
-    );
+  try{
+    const data=await publicRequest("job",saved.id);
 
     renderJob(data);
 
-    if(data.state==="success") {
+    if(data.state==="success"){
+      if(data.recoverable){
+        try{
+          await recover(saved.id,data.style||saved.style);
+        }catch(error){
+          if(error.status!==410)throw error;
 
-      if(data.recoverable) {
+          remember(null);
 
-        try {
-
-          await recover(
-            saved.id,data.style||saved.style
-          );
-
-        } catch(error) {
-
-          if(error.status===410) {
-
-            remember(null);
-
-            say(
-              "The recovery image has expired or is unavailable.",
-              "bad"
-            );
-
-          } else {
-
-            throw error;
-          }
+          say("Private recovery is no longer available.");
         }
-
-      } else {
-
+      }else{
         remember(null);
-
         say("The recovery period has expired.");
       }
 
       await safeRefresh();
 
-    } else if(data.state==="failed") {
-
+    }else if(data.state==="failed"){
       remember(null);
 
       say(
-
         (data.error||"Generation unsuccessful.")+
-
-        " Your successful creation credit was preserved.",
-
-        "good"
+        " Your successful creation credit was preserved."
       );
 
       await safeRefresh();
     }
 
-  } catch(error) {
-
-    if(error.status===404) {
-
+  }catch(error){
+    if(error.status===404){
       const verified=await safeRefresh();
 
-      if(
-
-        verified&&
-
-        !device.currentRequest&&
-
-        Date.now()-Number(saved.created||0)>60000
-
-      ) {
-
+      if(verified&&
+         !device.pending&&
+         Date.now()-Number(saved.created||0)>180000){
         remember(null);
 
         say(
-          "No active request was found. You may submit again if your allowance permits."
+          "No matching outstanding request was found. "+
+          "Your current allowance is displayed above."
         );
       }
-
-    } else {
-
+    }else{
       say(
-        "Status temporarily unavailable. Your existing request will be checked again."
+        "Status temporarily unavailable. "+
+        "Your existing request will be checked again."
       );
     }
 
-  } finally {
-
+  }finally{
     checking=false;
-
     updateGuest();
   }
 }
 
 $("checkJob").onclick=checkPending;
 
-// Nonoverlapping status polling with jitter.
-// No repeated image generation POST requests.
-
-async function pollLoop() {
-
-  while(true) {
-
-    await sleep(
-
-      pending
-        ?7000+Math.random()*3000
-        :20000
-    );
-
-    if(
-      pending&&
-      document.visibilityState==="visible"&&
-      location.hash!=="#admin"
-    ) {
-
-      await checkPending();
-    }
-  }
-}
-
 $("generate").onclick=async()=>{
-
   updateGuest();
 
-  if($("generate").disabled) return;
+  if($("generate").disabled)return;
 
-  if(!confirm("Create "+selected+"?")) return;
+  if(!confirm("Create "+selected+"?"))return;
 
   busy=true;
-
   updateGuest();
 
   let job=null;
 
-  try {
-
-    const encoded=(await dataURL(selfie))
-      .split(",")[1];
+  try{
+    const encoded=(await dataURL(selfie)).split(",")[1];
 
     job={
-
       id:crypto.randomUUID(),
-
       style:selected,
-
       created:Date.now()
     };
 
-    // Persist request ID BEFORE network submission.
-
+    // Save before submission so an uncertain
+    // network response cannot create a new job.
     remember(job);
 
     say("Submitting your selfie...");
 
-    const response=await post({
-
+    const data=await post({
       action:"generate",
-
       requestId:job.id,
-
       style:job.style,
-
       image:encoded,
-
       consent:true,
-
       group:$("group").checked
     });
 
-    renderJob(response);
+    renderJob(data);
 
-    say(
-      "Request accepted. You can return to this browser to recover the result.",
-      "good"
-    );
+    say("Your request was accepted.","good");
 
     await safeRefresh();
+    await checkPending();
 
-  } catch(error) {
-
+  }catch(error){
     if(
-      error.data?.accepted===false ||
-
-      (error.status&&error.status<500&&
-        !error.data?.state)
-    ) {
-
+      error.data?.accepted===false||
+      (error.status&&error.status<500&&!error.data?.state)
+    ){
       remember(null);
 
       say(error.message);
 
-    } else if(job) {
+      await safeRefresh();
 
+    }else if(job){
       say(
-        "Submission could not be confirmed. Checking the existing request before allowing another attempt."
+        "Submission could not be confirmed. "+
+        "Checking the existing request."
       );
 
       await checkPending();
 
-    } else {
-
+    }else{
       say(error.message,"bad");
     }
 
-  } finally {
-
+  }finally{
     busy=false;
-
     updateGuest();
   }
 };
 
-function renderRecovery() {
+function renderRecovery(){
+  const root=$("recoveryList");
 
-  const container=$("recoveryList");
-
-  container.replaceChildren();
+  root.replaceChildren();
 
   const records=recent.filter(
-
-    item=>item.expires>Date.now()/1000
+    r=>r.expires>Date.now()/1000
   );
 
   $("recoveryPanel").hidden=!records.length;
 
   records.forEach(record=>{
-
     const row=document.createElement("div");
 
     add(row,"strong",record.style);
 
     add(
-
       row,"p",
-
       "Available until "+
-        new Date(record.expires*1000)
-          .toLocaleTimeString(),
-
+      new Date(record.expires*1000).toLocaleTimeString(),
       "muted"
     );
 
     row.append(button("Recover portrait",async()=>{
-
-      if(busy) return;
+      if(busy)return;
 
       busy=true;
-
       updateGuest();
 
-      try {
-
-        await recover(
-          record.requestId,record.style
-        );
-
-      } catch(error) {
-
+      try{
+        await recover(record.requestId,record.style);
+      }catch(error){
         say(error.message,"bad");
-
-      } finally {
-
+      }finally{
         busy=false;
-
         await safeRefresh();
       }
     }));
 
-    container.append(row);
+    root.append(row);
   });
+}
+
+async function pollLoop(){
+  while(true){
+    await sleep(
+      pending?7000+Math.random()*3000:20000
+    );
+
+    if(document.visibilityState==="visible"&&
+       !["#admin","#qr"].includes(location.hash)&&
+       pending){
+      await checkPending();
+    }
+  }
 }
 
 // ========================================
 // RESULTS AND SOUVENIRS
 // ========================================
 
-async function presentResult(blob,style) {
-
+async function presentResult(blob,style){
   await decode(blob);
 
   result=blob;
-
   resultStyle=style;
 
   $("resultTitle").textContent=style;
-
   $("layout").value="clean";
-
   $("orientation").value="native";
 
   await applyLayout();
@@ -2583,127 +2421,82 @@ async function presentResult(blob,style) {
 
   updateGuest();
 
-  $("resultPanel").scrollIntoView({
-    behavior:"smooth"
-  });
+  $("resultPanel").scrollIntoView({behavior:"smooth"});
 }
 
-function fit(ctx,img,x,y,w,h) {
-
+function fit(ctx,img,x,y,w,h){
   const scale=Math.min(
-
-    w/img.naturalWidth,
-
-    h/img.naturalHeight
+    w/img.naturalWidth,h/img.naturalHeight
   );
 
   const iw=img.naturalWidth*scale;
-
   const ih=img.naturalHeight*scale;
 
   ctx.drawImage(
-
-    img,
-
-    x+(w-iw)/2,
-
-    y+(h-ih)/2,
-
-    iw,ih
+    img,x+(w-iw)/2,y+(h-ih)/2,iw,ih
   );
 }
 
-function drawText(ctx,value,x,y,width,size,color,font) {
-
+function drawText(ctx,v,x,y,width,size,color,font){
   ctx.font="bold "+size+"px "+font;
 
-  while(
-    ctx.measureText(value).width>width&&size>14
-  ) {
-
+  while(ctx.measureText(v).width>width&&size>14){
     size--;
-
     ctx.font="bold "+size+"px "+font;
   }
 
   ctx.fillStyle=color;
-
   ctx.textAlign="center";
-
   ctx.textBaseline="middle";
-
-  ctx.fillText(value,x,y,width);
+  ctx.fillText(v,x,y,width);
 }
 
-function drawStar(ctx,x,y,r,color) {
-
+function drawStar(ctx,x,y,r,color){
   ctx.beginPath();
 
-  for(let i=0;i<10;i++) {
-
+  for(let i=0;i<10;i++){
     const angle=-Math.PI/2+i*Math.PI/5;
-
     const radius=i%2?r*.42:r;
-
     const px=x+Math.cos(angle)*radius;
-
     const py=y+Math.sin(angle)*radius;
 
-    if(i===0) ctx.moveTo(px,py);
-
+    if(i===0)ctx.moveTo(px,py);
     else ctx.lineTo(px,py);
   }
 
   ctx.closePath();
-
   ctx.fillStyle=color;
-
   ctx.fill();
 }
 
-async function souvenir(print=false) {
-
-  if(!result) throw new Error("No portrait available.");
+async function souvenir(print=false){
+  if(!result)throw new Error("No portrait available.");
 
   const layout=$("layout").value;
-
   const orientation=$("orientation").value;
-
   const frame=$("frame").value;
 
-  if(!print&&layout==="clean"&&
-     orientation==="native") return result;
+  if(!print&&layout==="clean"&&orientation==="native")
+    return result;
 
-  const image=await decode(result);
-
+  const img=await decode(result);
   const c=document.createElement("canvas");
 
-  if(print) {
-
+  if(print){
     c.width=orientation==="landscape"?1800:1200;
     c.height=orientation==="landscape"?1200:1800;
-
-  } else if(orientation==="landscape") {
-
+  }else if(orientation==="landscape"){
     c.width=1600;c.height=1100;
-
-  } else if(orientation==="square") {
-
+  }else if(orientation==="square"){
     c.width=1200;c.height=1200;
-
-  } else {
-
+  }else{
     c.width=1200;c.height=1600;
   }
 
-  const w=c.width;
-
-  const h=c.height;
-
+  const w=c.width,h=c.height;
   const ctx=c.getContext("2d");
 
   ctx.fillStyle=FRAMES[frame]||FRAMES.Hollywood;
-
   ctx.fillRect(0,0,w,h);
 
   const ink=["White","Gold"].includes(frame)
@@ -2712,116 +2505,76 @@ async function souvenir(print=false) {
 
   const p=w*.045;
 
-  if(layout==="clean") {
-
-    fit(ctx,image,p,p,w-p*2,h-p*2);
-
+  if(layout==="clean"){
+    fit(ctx,img,p,p,w-p*2,h-p*2);
     return canvasBlob(c);
   }
 
   ctx.strokeStyle=ink;
-
   ctx.lineWidth=3;
-
   ctx.strokeRect(p/2,p/2,w-p,h-p);
 
   const T=(v,y,size,font="Arial")=>
-
     drawText(
-
       ctx,v,w/2,h*y,w-2*p,
-
       Math.round(w*size),ink,font
     );
 
-  let headerX=w/2;
+  let hx=w/2,hw=w-p*2;
 
-  let headerWidth=w-p*2;
-
-  if(config.logo) {
-
-    try {
-
-      fit(
-        ctx,await decode(config.logo),
-        p,h*.03,w*.17,h*.10
-      );
-
-      headerX=w*.60;
-
-      headerWidth=w*.68;
-
-    } catch {}
+  if(config.logo){
+    try{
+      fit(ctx,await decode(config.logo),p,h*.03,w*.17,h*.10);
+      hx=w*.60;
+      hw=w*.68;
+    }catch{}
   }
 
   drawText(
-    ctx,"STAR STUDIO",headerX,h*.065,
-    headerWidth,Math.round(w*.058),ink,"Georgia"
+    ctx,"STAR STUDIO",hx,h*.065,
+    hw,Math.round(w*.058),ink,"Georgia"
   );
 
   drawText(
-    ctx,config.name,headerX,h*.115,
-    headerWidth,Math.round(w*.026),ink,"Arial"
+    ctx,config.name,hx,h*.115,
+    hw,Math.round(w*.026),ink,"Arial"
   );
 
-  const name=$("guestName").value.trim()||
-    "STAR GUEST";
+  const name=$("guestName").value.trim()||"STAR GUEST";
+  const award=$("awardText").value.trim()||"STAR OF THE DAY";
 
-  const award=$("awardText").value.trim()||
-    "STAR OF THE DAY";
-
-  if(layout==="certificate") {
-
+  if(layout==="certificate"){
     drawStar(ctx,w/2,h*.19,w*.025,ink);
-
     T("CERTIFICATE OF RECOGNITION",.25,.035,"Georgia");
-
     T("PRESENTED TO",.31,.024);
-
     T(name,.375,.055,"Georgia");
-
     T(award,.47,.032);
-
-    fit(ctx,image,w*.20,h*.54,w*.60,h*.31);
-
+    fit(ctx,img,w*.20,h*.54,w*.60,h*.31);
     T("COMMEMORATIVE EVENT SOUVENIR",.92,.022);
 
-  } else if(layout==="magazine") {
-
+  }else if(layout==="magazine"){
     T("STAR MAGAZINE",.19,.058,"Georgia");
-
     T("SPECIAL EDITION",.235,.022);
-
-    fit(ctx,image,p,h*.27,w-2*p,h*.48);
-
+    fit(ctx,img,p,h*.27,w-2*p,h*.48);
     T(name,.83,.046);
-
     T(award,.89,.026);
 
-  } else if(layout==="award") {
-
-    fit(ctx,image,p,h*.175,w-2*p,h*.55);
-
+  }else if(layout==="award"){
+    fit(ctx,img,p,h*.175,w-2*p,h*.55);
     T("AND THE AWARD GOES TO...",.81,.025);
-
     T(name,.86,.05,"Georgia");
-
     T(award,.925,.032);
 
-  } else {
-
-    fit(ctx,image,p,h*.17,w-2*p,h*.65);
-
+  }else{
+    fit(ctx,img,p,h*.17,w-2*p,h*.65);
     T(name,.87,.045,"Georgia");
-
     T(award,.935,.025);
   }
 
   return canvasBlob(c);
 }
 
-async function applyLayout() {
-
+async function applyLayout(){
   finished=await souvenir();
 
   revoke(resultUrl);
@@ -2829,93 +2582,62 @@ async function applyLayout() {
   resultUrl=URL.createObjectURL(finished);
 
   $("resultImage").src=resultUrl;
-
   $("download").href=resultUrl;
-
   $("download").download=
     "star-studio-"+slug(resultStyle)+".jpg";
 }
 
 $("before").onclick=()=>{
-
-  if(selfieUrl) $("resultImage").src=selfieUrl;
+  if(selfieUrl)$("resultImage").src=selfieUrl;
 };
 
 $("after").onclick=()=>{
-
-  if(resultUrl) $("resultImage").src=resultUrl;
+  if(resultUrl)$("resultImage").src=resultUrl;
 };
 
 $("applyLayout").onclick=async()=>{
-
-  try {
-
+  try{
     await applyLayout();
-
-    say("Souvenir updated. No AI credit used.","good");
-
-  } catch(error) {
-
+    say("Souvenir updated. No AI attempt used.","good");
+  }catch(error){
     say(error.message);
   }
 };
 
 $("share").onclick=async()=>{
-
-  if(!finished) return;
+  if(!finished)return;
 
   const file=new File(
     [finished],"star-studio.jpg",
     {type:"image/jpeg"}
   );
 
-  try {
-
-    if(navigator.canShare?.({files:[file]})) {
-
+  try{
+    if(navigator.canShare?.({files:[file]})){
       await navigator.share({
         title:"My STAR STUDIO portrait",
         files:[file]
       });
-
-    } else {
-
+    }else{
       download(finished,file.name);
     }
-
-  } catch(error) {
-
-    if(error.name!=="AbortError") {
-
+  }catch(error){
+    if(error.name!=="AbortError")
       say("Sharing unavailable. Download instead.");
-    }
   }
 };
 
 $("download46").onclick=async()=>{
-
-  try {
-
-    download(
-      await souvenir(true),
-      "star-studio-4x6.jpg"
-    );
-
-  } catch(error) {
-
-    say(error.message);
-  }
+  try{
+    download(await souvenir(true),"star-studio-4x6.jpg");
+  }catch(error){say(error.message)}
 };
 
 $("print46").onclick=async()=>{
-
-  try {
-
+  try{
     revoke(printUrl);
 
-    printUrl=URL.createObjectURL(
-      await souvenir(true)
-    );
+    printUrl=URL.createObjectURL(await souvenir(true));
 
     $("printImage").src=printUrl;
 
@@ -2931,89 +2653,63 @@ $("print46").onclick=async()=>{
 
     window.print();
 
-  } catch(error) {
-
-    say(error.message);
-  }
+  }catch(error){say(error.message)}
 };
 
-$("reuse").onclick=()=>{
+$("reuse").onclick=async()=>{
+  await safeRefresh();
 
-  if(!canGenerate()) return;
+  if(!canGenerate())return;
 
   $("resultPanel").hidden=true;
 
-  say(
-    selfie
-      ?"Your existing selfie can be reused."
-      :"Upload a selfie to continue."
-  );
+  say(selfie
+    ?"Choose another character for your selfie."
+    :"Upload a selfie to continue.");
 
   updateGuest();
 };
 
 $("newSelfie").onclick=()=>{
+  if(pending)return;
 
-  if(pending) return;
-
-  if(!confirm(
-    "Start over? Download your existing portrait first."
-  )) return;
+  if(!confirm("Start over? Save your portrait first."))return;
 
   stopCamera();
 
   revoke(selfieUrl);
-
   revoke(resultUrl);
 
   selfieUrl=resultUrl="";
-
   selfie=result=finished=null;
 
   $("resultPanel").hidden=true;
-
   $("selfiePreview").hidden=true;
-
   $("welcome").hidden=false;
-
   $("consent").checked=false;
-
   $("group").checked=false;
 
   $("guestName").value="";
-
   $("awardText").value="";
 
   updateGuest();
 };
 
 // ========================================
-// ORIGINAL LOCAL GALLERY
+// EXISTING LOCAL DEVICE GALLERY
 // ========================================
 
-function openGallery() {
-
-  if(!galleryDB) {
-
+function openGallery(){
+  if(!galleryDB){
     galleryDB=new Promise((resolve,reject)=>{
-
-      const req=indexedDB.open(
-        "minion-me-gallery",1
-      );
+      const req=indexedDB.open("minion-me-gallery",1);
 
       req.onupgradeneeded=()=>{
-
-        if(!req.result.objectStoreNames
-          .contains("photos")) {
-
-          req.result.createObjectStore(
-            "photos",{keyPath:"id"}
-          );
-        }
+        if(!req.result.objectStoreNames.contains("photos"))
+          req.result.createObjectStore("photos",{keyPath:"id"});
       };
 
       req.onsuccess=()=>resolve(req.result);
-
       req.onerror=()=>reject(req.error);
     });
   }
@@ -3021,232 +2717,157 @@ function openGallery() {
   return galleryDB;
 }
 
-async function galleryRequest(mode,fn) {
-
+async function galleryRequest(mode,fn){
   const db=await openGallery();
 
   return new Promise((resolve,reject)=>{
-
     const tx=db.transaction("photos",mode);
-
     const req=fn(tx.objectStore("photos"));
 
     let value;
 
     req.onsuccess=()=>value=req.result;
-
     tx.oncomplete=()=>resolve(value);
-
     tx.onerror=()=>reject(tx.error);
-
     tx.onabort=()=>reject(tx.error);
   });
 }
 
-async function renderGallery() {
-
+async function renderGallery(){
   galleryUrls.forEach(revoke);
-
   galleryUrls=[];
 
-  const container=$("gallery");
+  const root=$("gallery");
+  root.replaceChildren();
 
-  container.replaceChildren();
-
-  try {
-
-    const records=await galleryRequest(
-      "readonly",s=>s.getAll()
-    );
+  try{
+    const records=await galleryRequest("readonly",s=>s.getAll());
 
     records.sort((a,b)=>b.created-a.created);
 
-    if(!records.length) {
-
-      add(container,"p","No saved portraits.","muted");
-
+    if(!records.length){
+      add(root,"p","No saved portraits.","muted");
       return;
     }
 
     records.forEach(record=>{
-
-      if(!(record.blob instanceof Blob)) return;
+      if(!(record.blob instanceof Blob))return;
 
       const card=document.createElement("div");
-
       card.className="galleryItem";
 
       const image=document.createElement("img");
-
       const url=URL.createObjectURL(record.blob);
 
       galleryUrls.push(url);
 
       image.src=url;
-
       image.alt="Saved portrait";
 
       card.append(image);
 
       card.append(button("Download",()=>{
-
-        download(record.blob,"star-studio-saved."+
-          (record.blob.type==="image/png"?"png":"jpg"));
+        download(
+          record.blob,
+          "star-studio-saved."+
+          (record.blob.type==="image/png"?"png":"jpg")
+        );
       }));
 
       card.append(button("Delete",async()=>{
-
-        if(!confirm("Delete this portrait?")) return;
+        if(!confirm("Delete this portrait?"))return;
 
         await galleryRequest(
-
-          "readwrite",
-
-          s=>s.delete(record.id)
+          "readwrite",s=>s.delete(record.id)
         );
 
         await renderGallery();
       }));
 
-      container.append(card);
+      root.append(card);
     });
 
-  } catch {
-
-    add(container,"p","Gallery unavailable.","muted");
+  }catch{
+    add(root,"p","Gallery unavailable.","muted");
   }
 }
 
 $("saveGallery").onclick=async()=>{
+  if(!finished)return;
 
-  if(!finished) return;
-
-  try {
-
+  try{
     const records=await galleryRequest(
       "readonly",s=>s.getAll()
     );
 
     records.sort((a,b)=>a.created-b.created);
 
-    while(records.length>=20) {
-
+    while(records.length>=20){
       const old=records.shift();
 
-      await galleryRequest(
-        "readwrite",s=>s.delete(old.id)
-      );
+      await galleryRequest("readwrite",s=>s.delete(old.id));
     }
 
-    await galleryRequest(
-
-      "readwrite",
-
-      s=>s.put({
-
-        id:crypto.randomUUID(),
-
-        created:Date.now(),
-
-        event:EVENT,
-
-        name:config.name,
-
-        blob:finished
-      })
-    );
+    await galleryRequest("readwrite",s=>s.put({
+      id:crypto.randomUUID(),
+      created:Date.now(),
+      event:EVENT,
+      name:config.name,
+      blob:finished
+    }));
 
     await renderGallery();
 
     say("Saved to your device gallery.","good");
 
-  } catch(error) {
-
-    say(error.message);
-  }
+  }catch(error){say(error.message)}
 };
 
 $("clearGallery").onclick=async()=>{
+  if(!confirm("Delete all saved device gallery photos?"))return;
 
-  if(!confirm("Delete all device gallery images?")) return;
-
-  try {
-
-    await galleryRequest(
-      "readwrite",s=>s.clear()
-    );
-
+  try{
+    await galleryRequest("readwrite",s=>s.clear());
     await renderGallery();
-
-  } catch(error) {
-
-    say(error.message);
-  }
+  }catch(error){say(error.message)}
 };
 
 // ========================================
 // COMMON QR
 // ========================================
 
-function eventLink() {
-
+function eventLink(){
   const url=new URL("/",location.origin);
-
   url.searchParams.set("event",EVENT);
-
   return url.href;
 }
 
-function makeQR() {
-
-  if(typeof window.qrcode!=="function") {
-
-    throw new Error("QR library unavailable. Copy the event link.");
-  }
+function qrCanvas(){
+  if(typeof window.qrcode!=="function")
+    throw new Error("QR library unavailable. Use the event link.");
 
   const qr=window.qrcode(0,"M");
 
   qr.addData(eventLink());
-
   qr.make();
 
-  return qr;
-}
-
-function qrCanvas() {
-
-  const qr=makeQR();
-
   const n=qr.getModuleCount();
-
-  const scale=16;
-
-  const quiet=4;
+  const scale=20,quiet=4;
 
   const c=document.createElement("canvas");
-
-  c.width=c.height=(n+2*quiet)*scale;
+  c.width=c.height=(n+quiet*2)*scale;
 
   const ctx=c.getContext("2d");
 
   ctx.fillStyle="white";
-
   ctx.fillRect(0,0,c.width,c.height);
-
   ctx.fillStyle="black";
 
-  for(let y=0;y<n;y++) {
-
-    for(let x=0;x<n;x++) {
-
-      if(qr.isDark(y,x)) {
-
+  for(let y=0;y<n;y++){
+    for(let x=0;x<n;x++){
+      if(qr.isDark(y,x)){
         ctx.fillRect(
-
-          (x+quiet)*scale,
-
-          (y+quiet)*scale,
-
+          (x+quiet)*scale,(y+quiet)*scale,
           scale,scale
         );
       }
@@ -3256,498 +2877,531 @@ function qrCanvas() {
   return c;
 }
 
-function renderQR() {
+function renderQR(id){
+  const root=$(id);
+  root.replaceChildren();
 
-  $("qrBox").replaceChildren();
-
-  try {
-
-    const image=document.createElement("img");
-
-    image.src=qrCanvas().toDataURL("image/png");
-
-    image.alt="STAR STUDIO common QR";
-
-    $("qrBox").append(image);
-
-    add($("qrBox"),"p","SCAN · SNAP · TRANSFORM");
-
-  } catch(error) {
-
-    add($("qrBox"),"p",error.message,"muted");
+  try{
+    const img=document.createElement("img");
+    img.src=qrCanvas().toDataURL("image/png");
+    img.alt="STAR STUDIO common event QR";
+    root.append(img);
+  }catch(error){
+    add(root,"p",error.message,"muted");
   }
 }
 
-function showQR() {
-
-  try {
-
-    const src=qrCanvas().toDataURL("image/png");
-
-    const tab=window.open("","_blank");
-
-    if(!tab) throw new Error("Pop-up blocked.");
-
-    tab.opener=null;
-
-    tab.document.title="STAR STUDIO";
-
-    tab.document.body.style.cssText=
-      "background:white;color:black;text-align:center;"+
-      "font-family:Arial;padding:30px";
-
-    add(tab.document.body,"h1","STAR STUDIO");
-
-    add(tab.document.body,"h2","IT OPERATIONS");
-
-    const img=tab.document.createElement("img");
-
-    img.src=src;
-
-    img.alt="Common event QR";
-
-    img.style.maxWidth="90vw";
-
-    tab.document.body.append(img);
-
-    add(tab.document.body,"p",eventLink());
-
-  } catch(error) {
-
-    if(location.hash==="#admin") {
-
-      adminSay(error.message);
-
-    } else {
-
-      say(error.message);
-    }
-  }
-}
-
-async function copyLink(target) {
-
-  try {
-
-    await navigator.clipboard.writeText(eventLink());
-
-    target("Event link copied.","good");
-
-  } catch {
-
-    target(eventLink());
-  }
-}
-
-$("guestQR").onclick=showQR;
-
-$("adminQR").onclick=showQR;
-
-$("copyLink").onclick=()=>copyLink(say);
-
-$("adminCopy").onclick=()=>copyLink(adminSay);
-
-$("downloadQR").onclick=()=>{
-
-  try {
-
+function saveQR(){
+  try{
     qrCanvas().toBlob(blob=>{
-
-      if(blob) download(
-        blob,"star-studio-common-qr.png"
-      );
-
+      if(blob)download(blob,"star-studio-common-qr.png");
     },"image/png");
+  }catch(error){
+    alert(error.message);
+  }
+}
 
-  } catch(error) {
+$("downloadQR").onclick=saveQR;
+$("downloadLargeQR").onclick=saveQR;
 
-    adminSay(error.message);
+$("copyLink").onclick=()=>copyText(eventLink(),adminSay);
+
+$("openQR").onclick=()=>{
+  window.open(eventLink()+"#qr","_blank","noopener");
+};
+
+$("fullscreen").onclick=async()=>{
+  try{
+    if(document.fullscreenElement)
+      await document.exitFullscreen();
+
+    else await document.documentElement.requestFullscreen();
+
+  }catch{
+    alert("Use your browser's fullscreen mode.");
   }
 };
 
 // ========================================
-// ADMIN DASHBOARD
+// ADMINISTRATOR DASHBOARD
 // ========================================
 
-function metrics(data) {
+function showAdmin(data,full=true){
+  if(data.version!==VERSION)
+    throw new Error("Administrator version mismatch.");
 
   adminData=data;
 
-  const u=data.usage;
-
-  const q=data.queue;
-
-  const m=data.metrics;
-
-  const values=[
-
-    ["Lifetime attempts",u.used],
-
-    ["Lifetime remaining",u.remaining],
-
-    ["Global today · UTC",u.today],
-
-    ["Event attempts",u.eventUsed],
-
-    ["Event remaining",u.eventRemaining],
-
-    ["Available under all quotas",u.available],
-
-    ["Queued requests",q.queued],
-
-    ["Active generations",q.active],
-
-    ["Processing slots",q.slots],
-
-    ["Successful images",m.successful],
-
-    ["Failed attempts",m.failed],
-
-    ["Credits protected",m.restored],
-
-    ["Recovery responses",m.recoveries],
-
-    ["Success rate",
-
-      m.successRate===null
-        ?"—":m.successRate+"%"
-    ],
-
-    ["Estimated event spend",
-
-      "$"+(u.estimatedCostCents/100).toFixed(2)
-    ]
-  ];
-
-  $("metrics").replaceChildren();
-
-  values.forEach(([label,value])=>{
-
-    const cell=document.createElement("div");
-
-    cell.className="metric";
-
-    add(cell,"strong",String(value));
-
-    add(cell,"span",label);
-
-    $("metrics").append(cell);
-  });
-
-  $("modelInfo").textContent=
-
-    "Model: "+data.model+
-
-    " · Medium quality"+
-
-    " · "+(data.enabled?"ONLINE":"PAUSED")+
-
-    " · QStash configuration: "+
-
-    (data.workerConfigured?"Present":"MISSING");
-
-  if(data.notice) adminSay(data.notice);
-}
-
-function showAdmin(data,full=true) {
-
-  if(data.version!==VERSION) {
-
-    throw new Error("Administrator version mismatch.");
-  }
-
   $("adminWrap").hidden=false;
 
-  metrics(data);
+  const u=data.usage,q=data.queue,m=data.metrics;
+
+  metricGrid("metrics",[
+    ["Lifetime attempts",u.used],
+    ["Lifetime remaining",u.remaining],
+    ["Global today · UTC",u.today],
+    ["Event attempts",u.eventUsed],
+    ["Event remaining",u.eventRemaining],
+    ["Available attempts",u.available],
+    ["Queued requests",q.queued],
+    ["Active generations",q.active],
+    ["Processing slots",q.slots],
+    ["Successful images",m.successful],
+    ["Failed attempts",m.failed],
+    ["Credits protected",m.restored],
+    ["Recoveries",m.recoveries],
+    ["Success rate",m.successRate===null?"—":m.successRate+"%"],
+    ["Estimated event spend",
+      "$"+(u.estimatedCostCents/100).toFixed(2)]
+  ]);
+
+  $("modelInfo").textContent=
+    data.model+" · Medium quality · "+
+    (data.enabled?"ONLINE":"PAUSED")+
+    " · QStash: "+
+    (data.workerConfigured?"Configured":"MISSING");
+
+  if(data.notice)adminSay(data.notice);
 
   previews=data.previews||{};
 
-  if(!full) return;
+  if(!full)return;
 
   const e=data.event;
 
   $("cfgName").value=e.name;
-
   $("cfgStyle").value=e.style;
-
   $("cfgFrame").value=e.frame;
-
   $("cfgSlots").value=e.slotCap;
-
   $("cfgQueue").value=e.queueCap;
-
   $("cfgEvent").value=e.eventCap;
-
   $("cfgDaily").value=e.dailyCap;
-
   $("cfgPaused").checked=e.paused;
 
   $("globalDaily").value=data.guard.dailyCap;
 
-  $("cfgBudget").value=
-    (e.budgetCents/100).toFixed(2);
-
-  $("cfgCost").value=
-    (e.estimatedImageCents/100).toFixed(2);
+  $("cfgBudget").value=(e.budgetCents/100).toFixed(2);
+  $("cfgCost").value=(e.estimatedImageCents/100).toFixed(2);
 
   logoData=e.logo||"";
 
-  $("adminLogoPreview").hidden=!logoData;
-
-  if(logoData) $("adminLogoPreview").src=logoData;
-
-  $("eventLink").value=eventLink();
+  $("adminLogo").hidden=!logoData;
+  if(logoData)$("adminLogo").src=logoData;
 
   $("activeStyles").replaceChildren();
 
   STYLES.forEach(style=>{
-
     const label=document.createElement("label");
-
     label.className="check";
 
     const input=document.createElement("input");
-
     input.type="checkbox";
-
     input.value=style;
-
     input.checked=e.activeStyles.includes(style);
 
     label.append(input);
-
     add(label,"span",style);
 
     $("activeStyles").append(label);
   });
 
-  renderQR();
+  $("eventLink").value=eventLink();
 
+  renderQR("qrBox");
   inspectPreview();
 }
 
-async function adminTask(fn) {
-
-  if(adminBusy) return;
+async function adminTask(fn){
+  if(adminBusy)return;
 
   adminBusy=true;
+  renderDeviceControls();
 
-  try {
-
+  try{
     await fn();
 
-  } catch(error) {
-
+  }catch(error){
     adminSay(error.message,"bad");
 
-  } finally {
-
+  }finally{
     adminBusy=false;
+    renderDeviceControls();
   }
 }
 
 $("adminLoad").onclick=()=>adminTask(async()=>{
-
   showAdmin(await adminRequest("status"));
-
-  adminSay("Dashboard loaded.","good");
+  adminSay("Administrator dashboard loaded.","good");
 });
 
 $("adminCode").oninput=()=>{
-
   adminData=null;
+  foundDevice=null;
 
   $("adminWrap").hidden=true;
+  $("deviceFound").hidden=true;
 };
 
 $("refreshAdmin").onclick=()=>adminTask(async()=>{
-
-  showAdmin(
-    await adminRequest("status"),false
-  );
-
+  showAdmin(await adminRequest("status"),false);
   adminSay("Dashboard refreshed.","good");
 });
 
 $("dispatch").onclick=()=>adminTask(async()=>{
-
-  showAdmin(
-    await adminRequest("dispatch"),false
-  );
+  showAdmin(await adminRequest("dispatch"),false);
 });
 
-function number(id,min,max) {
-
+function number(id,min,max){
   const n=Number($(id).value);
 
-  if(!Number.isSafeInteger(n)||n<min||n>max) {
-
+  if(!Number.isSafeInteger(n)||n<min||n>max)
     throw new Error("Invalid setting: "+id);
-  }
 
   return n;
 }
 
-function cents(id) {
-
+function cents(id){
   const n=Math.round(Number($(id).value)*100);
 
-  if(!Number.isSafeInteger(n)||n<1) {
-
+  if(!Number.isSafeInteger(n)||n<1)
     throw new Error("Invalid cost estimate.");
-  }
 
   return n;
 }
 
-$("saveSettings").onclick=()=>adminTask(async()=>{
+// ========================================
+// NEW DEVICE MANAGEMENT
+// ========================================
 
-  const activeStyles=Array.from(
+function renderAudit(root,rows){
+  root.replaceChildren();
 
-    $("activeStyles").querySelectorAll(
-      "input:checked"
-    )
-
-  ).map(input=>input.value);
-
-  if(!activeStyles.length) {
-
-    throw new Error("Enable at least one character.");
+  if(!rows.length){
+    add(root,"p","No recent adjustments.","muted");
+    return;
   }
 
-  const data=await adminRequest("save",{
+  const labels={
+    grantOne:"One extra creation and attempt",
+    resetAttempts:"Attempt allowance restored",
+    resetDevice:"Complete device reset"
+  };
 
+  rows.forEach(row=>{
+    const item=document.createElement("div");
+    item.className="auditEntry";
+
+    add(
+      item,"strong",
+      (labels[row.operation]||row.operation)+
+      " · "+row.studioId
+    );
+
+    add(
+      item,"div",
+      new Date(row.timestamp).toLocaleString(),
+      "muted"
+    );
+
+    add(item,"div","Reason: "+row.reason);
+
+    add(
+      item,"div",
+      "Creations: "+row.previousCreationsRemaining+
+      " → "+row.creationsRemaining+
+      " · Attempts: "+row.previousAttemptsRemaining+
+      " → "+row.attemptsRemaining
+    );
+
+    root.append(item);
+  });
+}
+
+function renderDeviceControls(){
+  const d=foundDevice;
+
+  $("lookupDevice").disabled=
+    adminBusy||!!adjustment;
+
+  ["grantOne","resetAttempts","resetDevice"]
+    .forEach(id=>{
+      $(id).disabled=
+        adminBusy||!d||d.pending||!!adjustment;
+    });
+
+  $("retryAdjustment").hidden=!adjustment;
+  $("retryAdjustment").disabled=adminBusy;
+  $("lookupId").disabled=!!adjustment;
+
+  if(!d)return;
+
+  $("deviceFound").hidden=false;
+
+  $("foundId").textContent=d.studioId;
+
+  metricGrid("deviceMetrics",[
+    ["Creations remaining",d.remaining],
+    ["Attempts remaining",d.attemptsRemaining],
+    ["Historical successful images",d.successful],
+    ["Historical attempts",d.attempts]
+  ]);
+
+  $("deviceWarning").textContent=d.pending
+
+    ?"Adjustment blocked: this device has an outstanding generation."
+
+    :"This device can receive an administrator adjustment.";
+
+  $("deviceWarning").className=d.pending
+    ?"muted bad":"muted good";
+}
+
+function applyDevice(data){
+  foundDevice=data.device;
+
+  renderAudit($("deviceAudit"),data.audit||[]);
+
+  renderDeviceControls();
+}
+
+$("lookupId").oninput=()=>{
+  if(adjustment)return;
+
+  foundDevice=null;
+
+  $("deviceFound").hidden=true;
+
+  deviceSay("");
+};
+
+$("lookupDevice").onclick=()=>adminTask(async()=>{
+  try{
+    const id=$("lookupId").value.trim().toUpperCase();
+
+    if(!/^STAR-[0-9A-F]{12}$/.test(id))
+      throw new Error("Enter the complete guest Studio ID.");
+
+    applyDevice(await adminRequest("lookupDevice",{
+      studioId:id
+    }));
+
+    deviceSay("Guest device found.","good");
+
+  }catch(error){
+    foundDevice=null;
+    $("deviceFound").hidden=true;
+    deviceSay(error.message,"bad");
+  }
+});
+
+async function submitAdjustment(){
+  if(!adjustment)return;
+
+  try{
+    const data=await adminRequest(
+      "adjustDevice",adjustment
+    );
+
+    applyDevice(data);
+
+    deviceSay(
+      data.repeated
+        ?"Previous adjustment confirmed. No duplicate grant applied."
+        :"Device allowance updated. Ask the guest to refresh.",
+      "good"
+    );
+
+    adjustment=null;
+
+    $("adjustNote").value="";
+    $("adjustReason").value="";
+
+  }catch(error){
+    if(error.data?.accepted===false){
+      adjustment=null;
+
+      deviceSay(error.message,"bad");
+
+      if(foundDevice){
+        try{
+          applyDevice(await adminRequest(
+            "lookupDevice",
+            {studioId:foundDevice.studioId}
+          ));
+        }catch{}
+      }
+
+    }else{
+      deviceSay(
+        "Adjustment could not be confirmed. "+
+        "Use Confirm previous adjustment. "+
+        "Do not submit a new grant.",
+        "bad"
+      );
+    }
+
+  }finally{
+    renderDeviceControls();
+  }
+}
+
+function changeDevice(mode){
+  adminTask(async()=>{
+    if(!foundDevice||foundDevice.pending||adjustment)return;
+
+    const reason=$("adjustReason").value;
+    const note=$("adjustNote").value.trim();
+
+    if(!reason){
+      deviceSay("Choose an adjustment reason.","bad");
+      return;
+    }
+
+    const labels={
+      grantOne:"Grant one additional creation and attempt",
+      resetAttempts:"Restore standard attempt allowance",
+      resetDevice:"Restore standard creation and attempt allowances"
+    };
+
+    if(!confirm(
+      labels[mode]+" for "+foundDevice.studioId+"?\n\n"+
+      "Event and lifetime limits remain unchanged."
+    ))return;
+
+    adjustment={
+      studioId:foundDevice.studioId,
+      adjustment:mode,
+      reason:reason+(note?": "+note:""),
+      operationId:crypto.randomUUID()
+    };
+
+    await submitAdjustment();
+  });
+}
+
+$("grantOne").onclick=()=>changeDevice("grantOne");
+$("resetAttempts").onclick=()=>changeDevice("resetAttempts");
+$("resetDevice").onclick=()=>changeDevice("resetDevice");
+
+$("retryAdjustment").onclick=()=>adminTask(submitAdjustment);
+
+$("loadAudit").onclick=()=>adminTask(async()=>{
+  const data=await adminRequest("deviceAudit");
+
+  auditRows=data.audit||[];
+
+  renderAudit($("eventAudit"),auditRows);
+
+  deviceSay("Recent event adjustments loaded.","good");
+});
+
+$("downloadAudit").onclick=()=>{
+  if(!auditRows.length){
+    deviceSay("Load the event audit first.");
+    return;
+  }
+
+  download(
+    new Blob(
+      [JSON.stringify(auditRows,null,2)],
+      {type:"application/json"}
+    ),
+    "star-studio-device-audit.json"
+  );
+};
+
+// ========================================
+// ADMIN SETTINGS
+// ========================================
+
+$("saveSettings").onclick=()=>adminTask(async()=>{
+  const styles=Array.from(
+    $("activeStyles").querySelectorAll("input:checked")
+  ).map(input=>input.value);
+
+  if(!styles.length)
+    throw new Error("Enable at least one character.");
+
+  showAdmin(await adminRequest("save",{
     config:{
-
       name:$("cfgName").value,
-
       style:$("cfgStyle").value,
-
       frame:$("cfgFrame").value,
-
       slotCap:number("cfgSlots",1,20),
-
       queueCap:number("cfgQueue",1,200),
-
       eventCap:number("cfgEvent",1,400),
-
       dailyCap:number("cfgDaily",1,400),
-
       budgetCents:cents("cfgBudget"),
-
       estimatedImageCents:cents("cfgCost"),
-
+      activeStyles:styles,
       paused:$("cfgPaused").checked,
-
-      activeStyles,
-
       logo:logoData
     }
-  });
+  }));
 
-  showAdmin(data);
-
-  adminSay("Event settings saved.","good");
+  adminSay("Settings saved.","good");
 });
 
 $("saveGlobalDaily").onclick=()=>adminTask(async()=>{
+  showAdmin(await adminRequest("saveGuard",{
+    dailyCap:number("globalDaily",1,400)
+  }));
 
-  showAdmin(
-
-    await adminRequest("saveGuard",{
-
-      dailyCap:number("globalDaily",1,400)
-    })
-  );
-
-  adminSay("Daily limit saved.","good");
+  adminSay("Global daily limit saved.","good");
 });
 
 $("logoUpload").onchange=event=>adminTask(async()=>{
-
   const file=event.target.files?.[0];
+  if(!file)return;
 
-  if(!file) return;
+  logoData=await dataURL(await resize(file,400,90000));
 
-  logoData=await dataURL(
-    await resize(file,400,90000)
-  );
-
-  $("adminLogoPreview").src=logoData;
-
-  $("adminLogoPreview").hidden=false;
+  $("adminLogo").src=logoData;
+  $("adminLogo").hidden=false;
 
   event.target.value="";
-
-  adminSay("Logo ready. Save event settings.");
 });
 
 $("removeLogo").onclick=()=>{
-
   logoData="";
-
-  $("adminLogoPreview").hidden=true;
+  $("adminLogo").hidden=true;
 };
 
 $("emergencyStop").onclick=async()=>{
+  if(!confirm("Stop new generations?"))return;
 
-  if(!confirm("Stop new generations?")) return;
+  try{
+    showAdmin(await adminRequest("emergency",{
+      paused:true
+    }),false);
 
-  // Independent of load QA and ordinary
-  // dashboard locks.
+    adminSay("Emergency stop active.","good");
 
-  try {
-
-    showAdmin(
-
-      await adminRequest("emergency",{
-        paused:true
-      }),
-
-      false
-    );
-
-    adminSay("Emergency pause active.","good");
-
-  } catch(error) {
-
-    adminSay(error.message,"bad");
-  }
+  }catch(error){adminSay(error.message,"bad")}
 };
 
 $("emergencyResume").onclick=()=>adminTask(async()=>{
+  if(!confirm("Resume global generation?"))return;
 
-  if(!confirm("Remove emergency pause?")) return;
-
-  showAdmin(
-    await adminRequest("emergency",{paused:false})
-  );
+  showAdmin(await adminRequest("emergency",{
+    paused:false
+  }));
 });
 
 $("pauseEvent").onclick=()=>adminTask(async()=>{
-
-  showAdmin(
-
-    await adminRequest("save",{
-
-      config:{paused:true}
-    })
-  );
+  showAdmin(await adminRequest("save",{
+    config:{paused:true}
+  }));
 
   adminSay("Event paused.");
 });
 
 $("resumeEvent").onclick=()=>adminTask(async()=>{
+  if(!confirm("Reopen event?"))return;
 
-  if(!confirm("Reopen event?")) return;
-
-  showAdmin(
-
-    await adminRequest("save",{
-
-      config:{paused:false}
-    })
-  );
+  showAdmin(await adminRequest("save",{
+    config:{paused:false}
+  }));
 
   await adminRequest("dispatch");
 
@@ -3755,61 +3409,46 @@ $("resumeEvent").onclick=()=>adminTask(async()=>{
 });
 
 $("cancelQueued").onclick=()=>adminTask(async()=>{
-
   if(!confirm(
-    "Cancel queued jobs? Attempt reservations will be preserved."
-  )) return;
+    "Cancel queued jobs? Attempt reservations remain counted."
+  ))return;
 
-  showAdmin(
-
-    await adminRequest("cancelQueued",{
-
-      confirmation:"CANCEL "+EVENT
-    },110000)
-  );
+  showAdmin(await adminRequest("cancelQueued",{
+    confirmation:"CANCEL "+EVENT
+  },110000));
 });
 
 $("resetEvent").onclick=()=>adminTask(async()=>{
-
-  if($("resetConfirm").value.trim()!=="RESET "+EVENT) {
-
+  if($("resetConfirm").value.trim()!=="RESET "+EVENT)
     throw new Error("Enter the exact reset confirmation.");
-  }
 
   if(!confirm(
-    "Reset event and device allowances? Lifetime usage remains."
-  )) return;
+    "Reset the entire event? All device allowances will start fresh."
+  ))return;
 
-  showAdmin(
+  showAdmin(await adminRequest("resetEvent",{
+    confirmation:"RESET "+EVENT
+  }));
 
-    await adminRequest("resetEvent",{
-
-      confirmation:"RESET "+EVENT
-    })
-  );
+  foundDevice=null;
+  $("deviceFound").hidden=true;
+  $("lookupId").value="";
+  $("resetConfirm").value="";
 
   remember(null);
 
-  $("resetConfirm").value="";
-
-  adminSay(
-    "Reset completed. Event remains paused.","good"
-  );
+  adminSay("Event reset. Event remains paused.","good");
 });
 
 $("migrate65").onclick=()=>adminTask(async()=>{
-
-  if($("migrationConfirm").value!=="IMPORT 6.5") {
-
+  if($("migrationConfirm").value!=="IMPORT 6.5")
     throw new Error("Type IMPORT 6.5");
-  }
 
   if(!confirm(
-    "Confirm all old 6.5 processing has stopped and this usage has not already been added manually."
-  )) return;
+    "Confirm that old 6.5 processing has stopped and usage was not already imported."
+  ))return;
 
   const data=await adminRequest("migrate65",{
-
     confirmation:"IMPORT 6.5"
   });
 
@@ -3819,58 +3458,47 @@ $("migrate65").onclick=()=>adminTask(async()=>{
 });
 
 // ========================================
-// LOAD QA
+// ISOLATED LOAD QA
 // ========================================
 
 $("loadQA").onclick=()=>adminTask(async()=>{
+  $("qaReport").textContent="Running isolated tests...";
 
-  $("qaReport").textContent=
-    "Running isolated Redis simulation...";
+  try{
+    const data=await adminRequest("loadQA",{},115000);
 
-  try {
+    qaReport=data.loadQA;
 
-    const data=await adminRequest(
-      "loadQA",{},115000
-    );
+    $("qaReport").textContent=JSON.stringify(qaReport,null,2);
 
-    report=data.loadQA;
-
-    $("qaReport").textContent=
-      JSON.stringify(report,null,2);
-
-    metrics(data);
+    showAdmin(data,false);
 
     adminSay(
 
-      report.failed===0
+      qaReport.failed===0
 
-        ?"Simulation passed. Real network load testing is still required."
+        ?"Simulation passed. Controlled network testing still required."
 
-        :"Simulation failed. Review the report.",
+        :"Some tests failed. Review the report.",
 
-      report.failed===0?"good":"bad"
+      qaReport.failed===0?"good":"bad"
     );
 
-  } catch(error) {
-
+  }catch(error){
     $("qaReport").textContent=error.message;
-
     throw error;
   }
 });
 
 $("exportQA").onclick=()=>{
-
-  if(!report) return;
+  if(!qaReport)return;
 
   download(
-
     new Blob(
-      [JSON.stringify(report,null,2)],
+      [JSON.stringify(qaReport,null,2)],
       {type:"application/json"}
     ),
-
-    "star-studio-66-load-qa.json"
+    "star-studio-67-qa.json"
   );
 };
 
@@ -3879,124 +3507,102 @@ $("exportQA").onclick=()=>{
 // ========================================
 
 $("qaFile").onchange=event=>adminTask(async()=>{
-
   const file=event.target.files?.[0];
-
-  if(!file) return;
+  if(!file)return;
 
   qaBlob=await resize(file);
-
   event.target.value="";
 
-  $("qaStatus").textContent="QA selfie ready.";
+  $("qaStatus").textContent="QA reference ready.";
 });
 
 $("qaRun").onclick=()=>adminTask(async()=>{
+  if(qaPending)
+    throw new Error("Check your existing QA request first.");
 
-  if(qaPending) {
+  if(!qaBlob||!$("qaConsent").checked)
+    throw new Error("Upload a photo and confirm consent.");
 
-    throw new Error("Check the previous QA job first.");
-  }
-
-  if(!qaBlob||!$("qaConsent").checked) {
-
-    throw new Error("Upload a QA image and confirm consent.");
-  }
-
-  if(!confirm("Run one paid character test?")) return;
+  if(!confirm("Run one paid character test?"))return;
 
   const job={
-
     id:crypto.randomUUID(),
-
-    style:$("qaStyle").value
+    style:$("qaStyle").value,
+    created:Date.now()
   };
 
-  const image=(await dataURL(qaBlob))
-    .split(",")[1];
+  const image=(await dataURL(qaBlob)).split(",")[1];
 
   qaPending=job;
-
   writeLocal(qaKey,job);
 
-  try {
-
+  try{
     const data=await post({
-
       action:"qa",
-
       adminCode:$("adminCode").value,
-
       requestId:job.id,
-
       style:job.style,
-
       image,
-
+      group:$("qaGroup").checked,
       consent:true
     });
 
     $("qaStatus").textContent=
-
-      "QA job accepted: "+data.state+
-
+      "QA state: "+data.state+
       ". Use Check QA generation.";
 
-  } catch(error) {
-
+  }catch(error){
     if(error.data?.accepted===false||
-       (error.status&&error.status<500&&
-        !error.data?.state)) {
-
+       (error.status&&error.status<500&&!error.data?.state)){
       qaPending=null;
-
       writeLocal(qaKey,null);
     }
 
     $("qaStatus").textContent=error.message;
-
     throw error;
   }
 });
 
 $("qaCheck").onclick=()=>adminTask(async()=>{
+  if(!qaPending)throw new Error("No pending QA request.");
 
-  if(!qaPending) {
+  let data;
 
-    throw new Error("No pending QA request.");
-  }
+  try{
+    data=await adminRequest("qaJob",{
+      requestId:qaPending.id
+    });
 
-  const data=await adminRequest("qaJob",{
-
-    requestId:qaPending.id
-  });
-
-  $("qaStatus").textContent=
-
-    "QA status: "+data.state+
-
-    (data.error?" · "+data.error:"");
-
-  if(data.state==="success") {
-
-    if(!data.recoverable) {
+  }catch(error){
+    if(error.status===404&&qaPending.created&&
+       Date.now()-qaPending.created>180000){
 
       qaPending=null;
+      writeLocal(qaKey,null);
+    }
 
+    throw error;
+  }
+
+  $("qaStatus").textContent=
+    "QA status: "+data.state+
+    (data.error?" · "+data.error:"");
+
+  if(data.state==="success"){
+    if(!data.recoverable){
+      qaPending=null;
       writeLocal(qaKey,null);
 
-      throw new Error("QA result has expired.");
+      throw new Error("QA recovery expired.");
     }
 
     const blob=await adminRequest("qaRecover",{
-
       requestId:qaPending.id
     });
 
     await decode(blob);
 
     qaOutput=blob;
-
     qaOutputStyle=data.style;
 
     revoke(qaUrl);
@@ -4004,118 +3610,83 @@ $("qaCheck").onclick=()=>adminTask(async()=>{
     qaUrl=URL.createObjectURL(blob);
 
     $("qaImage").src=qaUrl;
-
     $("qaImage").hidden=false;
 
     qaPending=null;
-
     writeLocal(qaKey,null);
 
-  } else if(data.state==="failed") {
-
+  }else if(data.state==="failed"){
     qaPending=null;
-
     writeLocal(qaKey,null);
   }
 });
 
 $("qaDownload").onclick=()=>{
-
-  if(qaOutput) {
-
-    download(
-
-      qaOutput,
-
-      slug(qaOutputStyle)+"-qa.jpg"
-    );
-  }
+  if(qaOutput)
+    download(qaOutput,slug(qaOutputStyle)+"-qa.jpg");
 };
 
 $("qaPublish").onclick=()=>adminTask(async()=>{
-
-  if(!qaOutput) {
-
-    throw new Error("No QA result available.");
-  }
+  if(!qaOutput)throw new Error("No QA image available.");
 
   if(!confirm(
-    "Approve this result and confirm permission to publish it publicly?"
-  )) return;
+    "Confirm permission to publish this image publicly."
+  ))return;
 
   const preview=await dataURL(
-
     await resize(qaOutput,480,70000)
   );
 
-  showAdmin(
+  showAdmin(await adminRequest("savePreview",{
+    style:qaOutputStyle,preview
+  }));
 
-    await adminRequest("savePreview",{
-
-      style:qaOutputStyle,
-
-      preview
-    })
-  );
-
-  adminSay("Photographic tile published.","good");
+  adminSay("Character picture published.","good");
 });
 
 // ========================================
-// REFERENCE MANAGEMENT
+// CHARACTER PICTURE MANAGEMENT
 // ========================================
 
-function inspectPreview() {
-
+function inspectPreview(){
   const style=$("previewStyle").value;
 
   previewData="";
-
   previewDataStyle="";
 
-  const image=$("referencePreview");
+  const img=$("previewImage");
 
   const sources=[
-
     ...(previews[style]
-      ?[{
-        url:previews[style],
-        label:"Published photographic reference"
-      }]
+      ?[{url:previews[style],label:"Published picture"}]
       :[]),
 
     {
       url:"/previews/"+slug(style)+".jpg",
-
-      label:"Local reference photograph"
+      label:"Local preview picture"
     }
   ];
 
   let i=0;
 
-  function show() {
-
-    if(i>=sources.length) {
-
-      image.hidden=true;
+  function show(){
+    if(i>=sources.length){
+      img.hidden=true;
 
       $("previewSource").textContent=
-        "No photographic reference uploaded.";
+        "No reference picture uploaded.";
 
       return;
     }
 
-    image.hidden=false;
+    img.hidden=false;
 
-    image.onerror=()=>{
-
+    img.onerror=()=>{
       i++;
-
       show();
     };
 
-    image.src=sources[i].url;
-
+    img.src=sources[i].url;
     $("previewSource").textContent=sources[i].label;
   }
 
@@ -4125,10 +3696,8 @@ function inspectPreview() {
 $("previewStyle").onchange=inspectPreview;
 
 $("previewFile").onchange=event=>adminTask(async()=>{
-
   const file=event.target.files?.[0];
-
-  if(!file) return;
+  if(!file)return;
 
   previewDataStyle=$("previewStyle").value;
 
@@ -4136,81 +3705,69 @@ $("previewFile").onchange=event=>adminTask(async()=>{
     await resize(file,480,70000)
   );
 
-  $("referencePreview").onerror=null;
+  $("previewImage").onerror=null;
+  $("previewImage").src=previewData;
+  $("previewImage").hidden=false;
 
-  $("referencePreview").src=previewData;
-
-  $("referencePreview").hidden=false;
-
-  $("previewSource").textContent=
-    "Ready to publish.";
-
+  $("previewSource").textContent="Ready to publish.";
   event.target.value="";
 });
 
 $("savePreview").onclick=()=>adminTask(async()=>{
-
   if(!previewData||
-     previewDataStyle!==$("previewStyle").value) {
+     previewDataStyle!==$("previewStyle").value)
+    throw new Error("Upload a reference picture first.");
 
-    throw new Error("Upload a reference image first.");
-  }
+  if(!confirm("Confirm permission to publish this picture."))return;
 
-  if(!confirm(
-    "Confirm permission to publish this reference."
-  )) return;
+  showAdmin(await adminRequest("savePreview",{
+    style:previewDataStyle,
+    preview:previewData
+  }));
 
-  showAdmin(
-
-    await adminRequest("savePreview",{
-
-      style:previewDataStyle,
-
-      preview:previewData
-    })
-  );
-
-  adminSay("Reference published.","good");
+  adminSay("Picture published.","good");
 });
 
 $("removePreview").onclick=()=>adminTask(async()=>{
+  if(!confirm("Remove the published picture?"))return;
 
-  if(!confirm("Remove published reference?")) return;
-
-  showAdmin(
-
-    await adminRequest("removePreview",{
-
-      style:$("previewStyle").value
-    })
-  );
+  showAdmin(await adminRequest("removePreview",{
+    style:$("previewStyle").value
+  }));
 });
 
 // ========================================
-// ROUTING AND STARTUP
+// ROUTING
 // ========================================
 
-function route() {
-
+function route(){
   const admin=location.hash==="#admin";
+  const qr=location.hash==="#qr";
 
   $("main").classList.toggle("adminMode",admin);
 
-  $("guest").hidden=admin;
-
+  $("guest").hidden=admin||qr;
   $("admin").hidden=!admin;
+  $("qrScreen").hidden=!qr;
 
-  if(admin) {
+  if(admin||qr)stopCamera();
 
-    stopCamera();
+  if(qr){
+    $("largeQRLink").textContent=eventLink();
 
-  } else {
+    renderQR("largeQR");
 
+    return;
+  }
+
+  if(!admin){
     $("adminCode").value="";
-
     $("adminWrap").hidden=true;
 
     adminData=null;
+    foundDevice=null;
+
+    $("deviceFound").hidden=true;
 
     safeRefresh();
   }
@@ -4222,51 +3779,49 @@ window.addEventListener("pagehide",stopCamera);
 
 document.addEventListener(
   "visibilitychange",async()=>{
-
-    if(
-
-      document.visibilityState==="visible"&&
-
-      location.hash!=="#admin"
-
-    ) {
-
+    if(document.visibilityState==="visible"&&
+       !["#admin","#qr"].includes(location.hash)){
       await safeRefresh();
-
-      if(pending) await checkPending();
+      if(pending)await checkPending();
     }
   }
 );
 
-async function boot() {
-
+async function boot(){
   $("frame").value=config.frame;
 
   const admin=location.hash==="#admin";
+  const qr=location.hash==="#qr";
 
-  $("guest").hidden=admin;
-
+  $("guest").hidden=admin||qr;
   $("admin").hidden=!admin;
+  $("qrScreen").hidden=!qr;
 
   $("main").classList.toggle("adminMode",admin);
 
   renderTiles();
-
   renderGallery();
 
-  if(pending) $("queuePanel").hidden=false;
+  if(qr){
+    $("largeQRLink").textContent=eventLink();
+    renderQR("largeQR");
+
+    // The QR display itself needs no AI or queue calls.
+    return;
+  }
+
+  if(pending)$("queuePanel").hidden=false;
 
   await safeRefresh();
 
-  if(pending&&!admin) await checkPending();
+  if(pending&&!admin)await checkPending();
 
   updateGuest();
-
-  pollLoop();
 }
 
 boot();
-</script>
 
+pollLoop();
+</script>
 </body>
 </html>
