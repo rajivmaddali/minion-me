@@ -682,6 +682,11 @@ hr{
 
   </div>
 
+  <p class="muted" id="photoTip" style="text-align:center">
+    <strong>Best experience:</strong> use <strong>Upload photo</strong>
+    with a clear, well-lit photo of yourself instead of a selfie.
+  </p>
+
   <button id="startCamera">Open selfie camera</button>
 
   <button id="capture" hidden>
@@ -906,8 +911,19 @@ hr{
       maxlength="100"
       placeholder="Do not enter private information">
 
-    <button id="grantOne">
-      Grant +1 creation and +1 attempt
+    <label class="field" for="adjustCount">
+      How many to add (1 to 1000)
+    </label>
+
+    <input id="adjustCount" type="number" inputmode="numeric"
+      min="1" max="1000" step="1" value="1">
+
+    <button id="addAttempts">
+      Add attempts
+    </button>
+
+    <button id="grantCount" class="secondary">
+      Add creations and attempts
     </button>
 
     <button id="resetAttempts" class="secondary">
@@ -2936,6 +2952,8 @@ function renderAudit(root,rows){
 
   const labels={
     grantOne:"One extra creation and attempt",
+    grantCount:"Extra creations and attempts",
+    addAttempts:"Extra attempts added",
     resetAttempts:"Attempt allowance restored",
     resetDevice:"Complete device reset",
     setUnlimited:"Unlimited creations and attempts"
@@ -2977,7 +2995,7 @@ function renderDeviceControls(){
   $("lookupDevice").disabled=
     adminBusy||!!adjustment;
 
-  ["grantOne","resetAttempts","resetDevice","setUnlimited"]
+  ["addAttempts","grantCount","resetAttempts","resetDevice","setUnlimited"]
     .forEach(id=>{
       $(id).disabled=
         adminBusy||!d||d.pending||!!adjustment;
@@ -3069,6 +3087,7 @@ async function submitAdjustment(){
 
     $("adjustNote").value="";
     $("adjustReason").value="";
+    $("adjustCount").value="1";
 
   }catch(error){
     if(error.data?.accepted===false){
@@ -3105,14 +3124,23 @@ function changeDevice(mode){
 
     const reason=$("adjustReason").value;
     const note=$("adjustNote").value.trim();
+    const count=Number($("adjustCount").value);
 
     if(!reason){
       deviceSay("Choose an adjustment reason.","bad");
       return;
     }
 
+    if(["grantCount","addAttempts"].includes(mode)&&
+       (!Number.isInteger(count)||count<1||count>1000)){
+      deviceSay("Enter a whole number from 1 to 1000.","bad");
+      return;
+    }
+
     const labels={
       grantOne:"Grant one additional creation and attempt",
+      grantCount:"Add "+count+" creation"+(count===1?"":"s")+" and "+count+" attempt"+(count===1?"":"s"),
+      addAttempts:"Add "+count+" attempt"+(count===1?"":"s"),
       resetAttempts:"Restore standard attempt allowance",
       resetDevice:"Restore standard creation and attempt allowances",
       setUnlimited:"Remove this device's creation and attempt limits"
@@ -3126,6 +3154,7 @@ function changeDevice(mode){
     adjustment={
       studioId:foundDevice.studioId,
       adjustment:mode,
+      ...(["grantCount","addAttempts"].includes(mode)?{count}:{}),
       reason:reason+(note?": "+note:""),
       operationId:crypto.randomUUID()
     };
@@ -3134,7 +3163,8 @@ function changeDevice(mode){
   });
 }
 
-$("grantOne").onclick=()=>changeDevice("grantOne");
+$("addAttempts").onclick=()=>changeDevice("addAttempts");
+$("grantCount").onclick=()=>changeDevice("grantCount");
 $("resetAttempts").onclick=()=>changeDevice("resetAttempts");
 $("resetDevice").onclick=()=>changeDevice("resetDevice");
 $("setUnlimited").onclick=()=>changeDevice("setUnlimited");
