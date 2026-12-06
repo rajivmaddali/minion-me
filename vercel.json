@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/transform.js": {
+      "maxDuration": 120
+    }
+  }
+}
