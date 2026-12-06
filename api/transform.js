@@ -476,6 +476,8 @@ async function migrateDevice(e,actor){
 // are administrator-adjustable ceilings.
 // ========================================
 
+const UNLIMITED_BONUS=100000,UNLIMITED_THRESHOLD=50000;
+
 function deviceNumbers(raw,e){
   const old=count(raw.used);
   const successful=count(raw.successful??old);
@@ -489,7 +491,9 @@ function deviceNumbers(raw,e){
   return {
     successful,attempts,limit,attemptLimit,
     remaining:Math.max(0,limit-successful),
-    attemptsRemaining:Math.max(0,attemptLimit-attempts)
+    attemptsRemaining:Math.max(0,attemptLimit-attempts),
+    // Set by the administrator "unlimited" operation (a very large bonus allowance).
+    unlimited:limit-successful>=UNLIMITED_THRESHOLD
   };
 }
 
@@ -530,6 +534,61 @@ async function lookupDevice(e,id){
     actor,
     info:await deviceStatus(e,actor)
   };
+}
+
+const LIST_DEVICES=`
+local out={}
+for i,k in ipairs(KEYS) do
+  local a=redis.call('GET',k)
+  if a then
+    local h=redis.call('HMGET',ARGV[1]..a,'used','successful','attempts','successAllowance','attemptAllowance')
+    local cur=redis.call('EXISTS',ARGV[2]..a)+redis.call('EXISTS',ARGV[3]..a)
+    out[#out+1]={k,h[1],h[2],h[3],h[4],h[5],cur}
+  end
+end
+return out
+`;
+
+// Administrator device roster: public Studio IDs and allowances only (never cookies or photos).
+async function listDevices(e){
+  const prefix=studioMap(e,"");
+  const keys=[];
+  let cursor="0";
+
+  for(let i=0;i<40&&keys.length<2000;i++){
+    const reply=await redis(["SCAN",cursor,"MATCH",prefix+"*","COUNT","500"]);
+    cursor=String(reply[0]);
+    keys.push(...(reply[1]||[]));
+    if(cursor==="0")break;
+  }
+
+  const rows=[];
+
+  for(let i=0;i<keys.length;i+=100){
+    const batch=keys.slice(i,i+100);
+    const out=await redis([
+      "EVAL",LIST_DEVICES,String(batch.length),...batch,
+      deviceKey(e,""),currentKey(e,""),oldLock("")
+    ]);
+
+    for(const row of out||[]){
+      const id=String(row[0]).slice(prefix.length);
+      if(!/^STAR-[0-9A-F]{12}$/.test(id))continue;
+      const raw={};
+      ["used","successful","attempts","successAllowance","attemptAllowance"]
+        .forEach((name,n)=>{ if(row[n+1]!==null&&row[n+1]!==undefined&&row[n+1]!==false)raw[name]=row[n+1]; });
+      const numbers=deviceNumbers(raw,e);
+      rows.push({
+        studioId:id,
+        successful:numbers.successful,attempts:numbers.attempts,
+        remaining:numbers.remaining,attemptsRemaining:numbers.attemptsRemaining,
+        unlimited:numbers.unlimited,pending:Number(row[6])>0
+      });
+    }
+  }
+
+  rows.sort((a,b)=>b.attempts-a.attempts||a.studioId.localeCompare(b.studioId));
+  return {devices:rows.slice(0,1000),total:rows.length,truncated:keys.length>=2000};
 }
 
 // ========================================
@@ -666,6 +725,12 @@ elseif ARGV[2]=='resetDevice' then
   nextS=s+tonumber(ARGV[6])
   nextA=a+tonumber(ARGV[7])
 
+elseif ARGV[2]=='setUnlimited' then
+
+  -- Reversible: a complete device reset restores the standard allowance.
+  nextS=s+100000
+  nextA=a+100000
+
 else
 
   return {'invalid_operation'}
@@ -708,7 +773,7 @@ return {'ok',entry}
 
 async function adjustDevice(e,body){
   const operations=[
-    "grantOne","resetAttempts","resetDevice"
+    "grantOne","resetAttempts","resetDevice","setUnlimited"
   ];
 
   if(!operations.includes(body.adjustment)||
@@ -2404,6 +2469,10 @@ module.exports=async function handler(req,res){
         });
       }
 
+      if(body.operation==="listDevices"){
+        return res.status(200).json({version:VERSION,...await listDevices(e)});
+      }
+
       if(body.operation==="deviceAudit"){
         return res.status(200).json({
           version:VERSION,
@@ -2710,6 +2779,7 @@ async function deliveryHandler(req,res,kind,legacy=false){
   }
 }
 module.exports.deliveryHandler=deliveryHandler;
+module.exports.listDevices=listDevices;
 module.exports.idle=()=>Promise.all([...pendingWork]);
 // Local tests exercise the real Lua and worker implementation, never a paid HTTP endpoint.
 module.exports.testing={ENQUEUE,CLAIM,FINISH,REQUEUE_SAFE,BEGIN_PAID,loadQA,runWorker,dispatch,reconcile,delivery,cleanEvent,cleanGuard,normalizeImage};
