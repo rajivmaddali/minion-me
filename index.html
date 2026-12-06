@@ -1,551 +1,1275 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="theme-color" content="#090d14" />
-<title>STAR STUDIO 6.5</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+  content="width=device-width,initial-scale=1">
+
+<meta name="theme-color" content="#090d14">
+
+<meta name="referrer" content="no-referrer">
+
+<title>STAR STUDIO | IT Operations</title>
+
 <style>
 :root{
   color-scheme:dark;
   --bg:#090d14;
   --panel:#121a26;
-  --panel2:#182232;
+  --field:#0c131e;
   --line:#2b384c;
   --gold:#d7b67b;
-  --gold2:#f0ddb2;
+  --lightgold:#f1dbaf;
   --blue:#78a2cd;
   --ink:#f4f7fb;
-  --muted:#9aa8bb;
-  --good:#76c58e;
-  --warn:#f0c66f;
-  --bad:#eb7a84;
+  --muted:#a3b0c2;
+  --green:#80c79d;
+  --red:#ef858a;
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,
+    "Segoe UI",Arial,sans-serif;
   background:
-    radial-gradient(circle at top,#17253b 0%,transparent 34%),
-    linear-gradient(180deg,#090d14 0%,#0b1019 100%);
+    radial-gradient(
+      ellipse at top,#1e30485c,transparent 550px
+    ),
+    var(--bg);
   color:var(--ink);
 }
-main{max-width:900px;margin:auto;padding:18px 16px 48px}
-main.adminMode{max-width:1200px}
+
+main{
+  max-width:780px;
+  padding:16px 16px 48px;
+  margin:auto;
+}
+
+main.adminMode{max-width:1120px}
+
 h1{
-  margin:8px 0 12px;
   font-family:Georgia,serif;
   letter-spacing:4px;
-  font-size:clamp(32px,7vw,54px);
   font-weight:400;
-  color:var(--gold2);
+  font-size:clamp(32px,8vw,56px);
+  color:var(--lightgold);
+  margin:12px 0;
 }
-h2{margin:0 0 12px;font-size:22px}
-h3{margin:0 0 10px;font-size:16px}
+
+h2{font-size:21px;margin:0 0 14px}
+h3{font-size:16px;margin:8px 0}
 p{line-height:1.55}
 a{color:var(--gold)}
-small{color:var(--muted)}
+
 .topbar{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:8px;padding:10px 0 14px;border-bottom:1px solid var(--line);
-  color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1.5px
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  font-size:10px;
+  letter-spacing:1.5px;
+  color:var(--muted);
 }
-.brand{color:var(--gold)}
-.hero{text-align:center;padding:22px 0 14px}
-.hero .eyebrow{
+
+.brand{color:var(--gold);font-weight:700}
+
+.hero{text-align:center;padding:25px 0}
+
+.eyebrow{
+  font-size:10px;
+  letter-spacing:2px;
   color:var(--gold);
-  font-size:11px;font-weight:700;letter-spacing:2px
-}
-.hero .sub{
-  color:var(--blue);font-size:11px;letter-spacing:2px
-}
-.panel,details{
-  background:linear-gradient(155deg,var(--panel2),var(--panel));
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:16px;
-  margin:16px 0;
-}
-summary{
-  cursor:pointer;
-  color:var(--gold2);
   font-weight:700;
 }
-details[open] summary{margin-bottom:12px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.metric{
-  background:#0d131d;border:1px solid var(--line);border-radius:14px;
-  padding:14px 10px;text-align:center;color:var(--muted);font-size:12px
+
+.subtitle{
+  font-size:12px;
+  letter-spacing:1.5px;
+  color:var(--blue);
 }
-.metric strong{
-  display:block;color:var(--gold2);font-size:24px;margin-bottom:5px
+
+.circuit{
+  width:min(100%,430px);
+  height:96px;
+  display:block;
+  margin:auto;
 }
+
+.muted{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.good{color:var(--green)!important}
+.bad{color:var(--red)!important}
+
+.panel,details{
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:linear-gradient(
+    145deg,#172231,var(--panel)
+  );
+  margin:15px 0;
+  padding:16px;
+}
+
+summary{
+  color:var(--lightgold);
+  font-weight:600;
+  cursor:pointer;
+  font-size:14px;
+}
+
+details[open] summary{margin-bottom:16px}
+
 button,.download{
-  width:100%;display:block;
-  padding:13px 12px;border-radius:12px;border:1px solid transparent;
-  background:linear-gradient(135deg,#eed7aa,#c9a46a);
-  color:#17130c;font:inherit;font-weight:700;cursor:pointer;text-align:center;
-  text-decoration:none;margin:8px 0
+  display:block;
+  width:100%;
+  margin:8px 0;
+  padding:13px 12px;
+  border:1px solid transparent;
+  border-radius:11px;
+  background:linear-gradient(
+    135deg,#f0d9ad,#c7a367
+  );
+  color:#17130d;
+  font:inherit;
+  font-weight:700;
+  text-decoration:none;
+  text-align:center;
+  cursor:pointer;
 }
+
 button.secondary{
-  background:#101722;color:var(--ink);border-color:var(--line)
+  background:#101722;
+  color:var(--ink);
+  border-color:var(--line);
 }
+
 button.danger{
-  background:#6f2d38;color:#fff;border-color:#8b4453
+  background:#702d3b;
+  color:white;
+  border-color:#a05261;
 }
+
 button:disabled{opacity:.45;cursor:default}
-input,select,textarea{
-  width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);
-  background:#0b111a;color:var(--ink);font:inherit
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
 }
-label.field{display:block;margin:12px 0 6px;font-size:12px;font-weight:700}
-.check{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:13px;margin:12px 0}
-.check input{width:18px;height:18px;margin:0;accent-color:var(--gold)}
-.status{
-  white-space:pre-wrap;line-height:1.55;font-size:13px;padding:12px;border-radius:12px;
-  background:#0e151f;border:1px solid var(--line);color:var(--gold)
+
+input:not([type=checkbox]),select{
+  display:block;
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--field);
+  color:var(--ink);
+  font:inherit;
+  font-size:16px;
 }
-.good{color:var(--good)!important}
-.warn{color:var(--warn)!important}
-.bad{color:var(--bad)!important}
-.creditCard{
-  background:linear-gradient(135deg,#211d18,#121926 70%);
-  border:1px solid #6c5a39;
-  border-radius:18px;padding:18px
+
+input[type=file]{font-size:12px}
+
+label.field{
+  display:block;
+  font-size:12px;
+  margin:14px 0 7px;
+  font-weight:600;
 }
-.creditTop{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.big{font-size:50px;line-height:1;color:var(--gold2);font-family:Georgia,serif}
-.barWrap{display:flex;gap:6px;margin-top:10px}
-.bar{flex:1;height:6px;border-radius:8px;background:#334052}
-.bar.on{background:var(--gold)}
-.styleGrid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
+
+.check{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:13px;
+  margin:13px 0;
+  color:var(--muted);
 }
-.styleCard{
-  border:1px solid var(--line);background:#101722;border-radius:16px;overflow:hidden;
-  cursor:pointer;position:relative
+
+.check input{
+  accent-color:var(--gold);
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+  margin:0;
 }
-.styleCard.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.styleCard img{
-  width:100%;aspect-ratio:1/1;object-fit:cover;background:#0c1218;display:block
+
+.two,.tiles,.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
 }
-.styleCard .name{padding:10px 8px;font-size:13px;text-align:center}
-.tick{
-  position:absolute;top:8px;right:8px;background:var(--gold);
-  color:#17130c;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:700
+
+.tiles{gap:13px}
+
+.tile{
+  margin:0;
+  padding:0;
+  background:#101722;
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:14px;
+  position:relative;
+  overflow:hidden;
 }
-.placeholder{
-  aspect-ratio:1/1;display:grid;place-items:center;text-align:center;
-  background:linear-gradient(135deg,#162234,#0d141f);color:var(--muted);padding:10px
+
+.tile.selected{
+  border-color:var(--gold);
+  box-shadow:0 0 0 1px var(--gold);
 }
+
+.tile img{
+  display:block;
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  background:#192334;
+}
+
+.tileName{
+  display:block;
+  font-size:12px;
+  padding:13px 6px;
+}
+
+.mark{
+  position:absolute;
+  right:8px;
+  top:8px;
+  border-radius:50%;
+  background:var(--gold);
+  color:#17130d;
+  padding:6px 9px;
+  font-size:12px;
+}
+
+.missingTile{
+  aspect-ratio:1/1;
+  display:grid;
+  place-items:center;
+  padding:15px;
+  background:linear-gradient(
+    135deg,#24364e,#101722
+  );
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+}
+
+.creditPanel{
+  background:linear-gradient(
+    135deg,#29241b,#142131
+  );
+  border:1px solid #746344;
+}
+
+.creditTop{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.creditNumber{
+  font-size:48px;
+  font-family:Georgia,serif;
+  color:var(--lightgold);
+}
+
+.bars{display:flex;gap:6px;margin-top:12px}
+
+.bars span{
+  background:#344253;
+  height:6px;
+  flex:1;
+  border-radius:5px;
+}
+
+.bars span.on{background:var(--gold)}
+
 .stage{
-  position:relative;min-height:250px;border:1px solid var(--line);border-radius:18px;
-  overflow:hidden;background:#101722;display:grid;place-items:center
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:240px;
+  background:#0d1520;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
 }
-.stage video,.stage img{width:100%;max-height:560px;object-fit:contain;display:block}
+
+.stage img,.stage video{
+  display:block;
+  width:100%;
+  max-height:550px;
+  object-fit:contain;
+}
+
 #camera{transform:scaleX(-1)}
+
+#welcome{
+  text-align:center;
+  padding:36px 16px;
+}
+
 #countdown{
-  position:absolute;inset:0;display:grid;place-items:center;
-  font-size:96px;font-weight:900;background:#0009;color:#fff
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  background:#0009;
+  font-size:96px;
+  font-weight:800;
+  color:white;
 }
-.resultImage{
-  width:100%;display:block;max-height:760px;object-fit:contain;border-radius:18px;
-  border:1px solid var(--line);background:#0d131d
+
+.result{
+  display:block;
+  width:100%;
+  max-height:760px;
+  object-fit:contain;
+  border-radius:14px;
+  background:var(--field);
 }
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.galleryItem,.qaItem{
-  background:#0d131d;border:1px solid var(--line);border-radius:14px;padding:12px
+
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:12px 0;
 }
-.galleryItem img,.qaItem img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#090d14;border-radius:10px}
-#loading{
-  position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:#090d14f0;z-index:40;text-align:center;padding:24px
+
+.metric{
+  padding:13px 7px;
+  text-align:center;
+  border:1px solid var(--line);
+  background:var(--field);
+  border-radius:12px;
+  color:var(--muted);
+  font-size:11px;
 }
-.spinner{
-  width:84px;height:84px;border-radius:50%;border:3px solid #d7b67b33;
-  border-top-color:var(--gold);border-right-color:var(--blue);
-  animation:spin 1.2s linear infinite;margin-bottom:20px
+
+.metric strong{
+  display:block;
+  color:var(--lightgold);
+  font-size:24px;
+  margin-bottom:6px;
+  overflow-wrap:anywhere;
 }
-@keyframes spin{to{transform:rotate(360deg)}}
-.qrBox{text-align:center}
-.qrBox img{
-  width:100%;max-width:240px;display:block;margin:12px auto;background:#fff;padding:8px;border-radius:12px
+
+.status{
+  padding:12px;
+  background:#182332;
+  border:1px solid var(--line);
+  border-radius:11px;
+  font-size:13px;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+  color:var(--gold);
 }
+
+.status:empty{display:none}
+
+.galleryItem{
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--field);
+}
+
+.galleryItem img{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:contain;
+}
+
 #logo,#adminLogoPreview{
-  max-width:180px;max-height:90px;object-fit:contain;display:block;margin:12px auto
+  max-width:170px;
+  max-height:90px;
+  object-fit:contain;
+  display:block;
+  margin:12px auto;
 }
-[hidden]{display:none!important}
-footer{
-  text-align:center;border-top:1px solid var(--line);margin-top:28px;padding-top:22px;
-  color:var(--muted);font-size:12px
+
+#qaImage,#referencePreview{
+  width:100%;
+  max-height:350px;
+  object-fit:contain;
+  border-radius:12px;
+  background:var(--field);
 }
+
+#qrBox{text-align:center}
+
+#qrBox img{
+  display:block;
+  width:100%;
+  max-width:270px;
+  margin:12px auto;
+  padding:8px;
+  background:white;
+  border-radius:8px;
+}
+
 pre{
-  white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;background:#090d14;padding:12px;border-radius:12px
+  font-size:11px;
+  background:#090d14;
+  border-radius:9px;
+  padding:12px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
+
+footer{
+  border-top:1px solid var(--line);
+  padding-top:20px;
+  margin-top:30px;
+  text-align:center;
+}
+
+[hidden]{display:none!important}
+
 #printArea{display:none}
-@media (max-width:700px){
-  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+@media(min-width:650px){
+  .tiles{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+
+  .metrics{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
 }
+
 @media print{
-  body{background:#fff!important}
-  main,#loading{display:none!important}
+  main{display:none!important}
+  body{margin:0;background:white}
   #printArea{display:block!important}
-  @page{margin:0}
+  #printImage{width:100%;display:block}
+  @page{size:4in 6in;margin:0}
 }
 </style>
+
 <style id="printStyle"></style>
+
 </head>
+
 <body>
+
 <main id="main">
-  <div class="topbar">
-    <span class="brand">◈ IT OPERATIONS</span>
-    <span>STAR STUDIO / 6.5 HIGH CAPACITY</span>
+
+<div class="topbar">
+  <span class="brand">◈ IT OPERATIONS</span>
+  <span>STAR STUDIO / 6.6</span>
+</div>
+
+<section id="guest">
+
+<header class="hero">
+
+  <svg class="circuit" viewBox="0 0 440 100">
+
+    <g fill="none" stroke="#7896b6" opacity=".6">
+
+      <path d="M5 80H50V30H135L176 50"/>
+      <path d="M15 95H80V65H145L176 50"/>
+      <path d="M35 15H110V42H172"/>
+
+      <path d="M435 80H390V30H305L264 50"/>
+      <path d="M425 95H360V65H295L264 50"/>
+      <path d="M405 15H330V42H268"/>
+
+      <circle cx="5" cy="80" r="3"/>
+      <circle cx="435" cy="80" r="3"/>
+
+    </g>
+
+    <circle cx="220" cy="50" r="46"
+      fill="#111822" stroke="#d7b67b"
+      stroke-dasharray="3 5"/>
+
+    <path d="M220 13L231 37L258 40
+      L238 59L243 85L220 72L197 85
+      L202 59L182 40L209 37Z"
+      fill="#d7b67b"/>
+
+  </svg>
+
+  <img id="logo" alt="Event logo" hidden>
+
+  <div class="eyebrow">
+    PREMIUM CHARACTER EXPERIENCE
   </div>
 
-  <section id="guest">
-    <div class="hero">
-      <div class="eyebrow">PREMIUM CHARACTER EXPERIENCE</div>
-      <h1>STAR STUDIO</h1>
-      <img id="logo" alt="Event logo" hidden />
-      <div id="eventName">HOLLYAWARDS LUNCHEON</div>
-      <div class="sub">ONE COMMON QR · HIGH CAPACITY QUEUE</div>
-    </div>
+  <h1>STAR STUDIO</h1>
 
-    <div class="creditCard">
-      <div class="creditTop">
-        <div>
-          <div class="eyebrow">YOUR COMPLIMENTARY CREATIONS</div>
-          <p id="creditText" style="margin:8px 0 0;color:var(--muted)">Checking your status...</p>
-        </div>
-        <div id="creditCount" class="big">—</div>
+  <h3 id="eventName">HOLLYAWARDS LUNCHEON</h3>
+
+  <div class="subtitle">
+    IT OPERATIONS · CELEBRATING OUR TEAM
+  </div>
+
+  <p class="muted">
+    Scan. Snap. Transform.
+  </p>
+
+</header>
+
+<section class="panel creditPanel">
+
+  <div class="creditTop">
+
+    <div>
+
+      <div class="eyebrow">
+        COMPLIMENTARY CREATIONS
       </div>
-      <div id="creditBars" class="barWrap"></div>
-      <p id="queueText" style="margin:12px 0 0;color:var(--muted)">
-        No registration or password required.
+
+      <p id="creditText" class="muted">
+        Connecting to the studio...
       </p>
+
     </div>
 
-    <div id="status" class="status" hidden></div>
+    <div id="creditCount"
+      class="creditNumber">—</div>
 
-    <div id="pendingPanel" class="panel" hidden>
-      <div class="eyebrow">QUEUE STATUS</div>
-      <h3>Your request is in progress</h3>
-      <div class="metrics" style="margin-top:12px">
-        <div class="metric"><strong id="qState">—</strong>Status</div>
-        <div class="metric"><strong id="qPos">—</strong>Queue position</div>
-        <div class="metric"><strong id="qActive">—</strong>Active jobs</div>
-        <div class="metric"><strong id="qSlots">—</strong>Parallel slots</div>
+  </div>
+
+  <div id="creditBars" class="bars"></div>
+
+  <p id="availability" class="muted"></p>
+
+</section>
+
+<p id="status" class="status"
+  role="status" aria-live="polite"></p>
+
+<section id="queuePanel" class="panel" hidden>
+
+  <div class="eyebrow">YOUR GENERATION</div>
+
+  <h2 id="jobTitle">You're in the queue!</h2>
+
+  <div class="metrics">
+
+    <div class="metric">
+      <strong id="queuePosition">—</strong>
+      Queue position
+    </div>
+
+    <div class="metric">
+      <strong id="queueActive">—</strong>
+      Active jobs
+    </div>
+
+    <div class="metric">
+      <strong id="queueSlots">—</strong>
+      Processing slots
+    </div>
+
+  </div>
+
+  <p id="jobMessage" class="muted">
+    No successful creation credit has been deducted.
+  </p>
+
+  <button id="checkJob" class="secondary">
+    Check generation status
+  </button>
+
+  <p class="muted">
+    You can return to this link in the same browser
+    to recover your completed portrait.
+  </p>
+
+</section>
+
+<section id="recoveryPanel" class="panel" hidden>
+
+  <div class="eyebrow">PRIVATE RECOVERY</div>
+
+  <h3>Recently completed portraits</h3>
+
+  <p class="muted">
+    Recover images within 60 minutes.
+    No additional AI attempt is required.
+  </p>
+
+  <div id="recoveryList"></div>
+
+</section>
+
+<div id="captureScreen">
+
+<section class="panel">
+
+  <div class="eyebrow">STEP 01</div>
+
+  <h2>Choose your character</h2>
+
+  <div id="tiles" class="tiles"></div>
+
+  <p id="selectedText" class="muted"></p>
+
+  <p class="muted">
+    Images are style examples.
+    Your result will be personalized.
+  </p>
+
+</section>
+
+<section class="panel">
+
+  <div class="eyebrow">STEP 02</div>
+
+  <h2>Capture your selfie</h2>
+
+  <div class="stage">
+
+    <div id="welcome">
+
+      <svg width="68" height="68"
+        viewBox="0 0 64 64"
+        fill="none" stroke="#d7b67b"
+        stroke-width="2">
+
+        <path d="M5 20V5H20M44 5H59V20
+          M59 44V59H44M20 59H5V44"/>
+
+        <rect x="12" y="20"
+          width="40" height="28" rx="5"/>
+
+        <circle cx="32" cy="34" r="10"/>
+
+      </svg>
+
+      <h3>Ready for your transformation</h3>
+
+      <p class="muted">
+        Use a clear, well-lit photograph.
+      </p>
+
+    </div>
+
+    <video id="camera"
+      autoplay playsinline muted hidden></video>
+
+    <img id="selfiePreview" alt="Selfie" hidden>
+
+    <div id="countdown" hidden></div>
+
+  </div>
+
+  <button id="startCamera">Take a photo</button>
+
+  <button id="capture" hidden>
+    Capture · 3-second countdown
+  </button>
+
+  <button id="cancelCamera"
+    class="secondary" hidden>
+    Cancel camera
+  </button>
+
+  <div class="two">
+
+    <button id="upload" class="secondary">
+      Upload selfie
+    </button>
+
+    <button id="phoneCamera" class="secondary">
+      Phone camera
+    </button>
+
+  </div>
+
+  <input id="file"
+    type="file" accept="image/*" hidden>
+
+  <input id="mobile"
+    type="file" accept="image/*"
+    capture="user" hidden>
+
+</section>
+
+<section class="panel">
+
+  <div class="eyebrow">STEP 03</div>
+
+  <h2>Create your character</h2>
+
+  <label class="check">
+
+    <input id="group" type="checkbox">
+
+    <span>Group photo — transform everyone pictured.</span>
+
+  </label>
+
+  <label class="check">
+
+    <input id="consent" type="checkbox">
+
+    <span>
+      I have permission from everyone pictured.
+      I agree to send this photo to an AI service
+      and temporarily store it for queued processing
+      and private recovery.
+    </span>
+
+  </label>
+
+  <button id="generate" disabled>
+    Create my character
+  </button>
+
+  <p id="requirements" class="muted"></p>
+
+</section>
+
+</div>
+
+<section id="resultPanel" class="panel" hidden>
+
+  <div class="eyebrow">YOUR CHARACTER</div>
+
+  <h2 id="resultTitle">Your portrait</h2>
+
+  <img id="resultImage"
+    class="result" alt="Generated character">
+
+  <div class="two">
+
+    <button id="before" class="secondary">Original</button>
+
+    <button id="after" class="secondary">Character</button>
+
+  </div>
+
+  <a id="download" class="download">
+    Download portrait
+  </a>
+
+  <button id="share" class="secondary">
+    Share portrait
+  </button>
+
+  <details>
+
+    <summary>Souvenir templates</summary>
+
+    <label class="field">Guest name</label>
+
+    <input id="guestName" maxlength="60"
+      placeholder="Optional name">
+
+    <label class="field">Award or caption</label>
+
+    <input id="awardText" maxlength="60"
+      placeholder="Star of the Day">
+
+    <label class="field">Template</label>
+
+    <select id="layout">
+
+      <option value="clean">Clean portrait</option>
+      <option value="classic">Branded portrait</option>
+      <option value="award">Award card</option>
+      <option value="magazine">Magazine cover</option>
+      <option value="certificate">Certificate</option>
+
+    </select>
+
+    <div class="two">
+
+      <div>
+
+        <label class="field">Orientation</label>
+
+        <select id="orientation">
+
+          <option value="native">Original</option>
+          <option value="portrait">Portrait</option>
+          <option value="square">Square</option>
+          <option value="landscape">Landscape</option>
+
+        </select>
+
       </div>
-      <p id="queueMessage" style="color:var(--muted)">We are checking your request.</p>
-      <button id="checkJob" class="secondary">Check now</button>
-    </div>
 
-    <div id="recoveryPanel" class="panel" hidden>
-      <div class="eyebrow">PRIVATE RECOVERY</div>
-      <h3>Recently completed portraits</h3>
-      <p style="color:var(--muted)">Recovery works only on this device for up to 60 minutes.</p>
-      <div id="recoveryList"></div>
-    </div>
+      <div>
 
-    <section class="panel">
-      <div class="eyebrow">STEP 1</div>
-      <h2>Choose your style</h2>
-      <div id="styleGrid" class="styleGrid"></div>
-      <p id="selectedText" style="color:var(--muted);margin-top:10px"></p>
-    </section>
+        <label class="field">Frame</label>
 
-    <section class="panel">
-      <div class="eyebrow">STEP 2</div>
-      <h2>Capture or upload your selfie</h2>
+        <select id="frame"></select>
 
-      <div class="stage">
-        <div id="welcome" class="placeholder">
-          <div>
-            <strong>Ready for your transformation</strong>
-            <p style="margin:10px 0 0">Use a clear, well-lit selfie.</p>
-          </div>
-        </div>
-        <video id="camera" autoplay playsinline muted hidden></video>
-        <img id="preview" alt="Selfie preview" hidden />
-        <div id="countdown" hidden></div>
       </div>
 
-      <button id="startCamera">Start camera</button>
-      <button id="captureBtn" hidden>Capture · 3 second countdown</button>
-      <button id="cancelCamera" class="secondary" hidden>Cancel camera</button>
-
-      <div class="grid2">
-        <button id="uploadBtn" class="secondary">Upload selfie</button>
-        <button id="mobileBtn" class="secondary">Phone camera</button>
-      </div>
-
-      <input id="fileInput" type="file" accept="image/*" hidden />
-      <input id="mobileInput" type="file" accept="image/*" capture="user" hidden />
-    </section>
-
-    <section class="panel">
-      <div class="eyebrow">STEP 3</div>
-      <h2>Join the queue</h2>
-
-      <label class="check">
-        <input id="groupPhoto" type="checkbox" />
-        <span>Group photo — transform everyone pictured.</span>
-      </label>
-
-      <label class="check">
-        <input id="consent" type="checkbox" />
-        <span>I have permission to use this photo. I agree to send it to the AI service and store it temporarily for queued processing and recovery.</span>
-      </label>
-
-      <button id="generateBtn" disabled>Create my character</button>
-      <p id="requirements" style="color:var(--muted)"></p>
-    </section>
-
-    <section id="resultPanel" class="panel" hidden>
-      <div class="eyebrow">YOUR CHARACTER</div>
-      <h2 id="resultTitle">Completed portrait</h2>
-      <img id="resultImage" class="resultImage" alt="Generated result" />
-
-      <div class="grid2">
-        <button id="showOriginal" class="secondary">Show original</button>
-        <button id="showResult" class="secondary">Show result</button>
-      </div>
-
-      <a id="downloadBtn" class="download">Download portrait</a>
-      <button id="shareBtn" class="secondary">Share portrait</button>
-
-      <details>
-        <summary>Souvenir templates</summary>
-
-        <label class="field">Name on souvenir</label>
-        <input id="souvenirName" maxlength="60" placeholder="Optional name" />
-
-        <label class="field">Caption or award text</label>
-        <input id="awardText" maxlength="60" placeholder="Star of the Day" />
-
-        <div class="grid2">
-          <div>
-            <label class="field">Template</label>
-            <select id="layout">
-              <option value="clean">Clean portrait</option>
-              <option value="award">Award card</option>
-              <option value="magazine">Magazine cover</option>
-              <option value="certificate">Certificate</option>
-            </select>
-          </div>
-          <div>
-            <label class="field">Frame</label>
-            <select id="frame">
-              <option value="Hollywood">Hollywood</option>
-              <option value="Gold">Gold</option>
-              <option value="Black">Black</option>
-              <option value="White">White</option>
-              <option value="Blue">Blue</option>
-              <option value="Pink">Pink</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid2">
-          <button id="applyLayout" class="secondary">Apply souvenir layout</button>
-          <button id="saveGallery" class="secondary">Save to device gallery</button>
-        </div>
-
-        <div class="grid2">
-          <button id="save46" class="secondary">Download 4×6</button>
-          <button id="print46" class="secondary">Print 4×6</button>
-        </div>
-      </details>
-
-      <div class="grid2">
-        <button id="reuseSelfie" class="secondary">Use same selfie again</button>
-        <button id="newSelfie" class="secondary">Start over with new selfie</button>
-      </div>
-    </section>
-
-    <details>
-      <summary>My device gallery</summary>
-      <div id="gallery" class="gallery"></div>
-      <button id="clearGallery" class="danger">Clear device gallery</button>
-    </details>
-
-    <details>
-      <summary>Share the event</summary>
-      <button id="copyLink" class="secondary">Copy common event link</button>
-      <button id="showQR" class="secondary">View common QR</button>
-    </details>
-
-    <footer>
-      <p>Queued jobs use the event attempt allowance. Failed generations do not consume your successful-creation credit.</p>
-      <p>Private recovery remains available on this device for up to 60 minutes.</p>
-      <p><a href="#admin">Administrator dashboard</a></p>
-    </footer>
-  </section>
-
-  <section id="admin" hidden>
-    <div class="hero">
-      <div class="eyebrow">IT OPERATIONS CONTROL CENTER</div>
-      <h1>STAR STUDIO</h1>
-      <div class="sub">QUEUE · LIMITS · LOAD QA</div>
     </div>
 
-    <div class="panel">
-      <label class="field">Administrator password</label>
-      <input id="adminCode" type="password" autocomplete="off" />
+    <button id="applyLayout">
+      Apply souvenir layout
+    </button>
 
-      <label class="field">Event ID</label>
-      <input id="adminEvent" value="hollyawards" />
+    <div class="two">
 
-      <button id="adminLoad">Load dashboard</button>
-      <div id="adminStatus" class="status" hidden></div>
+      <button id="download46" class="secondary">
+        Save 4×6 JPEG
+      </button>
+
+      <button id="print46" class="secondary">
+        Print 4×6
+      </button>
+
     </div>
 
-    <div id="adminWrap" hidden>
-      <section class="panel">
-        <div class="eyebrow">COMMON EVENT QR</div>
-        <h2>Guest access</h2>
-        <div class="qrBox" id="adminQRBox"></div>
-        <input id="eventLink" readonly />
-        <div class="grid2">
-          <button id="copyEventLink" class="secondary">Copy event link</button>
-          <button id="openEventLink" class="secondary">Open guest studio</button>
-        </div>
-      </section>
+  </details>
 
-      <section class="panel">
-        <div class="eyebrow">LIVE OPERATIONS</div>
-        <h2>Usage and queue</h2>
-        <div class="metrics">
-          <div class="metric"><strong id="mUsed">—</strong>Lifetime attempts</div>
-          <div class="metric"><strong id="mRemaining">—</strong>Lifetime remaining</div>
-          <div class="metric"><strong id="mToday">—</strong>Global today</div>
-          <div class="metric"><strong id="mEventUsed">—</strong>Event attempts</div>
-          <div class="metric"><strong id="mEventRemaining">—</strong>Event remaining</div>
-          <div class="metric"><strong id="mQueue">—</strong>Queued jobs</div>
-          <div class="metric"><strong id="mActive">—</strong>Active jobs</div>
-          <div class="metric"><strong id="mSlots">—</strong>Parallel slots</div>
-          <div class="metric"><strong id="mSuccess">—</strong>Successful images</div>
-          <div class="metric"><strong id="mFailed">—</strong>Failed attempts</div>
-          <div class="metric"><strong id="mRestored">—</strong>Credits protected</div>
-          <div class="metric"><strong id="mRecoveries">—</strong>Recoveries</div>
-        </div>
-        <p id="modelLine" style="color:var(--muted)"></p>
-        <button id="refreshAdmin" class="secondary">Refresh dashboard</button>
-      </section>
+  <button id="saveGallery" class="secondary">
+    Save to device gallery
+  </button>
 
-      <details open>
-        <summary>Event settings</summary>
+  <button id="reuse" class="secondary">
+    Choose another character
+  </button>
 
-        <label class="field">Event name</label>
-        <input id="cfgName" />
+  <button id="newSelfie" class="secondary">
+    Take a new selfie
+  </button>
 
-        <div class="grid2">
-          <div>
-            <label class="field">Default style</label>
-            <select id="cfgStyle"></select>
-          </div>
-          <div>
-            <label class="field">Default frame</label>
-            <select id="cfgFrame">
-              <option>Hollywood</option>
-              <option>Gold</option>
-              <option>Black</option>
-              <option>White</option>
-              <option>Blue</option>
-              <option>Pink</option>
-            </select>
-          </div>
-        </div>
+</section>
 
-        <div class="grid2">
-          <div>
-            <label class="field">Parallel AI slots</label>
-            <input id="cfgSlots" type="number" min="1" max="20" value="20" />
-          </div>
-          <div>
-            <label class="field">Event daily cap</label>
-            <input id="cfgDailyCap" type="number" min="1" max="400" value="400" />
-          </div>
-          <div>
-            <label class="field">Event cap</label>
-            <input id="cfgEventCap" type="number" min="1" max="400" value="400" />
-          </div>
-          <div>
-            <label class="field">Queue cap</label>
-            <input id="cfgQueueCap" type="number" min="20" max="200" value="200" />
-          </div>
-        </div>
+<details>
 
-        <label class="check">
-          <input id="cfgPaused" type="checkbox" />
-          <span>Pause this event</span>
-        </label>
+  <summary>My device gallery</summary>
 
-        <label class="field">Event logo</label>
-        <input id="logoUpload" type="file" accept="image/*" />
-        <img id="adminLogoPreview" alt="Event logo preview" hidden />
-        <button id="removeLogo" class="secondary">Remove logo</button>
+  <div id="gallery" class="gallery"></div>
 
-        <button id="saveSettings">Save settings</button>
-      </details>
+  <button id="clearGallery" class="danger">
+    Clear device gallery
+  </button>
 
-      <details>
-        <summary>Style tiles and previews</summary>
-        <label class="field">Style</label>
-        <select id="previewStyle"></select>
+</details>
 
-        <p style="color:var(--muted)">Priority order: published preview in Redis → local file in /previews → built-in placeholder.</p>
-        <div class="stage" style="min-height:220px">
-          <img id="previewCurrent" alt="Preview" />
-        </div>
+<details>
 
-        <label class="field">Upload tile image</label>
-        <input id="previewUpload" type="file" accept="image/*" />
+  <summary>Share the studio</summary>
 
-        <div class="grid2">
-          <button id="savePreview">Publish uploaded preview</button>
-          <button id="removePreview" class="secondary">Remove published preview</button>
-        </div>
-      </details>
+  <button id="copyLink" class="secondary">
+    Copy common event link
+  </button>
 
-      <details open>
-        <summary>Queue QA</summary>
-        <p style="color:var(--muted)">Runs a Redis-only queue simulation of 200 guest requests. No paid image generation calls are made.</p>
-        <button id="runLoadQA">Run simulated 200-request load QA</button>
-        <pre id="loadQAResult">No simulation run yet.</pre>
-      </details>
+  <button id="guestQR" class="secondary">
+    View event QR
+  </button>
 
-      <details>
-        <summary>Emergency controls</summary>
-        <button id="globalPause" class="danger">Emergency stop all events</button>
-        <button id="globalResume" class="secondary">Resume all events</button>
-      </details>
+</details>
+
+<footer>
+
+  <p class="muted">
+    Failed generations preserve successful-image
+    credits. Attempt limits still apply.
+    Download images to keep them permanently.
+  </p>
+
+  <p class="eyebrow">POWERED BY IT OPERATIONS</p>
+
+  <p class="muted">
+    STAR STUDIO 6.6 · High Capacity Hobby Edition
+  </p>
+
+  <a href="#admin">Administrator dashboard</a>
+
+</footer>
+
+</section>
+
+<!-- ADMINISTRATOR -->
+
+<section id="admin" hidden>
+
+<header class="hero">
+
+  <div class="eyebrow">
+    IT OPERATIONS CONTROL CENTER
+  </div>
+
+  <h1>STAR STUDIO</h1>
+
+  <p class="subtitle">
+    QUEUE · RELIABILITY · RESOURCE MANAGEMENT
+  </p>
+
+</header>
+
+<section class="panel">
+
+  <label class="field">Administrator password</label>
+
+  <input id="adminCode"
+    type="password" autocomplete="off">
+
+  <button id="adminLoad">Load dashboard</button>
+
+  <p id="adminStatus" class="status"></p>
+
+</section>
+
+<div id="adminWrap" hidden>
+
+<section class="panel">
+
+  <div class="eyebrow">ONE COMMON QR</div>
+
+  <h2>Guest access</h2>
+
+  <div id="qrBox"></div>
+
+  <input id="eventLink" readonly>
+
+  <button id="downloadQR">
+    Download event QR
+  </button>
+
+  <div class="two">
+
+    <button id="adminCopy" class="secondary">
+      Copy link
+    </button>
+
+    <button id="adminQR" class="secondary">
+      Display large QR
+    </button>
+
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <div class="eyebrow">LIVE OPERATIONS</div>
+
+  <h2>Usage and queue</h2>
+
+  <div id="metrics" class="metrics"></div>
+
+  <p id="modelInfo" class="muted"></p>
+
+  <button id="refreshAdmin" class="secondary">
+    Refresh dashboard
+  </button>
+
+  <button id="dispatch" class="secondary">
+    Wake queue workers
+  </button>
+
+  <button id="emergencyStop" class="danger">
+    Emergency stop
+  </button>
+
+  <button id="emergencyResume" class="secondary">
+    Resume global generation
+  </button>
+
+  <p class="muted">
+    Emergency stop prevents new jobs and worker
+    claims. Already submitted AI requests may finish.
+  </p>
+
+</section>
+
+<details open>
+
+  <summary>Event and cost settings</summary>
+
+  <label class="field">Event name</label>
+
+  <input id="cfgName" maxlength="80">
+
+  <div class="two">
+
+    <div>
+      <label class="field">Default character</label>
+      <select id="cfgStyle"></select>
     </div>
 
-    <p style="margin-top:20px"><a href="#guest">Return to guest studio</a></p>
-  </section>
+    <div>
+      <label class="field">Default frame</label>
+      <select id="cfgFrame"></select>
+    </div>
+
+    <div>
+      <label class="field">Parallel AI slots</label>
+      <input id="cfgSlots"
+        type="number" min="1" max="20">
+    </div>
+
+    <div>
+      <label class="field">Outstanding request cap</label>
+      <input id="cfgQueue"
+        type="number" min="1" max="200">
+    </div>
+
+    <div>
+      <label class="field">Event attempt cap</label>
+      <input id="cfgEvent"
+        type="number" min="1" max="400">
+    </div>
+
+    <div>
+      <label class="field">Event daily cap</label>
+      <input id="cfgDaily"
+        type="number" min="1" max="400">
+    </div>
+
+    <div>
+      <label class="field">Estimated budget ($)</label>
+      <input id="cfgBudget"
+        type="number" min=".01" step=".01">
+    </div>
+
+    <div>
+      <label class="field">Estimated cost/attempt ($)</label>
+      <input id="cfgCost"
+        type="number" min=".01" step=".01">
+    </div>
+
+  </div>
+
+  <p class="muted">
+    Quality is fixed to Medium.
+    Two successful images and four attempts per device.
+    Budget calculations are estimates, not billing data.
+  </p>
+
+  <label class="check">
+
+    <input id="cfgPaused" type="checkbox">
+
+    <span>Pause this event</span>
+
+  </label>
+
+  <label class="field">Event logo</label>
+
+  <input id="logoUpload"
+    type="file" accept="image/*">
+
+  <img id="adminLogoPreview" alt="Logo" hidden>
+
+  <button id="removeLogo" class="secondary">
+    Remove logo
+  </button>
+
+  <h3>Available characters</h3>
+
+  <div id="activeStyles" class="two"></div>
+
+  <button id="saveSettings">
+    Save event settings
+  </button>
+
+  <label class="field">Global daily cap</label>
+
+  <input id="globalDaily"
+    type="number" min="1" max="400">
+
+  <button id="saveGlobalDaily" class="secondary">
+    Save global daily cap
+  </button>
+
+</details>
+
+<details>
+
+  <summary>Event reset and migration</summary>
+
+  <button id="pauseEvent" class="secondary">
+    Pause event
+  </button>
+
+  <p class="muted">
+    Pause the booth before canceling outstanding
+    queued requests or resetting the event.
+    Wait for active processing to finish.
+  </p>
+
+  <button id="cancelQueued" class="danger">
+    Cancel queued requests
+  </button>
+
+  <label class="field">Reset confirmation</label>
+
+  <input id="resetConfirm"
+    placeholder="RESET hollyawards">
+
+  <button id="resetEvent" class="danger">
+    Reset event allowance
+  </button>
+
+  <p class="muted">
+    Reset creates a fresh event namespace.
+    Lifetime and global daily attempts remain.
+    Previous recovery links become unavailable.
+  </p>
+
+  <button id="resumeEvent" class="secondary">
+    Reopen event
+  </button>
+
+  <hr style="border:0;border-top:1px solid #344253">
+
+  <h3>Import previous 6.5 counters</h3>
+
+  <p class="muted">
+    Run only once, after disabling and draining
+    the old 6.5 deployment. This adds separate
+    6.5 usage to the original lifetime counters.
+  </p>
+
+  <input id="migrationConfirm"
+    placeholder="IMPORT 6.5">
+
+  <button id="migrate65" class="secondary">
+    Import previous 6.5 usage
+  </button>
+
+</details>
+
+<details open>
+
+  <summary>Security and 200-request load QA</summary>
+
+  <p class="muted">
+    Runs isolated Redis admission, concurrency,
+    accounting and validation checks.
+    No OpenAI image-generation calls are made.
+  </p>
+
+  <button id="loadQA">
+    Run simulated 200-request load test
+  </button>
+
+  <pre id="qaReport">No test run.</pre>
+
+  <button id="exportQA" class="secondary">
+    Download load QA report
+  </button>
+
+</details>
+
+<details>
+
+  <summary>Character QA and reference publishing</summary>
+
+  <p class="muted">
+    Test one character using Medium quality.
+    Each submitted test reserves an event attempt.
+  </p>
+
+  <label class="field">QA reference photo</label>
+
+  <input id="qaFile"
+    type="file" accept="image/*">
+
+  <label class="field">Character</label>
+
+  <select id="qaStyle"></select>
+
+  <label class="check">
+
+    <input id="qaConsent" type="checkbox">
+
+    <span>I have permission to use this photograph.</span>
+
+  </label>
+
+  <button id="qaRun">
+    Run one paid character test
+  </button>
+
+  <button id="qaCheck" class="secondary">
+    Check QA generation
+  </button>
+
+  <p id="qaStatus" class="status"></p>
+
+  <img id="qaImage" alt="QA output" hidden>
+
+  <button id="qaDownload" class="secondary">
+    Download QA result
+  </button>
+
+  <button id="qaPublish" class="secondary">
+    Approve and publish as character tile
+  </button>
+
+</details>
+
+<details>
+
+  <summary>Photographic tile management</summary>
+
+  <label class="field">Character</label>
+
+  <select id="previewStyle"></select>
+
+  <img id="referencePreview"
+    alt="Character reference image">
+
+  <p id="previewSource" class="muted"></p>
+
+  <input id="previewFile"
+    type="file" accept="image/*">
+
+  <button id="savePreview">
+    Publish uploaded tile
+  </button>
+
+  <button id="removePreview" class="secondary">
+    Remove published tile
+  </button>
+
+</details>
+
+</div>
+
+<p><a href="#guest">Return to guest studio</a></p>
+
+</section>
+
 </main>
 
-<div id="loading" hidden>
-  <div class="spinner"></div>
-  <h2 id="loadingTitle">Working…</h2>
-  <p id="loadingText" style="color:var(--muted)">Please wait.</p>
-</div>
-
 <div id="printArea">
-  <img id="printImage" alt="Printable output" style="width:100%;display:block" />
+  <img id="printImage" alt="Printable portrait">
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script
+  src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"
+  referrerpolicy="no-referrer">
+</script>
+
 <script>
 "use strict";
 
-const VERSION = "6.5";
-const STYLES = [
+const VERSION="6.6";
+
+const $=id=>document.getElementById(id);
+
+const STYLES=[
   "Award Winner Minion",
   "3D Cartoon",
   "Action Figure",
@@ -556,18 +1280,7 @@ const STYLES = [
   "Battle Anime Hero"
 ];
 
-const STYLE_SLUG = {
-  "Award Winner Minion":"award-winner-minion",
-  "3D Cartoon":"3d-cartoon",
-  "Action Figure":"action-figure",
-  "Anime Avatar":"anime-avatar",
-  "Classic Cartoon":"classic-cartoon",
-  "Cyberpunk":"cyberpunk",
-  "Plush Toy":"plush-toy",
-  "Battle Anime Hero":"battle-anime-hero"
-};
-
-const FRAMES = {
+const FRAMES={
   Hollywood:"#101012",
   Gold:"#d7b67b",
   Black:"#202025",
@@ -576,1051 +1289,2984 @@ const FRAMES = {
   Pink:"#d95791"
 };
 
-const $ = id => document.getElementById(id);
-const query = new URLSearchParams(location.search);
-const EVENT_ID = (/^[a-z0-9-]{1,50}$/).test((query.get("event") || "hollyawards").toLowerCase())
-  ? (query.get("event") || "hollyawards").toLowerCase()
-  : "hollyawards";
+const EVENT=(
+  new URLSearchParams(location.search)
+    .get("event")||"hollyawards"
+).toLowerCase();
 
-let config = {
-  id: EVENT_ID,
-  name: "HOLLYAWARDS LUNCHEON",
-  style: "Award Winner Minion",
-  frame: "Hollywood",
-  logo: ""
+const slug=s=>s.toLowerCase()
+  .replace(/[^a-z0-9]+/g,"-")
+  .replace(/^-|-$/g,"");
+
+const sleep=ms=>new Promise(
+  resolve=>setTimeout(resolve,ms)
+);
+
+const pendingKey=
+  "star-studio-66-pending:"+EVENT;
+
+const qaKey=
+  "star-studio-66-qa:"+EVENT;
+
+let config={
+  id:EVENT,
+  name:"HOLLYAWARDS LUNCHEON",
+  style:STYLES[0],
+  frame:"Hollywood",
+  logo:"",
+  activeStyles:[...STYLES]
 };
-let previews = {};
-let publicStats = null;
-let device = { remaining:0, attemptsRemaining:0, successful:0, attempts:0, limit:2, attemptLimit:4 };
-let recent = [];
-let queue = { queued:0, active:0, slots:20 };
-let enabled = false;
-let selectedStyle = "Award Winner Minion";
 
-let photoBlob = null;
-let photoUrl = "";
-let resultBlob = null;
-let resultUrl = "";
-let finalBlob = null;
-let finalUrl = "";
-let printUrl = "";
+let device={
+  remaining:0,
+  attemptsRemaining:0
+};
 
-let stream = null;
-let busy = false;
-let polling = null;
-let pendingRequest = null;
-const PENDING_KEY = "star-studio-65-pending:" + EVENT_ID;
+let previews={};
+let recent=[];
+let available=0;
+let enabled=false;
+let loaded=false;
 
-let adminData = null;
-let adminLogoData = "";
-let uploadedPreview = "";
+let selected=STYLES[0];
 
-let galleryDbPromise = null;
-let qaBusy = false;
+let busy=false;
+let checking=false;
+let adminBusy=false;
 
-try{
-  const raw = localStorage.getItem(PENDING_KEY);
-  if(raw) pendingRequest = JSON.parse(raw);
-}catch{}
+let pending=readLocal(pendingKey);
 
-function rememberPending(value){
-  pendingRequest = value;
-  try{
-    if(value) localStorage.setItem(PENDING_KEY, JSON.stringify(value));
-    else localStorage.removeItem(PENDING_KEY);
-  }catch{}
-  $("pendingPanel").hidden = !value;
-}
+let qaPending=readLocal(qaKey);
 
-function showStatus(message, type=""){
-  const box = $("status");
-  box.hidden = !message;
-  box.textContent = message || "";
-  box.className = "status " + type;
-}
-function showAdmin(message, type=""){
-  const box = $("adminStatus");
-  box.hidden = !message;
-  box.textContent = message || "";
-  box.className = "status " + type;
-}
-function setLoading(title, text, on){
-  $("loading").hidden = !on;
-  $("loadingTitle").textContent = title || "Working…";
-  $("loadingText").textContent = text || "Please wait.";
-}
-function slug(style){ return STYLE_SLUG[style] || style.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
-function guestLink(){ const u = new URL(location.origin + location.pathname); u.searchParams.set("event", EVENT_ID); return u.href; }
+let stream=null;
+let cameraToken=0;
+let counting=false;
+let openingCamera=false;
 
-async function fetchTimed(url, options={}, ms=120000){
-  const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), ms);
-  try{
-    const res = await fetch(url, { ...options, signal: ctl.signal, credentials:"same-origin", cache:"no-store" });
-    const type = res.headers.get("content-type") || "";
-    const data = type.startsWith("image/") ? await res.blob() : await res.json().catch(() => ({}));
-    return { ok:res.ok, status:res.status, headers:res.headers, data };
-  }finally{
-    clearTimeout(t);
+let selfie=null;
+let selfieUrl="";
+
+let result=null;
+let resultStyle="";
+let finished=null;
+let resultUrl="";
+let printUrl="";
+
+let qaBlob=null;
+let qaOutput=null;
+let qaOutputStyle="";
+let qaUrl="";
+
+let report=null;
+let adminData=null;
+let logoData="";
+let previewData="";
+let previewDataStyle="";
+
+let galleryDB=null;
+let galleryUrls=[];
+
+function readLocal(key) {
+
+  try {
+    return JSON.parse(
+      localStorage.getItem(key)||"null"
+    );
+  } catch {
+    return null;
   }
 }
-async function post(payload){
-  const res = await fetchTimed("/api/transform", {
-    method:"POST",
-    headers:{ "Content-Type":"application/json" },
-    body:JSON.stringify(payload)
+
+function writeLocal(key,value) {
+
+  try {
+
+    if(value) {
+      localStorage.setItem(
+        key,JSON.stringify(value)
+      );
+    } else {
+      localStorage.removeItem(key);
+    }
+
+  } catch {}
+}
+
+function remember(value) {
+
+  pending=value;
+
+  writeLocal(pendingKey,value);
+
+  $("queuePanel").hidden=!pending;
+
+  updateGuest();
+}
+
+function say(message,type="") {
+
+  $("status").textContent=message;
+
+  $("status").className="status "+type;
+}
+
+function adminSay(message,type="") {
+
+  $("adminStatus").textContent=message;
+
+  $("adminStatus").className="status "+type;
+}
+
+function fill(id,values) {
+
+  $(id).replaceChildren();
+
+  values.forEach(value=>{
+
+    const option=document.createElement("option");
+
+    option.value=option.textContent=value;
+
+    $(id).append(option);
   });
-  if(!res.ok){
-    const err = new Error(res.data?.error || "Request failed.");
-    err.status = res.status;
-    err.data = res.data || {};
-    throw err;
-  }
-  return res.data;
 }
-async function getPublic(action="", requestId=""){
-  const u = new URL("/api/transform", location.origin);
-  u.searchParams.set("event", EVENT_ID);
-  if(action) u.searchParams.set("action", action);
-  if(requestId) u.searchParams.set("requestId", requestId);
-  const res = await fetchTimed(u.toString(), {}, 30000);
-  if(!res.ok){
-    const err = new Error(res.data?.error || "Unable to load public state.");
-    err.status = res.status;
-    err.data = res.data || {};
-    throw err;
-  }
-  return res.data;
+
+fill("frame",Object.keys(FRAMES));
+fill("cfgFrame",Object.keys(FRAMES));
+fill("cfgStyle",STYLES);
+fill("qaStyle",STYLES);
+fill("previewStyle",STYLES);
+
+function button(label,fn) {
+
+  const b=document.createElement("button");
+
+  b.type="button";
+  b.className="secondary";
+  b.textContent=label;
+  b.onclick=fn;
+
+  return b;
 }
-async function adminRequest(operation, extra={}){
-  const data = await post({
+
+function add(parent,tag,value,cls="") {
+
+  const el=document.createElement(tag);
+
+  el.textContent=value;
+  el.className=cls;
+
+  parent.append(el);
+
+  return el;
+}
+
+function revoke(url) {
+
+  if(url) URL.revokeObjectURL(url);
+}
+
+function download(blob,name) {
+
+  const url=URL.createObjectURL(blob);
+
+  const a=document.createElement("a");
+
+  a.href=url;
+  a.download=name;
+
+  document.body.append(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>revoke(url),30000);
+}
+
+// ========================================
+// NETWORK REQUESTS
+// ========================================
+
+async function request(url,options={},timeout=30000) {
+
+  const controller=new AbortController();
+
+  const timer=setTimeout(
+    ()=>controller.abort(),timeout
+  );
+
+  try {
+
+    const response=await fetch(url,{
+
+      ...options,
+
+      credentials:"same-origin",
+
+      cache:"no-store",
+
+      signal:controller.signal
+    });
+
+    const type=response.headers.get(
+      "content-type"
+    )||"";
+
+    const data=type.startsWith("image/")
+      ?await response.blob()
+      :await response.json().catch(()=>({}));
+
+    if(!response.ok) {
+
+      const error=new Error(
+        data.error||"Request unsuccessful."
+      );
+
+      error.status=response.status;
+      error.data=data;
+
+      throw error;
+    }
+
+    return data;
+
+  } finally {
+
+    clearTimeout(timer);
+  }
+}
+
+function post(payload,timeout=30000) {
+
+  return request(
+
+    "/api/transform",
+
+    {
+      method:"POST",
+
+      headers:{
+        "Content-Type":"application/json"
+      },
+
+      body:JSON.stringify({
+        event:EVENT,...payload
+      })
+    },
+
+    timeout
+  );
+}
+
+function publicRequest(action="",id="") {
+
+  const url=new URL(
+    "/api/transform",location.origin
+  );
+
+  url.searchParams.set("event",EVENT);
+
+  if(action) url.searchParams.set("action",action);
+
+  if(id) url.searchParams.set("requestId",id);
+
+  return request(url.href);
+}
+
+function adminRequest(operation,extra={},timeout=30000) {
+
+  return post({
+
     action:"admin",
     operation,
-    event:$("adminEvent").value.trim().toLowerCase(),
+
     adminCode:$("adminCode").value,
+
     ...extra
-  });
-  return data;
+
+  },timeout);
 }
 
-function buildQRCode(url){
-  const qr = qrcode(0, "M");
-  qr.addData(url);
-  qr.make();
-  const img = document.createElement("img");
-  img.src = qr.createDataURL(8, 24);
-  img.alt = "QR Code";
-  return img;
-}
-function showQRWindow(url){
-  const img = buildQRCode(url);
-  const win = window.open("", "_blank");
-  if(!win){ showStatus("Pop-up blocked. Copy the link instead.", "warn"); return; }
-  win.document.write("<title>STAR STUDIO QR</title>");
-  win.document.body.style.cssText = "font-family:Arial;padding:30px;text-align:center;background:#fff;color:#000";
-  win.document.body.append(img);
-  const p = win.document.createElement("p");
-  p.textContent = url;
-  win.document.body.append(p);
-}
+// ========================================
+// PHOTOGRAPHIC TILES
+// ========================================
 
-function fallbackTile(style){
-  const holder = document.createElement("div");
-  holder.className = "placeholder";
-  holder.innerHTML = "<div><strong>"+style+"</strong><p style='margin:8px 0 0'>Add /previews/"+slug(style)+".jpg</p></div>";
-  return holder;
-}
+function tileImage(container,style) {
 
-function setTileMedia(container, style){
-  container.innerHTML = "";
-  const img = document.createElement("img");
-  const candidates = [];
-  if(previews[style]) candidates.push(previews[style]);
-  candidates.push("/previews/" + slug(style) + ".jpg");
-  let i = 0;
-  img.alt = style + " preview";
-  img.loading = "lazy";
-  img.onerror = () => {
-    i++;
-    if(i >= candidates.length){
-      container.innerHTML = "";
-      container.append(fallbackTile(style));
-    }else{
-      img.src = candidates[i];
+  container.replaceChildren();
+
+  const img=document.createElement("img");
+
+  img.alt=style+" example";
+  img.loading="lazy";
+
+  const sources=[
+    ...(previews[style]?[previews[style]]:[]),
+    "/previews/"+slug(style)+".jpg"
+  ];
+
+  let index=0;
+
+  img.onerror=()=>{
+
+    index++;
+
+    if(index<sources.length) {
+
+      img.src=sources[index];
+
+    } else {
+
+      container.replaceChildren();
+
+      add(
+        container,"div",
+        "Reference photograph not yet published",
+        "missingTile"
+      );
     }
   };
-  img.src = candidates[i];
+
+  img.src=sources[0];
+
   container.append(img);
 }
 
-function renderStyles(){
-  const grid = $("styleGrid");
-  grid.innerHTML = "";
-  STYLES.forEach(style => {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "styleCard" + (selectedStyle === style ? " active" : "");
-    card.onclick = () => {
-      if(busy) return;
-      selectedStyle = style;
-      renderStyles();
-      updateGuestState();
-    };
-    const media = document.createElement("div");
-    setTileMedia(media, style);
-    const name = document.createElement("div");
-    name.className = "name";
-    name.textContent = style;
-    card.append(media, name);
-    if(selectedStyle === style){
-      const t = document.createElement("div");
-      t.className = "tick";
-      t.textContent = "✓";
-      card.append(t);
+function renderTiles() {
+
+  const allowed=config.activeStyles||STYLES;
+
+  if(!allowed.includes(selected)) {
+
+    selected=allowed.includes(config.style)
+      ?config.style:allowed[0];
+  }
+
+  const grid=$("tiles");
+
+  grid.replaceChildren();
+
+  STYLES.filter(
+    style=>allowed.includes(style)
+  ).forEach(style=>{
+
+    const card=document.createElement("button");
+
+    card.className="tile"+
+      (style===selected?" selected":"");
+
+    card.type="button";
+
+    card.setAttribute(
+      "aria-pressed",String(style===selected)
+    );
+
+    const media=document.createElement("div");
+
+    tileImage(media,style);
+
+    card.append(media);
+
+    add(card,"span",style,"tileName");
+
+    if(style===selected) {
+      add(card,"span","✓","mark");
     }
+
+    card.onclick=()=>{
+
+      if(busy||pending) return;
+
+      selected=style;
+
+      renderTiles();
+
+      updateGuest();
+    };
+
     grid.append(card);
   });
-  $("selectedText").textContent = "Selected: " + selectedStyle;
+
+  $("selectedText").textContent=
+    "Selected: "+selected;
 }
 
-function renderCredits(){
-  $("creditCount").textContent = String(Math.max(0, device.remaining ?? 0)).padStart(2, "0");
-  $("creditText").textContent =
-    (device.remaining ?? 0) + " of " + (device.limit ?? 2) + " successful creations remaining";
-  const wrap = $("creditBars");
-  wrap.innerHTML = "";
-  for(let i=0;i<(device.limit ?? 2);i++){
-    const b = document.createElement("div");
-    b.className = "bar" + (i < (device.remaining ?? 0) ? " on" : "");
-    wrap.append(b);
+// ========================================
+// CREDIT DISPLAY
+// ========================================
+
+function renderCredits() {
+
+  const remaining=device.remaining||0;
+
+  $("creditCount").textContent=
+    loaded?String(remaining).padStart(2,"0"):"—";
+
+  $("creditText").textContent=
+    loaded
+
+      ?remaining+" of 2 successful creations remaining"
+
+      :"Checking your allowance...";
+
+  $("creditBars").replaceChildren();
+
+  for(let i=0;i<2;i++) {
+
+    const bar=document.createElement("span");
+
+    if(i<remaining) bar.className="on";
+
+    $("creditBars").append(bar);
   }
-  $("queueText").textContent =
-    !enabled ? "The studio is currently paused." :
-    pendingRequest ? "You already have one active queued request on this device." :
-    (publicStats?.available ?? 0) <= 0 ? "The event allowance has been reached." :
-    (device.remaining ?? 0) <= 0 ? "You have used your two successful creations." :
-    (device.attemptsRemaining ?? 0) <= 0 ? "This device has reached four attempts." :
-    "One common QR. Two successful creations per device. Failed generations do not consume a success credit.";
+
+  $("availability").textContent=
+
+    !loaded?"Connecting to studio.":
+
+    pending?"Your request is being processed.":
+
+    !enabled?"The studio is temporarily unavailable.":
+
+    available<=0?"The event allowance has been reached.":
+
+    remaining<=0?"Your complimentary creations are complete.":
+
+    device.attemptsRemaining<=0
+      ?"Your maximum attempts have been reached."
+
+      :device.attemptsRemaining+
+        " generation attempts available. No guest password required.";
 }
 
-function updateGuestState(){
-  const missing = [];
-  if(!photoBlob) missing.push("add a selfie");
-  if(!$("consent").checked) missing.push("accept consent");
-  $("generateBtn").disabled =
-    busy ||
-    !enabled ||
-    !!pendingRequest ||
-    !selectedStyle ||
-    (publicStats?.available ?? 0) <= 0 ||
-    (device.remaining ?? 0) <= 0 ||
-    (device.attemptsRemaining ?? 0) <= 0 ||
-    missing.length > 0;
+function canGenerate() {
 
-  $("requirements").textContent =
-    !enabled ? "Studio paused." :
-    pendingRequest ? "You already have one queued request on this device." :
-    missing.length ? "To continue: " + missing.join(", ") + "." :
-    "Ready. Your request will join the queue immediately.";
+  return loaded&&enabled&&available>0&&
+
+    device.remaining>0&&
+
+    device.attemptsRemaining>0&&
+
+    !device.currentRequest&&!pending;
 }
 
-async function loadPublic(){
-  const data = await getPublic();
-  if(data.version !== VERSION) throw new Error("Version mismatch. Deploy frontend and backend together.");
-  config = data.event;
-  enabled = data.enabled === true;
-  previews = data.previews || {};
-  recent = data.recent || [];
-  device = data.device || device;
-  queue = data.queue || queue;
-  publicStats = data.usage || {};
-  selectedStyle = STYLES.includes(config.style) ? config.style : selectedStyle;
-  $("eventName").textContent = config.name;
-  $("frame").value = config.frame || "Hollywood";
-  $("logo").hidden = !config.logo;
-  if(config.logo) $("logo").src = config.logo;
-  renderStyles();
+function updateGuest() {
+
+  const locked=busy||counting||openingCamera;
+
+  $("generate").disabled=
+    locked||!canGenerate()||
+    !selfie||!$("consent").checked||!!stream;
+
+  $("requirements").textContent=
+
+    pending?"Your request is already queued.":
+
+    !loaded?"Waiting for studio status.":
+
+    !enabled?"The studio is paused.":
+
+    !canGenerate()?"Generation allowance unavailable.":
+
+    !selfie?"Capture or upload a selfie.":
+
+    stream?"Finish your camera capture.":
+
+    !$("consent").checked?"Confirm photo consent.":
+
+    "Ready. Only a successful image consumes a creation credit.";
+
+  [
+    "startCamera","capture","upload",
+    "phoneCamera","newSelfie","reuse",
+    "checkJob","share","applyLayout"
+  ].forEach(id=>$(id).disabled=locked);
+
+  $("reuse").disabled=locked||!canGenerate();
+
+  $("newSelfie").disabled=locked||!!pending;
+
+  $("before").disabled=!selfieUrl;
+
+  $("captureScreen").hidden=
+    !!pending||!$("resultPanel").hidden;
+
+  document.querySelectorAll(
+    "#tiles button"
+  ).forEach(b=>b.disabled=locked||!!pending);
+
   renderCredits();
+}
+
+async function loadPublic() {
+
+  const data=await publicRequest();
+
+  if(data.version!==VERSION) {
+
+    throw new Error(
+      "Version mismatch. Deploy frontend and backend together."
+    );
+  }
+
+  const first=!loaded;
+
+  config=data.event;
+
+  device=data.device;
+
+  previews=data.previews||{};
+
+  recent=data.recent||[];
+
+  available=Number(data.usage?.available)||0;
+
+  enabled=data.enabled===true;
+
+  loaded=true;
+
+  if(first) {
+
+    selected=config.style;
+
+    $("frame").value=config.frame;
+  }
+
+  $("eventName").textContent=config.name;
+
+  $("logo").hidden=!config.logo;
+
+  if(config.logo) $("logo").src=config.logo;
+
+  if(device.currentRequest&&!pending) {
+
+    remember({
+
+      id:device.currentRequest,
+
+      style:selected,
+
+      created:Date.now()
+    });
+  }
+
+  renderTiles();
+
   renderRecovery();
-  updateGuestState();
+
+  updateGuest();
 }
 
-function renderRecovery(){
-  const list = $("recoveryList");
-  list.innerHTML = "";
-  if(!recent.length){
-    $("recoveryPanel").hidden = true;
-    return;
+async function safeRefresh() {
+
+  try {
+
+    await loadPublic();
+
+    return true;
+
+  } catch(error) {
+
+    loaded=false;
+    enabled=false;
+
+    updateGuest();
+
+    say(
+      "Unable to confirm studio status. "+
+      error.message
+    );
+
+    return false;
   }
-  $("recoveryPanel").hidden = false;
-  recent.forEach(item => {
-    const row = document.createElement("div");
-    row.className = "panel";
-    row.style.margin = "10px 0";
-    row.style.padding = "12px";
-    row.innerHTML = "<strong>"+item.style+"</strong><p style='color:var(--muted);margin:6px 0'>Available until " + new Date(item.expires * 1000).toLocaleTimeString() + "</p>";
-    const btn = document.createElement("button");
-    btn.className = "secondary";
-    btn.textContent = "Recover portrait";
-    btn.onclick = async () => {
-      if(busy) return;
-      busy = true; updateGuestState();
-      setLoading("Recovering portrait", "No new AI call will be made.", true);
-      try{
-        const blob = await fetchRecover(item.requestId);
-        await showResult(blob, item.style);
-        showStatus("Recovered successfully.", "good");
-        await loadPublic();
-      }catch(err){
-        showStatus(err.message, "bad");
-      }finally{
-        setLoading("", "", false);
-        busy = false; updateGuestState();
-      }
-    };
-    row.append(btn);
-    list.append(row);
-  });
 }
 
-async function fetchRecover(requestId){
-  const u = new URL("/api/transform", location.origin);
-  u.searchParams.set("event", EVENT_ID);
-  u.searchParams.set("action", "recover");
-  u.searchParams.set("requestId", requestId);
-  const res = await fetchTimed(u.toString(), {}, 30000);
-  if(!res.ok){
-    const err = new Error(res.data?.error || "Recovery failed.");
-    throw err;
-  }
-  return res.data;
-}
+// ========================================
+// PHOTO PROCESSING
+// ========================================
 
-function revoke(url){ if(url) URL.revokeObjectURL(url); }
-function resetUrls(){
-  revoke(photoUrl); revoke(resultUrl); revoke(finalUrl); revoke(printUrl);
-  photoUrl = resultUrl = finalUrl = printUrl = "";
-}
-function stopCamera(){
-  if(stream){
-    stream.getTracks().forEach(t => t.stop());
-    stream = null;
-  }
-  $("camera").srcObject = null;
-  $("camera").hidden = true;
-  $("captureBtn").hidden = true;
-  $("cancelCamera").hidden = true;
-  $("countdown").hidden = true;
-}
-async function decodeImage(source){
+function decode(source) {
+
   return new Promise((resolve,reject)=>{
-    const img = new Image();
-    let own = false;
-    let src = source;
-    if(source instanceof Blob){
-      own = true;
-      src = URL.createObjectURL(source);
-    }
-    img.onload = () => {
-      if(own) URL.revokeObjectURL(src);
-      resolve(img);
+
+    const image=new Image();
+
+    const owned=source instanceof Blob;
+
+    const url=owned
+      ?URL.createObjectURL(source):source;
+
+    image.onload=()=>{
+
+      if(owned) revoke(url);
+
+      resolve(image);
     };
-    img.onerror = () => {
-      if(own) URL.revokeObjectURL(src);
+
+    image.onerror=()=>{
+
+      if(owned) revoke(url);
+
       reject(new Error("Image could not be decoded."));
     };
-    img.src = src;
+
+    image.src=url;
   });
-}
-function canvasBlob(canvas, quality=.92, mime="image/jpeg"){
-  return new Promise((resolve,reject)=>{
-    canvas.toBlob(b => b ? resolve(b) : reject(new Error("Unable to encode image.")), mime, quality);
-  });
-}
-async function prepareImage(file){
-  if(file.size > 20 * 1024 * 1024) throw new Error("Choose an image under 20 MB.");
-  const img = await decodeImage(file);
-  const max = 1600;
-  const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
-  const c = document.createElement("canvas");
-  c.width = Math.max(1, Math.round(img.naturalWidth * scale));
-  c.height = Math.max(1, Math.round(img.naturalHeight * scale));
-  const x = c.getContext("2d");
-  x.fillStyle = "#fff";
-  x.fillRect(0,0,c.width,c.height);
-  x.drawImage(img,0,0,c.width,c.height);
-  let blob = await canvasBlob(c, .92);
-  if(blob.size > 1900000) blob = await canvasBlob(c, .82);
-  if(blob.size > 1900000) throw new Error("The photo is still too large after compression.");
-  return blob;
-}
-async function blobToDataURL(blob){
-  return new Promise((resolve,reject)=>{
-    const r = new FileReader();
-    r.onload = () => resolve(r.result);
-    r.onerror = () => reject(new Error("Unable to read image."));
-    r.readAsDataURL(blob);
-  });
-}
-function setPhoto(blob){
-  stopCamera();
-  revoke(photoUrl);
-  photoBlob = blob;
-  photoUrl = URL.createObjectURL(blob);
-  $("preview").src = photoUrl;
-  $("preview").hidden = false;
-  $("welcome").hidden = true;
-  $("resultPanel").hidden = true;
-  $("captureBtn").hidden = true;
-  $("cancelCamera").hidden = true;
-  $("consent").checked = false;
-  showStatus("Selfie ready.");
-  updateGuestState();
 }
 
-$("startCamera").onclick = async () => {
-  if(busy) return;
-  try{
-    const s = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"user", width:{ideal:1280}, height:{ideal:1280} }, audio:false });
-    stopCamera();
-    stream = s;
-    $("camera").srcObject = s;
-    $("camera").hidden = false;
-    $("captureBtn").hidden = false;
-    $("cancelCamera").hidden = false;
-    $("preview").hidden = true;
-    $("welcome").hidden = true;
-    showStatus("Camera ready.");
-  }catch{
-    showStatus("Camera unavailable. Use upload instead.", "warn");
+function canvasBlob(canvas,quality=.92) {
+
+  return new Promise((resolve,reject)=>{
+
+    canvas.toBlob(
+
+      blob=>blob
+        ?resolve(blob)
+        :reject(new Error("Image encoding failed.")),
+
+      "image/jpeg",quality
+    );
+  });
+}
+
+async function resize(source,max=1280,limit=520000) {
+
+  if(source instanceof Blob&&
+     source.size>20*1024*1024) {
+
+    throw new Error("Choose a photo under 20 MB.");
   }
-};
-$("cancelCamera").onclick = () => {
+
+  const image=await decode(source);
+
+  const scale=Math.min(
+
+    1,max/Math.max(
+      image.naturalWidth,image.naturalHeight
+    )
+  );
+
+  const canvas=document.createElement("canvas");
+
+  canvas.width=Math.max(
+    1,Math.round(image.naturalWidth*scale)
+  );
+
+  canvas.height=Math.max(
+    1,Math.round(image.naturalHeight*scale)
+  );
+
+  const ctx=canvas.getContext("2d");
+
+  ctx.fillStyle="white";
+
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.drawImage(
+    image,0,0,canvas.width,canvas.height
+  );
+
+  for(const quality of [.90,.80,.68,.55]) {
+
+    const blob=await canvasBlob(canvas,quality);
+
+    if(blob.size<=limit) return blob;
+  }
+
+  throw new Error("Photograph is too large.");
+}
+
+function dataURL(blob) {
+
+  return new Promise((resolve,reject)=>{
+
+    const reader=new FileReader();
+
+    reader.onload=()=>resolve(reader.result);
+
+    reader.onerror=()=>reject(
+      new Error("Image reading failed.")
+    );
+
+    reader.readAsDataURL(blob);
+  });
+}
+
+// ========================================
+// CAMERA
+// ========================================
+
+function stopCamera() {
+
+  cameraToken++;
+  counting=false;
+
+  if(stream) {
+
+    stream.getTracks().forEach(t=>t.stop());
+
+    stream=null;
+  }
+
+  $("camera").srcObject=null;
+
+  $("camera").hidden=true;
+  $("capture").hidden=true;
+  $("cancelCamera").hidden=true;
+  $("countdown").hidden=true;
+
+  updateGuest();
+}
+
+function setSelfie(blob) {
+
   stopCamera();
-  $("preview").hidden = !photoUrl;
-  $("welcome").hidden = !!photoUrl;
-};
-$("captureBtn").onclick = async () => {
-  if(!stream) return;
-  const video = $("camera");
-  if(!video.videoWidth){ showStatus("Camera is still starting.", "warn"); return; }
-  $("countdown").hidden = false;
-  for(let i=3;i>0;i--){
-    $("countdown").textContent = i;
-    await new Promise(r => setTimeout(r, 1000));
+
+  revoke(selfieUrl);
+
+  selfie=blob;
+
+  selfieUrl=URL.createObjectURL(blob);
+
+  $("selfiePreview").src=selfieUrl;
+
+  $("selfiePreview").hidden=false;
+
+  $("welcome").hidden=true;
+
+  $("resultPanel").hidden=true;
+
+  $("consent").checked=false;
+
+  say("Selfie ready.","good");
+
+  updateGuest();
+}
+
+$("startCamera").onclick=async()=>{
+
+  if(busy||openingCamera||pending) return;
+
+  stopCamera();
+
+  const token=++cameraToken;
+
+  openingCamera=true;
+
+  updateGuest();
+
+  try {
+
+    const next=await navigator.mediaDevices
+      .getUserMedia({
+
+        video:{
+          facingMode:"user",
+          width:{ideal:1280}
+        },
+
+        audio:false
+      });
+
+    if(token!==cameraToken) {
+
+      next.getTracks().forEach(t=>t.stop());
+
+      return;
+    }
+
+    stream=next;
+
+    $("camera").srcObject=stream;
+
+    $("camera").hidden=false;
+
+    $("welcome").hidden=true;
+
+    $("selfiePreview").hidden=true;
+
+    $("capture").hidden=false;
+
+    $("cancelCamera").hidden=false;
+
+  } catch {
+
+    say("Camera unavailable. Use upload instead.");
+
+  } finally {
+
+    openingCamera=false;
+
+    updateGuest();
   }
-  const scale = Math.min(1, 1600 / Math.max(video.videoWidth, video.videoHeight));
-  const c = document.createElement("canvas");
-  c.width = Math.round(video.videoWidth * scale);
-  c.height = Math.round(video.videoHeight * scale);
-  c.getContext("2d").drawImage(video,0,0,c.width,c.height);
-  $("countdown").hidden = true;
-  const blob = await canvasBlob(c, .9);
-  setPhoto(blob);
 };
-$("uploadBtn").onclick = () => $("fileInput").click();
-$("mobileBtn").onclick = () => $("mobileInput").click();
-["fileInput","mobileInput"].forEach(id => {
-  $(id).onchange = async e => {
-    const file = e.target.files?.[0];
-    if(!file) return;
-    busy = true; updateGuestState();
-    try{
-      const blob = await prepareImage(file);
-      setPhoto(blob);
-    }catch(err){
-      showStatus(err.message, "bad");
-    }finally{
-      e.target.value = "";
-      busy = false; updateGuestState();
+
+$("cancelCamera").onclick=()=>{
+
+  stopCamera();
+
+  $("welcome").hidden=!!selfie;
+
+  $("selfiePreview").hidden=!selfie;
+};
+
+$("capture").onclick=async()=>{
+
+  if(!stream||counting) return;
+
+  const video=$("camera");
+
+  if(!video.videoWidth) {
+    say("Camera is still starting.");
+    return;
+  }
+
+  const token=cameraToken;
+
+  counting=true;
+
+  $("countdown").hidden=false;
+
+  updateGuest();
+
+  try {
+
+    for(let i=3;i>0;i--) {
+
+      if(token!==cameraToken) return;
+
+      $("countdown").textContent=i;
+
+      await sleep(1000);
+    }
+
+    if(token!==cameraToken||!stream) return;
+
+    const c=document.createElement("canvas");
+
+    const scale=Math.min(
+      1,1280/Math.max(
+        video.videoWidth,video.videoHeight
+      )
+    );
+
+    c.width=Math.round(video.videoWidth*scale);
+
+    c.height=Math.round(video.videoHeight*scale);
+
+    c.getContext("2d").drawImage(
+      video,0,0,c.width,c.height
+    );
+
+    const blob=await resize(
+      await canvasBlob(c)
+    );
+
+    if(token===cameraToken) setSelfie(blob);
+
+  } catch(error) {
+
+    say(error.message);
+
+  } finally {
+
+    counting=false;
+
+    $("countdown").hidden=true;
+
+    updateGuest();
+  }
+};
+
+$("upload").onclick=()=>$("file").click();
+
+$("phoneCamera").onclick=()=>$("mobile").click();
+
+["file","mobile"].forEach(id=>{
+
+  $(id).onchange=async event=>{
+
+    const file=event.target.files?.[0];
+
+    if(!file||busy||pending) return;
+
+    busy=true;
+
+    updateGuest();
+
+    try {
+
+      setSelfie(await resize(file));
+
+    } catch(error) {
+
+      say(error.message,"bad");
+
+    } finally {
+
+      event.target.value="";
+
+      busy=false;
+
+      updateGuest();
     }
   };
 });
-$("consent").onchange = updateGuestState;
 
-function startPolling(){
-  stopPolling();
-  polling = setInterval(checkPendingJob, 3000);
-}
-function stopPolling(){
-  if(polling){ clearInterval(polling); polling = null; }
-}
-async function checkPendingJob(){
-  if(!pendingRequest) return;
-  try{
-    const data = await getPublic("job", pendingRequest.requestId);
-    $("pendingPanel").hidden = false;
-    $("qState").textContent = (data.state || "queued").toUpperCase();
-    $("qPos").textContent = data.position ?? "—";
-    $("qActive").textContent = data.active ?? "—";
-    $("qSlots").textContent = data.slots ?? "—";
-    $("queueMessage").textContent =
-      data.state === "queued" ? "You are in the queue. Please keep this page open." :
-      data.state === "processing" ? "Your image is currently being generated." :
-      data.state === "success" ? "Generation completed. Recovering your portrait…" :
-      data.state === "failed" ? (data.error || "Generation failed. Your success credit was protected.") :
-      "Checking status…";
+$("consent").onchange=updateGuest;
 
-    if(data.state === "success"){
-      stopPolling();
-      const blob = await fetchRecover(pendingRequest.requestId);
-      await showResult(blob, pendingRequest.style);
-      rememberPending(null);
-      await loadPublic();
-      showStatus("Your portrait is ready.", "good");
-    }else if(data.state === "failed"){
-      stopPolling();
-      rememberPending(null);
-      await loadPublic();
-      showStatus((data.error || "Generation failed.") + " Your success credit was protected.", "warn");
+// ========================================
+// QUEUE AND RECOVERY
+// ========================================
+
+function renderJob(data) {
+
+  $("queuePanel").hidden=false;
+
+  $("queuePosition").textContent=
+    data.position??"—";
+
+  $("queueActive").textContent=
+    data.active??"—";
+
+  $("queueSlots").textContent=
+    data.slots??"—";
+
+  $("jobTitle").textContent=
+
+    data.state==="queued"
+      ?"You're in the queue!"
+
+      :data.state==="processing"
+        ?"Creating your character"
+
+        :data.state==="success"
+          ?"Your character is ready"
+
+          :"Checking your request";
+
+  $("jobMessage").textContent=
+
+    data.state==="processing"
+
+      ?"Your portrait is being generated. No successful creation credit has been finalized yet."
+
+      :"Your request is stored securely. You can return to this browser later.";
+}
+
+async function recover(id,style) {
+
+  const blob=await publicRequest(
+    "recover",id
+  );
+
+  if(!(blob instanceof Blob)) {
+
+    throw new Error("Recovery did not return an image.");
+  }
+
+  await presentResult(blob,style);
+
+  if(pending?.id===id) remember(null);
+
+  say(
+    "Your character is ready. Recovery used no new AI attempt.",
+    "good"
+  );
+}
+
+async function checkPending() {
+
+  if(checking||!pending) return;
+
+  checking=true;
+
+  const saved={...pending};
+
+  try {
+
+    const data=await publicRequest(
+      "job",saved.id
+    );
+
+    renderJob(data);
+
+    if(data.state==="success") {
+
+      if(data.recoverable) {
+
+        try {
+
+          await recover(
+            saved.id,data.style||saved.style
+          );
+
+        } catch(error) {
+
+          if(error.status===410) {
+
+            remember(null);
+
+            say(
+              "The recovery image has expired or is unavailable.",
+              "bad"
+            );
+
+          } else {
+
+            throw error;
+          }
+        }
+
+      } else {
+
+        remember(null);
+
+        say("The recovery period has expired.");
+      }
+
+      await safeRefresh();
+
+    } else if(data.state==="failed") {
+
+      remember(null);
+
+      say(
+
+        (data.error||"Generation unsuccessful.")+
+
+        " Your successful creation credit was preserved.",
+
+        "good"
+      );
+
+      await safeRefresh();
     }
-  }catch(err){
-    showStatus(err.message, "warn");
+
+  } catch(error) {
+
+    if(error.status===404) {
+
+      const verified=await safeRefresh();
+
+      if(
+
+        verified&&
+
+        !device.currentRequest&&
+
+        Date.now()-Number(saved.created||0)>60000
+
+      ) {
+
+        remember(null);
+
+        say(
+          "No active request was found. You may submit again if your allowance permits."
+        );
+      }
+
+    } else {
+
+      say(
+        "Status temporarily unavailable. Your existing request will be checked again."
+      );
+    }
+
+  } finally {
+
+    checking=false;
+
+    updateGuest();
   }
 }
-$("checkJob").onclick = async () => {
-  if(busy) return;
-  busy = true; updateGuestState();
-  try{ await checkPendingJob(); }
-  finally{ busy = false; updateGuestState(); }
-};
 
-$("generateBtn").onclick = async () => {
-  if($("generateBtn").disabled) return;
-  if(!confirm("Join the queue for " + selectedStyle + "?")) return;
+$("checkJob").onclick=checkPending;
 
-  busy = true;
-  updateGuestState();
-  setLoading("Joining the queue", "Your selfie is being securely queued.", true);
+// Nonoverlapping status polling with jitter.
+// No repeated image generation POST requests.
 
-  try{
-    const dataUrl = await blobToDataURL(photoBlob);
-    const requestId = crypto.randomUUID();
-    const payload = {
-      action:"generate",
-      event:EVENT_ID,
-      requestId,
-      style:selectedStyle,
-      image:dataUrl.split(",")[1],
-      consent:true,
-      group:$("groupPhoto").checked
+async function pollLoop() {
+
+  while(true) {
+
+    await sleep(
+
+      pending
+        ?7000+Math.random()*3000
+        :20000
+    );
+
+    if(
+      pending&&
+      document.visibilityState==="visible"&&
+      location.hash!=="#admin"
+    ) {
+
+      await checkPending();
+    }
+  }
+}
+
+$("generate").onclick=async()=>{
+
+  updateGuest();
+
+  if($("generate").disabled) return;
+
+  if(!confirm("Create "+selected+"?")) return;
+
+  busy=true;
+
+  updateGuest();
+
+  let job=null;
+
+  try {
+
+    const encoded=(await dataURL(selfie))
+      .split(",")[1];
+
+    job={
+
+      id:crypto.randomUUID(),
+
+      style:selected,
+
+      created:Date.now()
     };
-    const data = await post(payload);
-    rememberPending({ requestId, style:selectedStyle, created:Date.now() });
-    $("pendingPanel").hidden = false;
-    $("qState").textContent = "QUEUED";
-    $("qPos").textContent = data.position ?? "—";
-    $("qActive").textContent = data.active ?? "—";
-    $("qSlots").textContent = data.slots ?? "—";
-    $("queueMessage").textContent = "You have joined the queue successfully.";
-    await loadPublic();
-    startPolling();
-    showStatus("Queued successfully. We will keep checking for completion.", "good");
-  }catch(err){
-    rememberPending(null);
-    showStatus(err.message, "bad");
-    await loadPublic().catch(() => {});
-  }finally{
-    setLoading("", "", false);
-    busy = false;
-    updateGuestState();
+
+    // Persist request ID BEFORE network submission.
+
+    remember(job);
+
+    say("Submitting your selfie...");
+
+    const response=await post({
+
+      action:"generate",
+
+      requestId:job.id,
+
+      style:job.style,
+
+      image:encoded,
+
+      consent:true,
+
+      group:$("group").checked
+    });
+
+    renderJob(response);
+
+    say(
+      "Request accepted. You can return to this browser to recover the result.",
+      "good"
+    );
+
+    await safeRefresh();
+
+  } catch(error) {
+
+    if(
+      error.data?.accepted===false ||
+
+      (error.status&&error.status<500&&
+        !error.data?.state)
+    ) {
+
+      remember(null);
+
+      say(error.message);
+
+    } else if(job) {
+
+      say(
+        "Submission could not be confirmed. Checking the existing request before allowing another attempt."
+      );
+
+      await checkPending();
+
+    } else {
+
+      say(error.message,"bad");
+    }
+
+  } finally {
+
+    busy=false;
+
+    updateGuest();
   }
 };
 
-async function showResult(blob, style){
-  resultBlob = blob;
-  revoke(resultUrl);
-  resultUrl = URL.createObjectURL(blob);
-  $("resultImage").src = resultUrl;
-  $("resultTitle").textContent = style;
-  $("resultPanel").hidden = false;
-  $("downloadBtn").href = resultUrl;
-  $("downloadBtn").download = "star-studio-" + slug(style) + ".png";
-  $("layout").value = "clean";
-  await applyLayout();
-  window.scrollTo({ top:0, behavior:"smooth" });
+function renderRecovery() {
+
+  const container=$("recoveryList");
+
+  container.replaceChildren();
+
+  const records=recent.filter(
+
+    item=>item.expires>Date.now()/1000
+  );
+
+  $("recoveryPanel").hidden=!records.length;
+
+  records.forEach(record=>{
+
+    const row=document.createElement("div");
+
+    add(row,"strong",record.style);
+
+    add(
+
+      row,"p",
+
+      "Available until "+
+        new Date(record.expires*1000)
+          .toLocaleTimeString(),
+
+      "muted"
+    );
+
+    row.append(button("Recover portrait",async()=>{
+
+      if(busy) return;
+
+      busy=true;
+
+      updateGuest();
+
+      try {
+
+        await recover(
+          record.requestId,record.style
+        );
+
+      } catch(error) {
+
+        say(error.message,"bad");
+
+      } finally {
+
+        busy=false;
+
+        await safeRefresh();
+      }
+    }));
+
+    container.append(row);
+  });
 }
-$("showOriginal").onclick = () => { if(photoUrl) $("resultImage").src = photoUrl; };
-$("showResult").onclick = () => { if(finalUrl) $("resultImage").src = finalUrl; else if(resultUrl) $("resultImage").src = resultUrl; };
-$("downloadBtn").onclick = async e => {
-  if(finalBlob){
-    $("downloadBtn").href = finalUrl;
-    $("downloadBtn").download = "star-studio-" + slug(selectedStyle) + "." + (finalBlob.type.includes("png") ? "png" : "jpg");
-  }
-};
 
-function drawStar(ctx,x,y,r,color){
-  ctx.beginPath();
-  for(let i=0;i<10;i++){
-    const a = -Math.PI/2 + i*Math.PI/5;
-    const rr = i%2 ? r*0.42 : r;
-    const px = x + Math.cos(a)*rr;
-    const py = y + Math.sin(a)*rr;
-    if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+// ========================================
+// RESULTS AND SOUVENIRS
+// ========================================
+
+async function presentResult(blob,style) {
+
+  await decode(blob);
+
+  result=blob;
+
+  resultStyle=style;
+
+  $("resultTitle").textContent=style;
+
+  $("layout").value="clean";
+
+  $("orientation").value="native";
+
+  await applyLayout();
+
+  $("resultPanel").hidden=false;
+
+  updateGuest();
+
+  $("resultPanel").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function fit(ctx,img,x,y,w,h) {
+
+  const scale=Math.min(
+
+    w/img.naturalWidth,
+
+    h/img.naturalHeight
+  );
+
+  const iw=img.naturalWidth*scale;
+
+  const ih=img.naturalHeight*scale;
+
+  ctx.drawImage(
+
+    img,
+
+    x+(w-iw)/2,
+
+    y+(h-ih)/2,
+
+    iw,ih
+  );
+}
+
+function drawText(ctx,value,x,y,width,size,color,font) {
+
+  ctx.font="bold "+size+"px "+font;
+
+  while(
+    ctx.measureText(value).width>width&&size>14
+  ) {
+
+    size--;
+
+    ctx.font="bold "+size+"px "+font;
   }
+
+  ctx.fillStyle=color;
+
+  ctx.textAlign="center";
+
+  ctx.textBaseline="middle";
+
+  ctx.fillText(value,x,y,width);
+}
+
+function drawStar(ctx,x,y,r,color) {
+
+  ctx.beginPath();
+
+  for(let i=0;i<10;i++) {
+
+    const angle=-Math.PI/2+i*Math.PI/5;
+
+    const radius=i%2?r*.42:r;
+
+    const px=x+Math.cos(angle)*radius;
+
+    const py=y+Math.sin(angle)*radius;
+
+    if(i===0) ctx.moveTo(px,py);
+
+    else ctx.lineTo(px,py);
+  }
+
   ctx.closePath();
-  ctx.fillStyle = color;
+
+  ctx.fillStyle=color;
+
   ctx.fill();
 }
-function fit(ctx,img,x,y,w,h){
-  const s = Math.min(w/img.naturalWidth, h/img.naturalHeight);
-  const dw = img.naturalWidth*s, dh = img.naturalHeight*s;
-  ctx.drawImage(img, x+(w-dw)/2, y+(h-dh)/2, dw, dh);
-}
-async function renderSouvenir(printMode=false){
-  if(!resultBlob) throw new Error("No result image available.");
-  const img = await decodeImage(resultBlob);
-  const layout = $("layout").value;
-  const frame = $("frame").value;
-  if(layout === "clean" && !printMode) return resultBlob;
 
-  const c = document.createElement("canvas");
-  c.width = printMode ? 1200 : 1200;
-  c.height = printMode ? 1800 : 1600;
-  const ctx = c.getContext("2d");
-  ctx.fillStyle = FRAMES[frame] || FRAMES.Hollywood;
-  ctx.fillRect(0,0,c.width,c.height);
+async function souvenir(print=false) {
 
-  const ink = (frame === "White" || frame === "Gold") ? "#171717" : "#ffffff";
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 3;
-  ctx.strokeRect(30,30,c.width-60,c.height-60);
+  if(!result) throw new Error("No portrait available.");
 
-  const name = $("souvenirName").value.trim() || "STAR GUEST";
-  const text = $("awardText").value.trim() || "STAR OF THE DAY";
+  const layout=$("layout").value;
 
-  ctx.fillStyle = ink;
-  ctx.textAlign = "center";
-  ctx.font = "bold 60px Georgia";
-  ctx.fillText("STAR STUDIO", c.width/2, 100);
-  ctx.font = "bold 28px Arial";
-  ctx.fillText(config.name, c.width/2, 145);
+  const orientation=$("orientation").value;
 
-  if(layout === "certificate"){
-    drawStar(ctx, c.width/2, 235, 30, ink);
-    ctx.font = "bold 44px Georgia";
-    ctx.fillText("CERTIFICATE OF RECOGNITION", c.width/2, 320);
-    ctx.font = "bold 26px Arial";
-    ctx.fillText("PRESENTED TO", c.width/2, 385);
-    ctx.font = "bold 56px Georgia";
-    ctx.fillText(name, c.width/2, 470);
-    ctx.font = "bold 34px Arial";
-    ctx.fillText(text, c.width/2, 560);
-    fit(ctx,img,180,650,840,700);
-  }else if(layout === "magazine"){
-    ctx.font = "bold 72px Georgia";
-    ctx.fillText("STAR MAGAZINE", c.width/2, 240);
-    fit(ctx,img,90,300,1020,980);
-    ctx.font = "bold 46px Georgia";
-    ctx.fillText(name, c.width/2, 1360);
-    ctx.font = "bold 30px Arial";
-    ctx.fillText(text, c.width/2, 1420);
-  }else{
-    fit(ctx,img,90,200,1020,980);
-    ctx.font = "bold 52px Georgia";
-    ctx.fillText(name, c.width/2, 1320);
-    ctx.font = "bold 30px Arial";
-    ctx.fillText(text, c.width/2, 1385);
+  const frame=$("frame").value;
+
+  if(!print&&layout==="clean"&&
+     orientation==="native") return result;
+
+  const image=await decode(result);
+
+  const c=document.createElement("canvas");
+
+  if(print) {
+
+    c.width=orientation==="landscape"?1800:1200;
+    c.height=orientation==="landscape"?1200:1800;
+
+  } else if(orientation==="landscape") {
+
+    c.width=1600;c.height=1100;
+
+  } else if(orientation==="square") {
+
+    c.width=1200;c.height=1200;
+
+  } else {
+
+    c.width=1200;c.height=1600;
   }
-  return await canvasBlob(c, .92, "image/jpeg");
+
+  const w=c.width;
+
+  const h=c.height;
+
+  const ctx=c.getContext("2d");
+
+  ctx.fillStyle=FRAMES[frame]||FRAMES.Hollywood;
+
+  ctx.fillRect(0,0,w,h);
+
+  const ink=["White","Gold"].includes(frame)
+    ?"#171717"
+    :frame==="Hollywood"?"#d7b67b":"#ffffff";
+
+  const p=w*.045;
+
+  if(layout==="clean") {
+
+    fit(ctx,image,p,p,w-p*2,h-p*2);
+
+    return canvasBlob(c);
+  }
+
+  ctx.strokeStyle=ink;
+
+  ctx.lineWidth=3;
+
+  ctx.strokeRect(p/2,p/2,w-p,h-p);
+
+  const T=(v,y,size,font="Arial")=>
+
+    drawText(
+
+      ctx,v,w/2,h*y,w-2*p,
+
+      Math.round(w*size),ink,font
+    );
+
+  let headerX=w/2;
+
+  let headerWidth=w-p*2;
+
+  if(config.logo) {
+
+    try {
+
+      fit(
+        ctx,await decode(config.logo),
+        p,h*.03,w*.17,h*.10
+      );
+
+      headerX=w*.60;
+
+      headerWidth=w*.68;
+
+    } catch {}
+  }
+
+  drawText(
+    ctx,"STAR STUDIO",headerX,h*.065,
+    headerWidth,Math.round(w*.058),ink,"Georgia"
+  );
+
+  drawText(
+    ctx,config.name,headerX,h*.115,
+    headerWidth,Math.round(w*.026),ink,"Arial"
+  );
+
+  const name=$("guestName").value.trim()||
+    "STAR GUEST";
+
+  const award=$("awardText").value.trim()||
+    "STAR OF THE DAY";
+
+  if(layout==="certificate") {
+
+    drawStar(ctx,w/2,h*.19,w*.025,ink);
+
+    T("CERTIFICATE OF RECOGNITION",.25,.035,"Georgia");
+
+    T("PRESENTED TO",.31,.024);
+
+    T(name,.375,.055,"Georgia");
+
+    T(award,.47,.032);
+
+    fit(ctx,image,w*.20,h*.54,w*.60,h*.31);
+
+    T("COMMEMORATIVE EVENT SOUVENIR",.92,.022);
+
+  } else if(layout==="magazine") {
+
+    T("STAR MAGAZINE",.19,.058,"Georgia");
+
+    T("SPECIAL EDITION",.235,.022);
+
+    fit(ctx,image,p,h*.27,w-2*p,h*.48);
+
+    T(name,.83,.046);
+
+    T(award,.89,.026);
+
+  } else if(layout==="award") {
+
+    fit(ctx,image,p,h*.175,w-2*p,h*.55);
+
+    T("AND THE AWARD GOES TO...",.81,.025);
+
+    T(name,.86,.05,"Georgia");
+
+    T(award,.925,.032);
+
+  } else {
+
+    fit(ctx,image,p,h*.17,w-2*p,h*.65);
+
+    T(name,.87,.045,"Georgia");
+
+    T(award,.935,.025);
+  }
+
+  return canvasBlob(c);
 }
-async function applyLayout(){
-  const blob = await renderSouvenir(false);
-  finalBlob = blob;
-  revoke(finalUrl);
-  finalUrl = URL.createObjectURL(blob);
-  $("resultImage").src = finalUrl;
-  $("downloadBtn").href = finalUrl;
-  $("downloadBtn").download = "star-studio-souvenir.jpg";
+
+async function applyLayout() {
+
+  finished=await souvenir();
+
+  revoke(resultUrl);
+
+  resultUrl=URL.createObjectURL(finished);
+
+  $("resultImage").src=resultUrl;
+
+  $("download").href=resultUrl;
+
+  $("download").download=
+    "star-studio-"+slug(resultStyle)+".jpg";
 }
-$("applyLayout").onclick = async () => {
-  if(busy) return;
-  busy = true;
-  try{
+
+$("before").onclick=()=>{
+
+  if(selfieUrl) $("resultImage").src=selfieUrl;
+};
+
+$("after").onclick=()=>{
+
+  if(resultUrl) $("resultImage").src=resultUrl;
+};
+
+$("applyLayout").onclick=async()=>{
+
+  try {
+
     await applyLayout();
-    showStatus("Souvenir updated.", "good");
-  }catch(err){
-    showStatus(err.message, "bad");
-  }finally{
-    busy = false;
+
+    say("Souvenir updated. No AI credit used.","good");
+
+  } catch(error) {
+
+    say(error.message);
   }
 };
-$("shareBtn").onclick = async () => {
-  if(!finalBlob) return;
-  try{
-    const file = new File([finalBlob], "star-studio.jpg", { type: finalBlob.type });
-    if(navigator.canShare?.({ files:[file] })){
-      await navigator.share({ title:"My STAR STUDIO portrait", files:[file] });
-    }else{
-      const a = document.createElement("a");
-      a.href = finalUrl; a.download = "star-studio.jpg"; a.click();
+
+$("share").onclick=async()=>{
+
+  if(!finished) return;
+
+  const file=new File(
+    [finished],"star-studio.jpg",
+    {type:"image/jpeg"}
+  );
+
+  try {
+
+    if(navigator.canShare?.({files:[file]})) {
+
+      await navigator.share({
+        title:"My STAR STUDIO portrait",
+        files:[file]
+      });
+
+    } else {
+
+      download(finished,file.name);
     }
-  }catch(e){}
-};
-$("save46").onclick = async () => {
-  try{
-    const blob = await renderSouvenir(true);
-    const u = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = u; a.download = "star-studio-4x6.jpg"; a.click();
-    setTimeout(() => URL.revokeObjectURL(u), 10000);
-  }catch(err){ showStatus(err.message, "bad"); }
-};
-$("print46").onclick = async () => {
-  try{
-    const blob = await renderSouvenir(true);
-    revoke(printUrl);
-    printUrl = URL.createObjectURL(blob);
-    $("printImage").src = printUrl;
-    $("printStyle").textContent = "@page{size:4in 6in;margin:0}";
-    await $("printImage").decode();
-    window.print();
-  }catch(err){ showStatus(err.message, "bad"); }
-};
-$("reuseSelfie").onclick = () => {
-  $("resultPanel").hidden = true;
-  showStatus("You can reuse the same selfie for another style.");
-  updateGuestState();
-};
-$("newSelfie").onclick = () => {
-  stopPolling();
-  rememberPending(null);
-  stopCamera();
-  resetUrls();
-  photoBlob = resultBlob = finalBlob = null;
-  $("preview").hidden = true;
-  $("resultPanel").hidden = true;
-  $("welcome").hidden = false;
-  showStatus("");
-  updateGuestState();
+
+  } catch(error) {
+
+    if(error.name!=="AbortError") {
+
+      say("Sharing unavailable. Download instead.");
+    }
+  }
 };
 
-function openGalleryDb(){
-  if(!galleryDbPromise){
-    galleryDbPromise = new Promise((resolve,reject)=>{
-      const req = indexedDB.open("star-studio-gallery", 1);
-      req.onupgradeneeded = () => {
-        if(!req.result.objectStoreNames.contains("photos")){
-          req.result.createObjectStore("photos", { keyPath:"id" });
+$("download46").onclick=async()=>{
+
+  try {
+
+    download(
+      await souvenir(true),
+      "star-studio-4x6.jpg"
+    );
+
+  } catch(error) {
+
+    say(error.message);
+  }
+};
+
+$("print46").onclick=async()=>{
+
+  try {
+
+    revoke(printUrl);
+
+    printUrl=URL.createObjectURL(
+      await souvenir(true)
+    );
+
+    $("printImage").src=printUrl;
+
+    $("printStyle").textContent=
+
+      $("orientation").value==="landscape"
+
+        ?"@page{size:6in 4in;margin:0}"
+
+        :"@page{size:4in 6in;margin:0}";
+
+    await $("printImage").decode();
+
+    window.print();
+
+  } catch(error) {
+
+    say(error.message);
+  }
+};
+
+$("reuse").onclick=()=>{
+
+  if(!canGenerate()) return;
+
+  $("resultPanel").hidden=true;
+
+  say(
+    selfie
+      ?"Your existing selfie can be reused."
+      :"Upload a selfie to continue."
+  );
+
+  updateGuest();
+};
+
+$("newSelfie").onclick=()=>{
+
+  if(pending) return;
+
+  if(!confirm(
+    "Start over? Download your existing portrait first."
+  )) return;
+
+  stopCamera();
+
+  revoke(selfieUrl);
+
+  revoke(resultUrl);
+
+  selfieUrl=resultUrl="";
+
+  selfie=result=finished=null;
+
+  $("resultPanel").hidden=true;
+
+  $("selfiePreview").hidden=true;
+
+  $("welcome").hidden=false;
+
+  $("consent").checked=false;
+
+  $("group").checked=false;
+
+  $("guestName").value="";
+
+  $("awardText").value="";
+
+  updateGuest();
+};
+
+// ========================================
+// ORIGINAL LOCAL GALLERY
+// ========================================
+
+function openGallery() {
+
+  if(!galleryDB) {
+
+    galleryDB=new Promise((resolve,reject)=>{
+
+      const req=indexedDB.open(
+        "minion-me-gallery",1
+      );
+
+      req.onupgradeneeded=()=>{
+
+        if(!req.result.objectStoreNames
+          .contains("photos")) {
+
+          req.result.createObjectStore(
+            "photos",{keyPath:"id"}
+          );
         }
       };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
+
+      req.onsuccess=()=>resolve(req.result);
+
+      req.onerror=()=>reject(req.error);
     });
   }
-  return galleryDbPromise;
+
+  return galleryDB;
 }
-async function galleryTxn(mode, fn){
-  const db = await openGalleryDb();
+
+async function galleryRequest(mode,fn) {
+
+  const db=await openGallery();
+
   return new Promise((resolve,reject)=>{
-    const tx = db.transaction("photos", mode);
-    const store = tx.objectStore("photos");
-    const req = fn(store);
-    let result;
-    req.onsuccess = () => result = req.result;
-    tx.oncomplete = () => resolve(result);
-    tx.onerror = () => reject(tx.error);
+
+    const tx=db.transaction("photos",mode);
+
+    const req=fn(tx.objectStore("photos"));
+
+    let value;
+
+    req.onsuccess=()=>value=req.result;
+
+    tx.oncomplete=()=>resolve(value);
+
+    tx.onerror=()=>reject(tx.error);
+
+    tx.onabort=()=>reject(tx.error);
   });
 }
-async function renderGallery(){
-  const root = $("gallery");
-  root.innerHTML = "";
-  try{
-    const all = await galleryTxn("readonly", s => s.getAll());
-    all.sort((a,b) => b.created - a.created);
-    if(!all.length){ root.innerHTML = "<p style='color:var(--muted)'>No saved portraits yet.</p>"; return; }
-    all.forEach(row => {
-      const card = document.createElement("div");
-      card.className = "galleryItem";
-      const url = URL.createObjectURL(row.blob);
-      card.innerHTML = "<img src='"+url+"' alt='Saved portrait'><p style='color:var(--muted)'>" + new Date(row.created).toLocaleString() + "</p>";
-      const dl = document.createElement("a");
-      dl.className = "download"; dl.href = url; dl.download = "star-studio-saved.jpg"; dl.textContent = "Download";
-      const del = document.createElement("button");
-      del.className = "secondary"; del.textContent = "Delete";
-      del.onclick = async () => {
-        await galleryTxn("readwrite", s => s.delete(row.id));
-        renderGallery();
-      };
-      card.append(dl, del);
-      root.append(card);
+
+async function renderGallery() {
+
+  galleryUrls.forEach(revoke);
+
+  galleryUrls=[];
+
+  const container=$("gallery");
+
+  container.replaceChildren();
+
+  try {
+
+    const records=await galleryRequest(
+      "readonly",s=>s.getAll()
+    );
+
+    records.sort((a,b)=>b.created-a.created);
+
+    if(!records.length) {
+
+      add(container,"p","No saved portraits.","muted");
+
+      return;
+    }
+
+    records.forEach(record=>{
+
+      if(!(record.blob instanceof Blob)) return;
+
+      const card=document.createElement("div");
+
+      card.className="galleryItem";
+
+      const image=document.createElement("img");
+
+      const url=URL.createObjectURL(record.blob);
+
+      galleryUrls.push(url);
+
+      image.src=url;
+
+      image.alt="Saved portrait";
+
+      card.append(image);
+
+      card.append(button("Download",()=>{
+
+        download(record.blob,"star-studio-saved."+
+          (record.blob.type==="image/png"?"png":"jpg"));
+      }));
+
+      card.append(button("Delete",async()=>{
+
+        if(!confirm("Delete this portrait?")) return;
+
+        await galleryRequest(
+
+          "readwrite",
+
+          s=>s.delete(record.id)
+        );
+
+        await renderGallery();
+      }));
+
+      container.append(card);
     });
-  }catch{
-    root.innerHTML = "<p style='color:var(--muted)'>Gallery unavailable.</p>";
+
+  } catch {
+
+    add(container,"p","Gallery unavailable.","muted");
   }
 }
-$("saveGallery").onclick = async () => {
-  try{
-    if(!finalBlob) throw new Error("No portrait to save.");
-    await galleryTxn("readwrite", s => s.put({
-      id: crypto.randomUUID(),
-      created: Date.now(),
-      blob: finalBlob
-    }));
-    renderGallery();
-    showStatus("Saved to device gallery.", "good");
-  }catch(err){ showStatus(err.message, "bad"); }
-};
-$("clearGallery").onclick = async () => {
-  if(!confirm("Clear all saved device gallery items?")) return;
-  await galleryTxn("readwrite", s => s.clear());
-  renderGallery();
-};
 
-$("copyLink").onclick = async () => {
-  try{
-    await navigator.clipboard.writeText(guestLink());
-    showStatus("Event link copied.", "good");
-  }catch{
-    showStatus(guestLink(), "warn");
+$("saveGallery").onclick=async()=>{
+
+  if(!finished) return;
+
+  try {
+
+    const records=await galleryRequest(
+      "readonly",s=>s.getAll()
+    );
+
+    records.sort((a,b)=>a.created-b.created);
+
+    while(records.length>=20) {
+
+      const old=records.shift();
+
+      await galleryRequest(
+        "readwrite",s=>s.delete(old.id)
+      );
+    }
+
+    await galleryRequest(
+
+      "readwrite",
+
+      s=>s.put({
+
+        id:crypto.randomUUID(),
+
+        created:Date.now(),
+
+        event:EVENT,
+
+        name:config.name,
+
+        blob:finished
+      })
+    );
+
+    await renderGallery();
+
+    say("Saved to your device gallery.","good");
+
+  } catch(error) {
+
+    say(error.message);
   }
 };
-$("showQR").onclick = () => showQRWindow(guestLink());
 
-function route(){
-  const admin = location.hash === "#admin";
-  $("main").classList.toggle("adminMode", admin);
-  $("guest").hidden = admin;
-  $("admin").hidden = !admin;
-}
-window.addEventListener("hashchange", route);
+$("clearGallery").onclick=async()=>{
 
-// ---------------- ADMIN ----------------
+  if(!confirm("Delete all device gallery images?")) return;
 
-function fillAdminStyleSelects(){
-  $("cfgStyle").innerHTML = "";
-  $("previewStyle").innerHTML = "";
-  STYLES.forEach(style => {
-    const a = document.createElement("option");
-    a.value = a.textContent = style;
-    $("cfgStyle").append(a);
-    const b = document.createElement("option");
-    b.value = b.textContent = style;
-    $("previewStyle").append(b);
-  });
-}
-fillAdminStyleSelects();
+  try {
 
-async function imageToSmallData(file, max=480){
-  const img = await decodeImage(file);
-  const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
-  const c = document.createElement("canvas");
-  c.width = Math.max(1, Math.round(img.naturalWidth * scale));
-  c.height = Math.max(1, Math.round(img.naturalHeight * scale));
-  const x = c.getContext("2d");
-  x.drawImage(img, 0, 0, c.width, c.height);
-  return c.toDataURL("image/jpeg", 0.88);
-}
+    await galleryRequest(
+      "readwrite",s=>s.clear()
+    );
 
-function renderAdmin(data){
-  adminData = data;
-  showAdmin("Dashboard loaded.", "good");
-  $("adminWrap").hidden = false;
-  $("eventLink").value = guestLink();
-  const qr = $("adminQRBox");
-  qr.innerHTML = "";
-  qr.append(buildQRCode(guestLink()));
+    await renderGallery();
 
-  $("mUsed").textContent = data.usage.used;
-  $("mRemaining").textContent = data.usage.remaining;
-  $("mToday").textContent = data.usage.today;
-  $("mEventUsed").textContent = data.usage.eventUsed;
-  $("mEventRemaining").textContent = data.usage.eventRemaining;
-  $("mQueue").textContent = data.queue.queued;
-  $("mActive").textContent = data.queue.active;
-  $("mSlots").textContent = data.queue.slots;
-  $("mSuccess").textContent = data.metrics.successful;
-  $("mFailed").textContent = data.metrics.failed;
-  $("mRestored").textContent = data.metrics.restored;
-  $("mRecoveries").textContent = data.metrics.recoveries;
-  $("modelLine").textContent =
-    "Model: " + data.model +
-    " · Quality: medium" +
-    " · Event cap: " + data.event.eventCap +
-    " · Daily cap: " + data.event.dailyCap +
-    " · Queue cap: " + data.event.queueCap;
+  } catch(error) {
 
-  $("cfgName").value = data.event.name;
-  $("cfgStyle").value = data.event.style;
-  $("cfgFrame").value = data.event.frame;
-  $("cfgSlots").value = data.event.slotCap;
-  $("cfgDailyCap").value = data.event.dailyCap;
-  $("cfgEventCap").value = data.event.eventCap;
-  $("cfgQueueCap").value = data.event.queueCap;
-  $("cfgPaused").checked = !!data.event.paused;
-
-  adminLogoData = data.event.logo || "";
-  $("adminLogoPreview").hidden = !adminLogoData;
-  if(adminLogoData) $("adminLogoPreview").src = adminLogoData;
-
-  previews = data.previews || previews;
-  updatePreviewInspector();
-}
-
-$("adminLoad").onclick = async () => {
-  try{
-    setLoading("Loading dashboard", "Connecting to administrator controls.", true);
-    const data = await adminRequest("status");
-    renderAdmin(data);
-  }catch(err){
-    showAdmin(err.message, "bad");
-  }finally{
-    setLoading("", "", false);
+    say(error.message);
   }
 };
-$("refreshAdmin").onclick = async () => {
-  try{
-    const data = await adminRequest("status");
-    renderAdmin(data);
-  }catch(err){
-    showAdmin(err.message, "bad");
-  }
-};
-$("copyEventLink").onclick = async () => {
-  try{
-    await navigator.clipboard.writeText($("eventLink").value);
-    showAdmin("Event link copied.", "good");
-  }catch{
-    showAdmin($("eventLink").value, "warn");
-  }
-};
-$("openEventLink").onclick = () => window.open($("eventLink").value, "_blank");
 
-$("logoUpload").onchange = async e => {
-  const file = e.target.files?.[0];
-  if(!file) return;
-  adminLogoData = await imageToSmallData(file, 400);
-  $("adminLogoPreview").src = adminLogoData;
-  $("adminLogoPreview").hidden = false;
-  e.target.value = "";
-};
-$("removeLogo").onclick = () => {
-  adminLogoData = "";
-  $("adminLogoPreview").hidden = true;
-};
+// ========================================
+// COMMON QR
+// ========================================
 
-$("saveSettings").onclick = async () => {
-  try{
-    const data = await adminRequest("save", {
-      config:{
-        name:$("cfgName").value.trim(),
-        style:$("cfgStyle").value,
-        frame:$("cfgFrame").value,
-        slotCap:Number($("cfgSlots").value),
-        dailyCap:Number($("cfgDailyCap").value),
-        eventCap:Number($("cfgEventCap").value),
-        queueCap:Number($("cfgQueueCap").value),
-        paused:$("cfgPaused").checked,
-        logo:adminLogoData
+function eventLink() {
+
+  const url=new URL("/",location.origin);
+
+  url.searchParams.set("event",EVENT);
+
+  return url.href;
+}
+
+function makeQR() {
+
+  if(typeof window.qrcode!=="function") {
+
+    throw new Error("QR library unavailable. Copy the event link.");
+  }
+
+  const qr=window.qrcode(0,"M");
+
+  qr.addData(eventLink());
+
+  qr.make();
+
+  return qr;
+}
+
+function qrCanvas() {
+
+  const qr=makeQR();
+
+  const n=qr.getModuleCount();
+
+  const scale=16;
+
+  const quiet=4;
+
+  const c=document.createElement("canvas");
+
+  c.width=c.height=(n+2*quiet)*scale;
+
+  const ctx=c.getContext("2d");
+
+  ctx.fillStyle="white";
+
+  ctx.fillRect(0,0,c.width,c.height);
+
+  ctx.fillStyle="black";
+
+  for(let y=0;y<n;y++) {
+
+    for(let x=0;x<n;x++) {
+
+      if(qr.isDark(y,x)) {
+
+        ctx.fillRect(
+
+          (x+quiet)*scale,
+
+          (y+quiet)*scale,
+
+          scale,scale
+        );
       }
-    });
-    renderAdmin(data);
-  }catch(err){
-    showAdmin(err.message, "bad");
+    }
+  }
+
+  return c;
+}
+
+function renderQR() {
+
+  $("qrBox").replaceChildren();
+
+  try {
+
+    const image=document.createElement("img");
+
+    image.src=qrCanvas().toDataURL("image/png");
+
+    image.alt="STAR STUDIO common QR";
+
+    $("qrBox").append(image);
+
+    add($("qrBox"),"p","SCAN · SNAP · TRANSFORM");
+
+  } catch(error) {
+
+    add($("qrBox"),"p",error.message,"muted");
+  }
+}
+
+function showQR() {
+
+  try {
+
+    const src=qrCanvas().toDataURL("image/png");
+
+    const tab=window.open("","_blank");
+
+    if(!tab) throw new Error("Pop-up blocked.");
+
+    tab.opener=null;
+
+    tab.document.title="STAR STUDIO";
+
+    tab.document.body.style.cssText=
+      "background:white;color:black;text-align:center;"+
+      "font-family:Arial;padding:30px";
+
+    add(tab.document.body,"h1","STAR STUDIO");
+
+    add(tab.document.body,"h2","IT OPERATIONS");
+
+    const img=tab.document.createElement("img");
+
+    img.src=src;
+
+    img.alt="Common event QR";
+
+    img.style.maxWidth="90vw";
+
+    tab.document.body.append(img);
+
+    add(tab.document.body,"p",eventLink());
+
+  } catch(error) {
+
+    if(location.hash==="#admin") {
+
+      adminSay(error.message);
+
+    } else {
+
+      say(error.message);
+    }
+  }
+}
+
+async function copyLink(target) {
+
+  try {
+
+    await navigator.clipboard.writeText(eventLink());
+
+    target("Event link copied.","good");
+
+  } catch {
+
+    target(eventLink());
+  }
+}
+
+$("guestQR").onclick=showQR;
+
+$("adminQR").onclick=showQR;
+
+$("copyLink").onclick=()=>copyLink(say);
+
+$("adminCopy").onclick=()=>copyLink(adminSay);
+
+$("downloadQR").onclick=()=>{
+
+  try {
+
+    qrCanvas().toBlob(blob=>{
+
+      if(blob) download(
+        blob,"star-studio-common-qr.png"
+      );
+
+    },"image/png");
+
+  } catch(error) {
+
+    adminSay(error.message);
   }
 };
 
-function updatePreviewInspector(){
-  const style = $("previewStyle").value;
-  const box = $("previewCurrent");
-  const tryList = [];
-  if(previews[style]) tryList.push(previews[style]);
-  tryList.push("/previews/" + slug(style) + ".jpg");
-  let i = 0;
-  box.onerror = () => {
-    i++;
-    if(i >= tryList.length){
-      box.removeAttribute("src");
-      box.alt = "No preview image found";
-    }else{
-      box.src = tryList[i];
-    }
-  };
-  box.src = tryList[i];
-}
-$("previewStyle").onchange = updatePreviewInspector;
+// ========================================
+// ADMIN DASHBOARD
+// ========================================
 
-$("previewUpload").onchange = async e => {
-  const file = e.target.files?.[0];
+function metrics(data) {
+
+  adminData=data;
+
+  const u=data.usage;
+
+  const q=data.queue;
+
+  const m=data.metrics;
+
+  const values=[
+
+    ["Lifetime attempts",u.used],
+
+    ["Lifetime remaining",u.remaining],
+
+    ["Global today · UTC",u.today],
+
+    ["Event attempts",u.eventUsed],
+
+    ["Event remaining",u.eventRemaining],
+
+    ["Available under all quotas",u.available],
+
+    ["Queued requests",q.queued],
+
+    ["Active generations",q.active],
+
+    ["Processing slots",q.slots],
+
+    ["Successful images",m.successful],
+
+    ["Failed attempts",m.failed],
+
+    ["Credits protected",m.restored],
+
+    ["Recovery responses",m.recoveries],
+
+    ["Success rate",
+
+      m.successRate===null
+        ?"—":m.successRate+"%"
+    ],
+
+    ["Estimated event spend",
+
+      "$"+(u.estimatedCostCents/100).toFixed(2)
+    ]
+  ];
+
+  $("metrics").replaceChildren();
+
+  values.forEach(([label,value])=>{
+
+    const cell=document.createElement("div");
+
+    cell.className="metric";
+
+    add(cell,"strong",String(value));
+
+    add(cell,"span",label);
+
+    $("metrics").append(cell);
+  });
+
+  $("modelInfo").textContent=
+
+    "Model: "+data.model+
+
+    " · Medium quality"+
+
+    " · "+(data.enabled?"ONLINE":"PAUSED")+
+
+    " · QStash configuration: "+
+
+    (data.workerConfigured?"Present":"MISSING");
+
+  if(data.notice) adminSay(data.notice);
+}
+
+function showAdmin(data,full=true) {
+
+  if(data.version!==VERSION) {
+
+    throw new Error("Administrator version mismatch.");
+  }
+
+  $("adminWrap").hidden=false;
+
+  metrics(data);
+
+  previews=data.previews||{};
+
+  if(!full) return;
+
+  const e=data.event;
+
+  $("cfgName").value=e.name;
+
+  $("cfgStyle").value=e.style;
+
+  $("cfgFrame").value=e.frame;
+
+  $("cfgSlots").value=e.slotCap;
+
+  $("cfgQueue").value=e.queueCap;
+
+  $("cfgEvent").value=e.eventCap;
+
+  $("cfgDaily").value=e.dailyCap;
+
+  $("cfgPaused").checked=e.paused;
+
+  $("globalDaily").value=data.guard.dailyCap;
+
+  $("cfgBudget").value=
+    (e.budgetCents/100).toFixed(2);
+
+  $("cfgCost").value=
+    (e.estimatedImageCents/100).toFixed(2);
+
+  logoData=e.logo||"";
+
+  $("adminLogoPreview").hidden=!logoData;
+
+  if(logoData) $("adminLogoPreview").src=logoData;
+
+  $("eventLink").value=eventLink();
+
+  $("activeStyles").replaceChildren();
+
+  STYLES.forEach(style=>{
+
+    const label=document.createElement("label");
+
+    label.className="check";
+
+    const input=document.createElement("input");
+
+    input.type="checkbox";
+
+    input.value=style;
+
+    input.checked=e.activeStyles.includes(style);
+
+    label.append(input);
+
+    add(label,"span",style);
+
+    $("activeStyles").append(label);
+  });
+
+  renderQR();
+
+  inspectPreview();
+}
+
+async function adminTask(fn) {
+
+  if(adminBusy) return;
+
+  adminBusy=true;
+
+  try {
+
+    await fn();
+
+  } catch(error) {
+
+    adminSay(error.message,"bad");
+
+  } finally {
+
+    adminBusy=false;
+  }
+}
+
+$("adminLoad").onclick=()=>adminTask(async()=>{
+
+  showAdmin(await adminRequest("status"));
+
+  adminSay("Dashboard loaded.","good");
+});
+
+$("adminCode").oninput=()=>{
+
+  adminData=null;
+
+  $("adminWrap").hidden=true;
+};
+
+$("refreshAdmin").onclick=()=>adminTask(async()=>{
+
+  showAdmin(
+    await adminRequest("status"),false
+  );
+
+  adminSay("Dashboard refreshed.","good");
+});
+
+$("dispatch").onclick=()=>adminTask(async()=>{
+
+  showAdmin(
+    await adminRequest("dispatch"),false
+  );
+});
+
+function number(id,min,max) {
+
+  const n=Number($(id).value);
+
+  if(!Number.isSafeInteger(n)||n<min||n>max) {
+
+    throw new Error("Invalid setting: "+id);
+  }
+
+  return n;
+}
+
+function cents(id) {
+
+  const n=Math.round(Number($(id).value)*100);
+
+  if(!Number.isSafeInteger(n)||n<1) {
+
+    throw new Error("Invalid cost estimate.");
+  }
+
+  return n;
+}
+
+$("saveSettings").onclick=()=>adminTask(async()=>{
+
+  const activeStyles=Array.from(
+
+    $("activeStyles").querySelectorAll(
+      "input:checked"
+    )
+
+  ).map(input=>input.value);
+
+  if(!activeStyles.length) {
+
+    throw new Error("Enable at least one character.");
+  }
+
+  const data=await adminRequest("save",{
+
+    config:{
+
+      name:$("cfgName").value,
+
+      style:$("cfgStyle").value,
+
+      frame:$("cfgFrame").value,
+
+      slotCap:number("cfgSlots",1,20),
+
+      queueCap:number("cfgQueue",1,200),
+
+      eventCap:number("cfgEvent",1,400),
+
+      dailyCap:number("cfgDaily",1,400),
+
+      budgetCents:cents("cfgBudget"),
+
+      estimatedImageCents:cents("cfgCost"),
+
+      paused:$("cfgPaused").checked,
+
+      activeStyles,
+
+      logo:logoData
+    }
+  });
+
+  showAdmin(data);
+
+  adminSay("Event settings saved.","good");
+});
+
+$("saveGlobalDaily").onclick=()=>adminTask(async()=>{
+
+  showAdmin(
+
+    await adminRequest("saveGuard",{
+
+      dailyCap:number("globalDaily",1,400)
+    })
+  );
+
+  adminSay("Daily limit saved.","good");
+});
+
+$("logoUpload").onchange=event=>adminTask(async()=>{
+
+  const file=event.target.files?.[0];
+
   if(!file) return;
-  uploadedPreview = await imageToSmallData(file, 520);
-  $("previewCurrent").src = uploadedPreview;
-  e.target.value = "";
+
+  logoData=await dataURL(
+    await resize(file,400,90000)
+  );
+
+  $("adminLogoPreview").src=logoData;
+
+  $("adminLogoPreview").hidden=false;
+
+  event.target.value="";
+
+  adminSay("Logo ready. Save event settings.");
+});
+
+$("removeLogo").onclick=()=>{
+
+  logoData="";
+
+  $("adminLogoPreview").hidden=true;
 };
 
-$("savePreview").onclick = async () => {
-  try{
-    if(!uploadedPreview) throw new Error("Upload a preview image first.");
-    const data = await adminRequest("savePreview", {
-      style:$("previewStyle").value,
-      preview:uploadedPreview
+$("emergencyStop").onclick=async()=>{
+
+  if(!confirm("Stop new generations?")) return;
+
+  // Independent of load QA and ordinary
+  // dashboard locks.
+
+  try {
+
+    showAdmin(
+
+      await adminRequest("emergency",{
+        paused:true
+      }),
+
+      false
+    );
+
+    adminSay("Emergency pause active.","good");
+
+  } catch(error) {
+
+    adminSay(error.message,"bad");
+  }
+};
+
+$("emergencyResume").onclick=()=>adminTask(async()=>{
+
+  if(!confirm("Remove emergency pause?")) return;
+
+  showAdmin(
+    await adminRequest("emergency",{paused:false})
+  );
+});
+
+$("pauseEvent").onclick=()=>adminTask(async()=>{
+
+  showAdmin(
+
+    await adminRequest("save",{
+
+      config:{paused:true}
+    })
+  );
+
+  adminSay("Event paused.");
+});
+
+$("resumeEvent").onclick=()=>adminTask(async()=>{
+
+  if(!confirm("Reopen event?")) return;
+
+  showAdmin(
+
+    await adminRequest("save",{
+
+      config:{paused:false}
+    })
+  );
+
+  await adminRequest("dispatch");
+
+  adminSay("Event reopened.","good");
+});
+
+$("cancelQueued").onclick=()=>adminTask(async()=>{
+
+  if(!confirm(
+    "Cancel queued jobs? Attempt reservations will be preserved."
+  )) return;
+
+  showAdmin(
+
+    await adminRequest("cancelQueued",{
+
+      confirmation:"CANCEL "+EVENT
+    },110000)
+  );
+});
+
+$("resetEvent").onclick=()=>adminTask(async()=>{
+
+  if($("resetConfirm").value.trim()!=="RESET "+EVENT) {
+
+    throw new Error("Enter the exact reset confirmation.");
+  }
+
+  if(!confirm(
+    "Reset event and device allowances? Lifetime usage remains."
+  )) return;
+
+  showAdmin(
+
+    await adminRequest("resetEvent",{
+
+      confirmation:"RESET "+EVENT
+    })
+  );
+
+  remember(null);
+
+  $("resetConfirm").value="";
+
+  adminSay(
+    "Reset completed. Event remains paused.","good"
+  );
+});
+
+$("migrate65").onclick=()=>adminTask(async()=>{
+
+  if($("migrationConfirm").value!=="IMPORT 6.5") {
+
+    throw new Error("Type IMPORT 6.5");
+  }
+
+  if(!confirm(
+    "Confirm all old 6.5 processing has stopped and this usage has not already been added manually."
+  )) return;
+
+  const data=await adminRequest("migrate65",{
+
+    confirmation:"IMPORT 6.5"
+  });
+
+  showAdmin(data);
+
+  adminSay("Migration result: "+data.notice);
+});
+
+// ========================================
+// LOAD QA
+// ========================================
+
+$("loadQA").onclick=()=>adminTask(async()=>{
+
+  $("qaReport").textContent=
+    "Running isolated Redis simulation...";
+
+  try {
+
+    const data=await adminRequest(
+      "loadQA",{},115000
+    );
+
+    report=data.loadQA;
+
+    $("qaReport").textContent=
+      JSON.stringify(report,null,2);
+
+    metrics(data);
+
+    adminSay(
+
+      report.failed===0
+
+        ?"Simulation passed. Real network load testing is still required."
+
+        :"Simulation failed. Review the report.",
+
+      report.failed===0?"good":"bad"
+    );
+
+  } catch(error) {
+
+    $("qaReport").textContent=error.message;
+
+    throw error;
+  }
+});
+
+$("exportQA").onclick=()=>{
+
+  if(!report) return;
+
+  download(
+
+    new Blob(
+      [JSON.stringify(report,null,2)],
+      {type:"application/json"}
+    ),
+
+    "star-studio-66-load-qa.json"
+  );
+};
+
+// ========================================
+// PAID CHARACTER QA
+// ========================================
+
+$("qaFile").onchange=event=>adminTask(async()=>{
+
+  const file=event.target.files?.[0];
+
+  if(!file) return;
+
+  qaBlob=await resize(file);
+
+  event.target.value="";
+
+  $("qaStatus").textContent="QA selfie ready.";
+});
+
+$("qaRun").onclick=()=>adminTask(async()=>{
+
+  if(qaPending) {
+
+    throw new Error("Check the previous QA job first.");
+  }
+
+  if(!qaBlob||!$("qaConsent").checked) {
+
+    throw new Error("Upload a QA image and confirm consent.");
+  }
+
+  if(!confirm("Run one paid character test?")) return;
+
+  const job={
+
+    id:crypto.randomUUID(),
+
+    style:$("qaStyle").value
+  };
+
+  const image=(await dataURL(qaBlob))
+    .split(",")[1];
+
+  qaPending=job;
+
+  writeLocal(qaKey,job);
+
+  try {
+
+    const data=await post({
+
+      action:"qa",
+
+      adminCode:$("adminCode").value,
+
+      requestId:job.id,
+
+      style:job.style,
+
+      image,
+
+      consent:true
     });
-    renderAdmin(data);
-    uploadedPreview = "";
-  }catch(err){
-    showAdmin(err.message, "bad");
-  }
-};
-$("removePreview").onclick = async () => {
-  try{
-    const data = await adminRequest("removePreview", { style:$("previewStyle").value });
-    renderAdmin(data);
-  }catch(err){
-    showAdmin(err.message, "bad");
-  }
-};
 
-$("runLoadQA").onclick = async () => {
-  try{
-    qaBusy = true;
-    $("loadQAResult").textContent = "Running simulation...";
-    const data = await adminRequest("loadQA");
-    $("loadQAResult").textContent = JSON.stringify(data.loadQA, null, 2);
-    showAdmin("Load QA completed.", "good");
-  }catch(err){
-    $("loadQAResult").textContent = err.message;
-    showAdmin(err.message, "bad");
-  }finally{
-    qaBusy = false;
-  }
-};
+    $("qaStatus").textContent=
 
-$("globalPause").onclick = async () => {
-  if(!confirm("Emergency stop all events?")) return;
-  try{
-    const data = await adminRequest("emergency", { paused:true });
-    renderAdmin(data);
-  }catch(err){
-    showAdmin(err.message, "bad");
-  }
-};
-$("globalResume").onclick = async () => {
-  if(!confirm("Resume all events?")) return;
-  try{
-    const data = await adminRequest("emergency", { paused:false });
-    renderAdmin(data);
-  }catch(err){
-    showAdmin(err.message, "bad");
-  }
-};
+      "QA job accepted: "+data.state+
 
-// ---------------- STARTUP ----------------
+      ". Use Check QA generation.";
 
-async function boot(){
-  route();
-  renderGallery();
-  try{
-    await loadPublic();
-    if(pendingRequest){
-      $("pendingPanel").hidden = false;
-      startPolling();
-      await checkPendingJob();
+  } catch(error) {
+
+    if(error.data?.accepted===false||
+       (error.status&&error.status<500&&
+        !error.data?.state)) {
+
+      qaPending=null;
+
+      writeLocal(qaKey,null);
     }
-  }catch(err){
-    showStatus(err.message, "bad");
+
+    $("qaStatus").textContent=error.message;
+
+    throw error;
+  }
+});
+
+$("qaCheck").onclick=()=>adminTask(async()=>{
+
+  if(!qaPending) {
+
+    throw new Error("No pending QA request.");
+  }
+
+  const data=await adminRequest("qaJob",{
+
+    requestId:qaPending.id
+  });
+
+  $("qaStatus").textContent=
+
+    "QA status: "+data.state+
+
+    (data.error?" · "+data.error:"");
+
+  if(data.state==="success") {
+
+    if(!data.recoverable) {
+
+      qaPending=null;
+
+      writeLocal(qaKey,null);
+
+      throw new Error("QA result has expired.");
+    }
+
+    const blob=await adminRequest("qaRecover",{
+
+      requestId:qaPending.id
+    });
+
+    await decode(blob);
+
+    qaOutput=blob;
+
+    qaOutputStyle=data.style;
+
+    revoke(qaUrl);
+
+    qaUrl=URL.createObjectURL(blob);
+
+    $("qaImage").src=qaUrl;
+
+    $("qaImage").hidden=false;
+
+    qaPending=null;
+
+    writeLocal(qaKey,null);
+
+  } else if(data.state==="failed") {
+
+    qaPending=null;
+
+    writeLocal(qaKey,null);
+  }
+});
+
+$("qaDownload").onclick=()=>{
+
+  if(qaOutput) {
+
+    download(
+
+      qaOutput,
+
+      slug(qaOutputStyle)+"-qa.jpg"
+    );
+  }
+};
+
+$("qaPublish").onclick=()=>adminTask(async()=>{
+
+  if(!qaOutput) {
+
+    throw new Error("No QA result available.");
+  }
+
+  if(!confirm(
+    "Approve this result and confirm permission to publish it publicly?"
+  )) return;
+
+  const preview=await dataURL(
+
+    await resize(qaOutput,480,70000)
+  );
+
+  showAdmin(
+
+    await adminRequest("savePreview",{
+
+      style:qaOutputStyle,
+
+      preview
+    })
+  );
+
+  adminSay("Photographic tile published.","good");
+});
+
+// ========================================
+// REFERENCE MANAGEMENT
+// ========================================
+
+function inspectPreview() {
+
+  const style=$("previewStyle").value;
+
+  previewData="";
+
+  previewDataStyle="";
+
+  const image=$("referencePreview");
+
+  const sources=[
+
+    ...(previews[style]
+      ?[{
+        url:previews[style],
+        label:"Published photographic reference"
+      }]
+      :[]),
+
+    {
+      url:"/previews/"+slug(style)+".jpg",
+
+      label:"Local reference photograph"
+    }
+  ];
+
+  let i=0;
+
+  function show() {
+
+    if(i>=sources.length) {
+
+      image.hidden=true;
+
+      $("previewSource").textContent=
+        "No photographic reference uploaded.";
+
+      return;
+    }
+
+    image.hidden=false;
+
+    image.onerror=()=>{
+
+      i++;
+
+      show();
+    };
+
+    image.src=sources[i].url;
+
+    $("previewSource").textContent=sources[i].label;
+  }
+
+  show();
+}
+
+$("previewStyle").onchange=inspectPreview;
+
+$("previewFile").onchange=event=>adminTask(async()=>{
+
+  const file=event.target.files?.[0];
+
+  if(!file) return;
+
+  previewDataStyle=$("previewStyle").value;
+
+  previewData=await dataURL(
+    await resize(file,480,70000)
+  );
+
+  $("referencePreview").onerror=null;
+
+  $("referencePreview").src=previewData;
+
+  $("referencePreview").hidden=false;
+
+  $("previewSource").textContent=
+    "Ready to publish.";
+
+  event.target.value="";
+});
+
+$("savePreview").onclick=()=>adminTask(async()=>{
+
+  if(!previewData||
+     previewDataStyle!==$("previewStyle").value) {
+
+    throw new Error("Upload a reference image first.");
+  }
+
+  if(!confirm(
+    "Confirm permission to publish this reference."
+  )) return;
+
+  showAdmin(
+
+    await adminRequest("savePreview",{
+
+      style:previewDataStyle,
+
+      preview:previewData
+    })
+  );
+
+  adminSay("Reference published.","good");
+});
+
+$("removePreview").onclick=()=>adminTask(async()=>{
+
+  if(!confirm("Remove published reference?")) return;
+
+  showAdmin(
+
+    await adminRequest("removePreview",{
+
+      style:$("previewStyle").value
+    })
+  );
+});
+
+// ========================================
+// ROUTING AND STARTUP
+// ========================================
+
+function route() {
+
+  const admin=location.hash==="#admin";
+
+  $("main").classList.toggle("adminMode",admin);
+
+  $("guest").hidden=admin;
+
+  $("admin").hidden=!admin;
+
+  if(admin) {
+
+    stopCamera();
+
+  } else {
+
+    $("adminCode").value="";
+
+    $("adminWrap").hidden=true;
+
+    adminData=null;
+
+    safeRefresh();
   }
 }
+
+window.addEventListener("hashchange",route);
+
+window.addEventListener("pagehide",stopCamera);
+
+document.addEventListener(
+  "visibilitychange",async()=>{
+
+    if(
+
+      document.visibilityState==="visible"&&
+
+      location.hash!=="#admin"
+
+    ) {
+
+      await safeRefresh();
+
+      if(pending) await checkPending();
+    }
+  }
+);
+
+async function boot() {
+
+  $("frame").value=config.frame;
+
+  const admin=location.hash==="#admin";
+
+  $("guest").hidden=admin;
+
+  $("admin").hidden=!admin;
+
+  $("main").classList.toggle("adminMode",admin);
+
+  renderTiles();
+
+  renderGallery();
+
+  if(pending) $("queuePanel").hidden=false;
+
+  await safeRefresh();
+
+  if(pending&&!admin) await checkPending();
+
+  updateGuest();
+
+  pollLoop();
+}
+
 boot();
 </script>
+
 </body>
 </html>
