@@ -729,6 +729,24 @@ elseif ARGV[2]=='resetDevice' then
   nextS=s+tonumber(ARGV[6])
   nextA=a+tonumber(ARGV[7])
 
+elseif ARGV[2]=='grantCount' or ARGV[2]=='addAttempts' then
+
+  -- Administrator-chosen count (1-1000), validated again here.
+  local c=ARGV[9]
+  if not c or not string.match(c,'^%d+$') then
+    return {'invalid_operation'}
+  end
+  c=tonumber(c)
+  if c<1 or c>1000 then
+    return {'invalid_operation'}
+  end
+
+  nextA=math.max(al,a)+c
+
+  if ARGV[2]=='grantCount' then
+    nextS=math.max(sl,s)+c
+  end
+
 elseif ARGV[2]=='setUnlimited' then
 
   -- Reversible: a complete device reset restores the standard allowance.
@@ -750,6 +768,7 @@ local entry=cjson.encode({
   timestamp=ARGV[4],
   reason=ARGV[5],
   operationId=ARGV[8],
+  count=ARGV[9],
   successful=s,
   attempts=a,
   previousCreationsRemaining=beforeS,
@@ -777,7 +796,8 @@ return {'ok',entry}
 
 async function adjustDevice(e,body){
   const operations=[
-    "grantOne","resetAttempts","resetDevice","setUnlimited"
+    "grantOne","resetAttempts","resetDevice","setUnlimited",
+    "grantCount","addAttempts"
   ];
 
   if(!operations.includes(body.adjustment)||
@@ -787,6 +807,15 @@ async function adjustDevice(e,body){
   const reason=clean(body.reason,160);
 
   if(!reason)return {code:"reason_required"};
+
+  let amount=1;
+
+  if(["grantCount","addAttempts"].includes(body.adjustment)){
+    amount=Number(body.count);
+
+    if(!Number.isSafeInteger(amount)||amount<1||amount>1000)
+      return {code:"invalid_operation"};
+  }
 
   const found=await lookupDevice(e,body.studioId);
 
@@ -808,7 +837,8 @@ async function adjustDevice(e,body){
     reason,
     String(e.deviceCap),
     String(e.attemptCap),
-    body.operationId
+    body.operationId,
+    String(amount)
   ]);
 
   return {

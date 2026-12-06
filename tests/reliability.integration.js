@@ -280,3 +280,30 @@ test('standard guest gets 2 creations + 1 extra = 3 attempts; an older saved cap
  const after=await(await originalFetch(base+'/api/transform',{headers:{cookie}})).json();
  assert.equal(after.device.attemptsRemaining,0);assert.equal(after.device.remaining,2,'failed attempts did not spend creation credits');
 });
+
+test('admin can add any count of attempts or creations+attempts; bad counts rejected; audited; idempotent',async()=>{
+ const init=await originalFetch(base+'/api/transform');const cookie=init.headers.get('set-cookie').split(';')[0];
+ const dev=async()=>(await(await originalFetch(base+'/api/transform',{headers:{cookie}})).json()).device;
+ const id=(await dev()).studioId;const before=await dev();
+ assert.equal(before.attemptsRemaining,3);assert.equal(before.remaining,2);
+ const adjust=(adjustment,count,opId=crypto.randomUUID(),reason='Guest assistance')=>adminCall('adjustDevice',{studioId:id,adjustment,count,operationId:opId,reason});
+ // attempts only
+ const a=await adjust('addAttempts',5);assert.equal(a.status,200,JSON.stringify(a.body));
+ assert.equal(a.body.device.attemptsRemaining,8);assert.equal(a.body.device.remaining,2,'creations untouched');assert.equal(a.body.audit[0].count,'5');
+ // creations + attempts
+ const b=await adjust('grantCount',3);assert.equal(b.status,200);
+ assert.equal(b.body.device.attemptsRemaining,11);assert.equal(b.body.device.remaining,5);assert.equal(b.body.audit[0].operation,'grantCount');
+ // the same operation ID cannot apply twice
+ const op=crypto.randomUUID();const c1=await adjust('addAttempts',2,op);const c2=await adjust('addAttempts',2,op);
+ assert.equal(c2.body.repeated,true);assert.equal((await dev()).attemptsRemaining,13);
+ // invalid counts are refused and change nothing
+ for(const bad of [0,-1,1001,2.5,'abc',null,undefined]){const r=await adjust('addAttempts',bad);assert.equal(r.status,409,'rejects '+bad);}
+ const maxOK=await adjust('addAttempts',1000);assert.equal(maxOK.status,200);assert.equal((await dev()).attemptsRemaining,1013);
+ // reason is still required
+ assert.equal((await adjust('addAttempts',1,crypto.randomUUID(),'')).status,409);
+ // an untouched guest keeps the standard allowance
+ const other=await originalFetch(base+'/api/transform');const oc=other.headers.get('set-cookie').split(';')[0];
+ const od=(await(await originalFetch(base+'/api/transform',{headers:{cookie:oc}})).json()).device;assert.equal(od.attemptsRemaining,3);assert.equal(od.remaining,2);
+ // a complete reset returns this device to the standard allowance and keeps history
+ const reset=await adjust('resetDevice',undefined);assert.equal(reset.status,200);assert.equal(reset.body.device.attemptsRemaining,3);
+});
