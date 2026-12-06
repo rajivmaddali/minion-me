@@ -28,7 +28,7 @@ async function deliver(kind,body,signature){
 async function seed(label){
  const id=crypto.randomUUID(),device=root+'guard:device:'+scope+':'+label,current=root+'q66:current:'+scope+':'+label,job=jobPrefix+label+':'+id;
  const keys=[root+'total-generations',root+'guard:day:test',root+'guard:event:'+scope+':used',root+'guard:event:'+scope+':day:test',root+'event:'+scope,root+'guard:global',device,current,job,job+':duplicate',root+'reliable:metrics:'+scope,root+'q66:queue:'+scope,root+'q66:active:'+scope,job+':recent',job+':legacy'];
- const result=await redis('EVAL',T.ENQUEUE,15,...keys,'','','0',10000,400,400,400,200,time(),id,'3D Cartoon','0','0',original.toString('base64'),2,4);
+ const result=await redis('EVAL',T.ENQUEUE,15,...keys,'','','0',10000,400,400,400,200,time(),id,'3D Cartoon','0','0',original.toString('base64'),2,3);
  assert.equal(result[0],'ok');return {id,job,keys};
 }
 before(async()=>{
@@ -253,7 +253,7 @@ test('admin device roster lists registered Studio IDs without exposing cookies, 
  const again=await adminCall('adjustDevice',{studioId:id,adjustment:'setUnlimited',operationId:opId,reason:'Special event authorization'});assert.equal(again.body.repeated,true);
  const seen=await(await originalFetch(base+'/api/transform',{headers:{cookie:guests[0]}})).json();assert.equal(seen.device.unlimited,true);
  const other=await(await originalFetch(base+'/api/transform',{headers:{cookie:guests[1]}})).json();assert.equal(other.device.unlimited,false);
- // Unlimited guest can run more than the standard 2 creations/4 attempts (mock provider).
+ // Unlimited guest can run more than the standard 2 creations/3 attempts (mock provider).
  const STY=['3D Cartoon','Action Figure','Anime Avatar','Classic Cartoon','Cyberpunk','Plush Toy'];
  const before=paid;process.env.EXECUTION_MODE='direct';
  try{for(let i=0;i<5;i++){const r=await guestPost(guests[0],crypto.randomUUID(),STY[i]);assert.equal(r.status,202,await r.text());await studio.idle();}}finally{process.env.EXECUTION_MODE='qstash';}
@@ -267,4 +267,16 @@ test('admin device roster lists registered Studio IDs without exposing cookies, 
  assert.equal(reset.status,200);assert.equal(reset.body.device.unlimited,false);assert.ok(reset.body.device.successful>=5,'history preserved');
  // Wrong admin code gets nothing.
  const denied=await originalFetch(base+'/api/transform',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'admin',adminCode:'wrong',operation:'listDevices'})});assert.equal(denied.status,403);
+});
+
+test('standard guest gets 2 creations + 1 extra = 3 attempts; an older saved cap of 4 is read as 3; failures keep creation credit',async()=>{
+ assert.equal(T.cleanEvent().attemptCap,3);assert.equal(T.cleanEvent({attemptCap:4}).attemptCap,3);assert.equal(T.cleanEvent().deviceCap,2);
+ const init=await originalFetch(base+'/api/transform');const cookie=init.headers.get('set-cookie').split(';')[0];
+ const me=await(await originalFetch(base+'/api/transform',{headers:{cookie}})).json();
+ assert.equal(me.device.attemptsRemaining,3);assert.equal(me.device.remaining,2);
+ process.env.EXECUTION_MODE='direct';paidMode='model404';const STY=['3D Cartoon','Action Figure','Anime Avatar','Classic Cartoon'];const statuses=[];
+ try{for(let i=0;i<4;i++){const r=await guestPost(cookie,crypto.randomUUID(),STY[i]);statuses.push(r.status);await studio.idle();}}finally{paidMode='success';process.env.EXECUTION_MODE='qstash';}
+ assert.deepEqual(statuses,[202,202,202,409],'exactly 3 attempts admitted, the 4th refused');
+ const after=await(await originalFetch(base+'/api/transform',{headers:{cookie}})).json();
+ assert.equal(after.device.attemptsRemaining,0);assert.equal(after.device.remaining,2,'failed attempts did not spend creation credits');
 });
