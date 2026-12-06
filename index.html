@@ -2632,10 +2632,33 @@ $("clearGallery").onclick=async()=>{
 // COMMON QR
 // ========================================
 
+// The QR must never point guests at a private address. Vercel preview/deployment URLs ask for a
+// Vercel login, and localhost or http cannot be opened from a guest's phone.
+const PUBLIC_ORIGIN="https://minion-me.vercel.app";
+
+function qrOrigin(origin=location.origin){
+  try{
+    const u=new URL(origin);
+    const local=u.protocol!=="https:"||["localhost","127.0.0.1","[::1]"].includes(u.hostname);
+    const preview=u.hostname.endsWith(".vercel.app")&&u.origin!==PUBLIC_ORIGIN;
+    return local||preview?PUBLIC_ORIGIN:u.origin;
+  }catch{
+    return PUBLIC_ORIGIN;
+  }
+}
+
 function eventLink(){
-  const url=new URL("/",location.origin);
+  const url=new URL("/",qrOrigin());
   url.searchParams.set("event",EVENT);
   return url.href;
+}
+
+function showQRLink(){
+  $("largeQRLink").textContent=eventLink()+(
+    qrOrigin()!==location.origin
+      ?"  (This page was opened from "+location.host+", so the QR uses the official public address.)"
+      :""
+  );
 }
 
 function qrCanvas(){
@@ -3606,7 +3629,7 @@ function route(){
   if(admin||qr)stopCamera();
 
   if(qr){
-    $("largeQRLink").textContent=eventLink();
+    showQRLink();
 
     renderQR("largeQR");
 
@@ -3655,7 +3678,7 @@ async function boot(){
   renderGallery();
 
   if(qr){
-    $("largeQRLink").textContent=eventLink();
+    showQRLink();
     renderQR("largeQR");
 
     // The QR display itself needs no AI or queue calls.
