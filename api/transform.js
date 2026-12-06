@@ -15,8 +15,6 @@ const EVENT = /^[a-z0-9-]{1,50}$/.test(
 ) ? process.env.PUBLIC_EVENT_ID : "hollyawards";
 
 const STYLES = {
-  "Award Winner Minion":
-    "Create a cheerful Minion holding a golden star trophy on a Hollywood awards stage.",
   "3D Cartoon":
     "Transform this photo into a charming 3D animated cartoon character.",
   "Action Figure":
@@ -1457,6 +1455,15 @@ async function runWorker(context={}){
       terminal=await finish(
         job,"failed",token,null,
         "Generation stopped by the event operator."
+      );
+      return {claimed:true,state:terminal};
+    }
+
+    // A job queued with a character that has since been removed must never reach the paid API.
+    if(!own(STYLES,record.style)){
+      terminal=await finish(
+        job,"failed",token,null,
+        "This character is no longer available."
       );
       return {claimed:true,state:terminal};
     }
