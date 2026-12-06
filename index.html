@@ -943,6 +943,10 @@ hr{
 
   <button id="lookupDevice">Find device</button>
 
+  <button id="listDevices" class="secondary">List all devices</button>
+  <p id="deviceListStatus" class="muted"></p>
+  <div id="deviceList" style="max-height:20rem;overflow:auto" role="list"></div>
+
   <p id="deviceStatus" class="status"></p>
 
   <div id="deviceFound" hidden>
@@ -980,12 +984,18 @@ hr{
       Restore attempt allowance
     </button>
 
+    <button id="setUnlimited" class="secondary">
+      Make this device unlimited
+    </button>
+
     <button id="resetDevice" class="danger">
       Reset this device completely
     </button>
 
     <p class="muted">
-      A complete reset restores the standard allowance.
+      Unlimited removes this device's creation and attempt
+      limits; event, daily and lifetime spending limits still
+      apply. A complete reset restores the standard allowance.
       It does not erase historical usage and may replace
       any previous bonus allowance.
     </p>
@@ -1742,12 +1752,13 @@ function renderTiles(){
 
 function renderCredits(){
   const remaining=Math.max(0,device.remaining||0);
+  const unlimited=!!device.unlimited;
 
   $("creditCount").textContent=loaded
-    ?String(remaining).padStart(2,"0"):"—";
+    ?(unlimited?"∞":String(remaining).padStart(2,"0")):"—";
 
   $("creditText").textContent=loaded
-    ?remaining+" successful creations available"
+    ?(unlimited?"Unlimited creations available":remaining+" successful creations available")
     :"Checking your allowance...";
 
   $("studioId").textContent=
@@ -1786,8 +1797,8 @@ function renderCredits(){
     device.attemptsRemaining<=0
       ?"Attempt allowance exhausted."
 
-      :device.attemptsRemaining+
-        " attempts available. No guest registration.";
+      :(device.unlimited?"Unlimited attempts":device.attemptsRemaining+
+        " attempts available")+". No guest registration.";
 }
 
 function canGenerate(){
@@ -3126,7 +3137,8 @@ function renderAudit(root,rows){
   const labels={
     grantOne:"One extra creation and attempt",
     resetAttempts:"Attempt allowance restored",
-    resetDevice:"Complete device reset"
+    resetDevice:"Complete device reset",
+    setUnlimited:"Unlimited creations and attempts"
   };
 
   rows.forEach(row=>{
@@ -3165,7 +3177,7 @@ function renderDeviceControls(){
   $("lookupDevice").disabled=
     adminBusy||!!adjustment;
 
-  ["grantOne","resetAttempts","resetDevice"]
+  ["grantOne","resetAttempts","resetDevice","setUnlimited"]
     .forEach(id=>{
       $(id).disabled=
         adminBusy||!d||d.pending||!!adjustment;
@@ -3182,8 +3194,8 @@ function renderDeviceControls(){
   $("foundId").textContent=d.studioId;
 
   metricGrid("deviceMetrics",[
-    ["Creations remaining",d.remaining],
-    ["Attempts remaining",d.attemptsRemaining],
+    ["Creations remaining",d.unlimited?"Unlimited":d.remaining],
+    ["Attempts remaining",d.unlimited?"Unlimited":d.attemptsRemaining],
     ["Historical successful images",d.successful],
     ["Historical attempts",d.attempts]
   ]);
@@ -3302,7 +3314,8 @@ function changeDevice(mode){
     const labels={
       grantOne:"Grant one additional creation and attempt",
       resetAttempts:"Restore standard attempt allowance",
-      resetDevice:"Restore standard creation and attempt allowances"
+      resetDevice:"Restore standard creation and attempt allowances",
+      setUnlimited:"Remove this device's creation and attempt limits"
     };
 
     if(!confirm(
@@ -3324,6 +3337,27 @@ function changeDevice(mode){
 $("grantOne").onclick=()=>changeDevice("grantOne");
 $("resetAttempts").onclick=()=>changeDevice("resetAttempts");
 $("resetDevice").onclick=()=>changeDevice("resetDevice");
+$("setUnlimited").onclick=()=>changeDevice("setUnlimited");
+
+$("listDevices").onclick=()=>adminTask(async()=>{
+  const data=await adminRequest("listDevices");
+  const root=$("deviceList");
+  root.replaceChildren();
+  $("deviceListStatus").textContent=data.total+" registered device"+(data.total===1?"":"s")+
+    (data.truncated?" (list truncated)":"")+". Tap one to open it.";
+  for(const d of data.devices||[]){
+    const row=document.createElement("button");
+    row.type="button";row.className="secondary";row.setAttribute("role","listitem");
+    row.textContent=d.studioId+" · "+d.successful+" created · "+d.attempts+" attempts · "+
+      (d.unlimited?"UNLIMITED":d.remaining+" left")+(d.pending?" · outstanding":"");
+    row.onclick=()=>{
+      if(adjustment)return;
+      $("lookupId").value=d.studioId;
+      $("lookupDevice").click();
+    };
+    root.append(row);
+  }
+});
 
 $("retryAdjustment").onclick=()=>adminTask(submitAdjustment);
 

@@ -190,7 +190,7 @@ test('successful provider call is recorded without stored credentials',async()=>
  assert.equal(await redis('HGET',root+'q68:delivery:'+scope+':openai','outcome'),'ok');
 });
 
-const guestPost=(cookie,id)=>originalFetch(base+'/api/transform',{method:'POST',headers:{cookie,'content-type':'application/json'},body:JSON.stringify({action:'generate',requestId:id,style:'3D Cartoon',consent:true,image:original.toString('base64')})});
+const guestPost=(cookie,id,style='3D Cartoon')=>originalFetch(base+'/api/transform',{method:'POST',headers:{cookie,'content-type':'application/json'},body:JSON.stringify({action:'generate',requestId:id,style,consent:true,image:original.toString('base64')})});
 test('direct mode: guest admission runs the worker in-process with no QStash call and recovers the image',async()=>{
  process.env.EXECUTION_MODE='direct';const publishedBefore=published.length,before=paid;
  try{
@@ -228,4 +228,43 @@ test('direct mode: a guest status poll wakes a job whose earlier publish failed 
   const final=await(await originalFetch(base+'/api/transform?action=job&requestId='+id,{headers:{cookie}})).json();
   assert.ok(['queued','processing','success'].includes(status.state));assert.equal(final.state,'success');assert.equal(paid-before,1);
  }finally{process.env.EXECUTION_MODE='qstash';}
+});
+
+const adminCall=async(operation,extra={})=>{
+ const r=await originalFetch(base+'/api/transform',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'admin',adminCode:'test-admin',operation,...extra})});
+ return {status:r.status,body:await r.json()};
+};
+test('admin device roster lists registered Studio IDs without exposing cookies, and supports unlimited then reset',async()=>{
+ const guests=[];
+ for(let i=0;i<3;i++){const init=await originalFetch(base+'/api/transform');guests.push(init.headers.get('set-cookie').split(';')[0]);}
+ const roster=await adminCall('listDevices');
+ assert.equal(roster.status,200);assert.ok(roster.body.total>=3);
+ for(const d of roster.body.devices){assert.match(d.studioId,/^STAR-[0-9A-F]{12}$/);assert.ok(!('actor' in d));}
+ assert.ok(!JSON.stringify(roster.body).includes(guests[0].split('=')[1]),'cookie value never returned');
+ // Guest 0 reports its own Studio ID, which must appear in the roster.
+ const me=await(await originalFetch(base+'/api/transform',{headers:{cookie:guests[0]}})).json();
+ const id=me.device.studioId;assert.ok(roster.body.devices.some(d=>d.studioId===id));
+ assert.equal(me.device.unlimited,false);
+ // Unlimited needs a reason and is audited; limits only for this device change.
+ const noReason=await adminCall('adjustDevice',{studioId:id,adjustment:'setUnlimited',operationId:crypto.randomUUID(),reason:''});assert.equal(noReason.status,409);
+ const opId=crypto.randomUUID();
+ const unl=await adminCall('adjustDevice',{studioId:id,adjustment:'setUnlimited',operationId:opId,reason:'Special event authorization'});
+ assert.equal(unl.status,200,JSON.stringify(unl.body));assert.equal(unl.body.device.unlimited,true);assert.equal(unl.body.audit[0].operation,'setUnlimited');
+ const again=await adminCall('adjustDevice',{studioId:id,adjustment:'setUnlimited',operationId:opId,reason:'Special event authorization'});assert.equal(again.body.repeated,true);
+ const seen=await(await originalFetch(base+'/api/transform',{headers:{cookie:guests[0]}})).json();assert.equal(seen.device.unlimited,true);
+ const other=await(await originalFetch(base+'/api/transform',{headers:{cookie:guests[1]}})).json();assert.equal(other.device.unlimited,false);
+ // Unlimited guest can run more than the standard 2 creations/4 attempts (mock provider).
+ const STY=['3D Cartoon','Action Figure','Anime Avatar','Classic Cartoon','Cyberpunk','Plush Toy'];
+ const before=paid;process.env.EXECUTION_MODE='direct';
+ try{for(let i=0;i<5;i++){const r=await guestPost(guests[0],crypto.randomUUID(),STY[i]);assert.equal(r.status,202,await r.text());await studio.idle();}}finally{process.env.EXECUTION_MODE='qstash';}
+ assert.equal(paid-before,5);
+ // A standard guest is still stopped by the standard attempt cap.
+ process.env.EXECUTION_MODE='direct';let blocked=0;
+ try{for(let i=0;i<6;i++){const r=await guestPost(guests[2],crypto.randomUUID(),STY[i]);await studio.idle();if(r.status!==202)blocked++;}}finally{process.env.EXECUTION_MODE='qstash';}
+ assert.ok(blocked>=2,'standard device capped, blocked '+blocked);
+ // Complete reset restores standard limits and keeps history.
+ const reset=await adminCall('adjustDevice',{studioId:id,adjustment:'resetDevice',operationId:crypto.randomUUID(),reason:'Technical issue'});
+ assert.equal(reset.status,200);assert.equal(reset.body.device.unlimited,false);assert.ok(reset.body.device.successful>=5,'history preserved');
+ // Wrong admin code gets nothing.
+ const denied=await originalFetch(base+'/api/transform',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'admin',adminCode:'wrong',operation:'listDevices'})});assert.equal(denied.status,403);
 });
