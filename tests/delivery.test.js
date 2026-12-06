@@ -4,7 +4,7 @@ const crypto=require('node:crypto');
 const {Readable}=require('node:stream');
 const {configuration,authenticate,createDelivery,rawBody}=require('../lib/delivery');
 const originalFetch=global.fetch;
-const ENV={APP_BASE_URL:'https://studio.example',QSTASH_TOKEN:'test-token',QSTASH_CURRENT_SIGNING_KEY:'current-test-key',QSTASH_NEXT_SIGNING_KEY:'next-test-key',WORKER_SECRET:'legacy-test-secret'};
+const ENV={APP_BASE_URL:'https://studio.example',QSTASH_TOKEN:'test-token',QSTASH_CURRENT_SIGNING_KEY:'current-test-key',QSTASH_NEXT_SIGNING_KEY:'next-test-key',WORKER_SECRET:'legacy-test-secret',EXECUTION_MODE:'qstash'};
 Object.assign(process.env,ENV);
 afterEach(()=>{global.fetch=originalFetch;Object.assign(process.env,ENV);delete process.env.QSTASH_URL;delete process.env.VERCEL_AUTOMATION_BYPASS_SECRET;});
 function sign(body,url,key=ENV.QSTASH_CURRENT_SIGNING_KEY,expiry=60){
@@ -91,3 +91,11 @@ test('duplicate signed work bodies cannot execute twice',async()=>{
  assert.equal((await d.receive('worker',body,()=>calls++)).duplicate,true);assert.equal(calls,1);
 });
 module.exports={sign};
+
+test('direct mode (the default) needs no QStash variables and is reported as ready',()=>{
+ for(const k of ['QSTASH_TOKEN','QSTASH_CURRENT_SIGNING_KEY','QSTASH_NEXT_SIGNING_KEY','WORKER_SECRET','APP_BASE_URL'])delete process.env[k];
+ delete process.env.EXECUTION_MODE;
+ let c=configuration();assert.equal(c.mode,'direct');assert.equal(c.ready,true);assert.deepEqual(c.missing,[]);
+ process.env.EXECUTION_MODE='qstash';c=configuration();assert.equal(c.mode,'qstash');assert.equal(c.ready,false);
+ process.env.EXECUTION_MODE='nonsense';assert.equal(configuration().mode,'direct');
+});
