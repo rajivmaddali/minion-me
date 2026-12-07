@@ -2819,6 +2819,60 @@ async function deliveryHandler(req,res,kind,legacy=false){
     return res.status(503).json({error:"Delivery could not complete safely"});
   }
 }
+// ========================================
+// WATCHDOG HEALTH — read-only unless a valid WATCHDOG_TOKEN asks to heal
+// ========================================
+// Healing only runs dispatch(): it re-queues unpaid work, expires stale work and starts workers.
+// It never unpauses the event, never retries a job that reached the paid boundary, and never calls OpenAI.
+async function healthReport(){
+  const problems=[];const out={version:VERSION,mode:executionMode(),time:new Date().toISOString()};
+  const t0=Date.now();
+  try{
+    const [e,g]=await Promise.all([getEvent(),getGuard()]);
+    out.redisMs=Date.now()-t0;
+    const [queued,active,oldest,expired]=await Promise.all([
+      redis(["ZCARD",queueKey(e)]),redis(["ZCARD",activeKey(e)]),
+      redis(["ZRANGE",queueKey(e),"0","0","WITHSCORES"]),
+      redis(["ZCOUNT",activeKey(e),"-inf",String(now())])
+    ]);
+    out.queued=count(queued);out.active=count(active);out.expiredLeases=count(expired);
+    out.oldestQueuedSeconds=Array.isArray(oldest)&&oldest.length>1?Math.max(0,now()-Number(oldest[1])):0;
+    out.paused=Boolean(e.paused||g.paused);
+    if(out.redisMs>2500)problems.push("redis_slow");
+    if(!enabled())problems.push("booth_disabled");
+    if(out.paused)problems.push("event_paused");
+    if(out.expiredLeases>0)problems.push("expired_leases");
+    if(out.queued>0&&out.active===0&&out.oldestQueuedSeconds>60)problems.push("queue_stalled");
+    if(out.oldestQueuedSeconds>240)problems.push("queue_very_old");
+  }catch{problems.push("redis_unreachable");}
+  if(!process.env.OPENAI_API_KEY)problems.push("openai_key_missing");
+  if(!workerConfigured())problems.push("worker_not_configured");
+  out.problems=problems;
+  const down=["redis_unreachable","openai_key_missing","worker_not_configured","booth_disabled"];
+  out.status=problems.some(x=>down.includes(x))?"down":problems.length?"degraded":"ok";
+  return out;
+}
+async function healthHandler(req,res){
+  res.setHeader("Cache-Control","no-store");
+  const token=process.env.WATCHDOG_TOKEN||"";
+  const auth=String(req.headers?.authorization||"").replace(/^Bearer\s+/i,"");
+  const trusted=token.length>=16&&equal(auth,token);
+  try{
+    let healed=null;
+    if(trusted&&req.query?.heal==="1"){
+      try{healed=await dispatch();}catch(error){safeLog(error);healed={error:"dispatch_failed"};}
+    }
+    const report=await healthReport();
+    if(healed)report.healed=healed;
+    report.healAvailable=Boolean(token.length>=16);
+    return res.status(report.status==="down"?503:200).json(report);
+  }catch(error){
+    safeLog(error);
+    return res.status(503).json({status:"down",problems:["health_failed"]});
+  }
+}
+module.exports.healthHandler=healthHandler;
+module.exports.healthReport=healthReport;
 module.exports.deliveryHandler=deliveryHandler;
 module.exports.listDevices=listDevices;
 module.exports.idle=()=>Promise.all([...pendingWork]);
