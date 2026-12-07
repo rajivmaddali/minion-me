@@ -60,7 +60,8 @@ before(async()=>{
    if(route==='transform'){
      if(req.method==='POST'){const chunks=[];for await(const c of req)chunks.push(c);req.body=JSON.parse(Buffer.concat(chunks).toString()||'{}');}
      await studio(req,res);
-   }else await studio.deliveryHandler(req,res,route);
+   }else if(route==='health')await studio.healthHandler(req,res);
+   else await studio.deliveryHandler(req,res,route);
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));base='http://127.0.0.1:'+server.address().port;
 });
@@ -319,4 +320,31 @@ test('Award Winner Minion is gone: saved settings drop it and a leftover queued 
  // A guest cannot submit it either.
  const init=await originalFetch(base+'/api/transform');const cookie=init.headers.get('set-cookie').split(';')[0];
  const r=await guestPost(cookie,crypto.randomUUID(),'Award Winner Minion');assert.equal(r.status,400);
+});
+
+test('watchdog health: reports ok, flags a stalled queue, heals only with the token, never retries paid work',async()=>{
+ process.env.WATCHDOG_TOKEN='watchdog-secret-0123456789';
+ const get=(q='',token)=>originalFetch(base+'/api/health'+q,{headers:token?{authorization:'Bearer '+token}:{}}).then(async r=>({status:r.status,body:await r.json()}));
+ const idleQueue=await get();
+ assert.ok(['ok','degraded'].includes(idleQueue.body.status),JSON.stringify(idleQueue.body));
+ assert.equal(idleQueue.body.healAvailable,true);
+ assert.ok(!JSON.stringify(idleQueue.body).includes('test-redis'));
+ // A job sitting unclaimed for >60 s with nothing active is "queue_stalled".
+ const init=await originalFetch(base+'/api/transform');const cookie=init.headers.get('set-cookie').split(';')[0];const id=crypto.randomUUID();
+ publishStatus=401;const before=paid;
+ try{const r=await guestPost(cookie,id);assert.equal(r.status,202);}finally{publishStatus=200;}
+ const queueKey=root+'q66:queue:'+scope;
+ await redis('ZADD',queueKey,String(time()-120),(await redis('ZRANGE',queueKey,0,0))[0]);
+ const stalled=await get();
+ assert.ok(stalled.body.problems.includes('queue_stalled'),JSON.stringify(stalled.body));
+ // Heal without the token or with a wrong one does nothing.
+ process.env.EXECUTION_MODE='direct';
+ try{
+  const denied=await get('?heal=1','wrong-token-wrong-token');
+  assert.equal(denied.body.healed,undefined);assert.equal(paid,before);
+  const healed=await get('?heal=1','watchdog-secret-0123456789');
+  assert.ok(healed.body.healed);await studio.idle();
+  const final=await(await originalFetch(base+'/api/transform?action=job&requestId='+id,{headers:{cookie}})).json();
+  assert.equal(final.state,'success');assert.equal(paid-before,1,'healed work produced exactly one paid call');
+ }finally{process.env.EXECUTION_MODE='qstash';delete process.env.WATCHDOG_TOKEN;}
 });

@@ -1,0 +1,34 @@
+name: STAR STUDIO watchdog
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # GitHub's minimum; runs can be a few minutes late
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Event mode: check every 30 s for this many hours (max 5). 0 = single check."
+        default: "0"
+permissions:
+  contents: read
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      WATCHDOG_URL: ${{ vars.WATCHDOG_URL || 'https://minion-me.vercel.app' }}
+      WATCHDOG_TOKEN: ${{ secrets.WATCHDOG_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check (and heal)
+        run: |
+          H="${{ github.event.inputs.hours || '0' }}"
+          if [ "$H" = "0" ]; then scripts/watch.sh; exit $?; fi
+          [ "$H" -gt 5 ] && H=5
+          end=$(( $(date +%s) + H*3600 )); fails=0
+          while [ "$(date +%s)" -lt "$end" ]; do
+            if scripts/watch.sh; then fails=0; else fails=$((fails+1)); fi
+            [ "$fails" -ge 3 ] && { echo "::error::Unhealthy 3 checks in a row"; exit 1; }
+            sleep 30
+          done

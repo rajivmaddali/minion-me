@@ -21,3 +21,11 @@ Set `EXECUTION_MODE=qstash` in Vercel and redeploy (needs valid QSTASH_* values)
 ## Not verified
 `waitUntil` behaviour on the hosted platform, real OpenAI latency and provider rate limits at 10-20
 parallel image requests. Start with a slot cap of 8-10 and raise it after a live test.
+
+## Event-day watchdog
+
+- `GET /api/health` is public and read-only: Redis latency, queue depth, oldest waiting job, expired leases, paused flag, `status` of `ok`, `degraded` or `down`.
+- `GET /api/health?heal=1` with `Authorization: Bearer $WATCHDOG_TOKEN` also runs the dispatcher. That requeues unpaid work, expires stale work and restarts workers. It never unpauses the event, never retries a job past the paid boundary, and never calls OpenAI.
+- `.github/workflows/watchdog.yml` checks every 5 minutes. A failed run emails the repo owner. For the event, run it manually with `hours=5` to check every 30 seconds.
+- Setup: add `WATCHDOG_TOKEN` in Vercel env and as a GitHub Actions secret (same value, 16+ chars). Optional repo variable `WATCHDOG_URL`.
+- It cannot fix a Vercel, Upstash or OpenAI outage. For a bad deploy, use Vercel's Instant Rollback.
