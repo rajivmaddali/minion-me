@@ -1164,6 +1164,21 @@ hr{
 
   <summary>Entire event reset and migration</summary>
 
+  <label class="field">Fresh start confirmation</label>
+
+  <input id="freshConfirm" placeholder="FRESH START">
+
+  <button id="freshStart" class="danger">
+    Fresh start: reset everything and reopen
+  </button>
+
+  <p class="muted">
+    One step before the luncheon: resets event usage, cost, metrics and
+    every guest's attempts, sets lifetime usage to zero, then reopens.
+    Event name, characters, limits and logo are kept. Only works when
+    nothing is queued or processing.
+  </p>
+
   <button id="pauseEvent" class="secondary">
     Pause event
   </button>
@@ -3410,6 +3425,16 @@ $("cancelQueued").onclick=()=>adminTask(async()=>{
   },110000));
 });
 
+$("freshStart").onclick=()=>adminTask(async()=>{
+  if($("freshConfirm").value.trim()!=="FRESH START")
+    throw new Error("Enter FRESH START to confirm.");
+  if(!confirm("Fresh start? All guest attempts, event usage and lifetime usage go back to zero."))return;
+  showAdmin(await adminRequest("freshStart",{confirmation:"FRESH START"}));
+  $("freshConfirm").value="";
+  foundDevice=null;
+  $("deviceFound").hidden=true;
+  $("lookupId").value="";
+});
 $("resetLifetime").onclick=()=>adminTask(async()=>{
   if($("lifetimeConfirm").value.trim()!=="RESET LIFETIME")
     throw new Error("Enter RESET LIFETIME to confirm.");

@@ -2577,6 +2577,27 @@ module.exports=async function handler(req,res){
         e=await resetEvent(e);
         notice="Event reset. Lifetime usage preserved.";
 
+      }else if(body.operation==="freshStart"){
+        // One step: pause, archive and reset the event (usage, metrics, every device), zero the lifetime counter, reopen.
+        // Settings (name, characters, caps, logo) and the daily guard are kept.
+        if(body.confirmation!=="FRESH START")
+          return fail(400,"Fresh start confirmation required");
+        const [q,a]=await Promise.all([redis(["ZCARD",queueKey(e)]),redis(["ZCARD",activeKey(e)])]);
+        if(count(q)+count(a)>0)
+          return fail(409,"Wait for queued and active requests to finish first.");
+        if(!e.paused){
+          const paused=cleanEvent({...e,paused:true,revision:uuid()});
+          await saveConfig(eventKey(),e,paused);
+          e=paused;
+        }
+        e=await resetEvent(e);
+        const previous=count(await redis(["GETSET",GLOBAL,"0"]));
+        await delivery.event("fresh_start",{previousLifetime:previous,cap:lifetimeCap()}).catch(()=>{});
+        const open=cleanEvent({...e,paused:false,revision:uuid()});
+        await saveConfig(eventKey(),e,open);
+        e=open;
+        notice="Fresh start complete. Event and guests reset, lifetime usage reset (was "+previous+" of "+lifetimeCap()+"), event reopened.";
+
       }else if(body.operation==="resetLifetime"){
         // Zeroes the lifetime generation counter only. Event usage, device allowances and the daily guard are untouched.
         if(body.confirmation!=="RESET LIFETIME")

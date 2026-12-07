@@ -370,3 +370,16 @@ test('admin can reset the lifetime counter only with confirmation and an idle qu
  assert.equal(await redis('GET',root+'guard:event:'+scope+':used'),eventUsedBefore);
  assert.match(JSON.stringify(ok.body),/Lifetime usage reset \(was 123/);
 });
+
+test('fresh start: one confirmed step resets event usage and lifetime, keeps settings, and reopens',async()=>{
+ const key=root+'total-generations';await redis('SET',key,'123');
+ const bad=await adminCall('freshStart');assert.equal(bad.status,400);assert.equal(await redis('GET',key),'123');
+ const before=await originalFetch(base+'/api/transform');const b=await before.json();
+ const ok=await adminCall('freshStart',{confirmation:'FRESH START'});
+ assert.equal(ok.status,200,JSON.stringify(ok.body));
+ assert.equal(await redis('GET',key),'0');
+ assert.match(JSON.stringify(ok.body),/Fresh start complete/);
+ const after=await(await originalFetch(base+'/api/transform')).json();
+ assert.equal(after.enabled,true,'event is reopened');
+ assert.equal(after.usage.eventUsed,0);assert.equal(after.event.name,b.event.name,'settings kept');
+});
