@@ -1197,6 +1197,20 @@ hr{
     Reopen event
   </button>
 
+  <label class="field">Lifetime usage reset confirmation</label>
+
+  <input id="lifetimeConfirm" placeholder="RESET LIFETIME">
+
+  <button id="resetLifetime" class="danger">
+    Reset lifetime usage to zero
+  </button>
+
+  <p class="muted">
+    Sets the lifetime counter back to zero. Event usage,
+    device allowances and the daily limit are unchanged.
+    Only works when nothing is queued or processing.
+  </p>
+
   <hr>
 
   <h3>Previous 6.5 usage migration</h3>
@@ -3396,6 +3410,13 @@ $("cancelQueued").onclick=()=>adminTask(async()=>{
   },110000));
 });
 
+$("resetLifetime").onclick=()=>adminTask(async()=>{
+  if($("lifetimeConfirm").value.trim()!=="RESET LIFETIME")
+    throw new Error("Enter RESET LIFETIME to confirm.");
+  if(!confirm("Reset the lifetime usage counter to zero? This cannot be undone."))return;
+  showAdmin(await adminRequest("resetLifetime",{confirmation:"RESET LIFETIME"}));
+  $("lifetimeConfirm").value="";
+});
 $("resetEvent").onclick=()=>adminTask(async()=>{
   if($("resetConfirm").value.trim()!=="RESET "+EVENT)
     throw new Error("Enter the exact reset confirmation.");
