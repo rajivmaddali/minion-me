@@ -383,3 +383,14 @@ test('fresh start: one confirmed step resets event usage and lifetime, keeps set
  assert.equal(after.enabled,true,'event is reopened');
  assert.equal(after.usage.eventUsed,0);assert.equal(after.event.name,b.event.name,'settings kept');
 });
+
+test('allowance headroom: caps can be set to 500 and the health report warns before the allowance runs out',async()=>{
+ const save=await adminCall('save',{config:{eventCap:500,dailyCap:500,budgetCents:7500}});
+ assert.equal(save.status,200,JSON.stringify(save.body));
+ const guard=await adminCall('saveGuard',{dailyCap:500});assert.equal(guard.status,200);
+ const h1=await adminCall('health');assert.equal(h1.status,200);assert.ok(h1.body.available>60,JSON.stringify(h1.body));
+ assert.ok(!h1.body.problems.includes('allowance_low'));
+ await adminCall('save',{config:{eventCap:50}});
+ const h2=await adminCall('health');assert.ok(h2.body.problems.includes('allowance_low')||h2.body.problems.includes('allowance_critical'),JSON.stringify(h2.body));
+ await adminCall('save',{config:{eventCap:400,dailyCap:400,budgetCents:6000}});await adminCall('saveGuard',{dailyCap:400});
+});

@@ -272,8 +272,8 @@ function cleanEvent(input={}){
     deviceCap:integer(input.deviceCap,2,1,2),
     attemptCap:integer(input.attemptCap,ATTEMPT_CAP,2,ATTEMPT_CAP),
 
-    eventCap:integer(input.eventCap,400,1,400),
-    dailyCap:integer(input.dailyCap,400,1,400),
+    eventCap:integer(input.eventCap,400,1,500),
+    dailyCap:integer(input.dailyCap,400,1,500),
     slotCap:integer(input.slotCap,20,1,20),
     queueCap:integer(input.queueCap,200,1,200),
 
@@ -289,7 +289,7 @@ function cleanGuard(input={}){
     revision:typeof input.revision==="string"
       ?input.revision:"",
     paused:input.paused===true,
-    dailyCap:integer(input.dailyCap,400,1,400)
+    dailyCap:integer(input.dailyCap,400,1,500)
   };
 }
 
@@ -303,7 +303,7 @@ async function getGuard(){
 
 function effectiveCap(e){
   return Math.min(
-    400,e.eventCap,
+    500,e.eventCap,
     Math.floor(e.budgetCents/e.estimatedImageCents)
   );
 }
@@ -2878,6 +2878,12 @@ async function healthReport(){
     out.queued=count(queued);out.active=count(active);out.expiredLeases=count(expired);
     out.oldestQueuedSeconds=Array.isArray(oldest)&&oldest.length>1?Math.max(0,now()-Number(oldest[1])):0;
     out.paused=Boolean(e.paused||g.paused);
+    try{
+      const u=(await usage(e,g)).usage;
+      out.available=u.available;out.lifetimeRemaining=u.remaining;out.eventRemaining=u.eventRemaining;
+      if(u.available<=25)problems.push("allowance_critical");
+      else if(u.available<=60)problems.push("allowance_low");
+    }catch{}
     if(out.redisMs>2500)problems.push("redis_slow");
     if(!enabled())problems.push("booth_disabled");
     if(out.paused)problems.push("event_paused");
