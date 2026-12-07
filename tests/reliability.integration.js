@@ -348,3 +348,13 @@ test('watchdog health: reports ok, flags a stalled queue, heals only with the to
   assert.equal(final.state,'success');assert.equal(paid-before,1,'healed work produced exactly one paid call');
  }finally{process.env.EXECUTION_MODE='qstash';delete process.env.WATCHDOG_TOKEN;}
 });
+
+test('admin Health tab operation: requires admin code, reports status, heal flag is safe',async()=>{
+ const bad=await originalFetch(base+'/api/transform',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'admin',adminCode:'wrong',operation:'health'})});
+ assert.ok([401,403].includes(bad.status));
+ const ok=await adminCall('health');assert.equal(ok.status,200);
+ assert.ok(['ok','degraded','down'].includes(ok.body.status));assert.ok('queued' in ok.body&&'active' in ok.body&&'redisMs' in ok.body);
+ const before=paid;const healed=await adminCall('health',{heal:true});assert.equal(healed.status,200);assert.ok(healed.body.healed);
+ await studio.idle();assert.ok(paid-before<=1,'heal never double-charges');
+ assert.ok(!JSON.stringify(ok.body).includes('test-redis')&&!JSON.stringify(ok.body).includes('test-admin'));
+});

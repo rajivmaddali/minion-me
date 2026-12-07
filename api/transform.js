@@ -2610,6 +2610,14 @@ module.exports=async function handler(req,res){
           ?{probeId:"direct-mode",results:[],openAICalls:0,note:"Direct mode: no external delivery to test."}
           :await delivery.probe();
         return res.status(200).json({version:VERSION,model:process.env.IMAGE_MODEL||"gpt-image-2",probe,reliability:await delivery.diagnostics()});
+      }else if(body.operation==="health"){
+        // Admin-authenticated health check used by the Health tab. heal=true runs the same safe dispatcher as the watchdog.
+        let healed=null;
+        if(body.heal===true){try{healed=await dispatch();}catch(error){safeLog(error);healed={error:"dispatch_failed"};}}
+        const report=await healthReport();
+        if(healed)report.healed=healed;
+        try{report.openai=(await delivery.diagnostics()).openai||null;}catch{report.openai=null;}
+        return res.status(200).json(report);
       }else if(body.operation==="modelCheck"){
         // Free metadata lookup: proves the configured model exists for this key. Generates no image.
         const model=process.env.IMAGE_MODEL||"gpt-image-2";
