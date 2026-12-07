@@ -853,6 +853,28 @@ hr{
 
 <div id="adminWrap" hidden>
 
+<div id="adminTabs" role="tablist" style="display:flex;gap:.5rem;margin:0 0 1rem">
+  <button id="tabHealth" role="tab" class="secondary" aria-selected="false">Health</button>
+  <button id="tabControls" role="tab" aria-selected="true">Controls</button>
+</div>
+
+<section class="panel" id="healthPanel" hidden>
+  <div class="eyebrow">LIVE MONITOR</div>
+  <h2>Studio health</h2>
+  <p id="healthBadge" style="font-size:1.25rem;font-weight:700" aria-live="polite">Not checked yet</p>
+  <div id="healthMetrics" class="metrics"></div>
+  <label class="field" style="display:flex;gap:.5rem;align-items:center">
+    <input type="checkbox" id="agentOn" checked> Agent checking every 15 seconds while this tab is open
+  </label>
+  <label class="field" style="display:flex;gap:.5rem;align-items:center">
+    <input type="checkbox" id="agentHeal" checked> Let the agent restart stalled work (never unpauses, never retries paid jobs)
+  </label>
+  <button id="healthNow" class="secondary">Check now</button>
+  <button id="healthHeal" class="secondary">Restart stalled work now</button>
+  <p class="muted">Keep this tab open on a phone or laptop during the event. It only checks while the page is open. The scheduled GitHub watchdog covers the rest.</p>
+  <details open><summary>Agent log</summary><pre id="agentLog" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:.875rem;line-height:1.6;max-height:20rem;overflow:auto"></pre></details>
+</section>
+
 <!-- NEW DEVICE MANAGEMENT -->
 
 <section class="panel">
@@ -2792,6 +2814,57 @@ $("modelCheck").onclick=()=>adminTask(async()=>{
   const data=await adminRequest("modelCheck");data.reliability.model=data.model;showDelivery(data.reliability);
   adminSay(data.modelCheck.code==="model_available"?"Model "+data.model+" is available to this API key.":"Model check failed: "+data.modelCheck.code+" (HTTP "+data.modelCheck.status+"). Fix IMAGE_MODEL in Vercel.");
 });
+
+// ========================================
+// HEALTH TAB + AGENT CHECKING
+// ========================================
+(function(){
+  const LABELS={redis_unreachable:"Database unreachable",redis_slow:"Database slow",booth_disabled:"Booth disabled",event_paused:"Event is paused",expired_leases:"Expired work found",queue_stalled:"Queue stalled",queue_very_old:"A request has waited over 4 minutes",openai_key_missing:"Image key missing",worker_not_configured:"Worker not configured",health_failed:"Health check failed"};
+  const HEALABLE=["queue_stalled","expired_leases","queue_very_old"];
+  let timer=null,busy=false,lastHeal=0;
+  const log=[];
+  const say=m=>{log.unshift(new Date().toLocaleTimeString()+"  "+m);if(log.length>40)log.length=40;$("agentLog").textContent=log.join("\n");};
+  function tab(name){
+    const health=name==="health";
+    $("healthPanel").hidden=!health;
+    for(const el of $("adminWrap").children){
+      if(el.id==="adminTabs"||el.id==="healthPanel")continue;
+      el.hidden=health;
+    }
+    $("tabHealth").setAttribute("aria-selected",String(health));$("tabControls").setAttribute("aria-selected",String(!health));
+    $("tabHealth").className=health?"":"secondary";$("tabControls").className=health?"secondary":"";
+    if(health){check(false);schedule();}else{clearInterval(timer);timer=null;}
+  }
+  function show(r){
+    const word={ok:"✅ Healthy",degraded:"⚠️ Needs attention",down:"🛑 Down"}[r.status]||r.status;
+    $("healthBadge").textContent=word+(r.problems?.length?" — "+r.problems.map(p=>LABELS[p]||p).join(", "):"");
+    const o=r.openai;
+    $("healthMetrics").innerHTML="";
+    for(const [k,v] of [["Waiting",r.queued],["Processing",r.active],["Oldest wait",(r.oldestQueuedSeconds||0)+" s"],["Database",(r.redisMs??"?")+" ms"],["Mode",r.mode],["Last image call",o?(o.outcome||"?")+(o.code?" · "+o.code:""):"none yet"]]){
+      const d=document.createElement("div");d.className="metric";const a=document.createElement("span");a.textContent=String(k);const b=document.createElement("strong");b.textContent=String(v??"–");d.append(a,b);$("healthMetrics").append(d);
+    }
+  }
+  async function check(heal){
+    if(busy)return;busy=true;
+    try{
+      const r=await adminRequest("health",{heal:heal===true});
+      show(r);
+      if(heal)say("Restart requested → "+JSON.stringify(r.healed||{}));
+      else say("Checked: "+r.status+(r.problems?.length?" ("+r.problems.join(", ")+")":""));
+      if(!heal&&$("agentHeal").checked&&r.problems?.some(p=>HEALABLE.includes(p))&&Date.now()-lastHeal>60000){
+        lastHeal=Date.now();busy=false;say("Agent: restarting stalled work");await check(true);return;
+      }
+    }catch(error){
+      $("healthBadge").textContent="🛑 Could not reach the studio";say("Check failed: "+(error?.message||"network error"));
+    }finally{busy=false;}
+  }
+  function schedule(){clearInterval(timer);timer=$("agentOn").checked?setInterval(()=>{if(!$("healthPanel").hidden&&document.visibilityState==="visible")check(false);},15000):null;}
+  $("tabHealth").onclick=()=>tab("health");
+  $("tabControls").onclick=()=>tab("controls");
+  $("agentOn").onchange=()=>{schedule();say($("agentOn").checked?"Agent on":"Agent off");};
+  $("healthNow").onclick=()=>check(false);
+  $("healthHeal").onclick=()=>check(true);
+})();
 $("deliveryRefresh").onclick=()=>adminTask(async()=>{const d=await adminRequest("deliveryStatus");d.reliability.model=d.model;showDelivery(d.reliability);});
 function showAdmin(data,full=true){
   if(data.version!==VERSION)
