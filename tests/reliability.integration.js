@@ -358,3 +358,15 @@ test('admin Health tab operation: requires admin code, reports status, heal flag
  await studio.idle();assert.ok(paid-before<=1,'heal never double-charges');
  assert.ok(!JSON.stringify(ok.body).includes('test-redis')&&!JSON.stringify(ok.body).includes('test-admin'));
 });
+
+test('admin can reset the lifetime counter only with confirmation and an idle queue; event usage is untouched',async()=>{
+ const key=root+'total-generations';
+ await redis('SET',key,'123');
+ const noConfirm=await adminCall('resetLifetime');assert.equal(noConfirm.status,400);
+ assert.equal(await redis('GET',key),'123');
+ const eventUsedBefore=await redis('GET',root+'guard:event:'+scope+':used');
+ const ok=await adminCall('resetLifetime',{confirmation:'RESET LIFETIME'});
+ assert.equal(ok.status,200);assert.equal(await redis('GET',key),'0');
+ assert.equal(await redis('GET',root+'guard:event:'+scope+':used'),eventUsedBefore);
+ assert.match(JSON.stringify(ok.body),/Lifetime usage reset \(was 123/);
+});

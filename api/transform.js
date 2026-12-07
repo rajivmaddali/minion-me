@@ -2577,6 +2577,17 @@ module.exports=async function handler(req,res){
         e=await resetEvent(e);
         notice="Event reset. Lifetime usage preserved.";
 
+      }else if(body.operation==="resetLifetime"){
+        // Zeroes the lifetime generation counter only. Event usage, device allowances and the daily guard are untouched.
+        if(body.confirmation!=="RESET LIFETIME")
+          return fail(400,"Lifetime reset confirmation required");
+        const [q,a]=await Promise.all([redis(["ZCARD",queueKey(e)]),redis(["ZCARD",activeKey(e)])]);
+        if(count(q)+count(a)>0)
+          return fail(409,"Wait for queued and active requests to finish first.");
+        const previous=count(await redis(["GETSET",GLOBAL,"0"]));
+        await delivery.event("lifetime_reset",{previous,cap:lifetimeCap()}).catch(()=>{});
+        notice="Lifetime usage reset (was "+previous+" of "+lifetimeCap()+").";
+
       }else if(body.operation==="cancelQueued"){
         if(body.confirmation!=="CANCEL "+e.id)
           return fail(400,"Cancellation confirmation required");
