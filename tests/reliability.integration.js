@@ -394,3 +394,15 @@ test('allowance headroom: caps can be set to 500 and the health report warns bef
  const h2=await adminCall('health');assert.ok(h2.body.problems.includes('allowance_low')||h2.body.problems.includes('allowance_critical'),JSON.stringify(h2.body));
  await adminCall('save',{config:{eventCap:400,dailyCap:400,budgetCents:6000}});await adminCall('saveGuard',{dailyCap:400});
 });
+
+test('retention: uploaded photo is deleted after processing and the portrait expires within 30 minutes',async()=>{
+ const init=await originalFetch(base+'/api/transform');const cookie=init.headers.get('set-cookie').split(';')[0];const id=crypto.randomUUID();
+ process.env.EXECUTION_MODE='direct';
+ try{const r=await guestPost(cookie,id);assert.equal(r.status,202);await studio.idle();
+  const st=await(await originalFetch(base+'/api/transform?action=job&requestId='+id,{headers:{cookie}})).json();assert.equal(st.state,'success');
+ }finally{process.env.EXECUTION_MODE='qstash';}
+ const keys=await redis('KEYS',jobPrefix+'*'+id+'*');
+ const job=keys.find(k=>!k.includes(':output')&&!k.includes(':input')&&k.endsWith(id));
+ assert.equal(await redis('EXISTS',job+':input'),0,'photo deleted once processing finished');
+ const ttl=Number(await redis('TTL',job+':output'));assert.ok(ttl>0&&ttl<=1800,'portrait TTL '+ttl);
+});
