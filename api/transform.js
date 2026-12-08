@@ -997,7 +997,7 @@ redis.call(
   'style',ARGV[11],
   'group',ARGV[12],
   'created',t,
-  'queueDeadline',t+2700,
+  'queueDeadline',t+1500,
   'qa',ARGV[13],
   'deviceKey',KEYS[7],
   'currentKey',KEYS[8],
@@ -1011,7 +1011,7 @@ redis.call(
 redis.call('EXPIRE',KEYS[9],604800)
 
 redis.call(
-  'SET',KEYS[9]..':input',ARGV[14],'EX',2880
+  'SET',KEYS[9]..':input',ARGV[14],'EX',1800
 )
 
 redis.call('SET',KEYS[8],KEYS[9],'EX',604800)
@@ -1185,7 +1185,7 @@ if target=='success' then
   end
 
   redis.call(
-    'SET',job..':output',ARGV[4],'EX',3600
+    'SET',job..':output',ARGV[4],'EX',1800
   )
 
   redis.call(
@@ -1193,7 +1193,7 @@ if target=='success' then
     'status','success',
     'paidOutcome','success',
     'completed',t,
-    'expires',t+3600,
+    'expires',t+1800,
     'digest',ARGV[5]
   )
 
@@ -1205,7 +1205,7 @@ if target=='success' then
 
   redis.call('LPUSH',v[11],job)
   redis.call('LTRIM',v[11],0,7)
-  redis.call('EXPIRE',v[11],3700)
+  redis.call('EXPIRE',v[11],1900)
 
 elseif target=='failed' then
 
@@ -1293,7 +1293,7 @@ async function reconcile(e){
   const [queued,active]=await Promise.all([
     redis([
       "ZRANGEBYSCORE",queueKey(e),
-      "-inf",String(now()-2700),
+      "-inf",String(now()-1500),
       "LIMIT","0","40"
     ]),
     redis([
