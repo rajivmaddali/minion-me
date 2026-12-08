@@ -483,6 +483,18 @@ hr{
   #printImage{width:100%;display:block}
   @page{size:4in 6in;margin:0}
 }
+
+/* Processing pop-up */
+#procModal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(5,8,14,.82);backdrop-filter:blur(3px)}
+#procModal[hidden]{display:none}
+#procModal .procCard{max-width:26rem;width:100%;background:var(--panel);border:1px solid var(--gold);border-radius:18px;padding:1.5rem 1.25rem;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#procModal .spin{width:56px;height:56px;margin:0 auto 1rem;border-radius:50%;border:5px solid rgba(215,182,123,.25);border-top-color:var(--gold);animation:procSpin 1s linear infinite}
+@keyframes procSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#procModal .spin{animation:none}}
+#procModal h3{margin:.25rem 0 .5rem;color:var(--light)}
+#procModal .procTime{font-size:1.5rem;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+#procModal .procNote{background:rgba(215,182,123,.1);border:1px solid var(--line);border-radius:12px;padding:.75rem;margin:1rem 0;font-size:.9rem;line-height:1.45;text-align:left;color:var(--light)}
+#procModal .procNote strong{color:var(--gold)}
 </style>
 
 </head>
@@ -612,6 +624,23 @@ hr{
   </p>
 
 </section>
+
+<div id="procModal" role="dialog" aria-modal="true" aria-labelledby="procTitle" hidden>
+  <div class="procCard">
+    <div class="spin" aria-hidden="true"></div>
+    <div class="eyebrow">IMAGE PROCESSING</div>
+    <h3 id="procTitle">Creating your portrait…</h3>
+    <p id="procStatus" class="muted" aria-live="polite">Usually under a minute. Please keep this page open.</p>
+    <div class="procTime" id="procTime">0:00</div>
+    <div class="procNote">
+      <strong>Disclaimer:</strong> your photo is processed by OpenAI's image AI
+      (the technology behind ChatGPT). STAR STUDIO deletes your photo once processing
+      finishes and your portrait <strong>after 30 minutes</strong>. Save or share it before then.
+      OpenAI's own data policies apply.
+    </div>
+    <button id="procHide" class="secondary">Hide · keep processing</button>
+  </div>
+</div>
 
 <section id="recoveryPanel" class="panel" hidden>
 
@@ -2171,8 +2200,36 @@ $("consent").onchange=updateGuest;
 // QUEUE AND PRIVATE RECOVERY
 // ========================================
 
+
+// ========================================
+// PROCESSING POP-UP (with AI disclaimer)
+// ========================================
+let procTimer=null,procStart=0,procDismissed=null;
+function procShow(state,data={}){
+  const id=pending?.id||"submit";
+  if(procDismissed===id)return;
+  if(!procStart)procStart=pending?.created||Date.now();
+  $("procTitle").textContent=state==="queued"?"You're in the queue":state==="processing"?"Creating your portrait…":"Sending your photo…";
+  $("procStatus").textContent=state==="queued"&&data.position
+    ?"Position "+data.position+". Usually under a minute once it starts. Please keep this page open."
+    :"Usually under a minute. Please keep this page open.";
+  $("procModal").hidden=false;
+  if(!procTimer){
+    const tick=()=>{const s=Math.max(0,Math.round((Date.now()-procStart)/1000));$("procTime").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+    tick();procTimer=setInterval(tick,1000);
+  }
+}
+function procHide(){
+  $("procModal").hidden=true;
+  clearInterval(procTimer);procTimer=null;procStart=0;
+}
+$("procHide").onclick=()=>{procDismissed=pending?.id||"submit";$("procModal").hidden=true;};
+
 function renderJob(data){
   $("queuePanel").hidden=false;
+
+  if(["queued","processing"].includes(data.state))procShow(data.state,data);
+  else procHide();
 
   $("jobTitle").textContent=
 
@@ -2313,6 +2370,8 @@ $("generate").onclick=async()=>{
 
     say("Submitting your selfie...");
 
+    procDismissed=null;procShow("submitting");
+
     const data=await post({
       action:"generate",
       requestId:job.id,
@@ -2336,6 +2395,8 @@ $("generate").onclick=async()=>{
     ){
       remember(null);
 
+      procHide();
+
       say(error.message);
 
       await safeRefresh();
@@ -2349,6 +2410,7 @@ $("generate").onclick=async()=>{
       await checkPending();
 
     }else{
+      procHide();
       say(error.message,"bad");
     }
 
@@ -2420,6 +2482,7 @@ async function pollLoop(){
 // ========================================
 
 async function presentResult(blob,style){
+  procHide();
   await decode(blob);
 
   result=blob;
