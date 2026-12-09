@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport"
   content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d14">
+<meta name="theme-color" content="#1a0508">
 <meta name="referrer" content="no-referrer">
 
 <title>STAR STUDIO | IT Operations</title>
@@ -12,13 +12,13 @@
 <style>
 :root{
   color-scheme:dark;
-  --bg:#090d14;
-  --panel:#151e2c;
-  --field:#0d1520;
-  --line:#344253;
+  --bg:#1a0508;
+  --panel:#2a0a10;
+  --field:#1f070b;
+  --line:#6a3036;
   --gold:#d7b67b;
   --light:#f4dfb3;
-  --muted:#a3b0c2;
+  --muted:#d4bba8;
   --green:#80c79d;
   --red:#ef858a;
 }
@@ -32,7 +32,7 @@ body{
     "Segoe UI",Arial,sans-serif;
   background:
     radial-gradient(
-      ellipse at top,#26395188,transparent 550px
+      ellipse at top,#9e1b2a88,transparent 550px
     ),
     var(--bg);
 }
@@ -95,7 +95,7 @@ a{color:var(--gold)}
   border:1px solid var(--line);
   border-radius:17px;
   background:linear-gradient(
-    145deg,#1a2535,var(--panel)
+    145deg,#3d0f18,var(--panel)
   );
   padding:16px;
   margin:15px 0;
@@ -129,15 +129,15 @@ button,.download{
 }
 
 button.secondary{
-  background:#101722;
+  background:#24080e;
   color:white;
   border-color:var(--line);
 }
 
 button.danger{
-  background:#742e3c;
+  background:#a3192d;
   color:white;
-  border-color:#a05261;
+  border-color:#e0707e;
 }
 
 button:disabled{
@@ -202,7 +202,7 @@ label.field{
   padding:0;
   border:1px solid var(--line);
   border-radius:14px;
-  background:#101722;
+  background:#24080e;
   color:white;
   overflow:hidden;
   position:relative;
@@ -218,7 +218,7 @@ label.field{
   aspect-ratio:1/1;
   display:block;
   object-fit:cover;
-  background:#172231;
+  background:#30101a;
 }
 
 .tileName{
@@ -244,13 +244,13 @@ label.field{
   place-items:center;
   font-size:60px;
   background:linear-gradient(
-    145deg,#35465f,#111a28
+    145deg,#6a1c26,#24080e
   );
 }
 
 .creditPanel{
   background:linear-gradient(
-    135deg,#2b251a,#152030
+    135deg,#3e2c14,#2a0a10
   );
   border-color:#786544;
 }
@@ -274,7 +274,7 @@ label.field{
   height:6px;
   flex:1;
   border-radius:8px;
-  background:#344253;
+  background:var(--line);
 }
 
 .bars span.on{background:var(--gold)}
@@ -380,7 +380,7 @@ label.field{
   padding:12px;
   border-radius:10px;
   border:1px solid var(--line);
-  background:#182332;
+  background:#2c0b12;
   font-size:13px;
   color:var(--gold);
   line-height:1.55;
@@ -441,7 +441,7 @@ label.field{
 }
 
 pre{
-  background:#090d14;
+  background:var(--bg);
   border-radius:10px;
   padding:12px;
   white-space:pre-wrap;
@@ -485,7 +485,9 @@ hr{
 }
 
 /* Processing pop-up */
-#procModal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(5,8,14,.82);backdrop-filter:blur(3px)}
+.scanNote{max-width:30rem;margin:14px auto 0;padding:10px 14px;border:1px solid var(--gold);border-radius:12px;background:rgba(215,182,123,.1);color:var(--light);font-size:13px;line-height:1.5}
+.scanNote strong{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+#procModal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(26,5,8,.86);backdrop-filter:blur(3px)}
 #procModal[hidden]{display:none}
 #procModal .procCard{max-width:26rem;width:100%;background:var(--panel);border:1px solid var(--gold);border-radius:18px;padding:1.5rem 1.25rem;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 #procModal .spin{width:56px;height:56px;margin:0 auto 1rem;border-radius:50%;border:5px solid rgba(215,182,123,.25);border-top-color:var(--gold);animation:procSpin 1s linear infinite}
@@ -517,7 +519,7 @@ hr{
     viewBox="0 0 400 100"
     aria-hidden="true">
 
-    <g stroke="#7896b6" fill="none" opacity=".5">
+    <g stroke="#d7b67b" fill="none" opacity=".5">
       <path d="M5 80H50V30H125L155 50"/>
       <path d="M20 95H85V65H135L155 50"/>
       <path d="M395 80H350V30H275L245 50"/>
@@ -525,7 +527,7 @@ hr{
     </g>
 
     <circle cx="200" cy="50" r="46"
-      fill="#152030" stroke="#d7b67b"
+      fill="#5a0f1a" stroke="#d7b67b"
       stroke-dasharray="3 5"/>
 
     <path d="M200 10L212 37L241 40
@@ -546,6 +548,14 @@ hr{
   <h3 id="eventName">HOLLYAWARDS LUNCHEON</h3>
 
   <p class="muted">Scan. Snap. Transform.</p>
+
+  <div class="scanNote" role="note">
+    <strong>Disclaimer</strong>
+    STAR STUDIO uses OpenAI image AI (the technology behind ChatGPT)
+    to create your portrait. Photos are deleted after processing,
+    portraits after 30 minutes. This QR code and link will be
+    deactivated after the event.
+  </div>
 
 </header>
 
